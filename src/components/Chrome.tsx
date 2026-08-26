@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { TICKER_PHRASES } from "../lib/bunk";
+import { profileTag, TICKER_PHRASES, type Profile } from "../lib/bunk";
 
 /* ------------------------------ scroll reveal ------------------------------ */
 
@@ -98,15 +98,19 @@ const Diamond = () => (
   </svg>
 );
 
-export function Ticker() {
-  const row = [...TICKER_PHRASES, ...TICKER_PHRASES];
+export function Ticker({ name }: { name?: string }) {
+  const phrases =
+    name && name.trim()
+      ? [`${name.toUpperCase()} KA PERSONAL BUNK BOARD`, ...TICKER_PHRASES]
+      : TICKER_PHRASES;
+  const row = [...phrases, ...phrases];
   return (
     <div className="relative z-20 overflow-hidden border-b-2 border-board-950 bg-marigold py-2">
       <div className="ticker-track items-center gap-8 pr-8">
         {row.map((phrase, i) => (
           <span
             key={i}
-            aria-hidden={i >= TICKER_PHRASES.length}
+            aria-hidden={i >= phrases.length}
             className="flex items-center gap-8 font-display text-[13px] font-bold tracking-[0.18em] text-board-950"
           >
             {phrase}
@@ -127,9 +131,16 @@ const NAV = [
   { href: "#faq", label: "Sawaal" },
 ];
 
-export function Header() {
+const PencilIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+  </svg>
+);
+
+export function Header({ profile, onEdit }: { profile: Profile; onEdit: () => void }) {
+  const tag = profileTag(profile);
   return (
-    <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+    <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
       <a href="#register" className="group flex items-center gap-3">
         <motion.span
           className="block transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
@@ -152,12 +163,24 @@ export function Header() {
           </a>
         ))}
       </nav>
-      <a
-        href="#register"
-        className="chalk-btn rounded-full border-2 border-marigold px-4 py-1.5 font-display text-sm font-bold text-marigold hover:bg-marigold hover:text-board-950 md:hidden"
+      <button
+        type="button"
+        onClick={onEdit}
+        title="Apna board edit karo"
+        className="chalk-btn chalk-frame-soft group flex items-center gap-2.5 bg-board-800/60 px-3 py-1.5 text-left"
       >
-        Bunk kar?
-      </a>
+        <span className="min-w-0">
+          <span className="block max-w-[130px] truncate font-hand text-[1.35rem] leading-none text-marigold sm:max-w-[180px]">
+            {profile.name.trim() || "Naam likho"}
+          </span>
+          <span className="mt-0.5 block max-w-[150px] truncate text-[10px] font-semibold tracking-wide text-chalk-faint sm:max-w-[220px]">
+            {tag || "tera board · tera naam"}
+          </span>
+        </span>
+        <span className="text-chalk-faint transition-colors group-hover:text-marigold">
+          <PencilIcon />
+        </span>
+      </button>
     </header>
   );
 }

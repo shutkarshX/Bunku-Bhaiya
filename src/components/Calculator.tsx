@@ -7,6 +7,7 @@ import { useLocalStorage } from "../hooks";
 import {
   canBunk,
   clamp,
+  displayName,
   EXCUSES,
   mustAttend,
   percent,
@@ -14,6 +15,7 @@ import {
   statusFor,
   VERDICTS,
   verdictLine,
+  type Profile,
   type StatusKey,
 } from "../lib/bunk";
 
@@ -100,11 +102,13 @@ function ExcuseNote() {
 
 /* -------------------------------- calculator ------------------------------- */
 
-export default function Calculator() {
+export default function Calculator({ profile }: { profile: Profile }) {
   const [attended, setAttended] = useLocalStorage<number>("bunku-attended", 21);
   const [held, setHeld] = useLocalStorage<number>("bunku-held", 26);
   const [req, setReq] = useLocalStorage<number>("bunku-req", 75);
   const [seed, setSeed] = useState(0);
+  const you = displayName(profile);
+  const named = profile.name.trim().length > 0;
 
   const pct = percent(attended, held);
   const status: StatusKey = statusFor(pct, req);
@@ -156,7 +160,7 @@ export default function Calculator() {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-chalk/25 px-3.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.24em] text-chalk/70">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint" />
-              Attendance Register · Sem 4
+              Attendance Register · {profile.semester.trim() || "Sem 4"}
             </p>
             <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.4rem)] font-extrabold leading-[0.98] tracking-tight">
               Kitni bunk <span className="text-marigold">chalegi</span>
@@ -171,7 +175,7 @@ export default function Calculator() {
           </div>
           <div className="hidden -rotate-3 lg:block">
             <p className="font-hand text-2xl leading-tight text-chalk/75">
-              pehle register bhar,
+              {named ? `${you}, pehle register bhar,` : "pehle register bhar,"}
               <br />
               phir bunk plan kar
               <span className="blink text-marigold">▍</span>
@@ -255,9 +259,12 @@ export default function Calculator() {
         {/* ------------------------------ chalk verdict ------------------------------ */}
         <Reveal delay={0.16}>
           <div className="chalk-frame relative overflow-hidden bg-board-900/60 p-6 sm:p-8">
-            <p className="absolute right-6 top-5 rotate-2 font-hand text-xl text-chalk/50">
-              bhaiya ka verdict board
-            </p>
+            <div className="absolute right-6 top-5 rotate-2 text-right">
+              <p className="font-hand text-xl leading-tight text-chalk/50">bhaiya ka verdict board</p>
+              <p className="font-hand text-lg leading-tight text-marigold/80">
+                {named ? `likha gaya: ${you} ke naam` : "tera naam kab likhega?"}
+              </p>
+            </div>
 
             <div className="grid items-center gap-6 md:grid-cols-[minmax(0,340px)_1fr]">
               <div>
@@ -278,6 +285,7 @@ export default function Calculator() {
               <div>
                 <p key={seed} className="wiggle-in font-hand text-[26px] leading-snug text-chalk/90">
                   “{held === 0 ? "Semester abhi shuru hi hua hai, register khali hai. Pehle class toh ja, hisaab baad mein hoga!" : verdictLine(status, seed)}”
+                  {named && <span className="ml-1.5 whitespace-nowrap text-marigold">— {you} ke liye</span>}
                 </p>
 
                 {/* bottom line */}

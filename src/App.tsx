@@ -1,18 +1,35 @@
+import { useEffect, useState } from "react";
 import Calculator from "./components/Calculator";
 import Subjects from "./components/Subjects";
 import { Funde, Faq } from "./components/Funde";
 import { DustField, Footer, Header, Reveal, Ticker } from "./components/Chrome";
+import SetupModal from "./components/Setup";
+import { DEFAULT_PROFILE, type Profile } from "./lib/bunk";
+import { useLocalStorage } from "./hooks";
 
 export default function App() {
+  const [profile, setProfile] = useLocalStorage<Profile>("bunk-profile-v1", DEFAULT_PROFILE);
+  const [asked, setAsked] = useLocalStorage<boolean>("bunk-setup-asked-v1", false);
+  const [setupOpen, setSetupOpen] = useState(false);
+
+  // first visit → invite them to claim the board (once only)
+  useEffect(() => {
+    if (!asked) {
+      setSetupOpen(true);
+      setAsked(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <div className="board-surface grain relative min-h-screen font-body text-chalk antialiased">
-      <Ticker />
-      <Header />
+      <Ticker name={profile.name} />
+      <Header profile={profile} onEdit={() => setSetupOpen(true)} />
       <DustField />
 
       <main className="relative">
-        <Calculator />
-        <Subjects />
+        <Calculator profile={profile} />
+        <Subjects profile={profile} />
         <Funde />
         <Faq />
 
@@ -35,6 +52,16 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <SetupModal
+        open={setupOpen}
+        initial={profile}
+        onSave={(p) => {
+          setProfile(p);
+          setSetupOpen(false);
+        }}
+        onClose={() => setSetupOpen(false)}
+      />
     </div>
   );
 }

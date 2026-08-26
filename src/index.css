@@ -307,3 +307,47 @@ input[type="number"] {
 .link-scribble:hover {
   background-size: 100% 2px;
 }
+
+/* ---------- chalk inputs (setup modal) ---------- */
+.chalk-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px dashed rgba(243, 238, 224, 0.35);
+  color: var(--color-chalk);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 6px 2px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.chalk-input::placeholder {
+  color: rgba(243, 238, 224, 0.32);
+  font-weight: 400;
+}
+.chalk-input:focus {
+  border-bottom: 2px solid var(--color-marigold);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+.modal-in {
+  animation: modal-in 0.4s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.overlay-in {
+  animation: overlay-in 0.25s ease both;
+}

@@ -201,3 +201,26 @@ export const uid = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
     : `id-${Math.random().toString(36).slice(2, 10)}`;
+
+/* --------------------------------- profile --------------------------------- */
+
+export type Profile = {
+  name: string;
+  college: string;
+  branch: string;
+  semester: string;
+};
+
+export const DEFAULT_PROFILE: Profile = {
+  name: "",
+  college: "",
+  branch: "",
+  semester: "",
+};
+
+export const displayName = (p: Profile): string => p.name.trim() || "Dost";
+
+export const profileTag = (p: Profile): string => {
+  const courseBits = [p.branch.trim(), p.semester.trim()].filter(Boolean).join(" · ");
+  return [p.college.trim(), courseBits].filter(Boolean).join(" · ");
+};

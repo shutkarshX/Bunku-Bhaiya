@@ -6,10 +6,12 @@ import {
   canBunk,
   clamp,
   DEFAULT_SUBJECTS,
+  displayName,
   mustAttend,
   percent,
   statusFor,
   uid,
+  type Profile,
   type StatusKey,
   type Subject,
 } from "../lib/bunk";
@@ -49,9 +51,11 @@ function MiniStepper({
   );
 }
 
-export default function Subjects() {
+export default function Subjects({ profile }: { profile: Profile }) {
   const [subjects, setSubjects] = useLocalStorage<Subject[]>("bunku-subjects", DEFAULT_SUBJECTS);
   const [name, setName] = useState("");
+  const named = profile.name.trim().length > 0;
+  const courseBits = [profile.branch.trim(), profile.semester.trim()].filter(Boolean).join(", ");
 
   const totalAttended = subjects.reduce((s, x) => s + x.attended, 0);
   const totalHeld = subjects.reduce((s, x) => s + x.held, 0);
@@ -81,7 +85,15 @@ export default function Subjects() {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-hand text-2xl text-marigold">subject-wise hisaab</p>
+            <p className="font-hand text-2xl text-marigold">
+              subject-wise hisaab
+              {named && (
+                <span className="ml-2 text-chalk-faint">
+                  — {displayName(profile)}
+                  {courseBits ? `, ${courseBits}` : ""}
+                </span>
+              )}
+            </p>
             <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight sm:text-[2.6rem] sm:leading-tight">
               Har subject ka <span className="text-brick">alag</span> mood hota hai.
             </h2>
