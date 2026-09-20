@@ -2705,3 +2705,28 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================
+   TARGET SCENARIO — DAY PLAN
+   ========================================= */
+
+.target-day-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.target-day-row > div > span {
+    font-weight: 700;
+}
+
+.target-day-row > div > small {
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.target-day-row > strong {
+    white-space: nowrap;
+}
