@@ -385,7 +385,9 @@ def profile_photo():
     except PortalUnavailableError:
         return ("", 404)
 
-    return Response(body, mimetype=content_type.split(";")[0])
+    response = Response(body, mimetype=content_type.split(";")[0])
+    response.headers["Cache-Control"] = "private, max-age=3600"
+    return response
 
 @app.route("/logout", methods=["POST"])
 def logout():
