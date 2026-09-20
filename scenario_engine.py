@@ -451,6 +451,11 @@ def calculate_target_scenario(attendance_data, pending_event=None, target_attend
             attendance_data,
             pending_event,
         ),
+        "days_needed": len(_build_target_day_plan(
+            needed,
+            attendance_data,
+            pending_event,
+        )),
         "projected_attended": starting["attended"] + needed,
         "projected_total": starting["total"] + needed,
         "projected_percentage": round(
