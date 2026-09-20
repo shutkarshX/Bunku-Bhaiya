@@ -560,21 +560,33 @@
         <p class="what-if-verdict"><strong>Target already reached.</strong> You are currently at {{ target_scenario.starting.percentage }}%.</p>
         {% else %}
         <div class="what-if-big-number">
-            <strong>{{ target_scenario.classes_needed }}</strong>
-            <span>classes to attend consecutively</span>
+            <strong>{{ target_scenario.days_needed }}</strong>
+            <span>day{% if target_scenario.days_needed != 1 %}s{% endif %} to attend consecutively</span>
         </div>
-        <p class="what-if-verdict">After attending {{ target_scenario.classes_needed }} classes: <strong>{{ target_scenario.projected_percentage }}%</strong> ({{ target_scenario.projected_attended }} / {{ target_scenario.projected_total }}).</p>
+
+        <p class="what-if-verdict">
+            Attend <strong>{{ target_scenario.days_needed }} day{% if target_scenario.days_needed != 1 %}s{% endif %}</strong>
+            ({{ target_scenario.classes_needed }} classes total) to reach
+            <strong>{{ target_scenario.target_attendance }}%</strong>.
+        </p>
 
         {% if target_scenario.day_plan %}
         <div class="target-day-plan">
             <div class="target-day-plan-header">
-                <span>Day-wise plan</span>
-                <small>Consecutive attendance required</small>
+                <span>Come on these days</span>
+                <small>Consecutive teaching days required</small>
             </div>
+
             {% for day in target_scenario.day_plan %}
             <div class="target-day-row">
-                <span>{{ day.date_display }}</span>
-                <strong>Attend {{ day.classes }} class{% if day.classes != 1 %}es{% endif %}</strong>
+                <div>
+                    <span>{{ day.date_display }}</span>
+                    <small>
+                        {{ day.classes }} class{% if day.classes != 1 %}es{% endif %}
+                        {% if day.classes < 8 %}remaining today{% else %}full teaching day{% endif %}
+                    </small>
+                </div>
+                <strong>Attend</strong>
             </div>
             {% endfor %}
         </div>
