@@ -90,11 +90,20 @@
     <!-- HEADER -->
     <!-- ================================= -->
 
-    <header>
+    <header class="dashboard-header">
 
-        <h1>BunkMaster</h1>
+        <div>
+            <h1>BunkMaster</h1>
+            <p>Attendance Dashboard</p>
+        </div>
 
-        <p>Attendance Dashboard</p>
+        {% if profile.photo_url %}
+        <img
+            class="profile-avatar"
+            src="{{ profile.photo_url }}"
+            alt="Student profile photo"
+        >
+        {% endif %}
 
     </header>
 
