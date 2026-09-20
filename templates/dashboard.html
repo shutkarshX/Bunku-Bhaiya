@@ -100,7 +100,7 @@
         {% if profile.photo_url %}
         <img
             class="profile-avatar"
-            src="{{ profile.photo_url }}"
+            src="{{ url_for('profile_photo') }}"
             alt="Student profile photo"
         >
         {% endif %}
