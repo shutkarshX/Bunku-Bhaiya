@@ -54,78 +54,59 @@ def get_portal_profile(details_token):
     }
 
 
-def _inspect_profile_assets(page):
-    """Print logged-in portal assets that may contain the student profile photo.
-
-    This is intentionally diagnostic: the NIET portal's profile image source is
-    not yet known, so we inspect DOM, CSS backgrounds, and image-like network
-    requests without changing the attendance flow.
-    """
-    print("\n========== NIET PROFILE ASSET DIAGNOSTIC ==========")
-
-    try:
-        images = page.locator("img").evaluate_all(
-            """imgs => imgs.map((img, index) => ({
-                index,
-                src: img.currentSrc || img.src || "",
-                alt: img.alt || "",
-                id: img.id || "",
-                className: typeof img.className === "string" ? img.className : "",
-                title: img.title || "",
-                width: img.naturalWidth || 0,
-                height: img.naturalHeight || 0
-            }))"""
+def get_profile_photo_response(details_token):
+    """Fetch the student's authenticated NIET profile photo."""
+    portal_session = _get_portal_session(details_token)
+    if not portal_session:
+        raise PortalUnavailableError(
+            "The saved portal session is no longer available."
         )
-        print("IMG ELEMENTS:", len(images))
-        for item in images:
-            print("IMG:", item)
-    except Exception as e:
-        print("IMG inspection failed:", e)
 
-    try:
-        backgrounds = page.locator("[style*='background-image']").evaluate_all(
-            """els => els.map((el, index) => ({
-                index,
-                tag: el.tagName,
-                id: el.id || "",
-                className: typeof el.className === "string" ? el.className : "",
-                style: el.getAttribute("style") || ""
-            }))"""
+    photo_url = portal_session.get("profile_photo_url")
+    if not photo_url:
+        raise PortalUnavailableError(
+            "No student profile photo is available."
         )
-        print("INLINE BACKGROUNDS:", len(backgrounds))
-        for item in backgrounds:
-            print("BACKGROUND:", item)
-    except Exception as e:
-        print("Background inspection failed:", e)
 
-    print("===================================================\n")
+    with sync_playwright() as p:
+        browser = None
+        try:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                storage_state=portal_session["storage_state"]
+            )
+            response = context.request.get(photo_url, timeout=10000)
+            if not response.ok:
+                raise PortalUnavailableError(
+                    f"NIET profile photo returned HTTP {response.status}."
+                )
+
+            return response.body(), response.headers.get("content-type", "image/png")
+        except PortalUnavailableError:
+            raise
+        except Exception as e:
+            print("Could not fetch NIET profile photo:", e)
+            raise PortalUnavailableError(
+                "The NIET profile photo could not be loaded."
+            )
+        finally:
+            if browser is not None:
+                try:
+                    browser.close()
+                except Exception as e:
+                    print("Browser cleanup warning:", e)
 
 
 def _extract_profile_photo_url(page):
-    """Best-effort extraction of the logged-in student's profile photo."""
+    """Return the authenticated student's profile photo endpoint."""
     try:
-        candidates = page.locator("img").evaluate_all(
-            """imgs => imgs.map(img => ({
-                src: img.currentSrc || img.src || "",
-                alt: img.alt || "",
-                id: img.id || "",
-                className: typeof img.className === "string" ? img.className : "",
-                title: img.title || ""
-            }))"""
-        )
-
-        keywords = ("profile", "avatar", "student", "user", "photo", "picture")
-        for item in candidates:
-            haystack = " ".join(
-                str(item.get(key, "")).lower()
-                for key in ("alt", "id", "className", "title")
-            )
-            src = str(item.get("src", "")).strip()
-            if src and any(keyword in haystack for keyword in keywords):
-                return urljoin(page.url, src)
-
+        photo = page.locator("#studentProfilePhoto")
+        photo.wait_for(state="attached", timeout=3000)
+        src = photo.get_attribute("src")
+        if src:
+            return urljoin(page.url, src)
     except Exception as e:
-        print("Could not detect profile photo:", e)
+        print("Could not read student profile photo:", e)
 
     return None
 
@@ -470,10 +451,6 @@ def get_attendance(username, password):
                     "The NIET portal was reached, but login was not successful."
                 )
 
-            # The profile source is not known yet. Print portal assets once
-            # after login so the exact source can be identified safely.
-            _inspect_profile_assets(page)
-
             # Capture both existing aggregate attendance and the course list.
             def handle_response(response):
                 try:
@@ -557,6 +534,8 @@ def get_attendance(username, password):
                 "storage_state": page.context.storage_state(),
                 "course_data": list(course_data),
                 "profile_photo_url": _extract_profile_photo_url(page),
+                # Keep the authenticated photo endpoint; the browser session
+                # remains available server-side for serving it later.
             }
 
             if _PORTAL_SESSION_CACHE[details_token]["profile_photo_url"]:
