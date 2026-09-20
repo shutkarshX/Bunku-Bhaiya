@@ -367,7 +367,7 @@ def get_target_capacity(attendance_data, pending_event=None):
 
 
 def _build_target_day_plan(needed, attendance_data, pending_event=None):
-    """Break required consecutive classes into chronological teaching days."""
+    """Break required classes into chronological teaching days."""
     if needed <= 0:
         return []
 
@@ -390,11 +390,96 @@ def _build_target_day_plan(needed, attendance_data, pending_event=None):
                     "date": current.isoformat(),
                     "date_display": current.strftime("%d %b %Y"),
                     "classes": classes,
+                    "available_classes": available,
+                    "full_day": classes == available,
                 })
                 remaining -= classes
         current += timedelta(days=1)
 
     return plan
+
+
+def _format_target_range(start, end):
+    if start == end:
+        return start.strftime("%d %b %Y")
+    return f"{start.strftime('%d %b')} – {end.strftime('%d %b %Y')}"
+
+
+def _build_target_group_plan(day_plan):
+    """Compress target dates into weeks, ranges, and individual partial days."""
+    if not day_plan:
+        return []
+
+    entries = []
+    by_week = {}
+    for item in day_plan:
+        current = date.fromisoformat(item["date"])
+        monday = current - timedelta(days=current.weekday())
+        by_week.setdefault(monday, []).append(item)
+
+    for monday, week_items in sorted(by_week.items()):
+        week_items = sorted(week_items, key=lambda item: item["date"])
+        week_dates = {item["date"] for item in week_items}
+
+        teaching_week = []
+        cursor = monday
+        while cursor <= monday + timedelta(days=6):
+            key = cursor.isoformat()
+            if is_teaching_day(key):
+                teaching_week.append(key)
+            cursor += timedelta(days=1)
+
+        is_full_week = (
+            len(teaching_week) > 0
+            and week_dates == set(teaching_week)
+            and all(item["full_day"] for item in week_items)
+        )
+
+        if is_full_week:
+            entries.append({
+                "type": "week",
+                "date_display": _format_target_range(monday, monday + timedelta(days=5)),
+                "days": len(week_items),
+                "classes": sum(item["classes"] for item in week_items),
+                "label": "Full teaching week",
+            })
+            continue
+
+        run = []
+        for item in week_items:
+            if item["full_day"]:
+                run.append(item)
+            else:
+                if run:
+                    first = date.fromisoformat(run[0]["date"])
+                    last = date.fromisoformat(run[-1]["date"])
+                    entries.append({
+                        "type": "range",
+                        "date_display": _format_target_range(first, last),
+                        "days": len(run),
+                        "classes": sum(x["classes"] for x in run),
+                        "label": "Full teaching days",
+                    })
+                    run = []
+                entries.append({
+                    "type": "day",
+                    "date_display": item["date_display"],
+                    "days": 1,
+                    "classes": item["classes"],
+                    "label": "Partial day" if item["classes"] < item["available_classes"] else "Full teaching day",
+                })
+        if run:
+            first = date.fromisoformat(run[0]["date"])
+            last = date.fromisoformat(run[-1]["date"])
+            entries.append({
+                "type": "range",
+                "date_display": _format_target_range(first, last),
+                "days": len(run),
+                "classes": sum(x["classes"] for x in run),
+                "label": "Full teaching days",
+            })
+
+    return entries
 def calculate_target_scenario(attendance_data, pending_event=None, target_attendance=75):
     """Calculate consecutive classes required to reach a target percentage."""
     starting = get_effective_starting_state(attendance_data, pending_event)
@@ -439,6 +524,13 @@ def calculate_target_scenario(attendance_data, pending_event=None, target_attend
     else:
         status = "reachable"
 
+    day_plan = _build_target_day_plan(
+        needed,
+        attendance_data,
+        pending_event,
+    )
+    grouped_plan = _build_target_group_plan(day_plan)
+
     return {
         "valid": True,
         "starting": starting,
@@ -446,16 +538,9 @@ def calculate_target_scenario(attendance_data, pending_event=None, target_attend
         "classes_needed": needed,
         **capacity,
         "status": status,
-        "day_plan": _build_target_day_plan(
-            needed,
-            attendance_data,
-            pending_event,
-        ),
-        "days_needed": len(_build_target_day_plan(
-            needed,
-            attendance_data,
-            pending_event,
-        )),
+        "day_plan": day_plan,
+        "grouped_plan": grouped_plan,
+        "days_needed": len(day_plan),
         "projected_attended": starting["attended"] + needed,
         "projected_total": starting["total"] + needed,
         "projected_percentage": round(
