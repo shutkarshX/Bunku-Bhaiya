@@ -242,7 +242,10 @@ def render_dashboard(
         "dashboard.html",
         attendance=attendance,
         current_state=current_state,
-        profile=get_portal_profile(token),
+        profile={
+            **get_portal_profile(token),
+            "username": session.get("portal_username", ""),
+        },
         phase_1=phase_1,
         calculator_step=calculator_step,
         portal_error=portal_error,
@@ -345,6 +348,7 @@ def get_attendance_page():
     }
 
     session["attendance_data"] = attendance_data
+    session["portal_username"] = username
     save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
     session["planner_loaded"] = False
     session["planner_choice_made"] = False
