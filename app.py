@@ -13,6 +13,7 @@ from portal import (
     PortalUnavailableError,
     PortalLoginError,
     clear_portal_session,
+    get_portal_profile,
 )
 from bunk_calculator import (
     run_phase_1,
@@ -240,6 +241,7 @@ def render_dashboard(
         "dashboard.html",
         attendance=attendance,
         current_state=current_state,
+        profile=get_portal_profile(token),
         phase_1=phase_1,
         calculator_step=calculator_step,
         portal_error=portal_error,
