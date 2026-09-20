@@ -6,7 +6,6 @@ from flask import Flask, Response, redirect, render_template, request, session
 
 from portal import (
     get_attendance,
-    refresh_attendance,
     get_subject_details,
     load_subject_details,
     get_today_attendance,
