@@ -570,20 +570,23 @@
             <strong>{{ target_scenario.target_attendance }}%</strong>.
         </p>
 
-        {% if target_scenario.day_plan %}
+        {% if target_scenario.grouped_plan %}
         <div class="target-day-plan">
             <div class="target-day-plan-header">
-                <span>Come on these days</span>
-                <small>Consecutive teaching days required</small>
+                <div>
+                    <span>Come on these days</span>
+                    <small>{{ target_scenario.days_needed }} teaching day{% if target_scenario.days_needed != 1 %}s{% endif %} · {{ target_scenario.classes_needed }} classes</small>
+                </div>
             </div>
 
-            {% for day in target_scenario.day_plan %}
-            <div class="target-day-row">
+            {% for group in target_scenario.grouped_plan %}
+            <div class="target-day-row target-plan-{{ group.type }}">
                 <div>
-                    <span>{{ day.date_display }}</span>
+                    <span>{{ group.date_display }}</span>
                     <small>
-                        {{ day.classes }} class{% if day.classes != 1 %}es{% endif %}
-                        {% if day.classes < 8 %}remaining today{% else %}full teaching day{% endif %}
+                        {{ group.days }} teaching day{% if group.days != 1 %}s{% endif %}
+                        · {{ group.classes }} classes
+                        · {{ group.label }}
                     </small>
                 </div>
                 <strong>Attend</strong>
