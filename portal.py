@@ -22,6 +22,7 @@ class PortalLoginError(Exception):
 # cookie session does not have to carry hundreds of attendance records.
 _SUBJECT_DETAILS_CACHE = {}
 _PORTAL_SESSION_CACHE = {}
+_PROFILE_PHOTO_CACHE = {}
 
 
 def get_subject_details(details_token):
@@ -42,6 +43,7 @@ def clear_portal_session(details_token):
 
     _SUBJECT_DETAILS_CACHE.pop(details_token, None)
     _PORTAL_SESSION_CACHE.pop(details_token, None)
+    _PROFILE_PHOTO_CACHE.pop(details_token, None)
 
 
 def get_portal_profile(details_token):
@@ -55,12 +57,16 @@ def get_portal_profile(details_token):
 
 
 def get_profile_photo_response(details_token):
-    """Fetch the student's authenticated NIET profile photo."""
+    """Return the cached authenticated NIET profile photo for this session."""
     portal_session = _get_portal_session(details_token)
     if not portal_session:
         raise PortalUnavailableError(
             "The saved portal session is no longer available."
         )
+
+    cached = _PROFILE_PHOTO_CACHE.get(details_token)
+    if cached:
+        return cached
 
     photo_url = portal_session.get("profile_photo_url")
     if not photo_url:
@@ -81,7 +87,12 @@ def get_profile_photo_response(details_token):
                     f"NIET profile photo returned HTTP {response.status}."
                 )
 
-            return response.body(), response.headers.get("content-type", "image/png")
+            result = (
+                response.body(),
+                response.headers.get("content-type", "image/png"),
+            )
+            _PROFILE_PHOTO_CACHE[details_token] = result
+            return result
         except PortalUnavailableError:
             raise
         except Exception as e:
