@@ -54,6 +54,53 @@ def get_portal_profile(details_token):
     }
 
 
+def _inspect_profile_assets(page):
+    """Print logged-in portal assets that may contain the student profile photo.
+
+    This is intentionally diagnostic: the NIET portal's profile image source is
+    not yet known, so we inspect DOM, CSS backgrounds, and image-like network
+    requests without changing the attendance flow.
+    """
+    print("\n========== NIET PROFILE ASSET DIAGNOSTIC ==========")
+
+    try:
+        images = page.locator("img").evaluate_all(
+            """imgs => imgs.map((img, index) => ({
+                index,
+                src: img.currentSrc || img.src || "",
+                alt: img.alt || "",
+                id: img.id || "",
+                className: typeof img.className === "string" ? img.className : "",
+                title: img.title || "",
+                width: img.naturalWidth || 0,
+                height: img.naturalHeight || 0
+            }))"""
+        )
+        print("IMG ELEMENTS:", len(images))
+        for item in images:
+            print("IMG:", item)
+    except Exception as e:
+        print("IMG inspection failed:", e)
+
+    try:
+        backgrounds = page.locator("[style*='background-image']").evaluate_all(
+            """els => els.map((el, index) => ({
+                index,
+                tag: el.tagName,
+                id: el.id || "",
+                className: typeof el.className === "string" ? el.className : "",
+                style: el.getAttribute("style") || ""
+            }))"""
+        )
+        print("INLINE BACKGROUNDS:", len(backgrounds))
+        for item in backgrounds:
+            print("BACKGROUND:", item)
+    except Exception as e:
+        print("Background inspection failed:", e)
+
+    print("===================================================\n")
+
+
 def _extract_profile_photo_url(page):
     """Best-effort extraction of the logged-in student's profile photo."""
     try:
@@ -422,6 +469,10 @@ def get_attendance(username, password):
                 raise PortalLoginError(
                     "The NIET portal was reached, but login was not successful."
                 )
+
+            # The profile source is not known yet. Print portal assets once
+            # after login so the exact source can be identified safely.
+            _inspect_profile_assets(page)
 
             # Capture both existing aggregate attendance and the course list.
             def handle_response(response):
