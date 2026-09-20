@@ -2787,3 +2787,33 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
         font-size: 13px;
     }
 }
+
+
+/* =========================================
+   STUDENT PROFILE PHOTO
+   ========================================= */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.profile-avatar {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+    background: #f3f4f6;
+}
+
+@media (max-width: 500px) {
+    .profile-avatar {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+}
