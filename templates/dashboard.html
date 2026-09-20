@@ -44,6 +44,22 @@
         border-color: #111827;
     }
 
+    .page-nav-refresh {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 600;
+        border: 1px solid #d1d5db;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .page-nav-refresh:hover {
+        border-color: #9ca3af;
+    }
+
     @media (max-width: 500px) {
         .page-nav {
             display: grid;
@@ -85,6 +101,12 @@
         <a href="/subjects" class="{% if page == 'subjects' %}active{% endif %}">
             Subject Attendance
         </a>
+
+        <form action="/refresh-attendance" method="POST" style="margin:0;">
+            <button type="submit" class="page-nav-refresh">
+                ↻ Refresh
+            </button>
+        </form>
 
     </nav>
 
