@@ -34,6 +34,14 @@ def _get_portal_session(details_token):
     """Return the short-lived authenticated portal state for a token."""
     return _PORTAL_SESSION_CACHE.get(details_token)
 
+def clear_portal_session(details_token):
+    """Discard all server-side portal state for a planner token."""
+    if not details_token:
+        return
+
+    _SUBJECT_DETAILS_CACHE.pop(details_token, None)
+    _PORTAL_SESSION_CACHE.pop(details_token, None)
+
 
 def load_subject_details(details_token):
     """Load subject-wise attendance once and reuse it everywhere."""
