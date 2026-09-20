@@ -641,7 +641,7 @@
             style="display:none;"
         >
 
-            <div class="summary" style="margin-bottom:16px;">
+            <div class="summary subject-detail-header" style="margin-bottom:16px;">
 
                 <h2>Attendance Details of {{ detail.subject_name }}</h2>
 
@@ -649,11 +649,43 @@
 
             {% if detail.records %}
 
+            <div class="subject-attendance-filter" role="group" aria-label="Attendance filter">
+
+                <button
+                    type="button"
+                    class="subject-filter-button active"
+                    data-filter="all"
+                    onclick="filterSubjectAttendance(this, 'all')"
+                >
+                    All <span>{{ detail.records|length }}</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="subject-filter-button"
+                    data-filter="present"
+                    onclick="filterSubjectAttendance(this, 'present')"
+                >
+                    Present <span data-filter-count="present">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="subject-filter-button"
+                    data-filter="absent"
+                    onclick="filterSubjectAttendance(this, 'absent')"
+                >
+                    Absent <span data-filter-count="absent">0</span>
+                </button>
+
+            </div>
+
             <div class="table-container">
 
                 <table>
 
                     <thead>
+
                         <tr>
                             <th>Sr. No.</th>
                             <th>Date</th>
@@ -661,22 +693,36 @@
                             <th>Session</th>
                             <th>Status</th>
                         </tr>
+
                     </thead>
 
                     <tbody>
+
                         {% for record in detail.records %}
-                        <tr>
+
+                        <tr
+                            data-attendance-status="{{ record.get('presenty', '')|lower|trim }}"
+                            data-attendance-row
+                        >
+
                             <td>{{ loop.index }}</td>
+
                             <td>{{ record.get("Date", "") }}</td>
+
                             <td>
                                 {{ record.get("stime", "") }}
                                 -
                                 {{ record.get("etime", "") }}
                             </td>
+
                             <td>{{ record.get("sessionNo", "") }}</td>
+
                             <td>{{ record.get("presenty", "") }}</td>
+
                         </tr>
+
                         {% endfor %}
+
                     </tbody>
 
                 </table>
@@ -762,6 +808,78 @@ function showSubjectAttendance(index) {
     container.scrollIntoView({
         behavior: "smooth",
         block: "start"
+    });
+}
+
+
+/* =========================================
+   SUBJECT ATTENDANCE FILTER
+   ========================================= */
+
+function isPresentAttendanceStatus(status) {
+    status = String(status || "").trim().toLowerCase();
+    return status === "p" || status === "present" || status.includes("present");
+}
+
+
+function isAbsentAttendanceStatus(status) {
+    status = String(status || "").trim().toLowerCase();
+    return status === "a" || status === "absent" || status.includes("absent");
+}
+
+
+function filterSubjectAttendance(button, filter) {
+
+    const panel = button.closest(".subject-detail-panel");
+
+    if (!panel) {
+        return;
+    }
+
+    panel.querySelectorAll(".subject-filter-button").forEach(function(filterButton) {
+        filterButton.classList.toggle(
+            "active",
+            filterButton.dataset.filter === filter
+        );
+    });
+
+    const rows = panel.querySelectorAll("[data-attendance-row]");
+    let visibleCount = 0;
+
+    rows.forEach(function(row) {
+        const status = row.dataset.attendanceStatus || "";
+
+        let visible = true;
+
+        if (filter === "present") {
+            visible = isPresentAttendanceStatus(status);
+        } else if (filter === "absent") {
+            visible = isAbsentAttendanceStatus(status);
+        }
+
+        row.style.display = visible ? "" : "none";
+
+        if (visible) {
+            visibleCount += 1;
+        }
+    });
+
+    panel.querySelectorAll("[data-filter-count]").forEach(function(count) {
+        const countFilter = count.dataset.filterCount;
+        let countValue = 0;
+
+        rows.forEach(function(row) {
+            const status = row.dataset.attendanceStatus || "";
+
+            if (
+                (countFilter === "present" && isPresentAttendanceStatus(status)) ||
+                (countFilter === "absent" && isAbsentAttendanceStatus(status))
+            ) {
+                countValue += 1;
+            }
+        });
+
+        count.textContent = countValue;
     });
 }
 
