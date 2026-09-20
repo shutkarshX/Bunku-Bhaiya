@@ -2,7 +2,7 @@ import json
 import os
 from datetime import date
 
-from flask import Flask, redirect, render_template, request, session
+from flask import Flask, Response, redirect, render_template, request, session
 
 from portal import (
     get_attendance,
