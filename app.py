@@ -12,6 +12,7 @@ from portal import (
     get_today_attendance,
     PortalUnavailableError,
     PortalLoginError,
+    clear_portal_session,
 )
 from bunk_calculator import (
     run_phase_1,
@@ -362,6 +363,19 @@ def get_attendance_page():
 
     return render_dashboard(attendance_data)
 
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    """End the current BunkMaster login and discard saved portal state."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+
+    if token:
+        clear_portal_session(token)
+
+    session.clear()
+    return redirect("/")
 
 
 @app.route("/refresh-attendance", methods=["POST"])
