@@ -101,7 +101,6 @@ def _extract_profile_photo_url(page):
     """Return the authenticated student's profile photo endpoint."""
     try:
         photo = page.locator("#studentProfilePhoto")
-        photo.wait_for(state="attached", timeout=3000)
         src = photo.get_attribute("src")
         if src:
             return urljoin(page.url, src)
@@ -451,6 +450,15 @@ def get_attendance(username, password):
                     "The NIET portal was reached, but login was not successful."
                 )
 
+            # The profile image is already present in the logged-in portal DOM
+            # when the home page renders. Read it without waiting on it so a
+            # missing/slow image can never delay attendance retrieval.
+            profile_photo_url = _extract_profile_photo_url(page)
+            if profile_photo_url:
+                print("Profile photo detected:", profile_photo_url)
+            else:
+                print("No profile photo detected on NIET home page.")
+
             # Capture both existing aggregate attendance and the course list.
             def handle_response(response):
                 try:
@@ -533,7 +541,7 @@ def get_attendance(username, password):
             _PORTAL_SESSION_CACHE[details_token] = {
                 "storage_state": page.context.storage_state(),
                 "course_data": list(course_data),
-                "profile_photo_url": _extract_profile_photo_url(page),
+                "profile_photo_url": profile_photo_url,
                 # Keep the authenticated photo endpoint; the browser session
                 # remains available server-side for serving it later.
             }
