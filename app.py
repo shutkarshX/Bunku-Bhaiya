@@ -14,6 +14,7 @@ from portal import (
     PortalLoginError,
     clear_portal_session,
     get_portal_profile,
+    get_profile_photo_response,
 )
 from bunk_calculator import (
     run_phase_1,
@@ -366,6 +367,22 @@ def get_attendance_page():
     return render_dashboard(attendance_data)
 
 
+
+@app.route("/profile-photo")
+def profile_photo():
+    """Serve the authenticated NIET profile photo to the dashboard."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+
+    if not token:
+        return ("", 404)
+
+    try:
+        body, content_type = get_profile_photo_response(token)
+    except PortalUnavailableError:
+        return ("", 404)
+
+    return Response(body, mimetype=content_type.split(";")[0])
 
 @app.route("/logout", methods=["POST"])
 def logout():
