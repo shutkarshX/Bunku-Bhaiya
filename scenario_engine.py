@@ -436,9 +436,11 @@ def _build_target_group_plan(day_plan):
         )
 
         if is_full_week:
+            first = date.fromisoformat(week_items[0]["date"])
+            last = date.fromisoformat(week_items[-1]["date"])
             entries.append({
                 "type": "week",
-                "date_display": _format_target_range(monday, monday + timedelta(days=5)),
+                "date_display": _format_target_range(first, last),
                 "days": len(week_items),
                 "classes": sum(item["classes"] for item in week_items),
                 "label": "Full teaching week",
