@@ -6,6 +6,7 @@ from flask import Flask, redirect, render_template, request, session
 
 from portal import (
     get_attendance,
+    refresh_attendance,
     get_subject_details,
     load_subject_details,
     get_today_attendance,
@@ -362,6 +363,54 @@ def get_attendance_page():
     return render_dashboard(attendance_data)
 
 
+
+@app.route("/refresh-attendance", methods=["POST"])
+def refresh_attendance_page():
+    """Refresh attendance without asking the user to log in again."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+
+    if not token:
+        return redirect("/")
+
+    try:
+        subjects = refresh_attendance(token)
+    except PortalUnavailableError as e:
+        print("\nAttendance refresh failed\n", e)
+        return render_dashboard(
+            attendance_data,
+            portal_error="unavailable",
+            page="home",
+        )
+
+    state = build_attendance_state({"subjects": subjects})
+    refreshed = {
+        "subjects": subjects,
+        "total_attended": state["portal"]["present"],
+        "total_absent": state["portal"]["absent"],
+        "total_classes": state["portal"]["total"],
+        "overall_percentage": state["portal"]["percentage"],
+    }
+
+    session["attendance_data"] = refreshed
+
+    # A refresh changes the factual starting point, so discard all
+    # planning/scenario state derived from the previous snapshot.
+    save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
+    session["planner_loaded"] = False
+    session["planner_choice_made"] = False
+    session.pop("sessional_step", None)
+    session.pop("planner_target_attendance", None)
+    session.pop("planner_event_checked", None)
+    session.pop("pending_event", None)
+    session.pop("today_scenario_result", None)
+    session.pop("until_date_scenario", None)
+    session.pop("target_scenario", None)
+    session.pop("safe_leaves_scenario", None)
+
+    print("Attendance refreshed:", state["portal"]["present"], "/", state["portal"]["total"])
+    return redirect("/")
+    
 @app.route("/load-planner", methods=["POST"])
 def load_planner():
     """Load expensive subject-wise data only when planning is requested."""
