@@ -97,13 +97,62 @@
             <p>Attendance Dashboard</p>
         </div>
 
-        {% if profile.photo_url %}
-        <img
-            class="profile-avatar"
-            src="{{ url_for('profile_photo') }}"
-            alt="Student profile photo"
-        >
-        {% endif %}
+        <div class="profile-menu">
+            <button
+                type="button"
+                class="profile-menu-trigger"
+                aria-label="Open account menu"
+                aria-expanded="false"
+                onclick="toggleProfileMenu(event)"
+            >
+                {% if profile.photo_url %}
+                <img
+                    class="profile-avatar"
+                    src="{{ url_for('profile_photo') }}"
+                    alt="Student profile photo"
+                >
+                {% else %}
+                <span class="profile-avatar profile-avatar-fallback">👤</span>
+                {% endif %}
+            </button>
+
+            <div class="profile-menu-panel" id="profile-menu-panel">
+                {% if profile.photo_url %}
+                <img
+                    class="profile-menu-photo"
+                    src="{{ url_for('profile_photo') }}"
+                    alt=""
+                >
+                {% else %}
+                <span class="profile-menu-photo profile-avatar-fallback">👤</span>
+                {% endif %}
+
+                <div class="profile-menu-identity">
+                    <strong>{{ profile.username or "Student" }}</strong>
+                    <span>NIET Student</span>
+                </div>
+
+                <div class="profile-menu-divider"></div>
+
+                <form action="/refresh-attendance" method="POST">
+                    <button type="submit" class="profile-menu-action">
+                        <span>↻</span>
+                        <span>Refresh attendance</span>
+                    </button>
+                </form>
+
+                <form action="/logout" method="POST">
+                    <button
+                        type="submit"
+                        class="profile-menu-action logout"
+                        onclick="return confirm('Log out of BunkMaster?');"
+                    >
+                        <span>↪</span>
+                        <span>Log out</span>
+                    </button>
+                </form>
+            </div>
+        </div>
 
     </header>
 
@@ -123,22 +172,6 @@
         <a href="/subjects" class="{% if page == 'subjects' %}active{% endif %}">
             Subject Attendance
         </a>
-
-        <form action="/refresh-attendance" method="POST" style="margin:0;">
-            <button type="submit" class="page-nav-refresh">
-                ↻ Refresh
-            </button>
-        </form>
-
-        <form action="/logout" method="POST" style="margin:0;">
-            <button
-                type="submit"
-                class="page-nav-logout"
-                onclick="return confirm('Log out of BunkMaster?');"
-            >
-                Log out
-            </button>
-        </form>
 
     </nav>
 
@@ -811,6 +844,44 @@
 <!-- ================================= -->
 
 <script>
+
+
+/* =========================================
+   PROFILE MENU
+   ========================================= */
+
+function toggleProfileMenu(event) {
+    event.stopPropagation();
+
+    const panel = document.getElementById("profile-menu-panel");
+    const trigger = document.querySelector(".profile-menu-trigger");
+
+    if (!panel || !trigger) {
+        return;
+    }
+
+    const isOpen = panel.classList.toggle("open");
+    trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.querySelector(".profile-menu");
+
+    if (!menu || menu.contains(event.target)) {
+        return;
+    }
+
+    const panel = document.getElementById("profile-menu-panel");
+    const trigger = document.querySelector(".profile-menu-trigger");
+
+    if (panel) {
+        panel.classList.remove("open");
+    }
+
+    if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+    }
+});
 
 
 /* =========================================
