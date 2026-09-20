@@ -56,8 +56,21 @@
         cursor: pointer;
     }
 
-    .page-nav-refresh:hover {
+    .page-nav-refresh:hover,
+    .page-nav-logout:hover {
         border-color: #9ca3af;
+    }
+
+    .page-nav-logout {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 600;
+        border: 1px solid #d1d5db;
+        color: #6b7280;
+        background: transparent;
+        cursor: pointer;
     }
 
     @media (max-width: 500px) {
@@ -105,6 +118,16 @@
         <form action="/refresh-attendance" method="POST" style="margin:0;">
             <button type="submit" class="page-nav-refresh">
                 ↻ Refresh
+            </button>
+        </form>
+
+        <form action="/logout" method="POST" style="margin:0;">
+            <button
+                type="submit"
+                class="page-nav-logout"
+                onclick="return confirm('Log out of BunkMaster?');"
+            >
+                Log out
             </button>
         </form>
 
