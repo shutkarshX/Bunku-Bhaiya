@@ -1,6 +1,7 @@
 from datetime import date, datetime
 import time
 import uuid
+from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
@@ -41,6 +42,45 @@ def clear_portal_session(details_token):
 
     _SUBJECT_DETAILS_CACHE.pop(details_token, None)
     _PORTAL_SESSION_CACHE.pop(details_token, None)
+
+
+def get_portal_profile(details_token):
+    """Return lightweight profile data kept with the authenticated portal session."""
+    portal_session = _get_portal_session(details_token)
+    if not portal_session:
+        return {}
+    return {
+        "photo_url": portal_session.get("profile_photo_url")
+    }
+
+
+def _extract_profile_photo_url(page):
+    """Best-effort extraction of the logged-in student's profile photo."""
+    try:
+        candidates = page.locator("img").evaluate_all(
+            """imgs => imgs.map(img => ({
+                src: img.currentSrc || img.src || "",
+                alt: img.alt || "",
+                id: img.id || "",
+                className: typeof img.className === "string" ? img.className : "",
+                title: img.title || ""
+            }))"""
+        )
+
+        keywords = ("profile", "avatar", "student", "user", "photo", "picture")
+        for item in candidates:
+            haystack = " ".join(
+                str(item.get(key, "")).lower()
+                for key in ("alt", "id", "className", "title")
+            )
+            src = str(item.get("src", "")).strip()
+            if src and any(keyword in haystack for keyword in keywords):
+                return urljoin(page.url, src)
+
+    except Exception as e:
+        print("Could not detect profile photo:", e)
+
+    return None
 
 
 def load_subject_details(details_token):
@@ -175,6 +215,9 @@ def refresh_attendance(details_token):
 
             portal_session["storage_state"] = page.context.storage_state()
             portal_session["course_data"] = list(course_data)
+            profile_photo_url = _extract_profile_photo_url(page)
+            if profile_photo_url:
+                portal_session["profile_photo_url"] = profile_photo_url
 
             # Fresh aggregate data invalidates any previously cached
             # subject-wise snapshot for this same login session.
@@ -462,7 +505,16 @@ def get_attendance(username, password):
             _PORTAL_SESSION_CACHE[details_token] = {
                 "storage_state": page.context.storage_state(),
                 "course_data": list(course_data),
+                "profile_photo_url": _extract_profile_photo_url(page),
             }
+
+            if _PORTAL_SESSION_CACHE[details_token]["profile_photo_url"]:
+                print(
+                    "Profile photo detected:",
+                    _PORTAL_SESSION_CACHE[details_token]["profile_photo_url"]
+                )
+            else:
+                print("No profile photo detected on NIET home page.")
 
             attendance_data[0][
                 "_bunkmaster_subject_details_token"
