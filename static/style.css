@@ -2730,3 +2730,60 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 .target-day-row > strong {
     white-space: nowrap;
 }
+
+
+/* =========================================
+   SUBJECT ATTENDANCE FILTERS
+   ========================================= */
+
+.subject-attendance-filter {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 16px;
+    flex-wrap: wrap;
+}
+
+.subject-filter-button {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    color: #374151;
+    padding: 8px 13px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.subject-filter-button:hover {
+    border-color: #9ca3af;
+}
+
+.subject-filter-button.active {
+    background: #111827;
+    border-color: #111827;
+    color: #fff;
+}
+
+.subject-filter-button span {
+    opacity: 0.72;
+    margin-left: 3px;
+}
+
+.subject-filter-button.active span {
+    opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+    .subject-attendance-filter {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .subject-filter-button {
+        width: 100%;
+        padding: 9px 8px;
+        font-size: 13px;
+    }
+}
