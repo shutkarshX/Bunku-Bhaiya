@@ -82,3 +82,16 @@ def build_attendance_state(attendance_data):
             "percentage": round(_percentage(effective_present, site_total), 2),
         },
     }
+
+
+def get_remaining_today(attendance_data):
+    """Return the portal-reported classes still available today."""
+    attendance_data = attendance_data or {}
+    subjects = attendance_data.get("subjects") or []
+    if not subjects or not isinstance(subjects[0], dict):
+        return 0
+    try:
+        value = int(subjects[0].get("_bunkmaster_remaining_today", 0) or 0)
+    except (TypeError, ValueError):
+        value = 0
+    return max(0, value)
