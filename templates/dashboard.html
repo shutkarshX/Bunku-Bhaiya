@@ -583,6 +583,41 @@
     {% endif %}
 
 
+    <!-- TODAY'S ATTENDANCE -->
+    <div class="summary today-attendance-card" id="today-attendance-card">
+        <div class="today-attendance-heading">
+            <div>
+                <h2>Today's Attendance</h2>
+                <p id="today-attendance-summary">Check which classes were marked present or absent.</p>
+            </div>
+            <button type="button" class="attendance-button today-attendance-button"
+                    id="today-attendance-load" onclick="loadTodayAttendance()">
+                Check Today's Classes
+            </button>
+        </div>
+
+        <div id="today-attendance-result" class="today-attendance-result" hidden>
+            <div class="today-attendance-stats">
+                <strong id="today-present-count">0 Present</strong>
+                <span>·</span>
+                <strong id="today-absent-count">0 Absent</strong>
+                <span>·</span>
+                <strong id="today-remaining-count">0 Remaining</strong>
+            </div>
+
+            <button type="button" class="today-attendance-details-toggle"
+                    id="today-attendance-details-toggle"
+                    onclick="toggleTodayAttendanceDetails()" hidden>
+                View today's classes
+            </button>
+
+            <div id="today-attendance-details" class="today-attendance-details" hidden></div>
+        </div>
+
+        <p id="today-attendance-error" class="today-attendance-error" hidden></p>
+    </div>
+
+
     {% if page == "what_if" %}
 
     {% include "what_if.html" %}
@@ -878,8 +913,104 @@ document.addEventListener("click", function(event) {
 
 
 /* =========================================
+   TODAY'S ATTENDANCE
+   ========================================= */
+
+let todayAttendanceData = null;
+
+async function loadTodayAttendance() {
+    const button = document.getElementById("today-attendance-load");
+    const result = document.getElementById("today-attendance-result");
+    const summary = document.getElementById("today-attendance-summary");
+    const error = document.getElementById("today-attendance-error");
+    if (!button || !result || !summary || !error) return;
+
+    button.disabled = true;
+    button.textContent = "Checking...";
+    error.hidden = true;
+
+    try {
+        const response = await fetch("/today-attendance", {
+            headers: {"Accept": "application/json"},
+            cache: "no-store"
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Today's attendance could not be loaded.");
+        }
+
+        todayAttendanceData = data;
+        document.getElementById("today-present-count").textContent = data.present + " Present";
+        document.getElementById("today-absent-count").textContent = data.absent + " Absent";
+        document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
+        summary.textContent = "Today's classes from the college portal.";
+
+        renderTodayAttendanceDetails();
+        result.hidden = false;
+        button.hidden = true;
+
+        const detailsToggle = document.getElementById("today-attendance-details-toggle");
+        if (detailsToggle) detailsToggle.hidden = data.classes.length === 0;
+    } catch (loadError) {
+        error.textContent = loadError.message;
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = "Check Today's Classes";
+    }
+}
+
+function renderTodayAttendanceDetails() {
+    const details = document.getElementById("today-attendance-details");
+    if (!details || !todayAttendanceData) return;
+
+    if (!todayAttendanceData.classes.length) {
+        details.innerHTML = "<p class=\"today-attendance-empty\">No marked classes found today.</p>";
+        return;
+    }
+
+    details.innerHTML = todayAttendanceData.classes.map(function(item) {
+        const statusClass = item.status === "present" ? "present" :
+            item.status === "absent" ? "absent" : "unknown";
+        const statusLabel = item.status === "present" ? "Present" :
+            item.status === "absent" ? "Absent" : item.status_label;
+        const countLabel = item.classes > 1 ? " · " + item.classes + " classes" : "";
+
+        return `
+            <div class="today-attendance-row">
+                <div>
+                    <strong>${escapeTodayAttendanceText(item.subject)}</strong>
+                    <small>${escapeTodayAttendanceText(item.time || "Time not available")}${countLabel}</small>
+                </div>
+                <span class="today-attendance-status ${statusClass}">
+                    ${statusClass === "present" ? "✓" : statusClass === "absent" ? "✕" : "—"}
+                    ${escapeTodayAttendanceText(statusLabel)}
+                </span>
+            </div>
+        `;
+    }).join("");
+}
+
+function toggleTodayAttendanceDetails() {
+    const details = document.getElementById("today-attendance-details");
+    const button = document.getElementById("today-attendance-details-toggle");
+    if (!details || !button) return;
+
+    const hidden = details.hidden;
+    details.hidden = !hidden;
+    button.textContent = hidden ? "Hide today's classes" : "View today's classes";
+}
+
+function escapeTodayAttendanceText(value) {
+    const element = document.createElement("div");
+    element.textContent = value == null ? "" : String(value);
+    return element.innerHTML;
+}
+
+
+/* =========================================
    SUBJECT ATTENDANCE DETAILS
    ========================================= */
+
 
 function showEventDetails() {
     const details = document.getElementById("event-details");
