@@ -963,31 +963,78 @@ function renderTodayAttendanceDetails() {
     const details = document.getElementById("today-attendance-details");
     if (!details || !todayAttendanceData) return;
 
-    if (!todayAttendanceData.classes.length) {
-        details.innerHTML = "<p class=\"today-attendance-empty\">No marked classes found today.</p>";
+    const markedClasses = todayAttendanceData.classes || [];
+    const remainingCount = Math.max(0, Number(todayAttendanceData.remaining || 0));
+
+    if (!markedClasses.length && !remainingCount) {
+        details.innerHTML = "<p class=\"today-attendance-empty\">No classes were marked today.</p>";
         return;
     }
 
-    details.innerHTML = todayAttendanceData.classes.map(function(item) {
-        const statusClass = item.status === "present" ? "present" :
-            item.status === "absent" ? "absent" : "unknown";
-        const statusLabel = item.status === "present" ? "Present" :
-            item.status === "absent" ? "Absent" : item.status_label;
-        const countLabel = item.classes > 1 ? " · " + item.classes + " classes" : "";
+    const markedRows = markedClasses.map(function(item) {
+        const statusClass = item.status === "present"
+            ? "present"
+            : item.status === "absent"
+                ? "absent"
+                : "unknown";
+
+        const statusLabel = item.status === "present"
+            ? "Present"
+            : item.status === "absent"
+                ? "Absent"
+                : item.status_label;
+
+        return {
+            time: item.time || "Time not available",
+            subject: item.subject || "Unknown subject",
+            statusClass: statusClass,
+            statusLabel: statusLabel,
+            classes: item.classes || 1,
+            sortKey: item.time || ""
+        };
+    });
+
+    markedRows.sort(function(a, b) {
+        return a.sortKey.localeCompare(b.sortKey, undefined, {numeric: true});
+    });
+
+    const markedHtml = markedRows.map(function(item) {
+        const countLabel = item.classes > 1
+            ? " · " + item.classes + " classes"
+            : "";
 
         return `
-            <div class="today-attendance-row">
-                <div>
-                    <strong>${escapeTodayAttendanceText(item.subject)}</strong>
-                    <small>${escapeTodayAttendanceText(item.time || "Time not available")}${countLabel}</small>
+            <div class="today-attendance-timeline-item">
+                <div class="today-attendance-time">
+                    ${escapeTodayAttendanceText(item.time)}
                 </div>
-                <span class="today-attendance-status ${statusClass}">
-                    ${statusClass === "present" ? "✓" : statusClass === "absent" ? "✕" : "—"}
-                    ${escapeTodayAttendanceText(statusLabel)}
-                </span>
+                <div class="today-attendance-line"></div>
+                <div class="today-attendance-class">
+                    <strong>${escapeTodayAttendanceText(item.subject)}</strong>
+                    <small>${countLabel.replace(" · ", "") || "1 class"}</small>
+                    <span class="today-attendance-status ${item.statusClass}">
+                        ${item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "—"}
+                        ${escapeTodayAttendanceText(item.statusLabel)}
+                    </span>
+                </div>
             </div>
         `;
     }).join("");
+
+    let remainingHtml = "";
+    if (remainingCount > 0) {
+        remainingHtml = `
+            <div class="today-attendance-remaining">
+                <div class="today-attendance-remaining-line"></div>
+                <div>
+                    <strong>${remainingCount} remaining class${remainingCount === 1 ? "" : "es"}</strong>
+                    <small>Not marked yet</small>
+                </div>
+            </div>
+        `;
+    }
+
+    details.innerHTML = markedHtml + remainingHtml;
 }
 
 function toggleTodayAttendanceDetails() {
