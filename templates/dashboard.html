@@ -294,13 +294,22 @@
                     <input
                         type="text"
                         id="manual-username"
-                        placeholder="College email"
+                        placeholder="0251csds248"
                         autocomplete="username"
                         required
                         style="display:block !important; visibility:visible !important; opacity:1 !important; flex:1 1 auto !important; width:100% !important; min-width:0 !important; box-sizing:border-box !important;"
                     >
 
-                    <span class="email-domain" style="display:block !important; visibility:visible !important; white-space:nowrap !important; margin-left:8px !important;">@niet.co.in</span>
+                    <input
+                        type="text"
+                        id="manual-email-domain"
+                        value="@niet.co.in"
+                        aria-label="Email domain"
+                        autocomplete="email"
+                        spellcheck="false"
+                        required
+                        style="display:block !important; visibility:visible !important; width:145px !important; flex:0 0 145px !important; box-sizing:border-box !important; border-left:0 !important; border-radius:0 10px 10px 0 !important;"
+                    >
 
                 </div>
 
@@ -1570,23 +1579,22 @@ function updateManualUsername() {
         return;
     }
 
-    let value =
+    const domainInput =
+        document.getElementById("manual-email-domain");
+
+    const value =
         manualUsername.value.trim();
 
-    if (!value) {
+    const domain =
+        domainInput ? domainInput.value.trim() : "";
+
+    if (!value || !domain) {
         hidden.value = "";
         return;
     }
 
-    if (value.toLowerCase().endsWith("@niet.co.in")) {
-        value = value.slice(
-            0,
-            -"@niet.co.in".length
-        );
-    }
-
     hidden.value =
-        `${value}@niet.co.in`;
+        value + (domain.startsWith("@") ? domain : "@" + domain);
 }
 
 
