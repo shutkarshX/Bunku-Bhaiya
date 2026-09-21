@@ -3,7 +3,7 @@
     <div class="what-if-header">
         <span class="what-if-kicker">SCENARIO 3</span>
         <h2>Plan Between Dates</h2>
-        <p>Starting from today's attendance, choose the exact teaching days you want to attend or bunk.</p>
+        <p>Starting from today's attendance, choose the exact teaching days you want to attend or skip.</p>
     </div>
 
     <div class="what-if-start">
@@ -20,7 +20,7 @@
                 <span class="date-planner-label">Choose what you want to do</span>
                 <div class="date-planner-modes" role="group" aria-label="Planning mode">
                     <button type="button" class="date-plan-mode active" data-mode="attend">✓ Attend</button>
-                    <button type="button" class="date-plan-mode" data-mode="bunk">× Bunk</button>
+                    <button type="button" class="date-plan-mode" data-mode="bunk">× Skip</button>
                 </div>
             </div>
             <div class="date-planner-month">
@@ -54,7 +54,7 @@
 
         <div class="date-plan-summary" id="date-plan-summary">
             <div><span>Attend</span><strong id="summary-attend">0 days · 0 classes</strong></div>
-            <div><span>Bunk</span><strong id="summary-bunk">0 days · 0 classes</strong></div>
+            <div><span>Skip</span><strong id="summary-bunk">0 days · 0 classes</strong></div>
             <div><span>Projected</span><strong id="summary-projected">—</strong></div>
         </div>
 
@@ -88,7 +88,7 @@
         </div>
         <p class="what-if-verdict">
             <strong>{{ until_date_scenario.attended_days }}</strong> attend day(s) ·
-            <strong>{{ until_date_scenario.bunk_days }}</strong> bunk day(s) ·
+            <strong>{{ until_date_scenario.bunk_days }}</strong> skip day(s) ·
             <strong>{{ until_date_scenario.planned_classes }}</strong> planned class(es).
         </p>
     </div>
@@ -117,7 +117,7 @@
     let visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 
     // Pointer-based "paint" selection: press and drag across teaching days
-    // to apply the active Attend/Bunk action, just like swipe selection on a phone.
+    // to apply the active Attend/Skip action, just like swipe selection on a phone.
     let isDragging = false;
     let dragAction = null;
     let dragChanged = false;
@@ -282,7 +282,7 @@
 
                     if (selected) {
                         const state = document.createElement("small");
-                        state.textContent = selected.action === "attend" ? "ATTEND" : "BUNK";
+                        state.textContent = selected.action === "attend" ? "ATTEND" : "SKIP";
                         cell.appendChild(state);
                     }
                 } else if (!teachingDays.has(key)) {
@@ -358,7 +358,7 @@
                 state = document.createElement("small");
                 cell.appendChild(state);
             }
-            state.textContent = action === "attend" ? "ATTEND" : "BUNK";
+            state.textContent = action === "attend" ? "ATTEND" : "SKIP";
             renderPlan();
         }
     }
@@ -400,7 +400,7 @@
             label.textContent = d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 
             const action = document.createElement("strong");
-            action.textContent = item.action === "attend" ? "Attend" : "Bunk";
+            action.textContent = item.action === "attend" ? "Attend" : "Skip";
 
             const classes = document.createElement("span");
             classes.textContent = item.classes + " classes";
