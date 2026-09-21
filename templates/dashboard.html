@@ -1010,21 +1010,23 @@ function renderTodayAttendanceDetails() {
         return a.sortKey - b.sortKey;
     });
 
-    const markedHtml = markedRows.map(function(item) {
+    const rows = markedRows.map(function(item) {
         const countLabel = item.classes > 1
             ? item.classes + " classes"
             : "1 class";
 
         return `
-            <div class="today-attendance-timeline-item">
+            <div class="today-attendance-timeline-item ${item.statusClass}">
                 <div class="today-attendance-time">
                     ${escapeTodayAttendanceText(item.time)}
                 </div>
-                <div class="today-attendance-line"></div>
+                <div class="today-attendance-tube">
+                    <div class="today-attendance-tube-fill"></div>
+                </div>
                 <div class="today-attendance-class">
                     <strong>${escapeTodayAttendanceText(item.subject)}</strong>
                     <small>${countLabel}</small>
-                    <span class="today-attendance-status ${item.statusClass}">
+                    <span class="today-attendance-status">
                         ${item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "—"}
                         ${escapeTodayAttendanceText(item.statusLabel)}
                     </span>
@@ -1033,20 +1035,18 @@ function renderTodayAttendanceDetails() {
         `;
     }).join("");
 
-    let remainingHtml = "";
-    if (remainingCount > 0) {
-        remainingHtml = `
-            <div class="today-attendance-remaining">
-                <div class="today-attendance-remaining-line"></div>
-                <div>
-                    <strong>${remainingCount} class${remainingCount === 1 ? "" : "es"} remaining</strong>
-                    <small>Future subjects and timings will appear when the college portal records them.</small>
-                </div>
+    const remainingHtml = remainingCount > 0 ? `
+        <div class="today-attendance-remaining">
+            <div class="today-attendance-remaining-time">Next</div>
+            <div class="today-attendance-remaining-tube"></div>
+            <div>
+                <strong>${remainingCount} class${remainingCount === 1 ? "" : "es"} remaining</strong>
+                <small>Future subjects and timings will appear when the college portal records them.</small>
             </div>
-        `;
-    }
+        </div>
+    ` : "";
 
-    details.innerHTML = markedHtml + remainingHtml;
+    details.innerHTML = rows + remainingHtml;
 }
 
 function toggleTodayAttendanceDetails() {
