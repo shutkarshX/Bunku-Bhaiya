@@ -287,56 +287,10 @@
 
             </div>
 
-            <div
-                id="generate-login-fields"
-                style="display: none;">
-
-                <label for="admission-year">Admission Year</label>
-
-                <select
-                    id="admission-year"
-                    onchange="updateGeneratedUsername()">
-
-                    <option value="2023">2023</option>
-                    <option value="2024">2024</option>
-                    <option value="2025" selected>2025</option>
-                    <option value="2026">2026</option>
-
-                </select>
-
-                <input
-                    type="text"
-                    id="branch"
-                    placeholder="Branch (e.g. CSDS)"
-                    maxlength="10"
-                    oninput="updateGeneratedUsername()"
-                >
-
-                <input
-                    type="text"
-                    id="student-number"
-                    placeholder="3-digit student number"
-                    inputmode="numeric"
-                    maxlength="3"
-                    pattern="[0-9]{3}"
-                    oninput="updateGeneratedUsername()"
-                >
-
-                <p>
-                    Your NIET email:
-                    <strong id="generated-username">—</strong>
-                </p>
-
-            </div>
-
-            <input
-               
-
             <input
                 type="hidden"
                 name="username"
                 id="manual-username-input"
-                disabled
             >
 
             <input
