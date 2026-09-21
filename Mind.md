@@ -38,6 +38,9 @@ Do not create a second calculator for the same concept just because a new screen
 
 ## 3. Attendance model
 
+Attendance normalization and the portal-reported remaining-today value live in `attendance_state.py`. Scenario and checkpoint code must consume those helpers instead of reimplementing the same extraction.
+
+
 Attendance state:
 
 - P = portal-present
@@ -682,3 +685,9 @@ A change is architecturally safe when:
 - the reason for any new architecture is recorded here
 
 If a change cannot satisfy these conditions, it needs a deliberate architecture decision rather than a quick patch.
+
+## 29. Test guardrails
+
+Calculation/state changes should be protected by focused tests. Scenario tests use a fixed logical “today” so they do not expire merely because the real calendar moves forward. Attendance-state tests cover subject-record authority, legacy-total fallback, unmarked classes, and remaining-today normalization.
+
+Do not make production date logic depend on test dates; tests control the clock explicitly.
