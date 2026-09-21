@@ -994,8 +994,22 @@ function renderTodayAttendanceDetails() {
         };
     });
 
+    function attendanceTimeMinutes(value) {
+        const match = String(value || "").trim().match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
+        if (!match) return Number.MAX_SAFE_INTEGER;
+
+        let hour = Number(match[1]);
+        const minute = Number(match[2]);
+        const period = match[3].toUpperCase();
+
+        if (period === "AM" && hour === 12) hour = 0;
+        if (period === "PM" && hour !== 12) hour += 12;
+
+        return hour * 60 + minute;
+    }
+
     markedRows.sort(function(a, b) {
-        return a.sortKey.localeCompare(b.sortKey, undefined, {numeric: true});
+        return attendanceTimeMinutes(a.time) - attendanceTimeMinutes(b.time);
     });
 
     const markedHtml = markedRows.map(function(item) {
