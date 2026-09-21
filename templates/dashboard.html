@@ -587,7 +587,7 @@
     <div class="summary today-attendance-card" id="today-attendance-card">
         <div class="today-attendance-heading">
             <div>
-                <h2>Today's Attendance</h2>
+                <h2>Today's Journey</h2>
                 <p id="today-attendance-summary">Check which classes were marked present or absent.</p>
             </div>
             <button type="button" class="attendance-button today-attendance-button"
@@ -943,7 +943,7 @@ async function loadTodayAttendance() {
         document.getElementById("today-present-count").textContent = data.present + " Present";
         document.getElementById("today-absent-count").textContent = data.absent + " Absent";
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
-        summary.textContent = "Today's classes from the college portal.";
+        summary.textContent = "Classes recorded by the college portal, in time order.";
 
         renderTodayAttendanceDetails();
         result.hidden = false;
@@ -971,31 +971,8 @@ function renderTodayAttendanceDetails() {
         return;
     }
 
-    const markedRows = markedClasses.map(function(item) {
-        const statusClass = item.status === "present"
-            ? "present"
-            : item.status === "absent"
-                ? "absent"
-                : "unknown";
-
-        const statusLabel = item.status === "present"
-            ? "Present"
-            : item.status === "absent"
-                ? "Absent"
-                : item.status_label;
-
-        return {
-            time: item.time || "Time not available",
-            subject: item.subject || "Unknown subject",
-            statusClass: statusClass,
-            statusLabel: statusLabel,
-            classes: item.classes || 1,
-            sortKey: item.time || ""
-        };
-    });
-
     function attendanceTimeMinutes(value) {
-                const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
         if (!match) return Number.MAX_SAFE_INTEGER;
 
         let hour = Number(match[1]);
@@ -1008,14 +985,35 @@ function renderTodayAttendanceDetails() {
         return hour * 60 + minute;
     }
 
+    const markedRows = markedClasses.map(function(item) {
+        const statusClass = item.status === "present"
+            ? "present"
+            : item.status === "absent"
+                ? "absent"
+                : "unknown";
+
+        return {
+            time: item.time || "Time not available",
+            subject: item.subject || "Unknown subject",
+            statusClass: statusClass,
+            statusLabel: item.status === "present"
+                ? "Present"
+                : item.status === "absent"
+                    ? "Absent"
+                    : (item.status_label || "Not marked"),
+            classes: item.classes || 1,
+            sortKey: attendanceTimeMinutes(item.time)
+        };
+    });
+
     markedRows.sort(function(a, b) {
-        return attendanceTimeMinutes(a.time) - attendanceTimeMinutes(b.time);
+        return a.sortKey - b.sortKey;
     });
 
     const markedHtml = markedRows.map(function(item) {
         const countLabel = item.classes > 1
-            ? " · " + item.classes + " classes"
-            : "";
+            ? item.classes + " classes"
+            : "1 class";
 
         return `
             <div class="today-attendance-timeline-item">
@@ -1025,7 +1023,7 @@ function renderTodayAttendanceDetails() {
                 <div class="today-attendance-line"></div>
                 <div class="today-attendance-class">
                     <strong>${escapeTodayAttendanceText(item.subject)}</strong>
-                    <small>${countLabel.replace(" · ", "") || "1 class"}</small>
+                    <small>${countLabel}</small>
                     <span class="today-attendance-status ${item.statusClass}">
                         ${item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "—"}
                         ${escapeTodayAttendanceText(item.statusLabel)}
@@ -1041,8 +1039,8 @@ function renderTodayAttendanceDetails() {
             <div class="today-attendance-remaining">
                 <div class="today-attendance-remaining-line"></div>
                 <div>
-                    <strong>${remainingCount} remaining class${remainingCount === 1 ? "" : "es"}</strong>
-                    <small>Not marked yet</small>
+                    <strong>${remainingCount} class${remainingCount === 1 ? "" : "es"} remaining</strong>
+                    <small>Future subjects and timings will appear when the college portal records them.</small>
                 </div>
             </div>
         `;
