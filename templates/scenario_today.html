@@ -3,7 +3,7 @@
     <div class="what-if-header">
         <div>
             <span class="what-if-kicker">WHAT-IF</span>
-            <h2>How much can you bunk today?</h2>
+            <h2>How many classes can you skip today?</h2>
             <p>
                 Try a plan without changing your real attendance.
                 BunkMaster starts from your effective attendance right now.
@@ -56,7 +56,7 @@
             </div>
 
             <div class="what-if-field">
-                <label for="scenario_leave">Bunk</label>
+                <label for="scenario_leave">Skip</label>
                 <div class="what-if-input">
                     <input
                         type="number"
@@ -103,7 +103,7 @@
             <span>YOUR PLAN</span>
             <strong>
                 Attend {{ today_scenario.attended }}
-                · Bunk {{ today_scenario.leave }}
+                · Skip {{ today_scenario.leave }}
             </strong>
         </div>
 
@@ -133,7 +133,7 @@
 
         {% if today_scenario.leave > 0 and today_scenario.attended == 0 %}
         <p class="what-if-verdict">
-            If you bunk all planned classes, your effective attendance becomes
+            If you skip all planned classes, your effective attendance becomes
             <strong>{{ today_scenario.projected_percentage }}%</strong>.
         </p>
         {% elif today_scenario.leave > 0 %}
