@@ -295,21 +295,16 @@
                         <input
                             type="text"
                             id="manual-username"
-                            placeholder="0251csds248"
+                            placeholder="College email"
                             autocomplete="username"
                             required
+                            oninput="updateManualEmailPreview()"
                             style="display:block !important; flex:1 1 auto !important; width:1px !important; min-width:0 !important; border:0 !important; outline:0 !important; box-shadow:none !important; border-radius:0 !important; background:transparent !important;"
                         >
-                        <input
-                            type="text"
+                        <span
                             id="manual-email-domain"
-                            value="@niet.co.in"
-                            aria-label="Email domain"
-                            autocomplete="email"
-                            spellcheck="false"
-                            required
-                            style="display:block !important; flex:0 0 auto !important; width:125px !important; border:0 !important; outline:0 !important; box-shadow:none !important; border-radius:0 !important; background:transparent !important; padding-left:0 !important; padding-right:12px !important;"
-                        >
+                            style="display:none !important; flex:0 0 auto !important; padding-right:12px !important; color:#6b7280 !important; white-space:nowrap !important;"
+                        >@niet.co.in</span>
                     </div>
 
                 </div>
@@ -1567,6 +1562,22 @@ function updateGeneratedUsername() {
 /* =========================================
    MANUAL USERNAME
    ========================================= */
+
+function updateManualEmailPreview() {
+    const manualUsername = document.getElementById("manual-username");
+    const domain = document.getElementById("manual-email-domain");
+
+    if (!manualUsername || !domain) return;
+
+    domain.style.setProperty(
+        "display",
+        manualUsername.value.trim() ? "inline-block" : "none",
+        "important"
+    );
+
+    updateManualUsername();
+}
+
 
 function updateManualUsername() {
 
