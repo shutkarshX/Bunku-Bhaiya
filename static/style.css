@@ -3087,3 +3087,121 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
         gap: 7px;
     }
 }
+
+
+/* Today's attendance timeline */
+.today-attendance-timeline-item {
+    display: grid;
+    grid-template-columns: 82px 14px minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+.today-attendance-time {
+    padding-top: 2px;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.today-attendance-line {
+    position: relative;
+    width: 2px;
+    min-height: 48px;
+    justify-self: center;
+    background: #e5e7eb;
+}
+
+.today-attendance-line::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border: 2px solid #9ca3af;
+    border-radius: 50%;
+    background: #fff;
+    transform: translateX(-50%);
+}
+
+.today-attendance-class {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 10px;
+    align-items: center;
+    min-width: 0;
+}
+
+.today-attendance-class strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.today-attendance-class small {
+    grid-column: 1;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.today-attendance-class .today-attendance-status {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.today-attendance-remaining {
+    display: grid;
+    grid-template-columns: 82px 14px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 12px 14px;
+    color: #6b7280;
+}
+
+.today-attendance-remaining-line {
+    grid-column: 2;
+    width: 2px;
+    height: 34px;
+    justify-self: center;
+    background: #d1d5db;
+}
+
+.today-attendance-remaining > div:last-child {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.today-attendance-remaining strong {
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.today-attendance-remaining small {
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+    .today-attendance-timeline-item,
+    .today-attendance-remaining {
+        grid-template-columns: 68px 12px minmax(0, 1fr);
+        gap: 8px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .today-attendance-class {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .today-attendance-class .today-attendance-status {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+    }
+}
