@@ -1,7 +1,7 @@
 """What-if scenario calculations built on the shared planning state."""
 
 from datetime import date, timedelta
-from attendance_state import build_attendance_state
+from attendance_state import build_attendance_state, get_remaining_today
 from academic_calendar import TEACHING_DAYS, is_teaching_day
 from bunk_calculator import (
     calculate_percentage,
@@ -11,23 +11,12 @@ from bunk_calculator import (
 )
 
 
-def _get_remaining_today(attendance_data):
-    subjects = attendance_data.get("subjects") or []
-    if not subjects:
-        return 0
-    try:
-        value = int(subjects[0].get("_bunkmaster_remaining_today", 0) or 0)
-    except (TypeError, ValueError):
-        value = 0
-    return max(0, value)
-
-
 def get_effective_starting_state(attendance_data, pending_event=None):
     """Build the effective state from which every what-if scenario starts."""
     state = build_attendance_state(attendance_data)
     effective_attended = state["effective"]["present"]
     effective_total = state["effective"]["total"]
-    remaining_today = _get_remaining_today(attendance_data)
+    remaining_today = get_remaining_today(attendance_data)
 
     event_classes = 0
     event_attended = 0
