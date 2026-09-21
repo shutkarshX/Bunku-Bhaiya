@@ -1042,6 +1042,7 @@ function showSubjectAttendance(index) {
         return;
     }
 
+    updateSubjectAttendanceCounts(selectedPanel);
     container.style.display = "block";
 
     container.scrollIntoView({
@@ -1049,6 +1050,15 @@ function showSubjectAttendance(index) {
         block: "start"
     });
 }
+
+
+/* =========================================
+   INITIALIZE SUBJECT ATTENDANCE COUNTS
+   ========================================= */
+
+document.querySelectorAll(".subject-detail-panel").forEach(function(panel) {
+    updateSubjectAttendanceCounts(panel);
+});
 
 
 /* =========================================
@@ -1064,6 +1074,39 @@ function isPresentAttendanceStatus(status) {
 function isAbsentAttendanceStatus(status) {
     status = String(status || "").trim().toLowerCase();
     return status === "a" || status === "absent" || status.includes("absent");
+}
+
+
+function updateSubjectAttendanceCounts(panel) {
+
+    if (!panel) {
+        return;
+    }
+
+    const rows = panel.querySelectorAll("[data-attendance-row]");
+    let presentCount = 0;
+    let absentCount = 0;
+
+    rows.forEach(function(row) {
+        const status = row.dataset.attendanceStatus || "";
+
+        if (isPresentAttendanceStatus(status)) {
+            presentCount += 1;
+        } else if (isAbsentAttendanceStatus(status)) {
+            absentCount += 1;
+        }
+    });
+
+    const presentCountElement = panel.querySelector('[data-filter-count="present"]');
+    const absentCountElement = panel.querySelector('[data-filter-count="absent"]');
+
+    if (presentCountElement) {
+        presentCountElement.textContent = presentCount;
+    }
+
+    if (absentCountElement) {
+        absentCountElement.textContent = absentCount;
+    }
 }
 
 
