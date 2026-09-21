@@ -23,6 +23,7 @@ class PortalLoginError(Exception):
 _SUBJECT_DETAILS_CACHE = {}
 _PORTAL_SESSION_CACHE = {}
 _PROFILE_PHOTO_CACHE = {}
+_TODAY_ATTENDANCE_CACHE = {}
 
 
 def get_subject_details(details_token):
@@ -44,6 +45,7 @@ def clear_portal_session(details_token):
     _SUBJECT_DETAILS_CACHE.pop(details_token, None)
     _PORTAL_SESSION_CACHE.pop(details_token, None)
     _PROFILE_PHOTO_CACHE.pop(details_token, None)
+    _TODAY_ATTENDANCE_CACHE.pop(details_token, None)
 
 
 def get_portal_profile(details_token):
@@ -170,6 +172,8 @@ def load_subject_details(details_token):
 
 
 def get_today_attendance_details(details_token):
+    if details_token in _TODAY_ATTENDANCE_CACHE:
+        return _TODAY_ATTENDANCE_CACHE[details_token]
     """Return today's class records and the shared planning counts."""
     subject_details = load_subject_details(details_token)
     today = date.today()
@@ -227,7 +231,7 @@ def get_today_attendance_details(details_token):
         remaining_today = 0
         print("Today is not a teaching day; remaining classes: 0")
 
-    return {
+    result = {
         "date": today.isoformat(),
         "present": present,
         "absent": absent,
@@ -235,6 +239,8 @@ def get_today_attendance_details(details_token):
         "remaining": remaining_today,
         "classes": today_classes,
     }
+    _TODAY_ATTENDANCE_CACHE[details_token] = result
+    return result
 
 
 def get_today_attendance(details_token):
