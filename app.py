@@ -401,7 +401,8 @@ def profile_photo():
         return ("", 404)
 
     response = Response(body, mimetype=content_type.split(";")[0])
-    response.headers["Cache-Control"] = "private, max-age=3600"
+    response.headers["Cache-Control"] = "no-store, private"
+    response.headers["Vary"] = "Cookie"
     return response
 
 @app.route("/logout", methods=["POST"])
