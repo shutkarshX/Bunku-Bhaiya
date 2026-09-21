@@ -9,6 +9,7 @@ from portal import (
     get_subject_details,
     load_subject_details,
     get_today_attendance,
+    get_today_attendance_details,
     PortalUnavailableError,
     PortalLoginError,
     clear_portal_session,
@@ -379,7 +380,6 @@ def today_attendance():
     if not token:
         return jsonify({"error": "Attendance session is not available."}), 404
     try:
-        from portal import get_today_attendance_details
         return jsonify(get_today_attendance_details(token))
     except PortalUnavailableError as e:
         print("\nToday's attendance load failed\n", e)
