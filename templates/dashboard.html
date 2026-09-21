@@ -263,31 +263,7 @@
             method="POST"
             onsubmit="return handleLoginSubmit(event)">
 
-            <div class="login-methods">
-
-                <button
-                    type="button"
-                    class="attendance-button"
-                    id="manual-login-button"
-                    onclick="setLoginMethod('manual')">
-
-                    ✍️ Enter Email Manually
-
-                </button>
-
-                <button
-                    type="button"
-                    class="attendance-button"
-                    id="generate-login-button"
-                    onclick="setLoginMethod('generate')">
-
-                    ⚡ Generate NIET Email
-
-                </button>
-
-            </div>
-
-            <div id="manual-login-fields" style="display: none !important;">
+            <div id="manual-login-fields">
 
                 <div class="email-input-row" style="display:flex !important; align-items:center !important; width:100% !important; gap:0 !important;">
 
@@ -354,11 +330,7 @@
             </div>
 
             <input
-                type="hidden"
-                name="username"
-                id="generated-username-input"
-                disabled
-            >
+               
 
             <input
                 type="hidden"
@@ -1436,7 +1408,6 @@ document
 function handleLoginSubmit(event) {
 
     const password = document.querySelector('input[name="password"]');
-    const generated = document.getElementById("generated-username-input");
     const manual = document.getElementById("manual-username-input");
     const error = document.getElementById("login-error");
 
@@ -1445,20 +1416,13 @@ function handleLoginSubmit(event) {
         error.textContent = "";
     }
 
-    let username = "";
-
-    if (generated && !generated.disabled) {
-        updateGeneratedUsername();
-        username = generated.value.trim();
-    } else if (manual && !manual.disabled) {
-        updateManualUsername();
-        username = manual.value.trim();
-    }
+    updateManualUsername();
+    const username = manual ? manual.value.trim() : "";
 
     if (!username) {
         event.preventDefault();
         if (error) {
-            error.textContent = "Please enter or generate your NIET email first.";
+            error.textContent = "Please enter your College ERP first.";
             error.style.display = "block";
         }
         return false;
@@ -1475,87 +1439,6 @@ function handleLoginSubmit(event) {
 
     showLoading();
     return true;
-}
-
-
-/* =========================================
-   LOGIN METHOD
-   ========================================= */
-
-function setLoginMethod(method) {
-
-    const manualFields = document.getElementById("manual-login-fields");
-    const generateFields = document.getElementById("generate-login-fields");
-    const manualUsername = document.getElementById("manual-username");
-    const generatedUsername = document.getElementById("generated-username-input");
-    const manualUsernameInput = document.getElementById("manual-username-input");
-    const manualButton = document.getElementById("manual-login-button");
-    const generateButton = document.getElementById("generate-login-button");
-
-    if (method === "generate") {
-        manualFields.style.setProperty("display", "none", "important");
-        generateFields.style.setProperty("display", "block", "important");
-        manualUsername.disabled = true;
-        manualUsername.required = false;
-        manualUsernameInput.disabled = true;
-        manualUsernameInput.required = false;
-        generatedUsername.disabled = false;
-        generatedUsername.required = true;
-        manualButton.classList.remove("active");
-        generateButton.classList.add("active");
-        updateGeneratedUsername();
-    } else {
-        manualFields.style.setProperty("display", "block", "important");
-        generateFields.style.setProperty("display", "none", "important");
-        manualUsername.disabled = false;
-        manualUsername.required = true;
-        generatedUsername.disabled = true;
-        generatedUsername.required = false;
-        manualUsernameInput.disabled = false;
-        manualUsernameInput.required = true;
-        generateButton.classList.remove("active");
-        manualButton.classList.add("active");
-        updateManualUsername();
-    }
-}
-
-
-/* =========================================
-   GENERATED USERNAME
-   ========================================= */
-
-function updateGeneratedUsername() {
-
-    const year =
-        document.getElementById("admission-year").value;
-
-    const branch =
-        document.getElementById("branch").value.trim().toLowerCase();
-
-    const studentNumber =
-        document.getElementById("student-number").value.trim();
-
-    const output =
-        document.getElementById("generated-username");
-
-    const hidden =
-        document.getElementById("generated-username-input");
-
-    if (!branch || !studentNumber) {
-
-        output.textContent = "—";
-        hidden.value = "";
-        return;
-    }
-
-    const yearCode =
-        "0" + String(Number(year) + 1).slice(-2) + "1";
-
-    const username =
-        `${yearCode}${branch}${studentNumber}@niet.co.in`;
-
-    output.textContent = username;
-    hidden.value = username;
 }
 
 
