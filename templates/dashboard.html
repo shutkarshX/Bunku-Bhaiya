@@ -1598,7 +1598,7 @@ function updateManualUsername() {
         manualUsername.value.trim();
 
     const domain =
-        domainInput ? domainInput.value.trim() : "";
+        domainInput ? domainInput.textContent.trim() : "";
 
     if (!value || !domain) {
         hidden.value = "";
