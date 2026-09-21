@@ -1,96 +1,166 @@
+<!-- Unified What-If Planner -->
 <div class="what-if-page">
 
-    <div class="summary">
-        <h2>What-If</h2>
+    {% if not scenario %}
+
+    <div class="summary unified-planner-intro">
+        <span class="what-if-kicker">WHAT-IF PLANNER</span>
+        <h2>Plan your attendance</h2>
         <p>
-            Choose what you want to simulate. Your real portal attendance is never changed by these scenarios.
+            Tell TEIN what you are planning. Your real portal attendance is never changed.
         </p>
     </div>
 
-    <div class="what-if-scenario-buttons">
-        <a href="/what-if?scenario=today"
-           class="what-if-scenario-button {% if scenario == 'today' %}active{% endif %}">
-            <span>Scenario 1</span>
-            <strong>Today</strong>
-            <small>Attend or skip today's remaining classes</small>
-        </a>
+    <div class="what-if-unified-planner" id="unified-planner">
 
-        <a href="/what-if?scenario=sessional"
-           class="what-if-scenario-button {% if scenario == 'sessional' %}active{% endif %}">
-            <span>Scenario 2</span>
-            <strong>Sessional Checkpoints</strong>
-            <small>Plan attendance through First, Second and Third Sessional</small>
-        </a>
+        <div class="unified-planner-step">
+            <span class="what-if-kicker">1 · WHAT ARE YOU PLANNING?</span>
 
-        <a href="/what-if?scenario=until-date" class="what-if-scenario-button {% if scenario == 'until-date' %}active{% endif %}">
-            <span>Scenario 3</span><strong>Plan Between Dates</strong>
-            <small>Project attendance between any two dates in the academic calendar</small>
-        </a>
-        <a href="/what-if?scenario=target" class="what-if-scenario-button {% if scenario == 'target' %}active{% endif %}">
-            <span>Scenario 4</span><strong>Reach a Target</strong>
-            <small>Find how many classes you need to attend to reach a target</small>
-        </a>
-        <a href="/what-if?scenario=safe-leaves" class="what-if-scenario-button {% if scenario == 'safe-leaves' %}active{% endif %}">
-            <span>Scenario 5</span><strong>Safe Leaves</strong>
-            <small>Calculate the maximum classes you can miss safely</small>
-        </a>
-    </div>
+            <div class="unified-choice-grid" role="group" aria-label="What are you planning?">
+                <button type="button" class="unified-choice active" data-plan-action="attend"
+                        onclick="selectUnifiedAction('attend')">
+                    <strong>Attend</strong>
+                    <small>See what your attendance becomes if you attend.</small>
+                </button>
 
-    {% if scenario in ["until-date", "target", "safe-leaves"] %}
-    <div class="what-if-scenario-box">
-        <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">PLANNING CONTEXT</span>
-            <h2>Your current planning state</h2>
-            
-        </div>
-        {% if not planner_loaded %}
-            <div class="summary">
-                <h3>Ready to calculate</h3>
-                <p>BunkMaster needs today\'s class information before this scenario can be calculated.</p>
-                <form action="/load-planner" method="POST" onsubmit="showLoading()">
-                    <input type="hidden" name="next" value="/what-if?scenario={{ scenario }}">
-                    <button type="submit" class="attendance-button">Start Plan Until a Date</button>
-                </form>
+                <button type="button" class="unified-choice" data-plan-action="skip"
+                        onclick="selectUnifiedAction('skip')">
+                    <strong>Skip</strong>
+                    <small>See how many classes you can miss or what happens if you skip.</small>
+                </button>
+
+                <button type="button" class="unified-choice" data-plan-action="target"
+                        onclick="selectUnifiedAction('target')">
+                    <strong>Reach a target</strong>
+                    <small>Find the classes needed to reach a chosen attendance.</small>
+                </button>
             </div>
-        {% elif not session.get("planner_event_checked", False) %}
-            {% set today_context_return_to = "/what-if?scenario=" ~ scenario %}
-            {% include "_today_context.html" %}
-        {% else %}
-            {% include "scenario_extra.html" %}
-        {% endif %}
+        </div>
+
+        <div class="unified-planner-step" id="unified-horizon-step">
+            <span class="what-if-kicker">2 · UNTIL WHEN?</span>
+
+            <div class="unified-choice-grid unified-horizon-grid" role="group" aria-label="Planning horizon">
+                <button type="button" class="unified-choice active" data-plan-horizon="today"
+                        onclick="selectUnifiedHorizon('today')">
+                    <strong>Today</strong>
+                    <small>Only today's remaining classes.</small>
+                </button>
+
+                <button type="button" class="unified-choice" data-plan-horizon="sessional"
+                        onclick="selectUnifiedHorizon('sessional')">
+                    <strong>Sessional</strong>
+                    <small>Plan through the sessional checkpoints.</small>
+                </button>
+
+                <button type="button" class="unified-choice" data-plan-horizon="until-date"
+                        onclick="selectUnifiedHorizon('until-date')">
+                    <strong>Choose a date</strong>
+                    <small>Plan exact teaching days between today and a date.</small>
+                </button>
+            </div>
+        </div>
+
+        <div class="unified-planner-step unified-target-preview" id="unified-target-step" hidden>
+            <span class="what-if-kicker">2 · TARGET</span>
+            <p>
+                Continue to enter your target attendance and calculate what you need.
+            </p>
+        </div>
+
+        <div class="unified-planner-footer">
+            <div>
+                <span>Planning only</span>
+                <small>Your actual NIET attendance stays unchanged.</small>
+            </div>
+
+            <button type="button" class="attendance-button" onclick="startUnifiedPlanner()">
+                Continue
+            </button>
+        </div>
+
     </div>
 
-    {% elif scenario == "today" %}
+    <script>
+    (function () {
+        window.unifiedPlannerState = {
+            action: "attend",
+            horizon: "today"
+        };
+
+        window.selectUnifiedAction = function (action) {
+            window.unifiedPlannerState.action = action;
+
+            document.querySelectorAll("[data-plan-action]").forEach(function (button) {
+                button.classList.toggle("active", button.dataset.planAction === action);
+            });
+
+            const horizonStep = document.getElementById("unified-horizon-step");
+            const targetStep = document.getElementById("unified-target-step");
+
+            if (action === "target") {
+                horizonStep.hidden = true;
+                targetStep.hidden = false;
+            } else {
+                horizonStep.hidden = false;
+                targetStep.hidden = true;
+            }
+        };
+
+        window.selectUnifiedHorizon = function (horizon) {
+            window.unifiedPlannerState.horizon = horizon;
+
+            document.querySelectorAll("[data-plan-horizon]").forEach(function (button) {
+                button.classList.toggle("active", button.dataset.planHorizon === horizon);
+            });
+        };
+
+        window.startUnifiedPlanner = function () {
+            const state = window.unifiedPlannerState;
+
+            if (state.action === "target") {
+                window.location.href = "/what-if?scenario=target";
+                return;
+            }
+
+            const scenario = state.horizon;
+
+            if (scenario === "today" || scenario === "sessional" || scenario === "until-date") {
+                window.location.href = "/what-if?scenario=" + encodeURIComponent(scenario);
+            }
+        };
+    })();
+    </script>
+
+    {% else %}
+
+    <div class="what-if-change-plan">
+        <a href="/what-if">← Change plan</a>
+    </div>
+
+    {% if scenario == "today" %}
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">SCENARIO 1</span>
+            <span class="what-if-kicker">WHAT-IF · TODAY</span>
             <h2>Today</h2>
             <p>What happens to your effective attendance if you attend or skip today's remaining classes?</p>
         </div>
 
         {% if not planner_loaded %}
-
         <div class="summary">
             <h3>Ready to calculate</h3>
-            <p>
-                BunkMaster needs today's class information before this scenario can be calculated.
-            </p>
+            <p>TEIN needs today's class information before this plan can be calculated.</p>
             <form action="/load-planner" method="POST" onsubmit="showLoading()">
                 <input type="hidden" name="next" value="/what-if?scenario=today">
-                <button type="submit" class="attendance-button">Start Today's Scenario</button>
+                <button type="submit" class="attendance-button">Start Today's Plan</button>
             </form>
         </div>
-
         {% elif not session.get("planner_event_checked", False) %}
-
         {% set today_context_return_to = "/what-if?scenario=today" %}
         {% include "_today_context.html" %}
-
         {% else %}
-
         {% include "scenario_today.html" %}
-
         {% endif %}
     </div>
 
@@ -98,36 +168,27 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">SCENARIO 2</span>
+            <span class="what-if-kicker">WHAT-IF · SESSIONAL</span>
             <h2>Sessional Checkpoints</h2>
-            <p>Plan your leave through the First, Second and Third Sessional checkpoints.</p>
+            <p>Plan attendance through the First, Second and Third Sessional checkpoints.</p>
         </div>
 
         {% if not planner_loaded %}
-
         <div class="summary">
             <h3>Ready to calculate</h3>
-            <p>
-                BunkMaster needs today's class information before checkpoint planning can begin.
-            </p>
+            <p>TEIN needs today's class information before checkpoint planning can begin.</p>
             <form action="/load-planner" method="POST" onsubmit="showLoading()">
                 <input type="hidden" name="next" value="/what-if?scenario=sessional">
-                <button type="submit" class="attendance-button">Start Sessional Scenario</button>
+                <button type="submit" class="attendance-button">Start Sessional Plan</button>
             </form>
         </div>
-
         {% elif not session.get("planner_event_checked", False) %}
-
         {% set today_context_return_to = "/what-if?scenario=sessional" %}
         {% include "_today_context.html" %}
-
         {% elif planner_target_required %}
-
         <div class="summary">
             <h3>Set your attendance requirement</h3>
-            <p>
-                Choose it once. The same minimum attendance percentage applies to all sessional checkpoints.
-            </p>
+            <p>Choose it once. The same minimum attendance percentage applies to all sessional checkpoints.</p>
             <form action="/planner-target" method="POST">
                 <input type="hidden" name="return_to" value="/what-if?scenario=sessional">
                 <label for="what_if_target_attendance">Required attendance percentage</label>
@@ -139,13 +200,54 @@
                 <button type="submit" class="attendance-button">Continue</button>
             </form>
         </div>
-
         {% else %}
-
         {% include "sessional_scenario.html" %}
-
         {% endif %}
     </div>
+
+    {% elif scenario in ["until-date", "target", "safe-leaves"] %}
+
+    <div class="what-if-scenario-box">
+        <div class="what-if-scenario-heading">
+            <span class="what-if-kicker">WHAT-IF · PLANNING</span>
+            <h2>
+                {% if scenario == "until-date" %}
+                Plan Between Dates
+                {% elif scenario == "target" %}
+                Reach a Target
+                {% else %}
+                Safe Leaves
+                {% endif %}
+            </h2>
+            <p>
+                {% if scenario == "until-date" %}
+                Project attendance across the exact teaching days you choose.
+                {% elif scenario == "target" %}
+                Find how many future classes you need to attend to reach your target.
+                {% else %}
+                Calculate the maximum classes you can miss while staying at your target.
+                {% endif %}
+            </p>
+        </div>
+
+        {% if not planner_loaded %}
+        <div class="summary">
+            <h3>Ready to calculate</h3>
+            <p>TEIN needs today's class information before this plan can be calculated.</p>
+            <form action="/load-planner" method="POST" onsubmit="showLoading()">
+                <input type="hidden" name="next" value="/what-if?scenario={{ scenario }}">
+                <button type="submit" class="attendance-button">Start Planning</button>
+            </form>
+        </div>
+        {% elif not session.get("planner_event_checked", False) %}
+        {% set today_context_return_to = "/what-if?scenario=" ~ scenario %}
+        {% include "_today_context.html" %}
+        {% else %}
+        {% include "scenario_extra.html" %}
+        {% endif %}
+    </div>
+
+    {% endif %}
 
     {% endif %}
 
