@@ -169,17 +169,20 @@ def load_subject_details(details_token):
 
 
 
-def get_today_attendance(details_token):
-    """Use the shared subject cache to calculate today's planning state."""
+def get_today_attendance_details(details_token):
+    """Return today's class records and the shared planning counts."""
     subject_details = load_subject_details(details_token)
     today = date.today()
+    today_classes = []
     today_logged = 0
+    present = 0
+    absent = 0
 
     for detail in subject_details:
+        subject_name = detail.get("subject_name", "Unknown")
         for record in detail.get("records", []):
             if not isinstance(record, dict):
                 continue
-
             if _parse_portal_date(record.get("Date")) != today:
                 continue
 
@@ -187,8 +190,36 @@ def get_today_attendance(details_token):
                 count = int(record.get("noOfConsicativeLectur") or 1)
             except (TypeError, ValueError):
                 count = 1
+            count = max(1, count)
+            today_logged += count
 
-            today_logged += max(1, count)
+            raw_status = str(record.get("presenty") or "").strip()
+            normalized_status = raw_status.lower()
+            if normalized_status in {"p", "present"} or "present" in normalized_status:
+                status = "present"
+                present += count
+            elif normalized_status in {"a", "absent"} or "absent" in normalized_status:
+                status = "absent"
+                absent += count
+            else:
+                status = "unknown"
+
+            today_classes.append({
+                "subject": subject_name,
+                "time": " - ".join(
+                    value for value in (
+                        str(record.get("stime") or "").strip(),
+                        str(record.get("etime") or "").strip(),
+                    )
+                    if value
+                ),
+                "session": str(record.get("sessionNo") or "").strip(),
+                "status": status,
+                "status_label": raw_status or "Not marked",
+                "classes": count,
+            })
+
+    today_classes.sort(key=lambda item: (item["time"], item["subject"]))
 
     if is_teaching_day(today.isoformat()):
         remaining_today = max(0, 8 - today_logged)
@@ -196,7 +227,20 @@ def get_today_attendance(details_token):
         remaining_today = 0
         print("Today is not a teaching day; remaining classes: 0")
 
-    return today_logged, remaining_today
+    return {
+        "date": today.isoformat(),
+        "present": present,
+        "absent": absent,
+        "logged": today_logged,
+        "remaining": remaining_today,
+        "classes": today_classes,
+    }
+
+
+def get_today_attendance(details_token):
+    """Return today's counts for the existing planner flow."""
+    details = get_today_attendance_details(details_token)
+    return details["logged"], details["remaining"]
 
 
 def _parse_portal_date(value):
