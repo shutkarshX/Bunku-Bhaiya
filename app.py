@@ -2,7 +2,7 @@ import json
 import os
 from datetime import date
 
-from flask import Flask, Response, redirect, render_template, request, session
+from flask import Flask, Response, jsonify, redirect, render_template, request, session
 
 from portal import (
     get_attendance,
@@ -369,6 +369,21 @@ def get_attendance_page():
 
     return render_dashboard(attendance_data)
 
+
+
+@app.route("/today-attendance")
+def today_attendance():
+    """Return today's class history and remaining classes from the shared portal cache."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+    if not token:
+        return jsonify({"error": "Attendance session is not available."}), 404
+    try:
+        from portal import get_today_attendance_details
+        return jsonify(get_today_attendance_details(token))
+    except PortalUnavailableError as e:
+        print("\nToday's attendance load failed\n", e)
+        return jsonify({"error": str(e)}), 503
 
 
 @app.route("/profile-photo")
