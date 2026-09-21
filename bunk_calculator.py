@@ -7,7 +7,7 @@ from academic_calendar import (
     CHECKPOINTS as CHECKPOINT_DEFINITIONS,
     is_teaching_day,
 )
-from attendance_state import build_attendance_state
+from attendance_state import build_attendance_state, get_remaining_today
 
 
 CLASSES_PER_DAY = TEACHING_CLASSES_PER_DAY
@@ -313,24 +313,13 @@ def _get_pending_event_adjustment(pending_event):
     return event_classes, event_attended
 
 
-def _get_remaining_today(attendance_data):
-    subjects = attendance_data.get("subjects", [])
-    if not subjects:
-        return 0
-    try:
-        value = int(subjects[0].get("_bunkmaster_remaining_today", 0) or 0)
-    except (TypeError, ValueError):
-        value = 0
-    return max(0, value)
-
-
 def run_phase_1(attendance_data, requested_leaves=None, pending_event=None, planner_target=None):
     """Run checkpoint planning from normalized effective attendance state."""
     requested_leaves = requested_leaves or {}
     if planner_target is None:
         planner_target = TARGET_ATTENDANCE
     state = build_attendance_state(attendance_data)
-    remaining_today = _get_remaining_today(attendance_data)
+    remaining_today = get_remaining_today(attendance_data)
     event_classes, event_attended = _get_pending_event_adjustment(pending_event)
 
     portal_attended = state["portal"]["present"]
