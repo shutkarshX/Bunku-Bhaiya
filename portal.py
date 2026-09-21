@@ -172,9 +172,10 @@ def load_subject_details(details_token):
 
 
 def get_today_attendance_details(details_token):
+    """Return today's class records and the shared planning counts."""
     if details_token in _TODAY_ATTENDANCE_CACHE:
         return _TODAY_ATTENDANCE_CACHE[details_token]
-    """Return today's class records and the shared planning counts."""
+
     subject_details = load_subject_details(details_token)
     today = date.today()
     today_classes = []
