@@ -2970,3 +2970,120 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
         width: min(250px, calc(100vw - 32px));
     }
 }
+
+
+/* =========================================
+   TODAY'S ATTENDANCE CARD
+   ========================================= */
+
+.today-attendance-card { margin-top: 18px; }
+
+.today-attendance-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.today-attendance-heading h2 { margin-bottom: 4px; }
+.today-attendance-heading p { margin: 0; color: #6b7280; }
+
+.today-attendance-button {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.today-attendance-result { margin-top: 18px; }
+
+.today-attendance-stats {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 13px 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+    background: #f8fafc;
+}
+
+.today-attendance-stats strong {
+    font-size: 14px;
+    color: #111827;
+}
+
+.today-attendance-details-toggle {
+    margin-top: 11px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #374151;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.today-attendance-details {
+    margin-top: 12px;
+    overflow: hidden;
+    border: 1px solid #eef0f2;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.today-attendance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+.today-attendance-row:last-child { border-bottom: 0; }
+
+.today-attendance-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.today-attendance-row strong { font-size: 13px; color: #111827; }
+.today-attendance-row small { color: #6b7280; font-size: 11px; }
+
+.today-attendance-status {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.today-attendance-status.present { color: #15803d; }
+.today-attendance-status.absent { color: #b42318; }
+.today-attendance-status.unknown { color: #6b7280; }
+
+.today-attendance-empty,
+.today-attendance-error {
+    margin: 12px 0 0;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.today-attendance-error { color: #b42318; }
+
+@media (max-width: 650px) {
+    .today-attendance-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .today-attendance-button { width: 100%; }
+
+    .today-attendance-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}
