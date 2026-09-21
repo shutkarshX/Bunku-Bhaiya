@@ -1,3 +1,4 @@
+from datetime import date as real_date
 import unittest
 from unittest.mock import patch
 
@@ -24,7 +25,17 @@ def attendance(remaining=8):
     }
 
 
-class TodayScenarioTests(unittest.TestCase):
+class ScenarioDateTests(unittest.TestCase):
+    def setUp(self):
+        self.today_patch = patch("scenario_engine.date", wraps=real_date)
+        self.mock_date = self.today_patch.start()
+        self.mock_date.today.return_value = real_date(2026, 9, 18)
+
+    def tearDown(self):
+        self.today_patch.stop()
+
+
+class TodayScenarioTests(ScenarioDateTests):
     def test_no_event_keeps_all_remaining_classes(self):
         state = get_effective_starting_state(attendance(8), None)
         self.assertEqual(state["today_remaining"], 8)
@@ -69,7 +80,7 @@ class TodayScenarioTests(unittest.TestCase):
         self.assertEqual(result["starting"]["today_remaining"], 5)
 
 
-class UntilDateScenarioTests(unittest.TestCase):
+class UntilDateScenarioTests(ScenarioDateTests):
     def test_today_uses_event_adjusted_remaining_classes(self):
         event = {"date": "2026-09-18", "classes": 3, "attended": True}
         result = calculate_until_date_scenario(attendance(8), event, "2026-09-18", attended=2, leave=3)
@@ -95,7 +106,7 @@ class UntilDateScenarioTests(unittest.TestCase):
         self.assertEqual(result["remaining_after_plan"], 0)
 
 
-class DateRangeScenarioTests(unittest.TestCase):
+class DateRangeScenarioTests(ScenarioDateTests):
     def test_today_to_future_range_counts_today_and_later_teaching_days(self):
         result = calculate_date_range_scenario(attendance(8), None, "2026-09-18", "2026-09-21", attended=8, leave=8)
         self.assertTrue(result["valid"])
@@ -125,7 +136,7 @@ class DateRangeScenarioTests(unittest.TestCase):
 
 
 
-class DateSelectionScenarioTests(unittest.TestCase):
+class DateSelectionScenarioTests(ScenarioDateTests):
     def test_selected_days_convert_to_attend_and_bunk_classes(self):
         plan = {
             "2026-09-21": {"action": "attend"},
