@@ -554,3 +554,131 @@ TEST:
 RESULT:
 
 The goal of this file is not to document every line of code. It exists to preserve why the system works the way it does, so future UI/backend work does not accidentally undo a deliberate decision.
+
+## 36. Engineering decision layer
+
+This file is the project's memory, not a duplicate README and not a copy of the source code.
+
+### When adding a feature
+
+1. Define the user-visible behavior in one sentence.
+2. Identify the existing source of truth that already owns the data.
+3. Reuse that owner before creating a new helper, route, cache, or state field.
+4. Keep simulation separate from real portal state.
+5. Prefer one clean data flow over several convenient shortcuts.
+6. Test the edge cases before polishing the UI.
+
+### When fixing a bug
+
+Trace the value backwards:
+
+UI symptom → template value → route/session value → scenario calculation → normalized state → portal source.
+
+Fix the earliest incorrect layer, not the last layer where the bug becomes visible.
+
+### When performance feels slow
+
+Do not optimize by instinct. First identify whether the delay is caused by:
+
+- portal/network work
+- Playwright startup
+- subject-detail retrieval
+- repeated derived-data work
+- rendering/UI behavior
+
+Portal work is expensive. Local arithmetic usually is not.
+
+### When a new UI needs data
+
+First ask whether the dashboard already receives the required value. If yes, reuse it. If not, add the value at its actual owner rather than calculating it in the template.
+
+### When a rule changes
+
+Update the owner first, then every consumer should follow it. Do not patch individual screens until they happen to display the new result.
+
+---
+
+## 37. Data-flow invariants
+
+These relationships should remain true unless the product model is deliberately changed:
+
+P/A/U normalization:
+
+    portal P + portal A = portal-posted total
+    site total = P + A + U
+    effective present = P + U
+
+Planning:
+
+    planning starts from effective state
+    future classes are not current attendance
+    events affect projections only
+
+Calendar:
+
+    attendance-bearing dates come from TEACHING_DAYS
+    classes/day comes from the academic calendar
+
+Checkpoints:
+
+    passed without a saved plan = completed, not reconstructed
+    saved projection = eligible to carry forward
+    fresh portal retrieval = fresh planning state
+
+These are invariants, not implementation suggestions.
+
+---
+
+## 38. Current project shape
+
+The important dependency direction is:
+
+    portal.py
+        ↓
+    attendance_state.py
+        ↓
+    scenario_engine.py / bunk_calculator.py
+        ↓
+    app.py
+        ↓
+    templates + static UI
+
+The dependency should not become circular just because a screen needs a value.
+
+In particular:
+
+- templates should not become calculation engines
+- JavaScript should not become an alternate attendance backend
+- portal.py should not know how a page is rendered
+- academic_calendar.py should not know about Flask sessions
+- scenario_engine.py should not depend on browser UI state
+
+---
+
+## 39. Documentation rule
+
+There should be one internal project brain: this file.
+
+Do not create Mind2.md, architecture-final.md, notes-final-final.md, or another internal memory file to hold decisions that belong here.
+
+README.md has a different job: it is the public project introduction. It should stay short and user-facing.
+
+If an architectural decision is important enough that a future developer must know it, record it here instead of creating another MD file.
+
+---
+
+## 40. Definition of a safe change
+
+A change is architecturally safe when:
+
+- the correct owner still owns the rule
+- there is no second source of truth
+- real portal state is not polluted by simulation
+- teaching dates remain calendar-driven
+- checkpoint history is not fabricated
+- login/session data cannot leak across users
+- existing reusable UI is preferred over duplication
+- the affected flow has been tested
+- the reason for any new architecture is recorded here
+
+If a change cannot satisfy these conditions, it needs a deliberate architecture decision rather than a quick patch.
