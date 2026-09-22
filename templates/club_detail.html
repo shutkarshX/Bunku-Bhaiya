@@ -32,8 +32,13 @@
         <div class="club-detail-grid">
             <div class="club-info-panel">
                 <span>Events</span>
+                {% if events %}
+                <strong>{{ events|length }} published event{{ "" if events|length == 1 else "s" }}</strong>
+                <small>Verified events collected by TEIN will appear here.</small>
+                {% else %}
                 <strong>No events published yet</strong>
-                <small>TEIN will show verified upcoming events here.</small>
+                <small>TEIN is building this from scattered campus sources.</small>
+                {% endif %}
             </div>
             <div class="club-info-panel">
                 <span>Recruitment</span>
