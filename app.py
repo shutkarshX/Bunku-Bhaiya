@@ -312,7 +312,14 @@ def subjects_page():
 @app.route("/clubs")
 def clubs_page():
     """Show the TEIN club directory."""
-    return render_template("clubs.html", clubs=get_clubs(), page="clubs")
+    clubs = get_clubs()
+    categories = sorted({club.get("category", "Student Club") for club in clubs})
+    return render_template(
+        "clubs.html",
+        clubs=clubs,
+        categories=categories,
+        page="clubs",
+    )
 
 
 @app.route("/clubs/<slug>")
