@@ -910,13 +910,18 @@ function renderTodayAttendanceDetails() {
     }
 
     function findMarkedClass(item) {
+        const subjectId = String(item.subject_id || "").trim();
         const subject = String(item.subject || "").trim();
         const start = normalizeTime(item.start_time);
         const end = normalizeTime(item.end_time);
         return markedClasses.find(function(marked) {
+            const markedSubjectId = String(marked.subject_id || "").trim();
             const markedSubject = String(marked.subject || "").trim();
             const markedTime = normalizeTime(marked.time);
-            return markedSubject === subject && (!start || !end || markedTime.includes(start) || markedTime.includes(end));
+            const sameSubject = subjectId && markedSubjectId
+                ? subjectId === markedSubjectId
+                : markedSubject === subject;
+            return sameSubject && (!start || !end || markedTime.includes(start) || markedTime.includes(end));
         });
     }
 
