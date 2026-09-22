@@ -1,18 +1,19 @@
 """First-class TEIN event records.
 
-Events are intentionally separate from the club directory. TEIN can later
-populate these records from official pages, club channels, department notices,
-posters/PDFs, or trusted submissions without changing the UI contract.
+Verified events are separate from the collection pipeline. A record may come
+from Instagram, WhatsApp, Telegram, a poster, word-of-mouth, or a trusted
+submission without changing the public Events UI.
 """
 
 EVENT_SOURCE_TYPES = (
-    "official",
-    "club",
-    "department",
     "instagram",
-    "notice",
+    "whatsapp",
+    "telegram",
     "poster",
-    "submitted",
+    "word_of_mouth",
+    "club_submission",
+    "student_submission",
+    "department_submission",
 )
 
 # Keep this empty until TEIN has verified event records.
@@ -38,7 +39,11 @@ def _with_defaults(event):
 
 def get_events():
     """Return verified/published TEIN event records."""
-    return [_with_defaults(event) for event in EVENTS]
+    return [
+        _with_defaults(event)
+        for event in EVENTS
+        if event.get("status", "upcoming") == "upcoming"
+    ]
 
 
 def get_events_for_club(club_slug):
