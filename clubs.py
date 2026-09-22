@@ -201,20 +201,31 @@ def _with_source(club):
     recruitment details, events, and additional sources without changing the
     templates or route layer.
     """
+    sources = list(club.get("sources", [])) or [
+        {
+            "type": "official",
+            "label": "NIET student-club information",
+            "url": CLUB_SOURCE_URL,
+            "supports": ["identity", "category", "description"],
+        }
+    ]
+
     return {
         **club,
+        # These are curated current values. Historical/alternate names stay
+        # here instead of silently replacing the stable slug.
         "aliases": list(club.get("aliases", [])),
         "links": dict(club.get("links", {})),
         "activities": list(club.get("activities", [])),
         "events": list(club.get("events", [])),
         "recruitment": club.get("recruitment"),
-        "sources": list(club.get("sources", [])) or [
-            {
-                "type": "official",
-                "label": "NIET student-club information",
-                "url": CLUB_SOURCE_URL,
-            }
-        ],
+        # Sources describe where information came from; they do not
+        # automatically become the current truth. Curation decides that.
+        "sources": sources,
+        "curation": {
+            "status": club.get("curation_status", "baseline"),
+            "last_reviewed": club.get("last_reviewed"),
+        },
         # Keep this field for existing templates/consumers while sources grow.
         "source_url": club.get("source_url", CLUB_SOURCE_URL),
     }
