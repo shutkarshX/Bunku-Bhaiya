@@ -298,7 +298,6 @@
                 name="password"
                 placeholder="College password"
                 required            >
-
             <button
                 type="submit"
                 class="attendance-button"
@@ -597,8 +596,7 @@
             <tbody>
 
             {% for subject in attendance.subjects %}
-                <tr
-                    class="subject-attendance-row"
+                <tr                    class="subject-attendance-row"
                     data-subject-index="{{ loop.index0 }}"
                     onclick="showSubjectAttendance({{ loop.index0 }})"
                     style="cursor:pointer;"
@@ -897,8 +895,7 @@ function renderTodayAttendanceDetails() {
 
     if (!schedule.length && !markedClasses.length) {
         details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for today.</p>";
-        return;
-    }
+        return;    }
 
     function timeMinutes(value) {
         const match = String(value || "").trim().match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
@@ -912,7 +909,7 @@ function renderTodayAttendanceDetails() {
     }
 
     function normalizeTime(value) {
-        return String(value || "").replace(/\\s+/g, " ").trim().toUpperCase();
+        return String(value || "").replace(/\s+/g, " ").trim().toUpperCase();
     }
 
     function findMarkedClass(item) {
@@ -956,7 +953,7 @@ function toggleTodayAttendanceDetails() {
 
     const hidden = details.hidden;
     details.hidden = !hidden;
-    button.textContent = hidden ? "Hide today's journey" : "View today's classes";
+    button.textContent = hidden ? "Hide today's journey" : "View today's journey";
 }
 
 function escapeTodayAttendanceText(value) {
@@ -1198,7 +1195,6 @@ function getLeaveValues(form) {
 /* =========================================
    UPDATE PROJECTION
    ========================================= */
-
 function updateProjection(form) {
 
     const values =
