@@ -25,6 +25,7 @@ from bunk_calculator import (
 from attendance_state import build_attendance_state
 from academic_calendar import TEACHING_DAYS, TEACHING_CLASSES_PER_DAY, CALENDAR_EVENTS
 from clubs import get_club, get_clubs
+from events import get_events_for_club
 from scenario_engine import (
     calculate_today_scenario, get_effective_starting_state,
     calculate_date_range_scenario, calculate_date_selection_scenario,
@@ -333,7 +334,7 @@ def club_detail_page(slug):
             page="clubs",
             club_not_found=True,
         ), 404
-    return render_template("club_detail.html", club=club, page="clubs")
+    return render_template("club_detail.html", club=club, events=get_events_for_club(slug), page="clubs")
 
 
 @app.route("/get-attendance", methods=["POST"])
