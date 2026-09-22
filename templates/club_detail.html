@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEIN - {{ club.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header class="dashboard-header">
+        <div><h1>TEIN</h1><p>Clubs</p></div>
+    </header>
+    <a class="club-detail-back" href="{{ url_for('clubs_page') }}">← All clubs</a>
+    <section class="summary">
+        <div class="club-detail-header">
+            <div class="club-detail-mark">{{ club.mark or "C" }}</div>
+            <div><h2>{{ club.name }}</h2><span class="club-detail-label">{{ club.category or "Student Club" }}</span></div>
+        </div>
+        <div class="club-detail-section"><h3>About</h3><p>{{ club.description }}</p></div>
+        <div class="club-detail-section"><h3>Events</h3><p>Upcoming club events will appear here once published.</p></div>
+        <div class="club-detail-section"><h3>Recruitment</h3><p>Recruitment information will appear here when the club opens applications.</p></div>
+    </section>
+</div>
+</body>
+</html>
