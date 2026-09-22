@@ -3559,3 +3559,57 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     .clubs-directory { grid-template-columns: 1fr; }
     .club-detail-header { flex-direction: column; }
 }
+
+
+/* =========================================
+   CLUBS — DIRECTORY + DETAIL
+   ========================================= */
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.clubs-toolbar { margin-top: 20px; }
+.club-search input { max-width: none; margin: 0; }
+.club-filters {
+    display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px;
+}
+.club-filter {
+    flex: 0 0 auto; border: 1px solid #d1d5db; border-radius: 999px;
+    background: #fff; color: #374151; padding: 7px 12px; font: inherit;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.club-filter:hover { border-color: #9ca3af; }
+.club-filter.active { border-color: #111827; background: #111827; color: #fff; }
+
+.club-card-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+}
+.club-card-arrow { color: #9ca3af; font-size: 17px; }
+.club-card:hover .club-card-arrow { color: #374151; }
+.club-card[hidden], .clubs-no-results[hidden] { display: none; }
+
+.club-detail-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; margin-top: 24px;
+}
+.club-info-panel {
+    display: flex; flex-direction: column; gap: 4px; padding: 14px;
+    border: 1px solid #eef0f2; border-radius: 12px; background: #fafafa;
+}
+.club-info-panel > span, .club-source > span {
+    color: #6b7280; font-size: 10px; font-weight: 800;
+    letter-spacing: .05em; text-transform: uppercase;
+}
+.club-info-panel strong { color: #111827; font-size: 13px; }
+.club-info-panel small { color: #9ca3af; font-size: 11px; }
+.club-source { display: flex; flex-direction: column; gap: 5px; }
+.club-source a {
+    color: #374151; font-size: 13px; font-weight: 700; text-decoration: none;
+}
+.club-source a:hover { color: #111827; text-decoration: underline; }
+
+@media (max-width: 700px) {
+    .club-detail-grid { grid-template-columns: 1fr; }
+}
