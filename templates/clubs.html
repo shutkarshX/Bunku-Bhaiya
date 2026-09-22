@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEIN - Clubs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header class="dashboard-header">
+        <div><h1>TEIN</h1><p>Clubs</p></div>
+    </header>
+    <nav class="page-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/what-if">What-If</a>
+        <a href="/subjects">Subject Attendance</a>
+        <a href="/clubs" class="active">Clubs</a>
+    </nav>
+    <section class="summary clubs-hero">
+        <span class="clubs-kicker">TEIN · CAMPUS</span>
+        <h2>Clubs</h2>
+        <p>Discover student clubs, their activities, and recruitment information in one place.</p>
+    </section>
+    {% if club_not_found %}
+    <section class="summary"><h2>Club not found</h2><p>The club you requested is not currently published in TEIN.</p></section>
+    {% elif clubs %}
+    <section class="clubs-directory" aria-label="Club directory">
+        {% for club in clubs %}
+        <a class="club-card" href="{{ url_for('club_detail_page', slug=club.slug) }}">
+            <div class="club-card-mark">{{ club.mark or "C" }}</div>
+            <h3>{{ club.name }}</h3>
+            <p>{{ club.description }}</p>
+            <div class="club-card-meta">{{ club.category or "Student Club" }}</div>
+        </a>
+        {% endfor %}
+    </section>
+    {% else %}
+    <section class="summary clubs-empty">
+        <strong>The club directory is being set up.</strong>
+        <p>TEIN has the Clubs section ready. Verified club information will be added here instead of using placeholder data.</p>
+    </section>
+    {% endif %}
+</div>
+</body>
+</html>
