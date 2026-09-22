@@ -5,6 +5,8 @@ department club pages. Events and recruitment remain separate fields so they
 can later be managed as first-class records.
 """
 
+CLUB_SOURCE_URL = "https://www.niet.co.in/students-life/student-clubs-societies"
+
 CLUBS = (
     {
         "slug": "basketball",
@@ -191,15 +193,20 @@ CLUBS = (
 )
 
 
+def _with_source(club):
+    return {**club, "source_url": CLUB_SOURCE_URL}
+
+
 def get_clubs():
     """Return the currently published club directory."""
-    return list(CLUBS)
+    return [_with_source(club) for club in CLUBS]
 
 
 def get_club(slug):
     """Return a published club by slug, or None when it does not exist."""
     normalized = str(slug or "").strip().lower()
-    return next(
+    club = next(
         (club for club in CLUBS if club.get("slug") == normalized),
         None,
     )
+    return _with_source(club) if club else None
