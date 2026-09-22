@@ -179,6 +179,15 @@ def get_today_attendance_details(details_token):
         return _TODAY_ATTENDANCE_CACHE[details_token]
 
     subject_details = load_subject_details(details_token)
+    portal_session = _get_portal_session(details_token) or {}
+    attendance_subject_ids = {}
+    for subject in portal_session.get("attendance_subjects") or []:
+        if not isinstance(subject, dict):
+            continue
+        subject_name = _get_attendance_subject_name(subject)
+        subject_id = subject.get("subjectId") or subject.get("subjectID") or subject.get("subject_id")
+        if subject_name and subject_id:
+            attendance_subject_ids[str(subject_name).strip()] = _normalize_subject_id(subject_id)
     today = date.today()
     today_classes = []
     today_logged = 0
@@ -212,6 +221,7 @@ def get_today_attendance_details(details_token):
                 status = "unknown"
 
             today_classes.append({
+                "subject_id": attendance_subject_ids.get(str(subject_name).strip(), ""),
                 "subject": subject_name,
                 "time": " - ".join(
                     value for value in (
