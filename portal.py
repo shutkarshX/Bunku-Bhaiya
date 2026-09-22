@@ -389,54 +389,8 @@ def get_attendance(username, password):
 
             try:
                 page.wait_for_url("**/home.htm", timeout=15000)
-            except Exception as e:
-                print("NIET login wait/check failed:", e)
-                print("NIET login diagnostic URL:", page.url)
-                try:
-                    print("NIET login diagnostic title:", page.title())
-                except Exception as diagnostic_error:
-                    print("NIET login diagnostic title unavailable:", diagnostic_error)
-
-                try:
-                    visible_controls = page.locator("a, button").evaluate_all(
-                        """elements => elements
-                            .filter(element => {
-                                const style = window.getComputedStyle(element);
-                                const rect = element.getBoundingClientRect();
-                                return style.display !== 'none' &&
-                                    style.visibility !== 'hidden' &&
-                                    rect.width > 0 && rect.height > 0;
-                            })
-                            .slice(0, 40)
-                            .map(element => ({
-                                tag: element.tagName.toLowerCase(),
-                                text: (element.innerText || '').trim(),
-                                id: element.id || '',
-                                pid: element.getAttribute('pid') || '',
-                                href: element.getAttribute('href') || ''
-                            }))"""
-                    )
-                    print("NIET login visible controls:", visible_controls)
-                except Exception as diagnostic_error:
-                    print("NIET login controls unavailable:", diagnostic_error)
-
-                try:
-                    username_visible = page.locator("#j_username").is_visible()
-                    password_visible = page.locator("#password-1").is_visible()
-                    print(
-                        "NIET login fields remain:",
-                        {"username": username_visible, "password": password_visible}
-                    )
-                except Exception as diagnostic_error:
-                    print("NIET login field check unavailable:", diagnostic_error)
-
-                try:
-                    body_text = page.locator("body").inner_text(timeout=3000)
-                    body_text = " ".join(body_text.split())
-                    print("NIET login body snippet:", body_text[:1500])
-                except Exception as diagnostic_error:
-                    print("NIET login body snippet unavailable:", diagnostic_error)
-
+            except Exception:
+                print("NIET login failed. Current URL:", page.url)
                 if "nietcloud.niet.co.in" not in page.url:
                     raise PortalUnavailableError(
                         "The NIET portal became unreachable."
@@ -482,64 +436,6 @@ def get_attendance(username, password):
                 academic.click()
             except Exception as e:
                 print("Academic Functions could not be opened:", e)
-                print("NIET post-login URL:", page.url)
-                try:
-                    print("NIET post-login title:", page.title())
-                except Exception as diagnostic_error:
-                    print("NIET post-login title unavailable:", diagnostic_error)
-
-                try:
-                    visible_links = page.locator("a").evaluate_all(
-                        """elements => elements
-                            .filter(element => {
-                                const style = window.getComputedStyle(element);
-                                const rect = element.getBoundingClientRect();
-                                return style.display !== 'none' &&
-                                    style.visibility !== 'hidden' &&
-                                    rect.width > 0 && rect.height > 0;
-                            })
-                            .slice(0, 80)
-                            .map(element => ({
-                                text: (element.innerText || '').trim(),
-                                id: element.id || '',
-                                pid: element.getAttribute('pid') || '',
-                                href: element.getAttribute('href') || '',
-                                classes: element.className || ''
-                            }))"""
-                    )
-                    print("NIET post-login visible links:", visible_links)
-                except Exception as diagnostic_error:
-                    print("NIET post-login links unavailable:", diagnostic_error)
-
-                try:
-                    visible_buttons = page.locator("button").evaluate_all(
-                        """elements => elements
-                            .filter(element => {
-                                const style = window.getComputedStyle(element);
-                                const rect = element.getBoundingClientRect();
-                                return style.display !== 'none' &&
-                                    style.visibility !== 'hidden' &&
-                                    rect.width > 0 && rect.height > 0;
-                            })
-                            .slice(0, 40)
-                            .map(element => ({
-                                text: (element.innerText || '').trim(),
-                                id: element.id || '',
-                                type: element.getAttribute('type') || '',
-                                classes: element.className || ''
-                            }))"""
-                    )
-                    print("NIET post-login visible buttons:", visible_buttons)
-                except Exception as diagnostic_error:
-                    print("NIET post-login buttons unavailable:", diagnostic_error)
-
-                try:
-                    body_text = page.locator("body").inner_text(timeout=3000)
-                    body_text = " ".join(body_text.split())
-                    print("NIET post-login body snippet:", body_text[:2500])
-                except Exception as diagnostic_error:
-                    print("NIET post-login body snippet unavailable:", diagnostic_error)
-
                 raise PortalUnavailableError(
                     "The NIET portal did not respond correctly after login."
                 )
