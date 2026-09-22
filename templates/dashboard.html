@@ -297,8 +297,7 @@
                 type="password"
                 name="password"
                 placeholder="College password"
-                required            >
-            <button
+                required            >            <button
                 type="submit"
                 class="attendance-button"
                 id="get-attendance-button">
@@ -597,8 +596,7 @@
 
             {% for subject in attendance.subjects %}
                 <tr                    class="subject-attendance-row"
-                    data-subject-index="{{ loop.index0 }}"
-                    onclick="showSubjectAttendance({{ loop.index0 }})"
+                    data-subject-index="{{ loop.index0 }}"                    onclick="showSubjectAttendance({{ loop.index0 }})"
                     style="cursor:pointer;"
                 >
 
@@ -897,8 +895,7 @@ function renderTodayAttendanceDetails() {
         details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for today.</p>";
         return;    }
 
-    function timeMinutes(value) {
-        const match = String(value || "").trim().match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
+    function timeMinutes(value) {        const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
         if (!match) return Number.MAX_SAFE_INTEGER;
         let hour = Number(match[1]);
         const minute = Number(match[2]);
@@ -1197,8 +1194,7 @@ function getLeaveValues(form) {
    ========================================= */
 function updateProjection(form) {
 
-    const values =
-        getLeaveValues(form);
+    const values =        getLeaveValues(form);
 
     let leave =
         values.total;
