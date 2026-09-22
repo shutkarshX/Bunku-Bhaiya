@@ -194,7 +194,30 @@ CLUBS = (
 
 
 def _with_source(club):
-    return {**club, "source_url": CLUB_SOURCE_URL}
+    """Return a stable public club record with optional enrichment slots.
+
+    The NIET directory is the baseline, not a permanent source of truth.
+    Later curation can add current names, aliases, links, activities,
+    recruitment details, events, and additional sources without changing the
+    templates or route layer.
+    """
+    return {
+        **club,
+        "aliases": list(club.get("aliases", [])),
+        "links": dict(club.get("links", {})),
+        "activities": list(club.get("activities", [])),
+        "events": list(club.get("events", [])),
+        "recruitment": club.get("recruitment"),
+        "sources": list(club.get("sources", [])) or [
+            {
+                "type": "official",
+                "label": "NIET student-club information",
+                "url": CLUB_SOURCE_URL,
+            }
+        ],
+        # Keep this field for existing templates/consumers while sources grow.
+        "source_url": club.get("source_url", CLUB_SOURCE_URL),
+    }
 
 
 def get_clubs():
