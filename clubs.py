@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 """Curated NIET club directory for TEIN.
 
 The initial directory is sourced from NIET's public student-club and
@@ -6,6 +9,7 @@ can later be managed as first-class records.
 """
 
 CLUB_SOURCE_URL = "https://www.niet.co.in/students-life/student-clubs-societies"
+CLUB_DATA_DIR = Path(__file__).resolve().parent / "data" / "clubs"
 
 CLUBS = (
     {
@@ -193,6 +197,19 @@ CLUBS = (
 )
 
 
+def _load_club_overrides(slug):
+    """Load optional human-editable curation data for one club."""
+    path = CLUB_DATA_DIR / f"{slug}.json"
+    if not path.exists():
+        return {}
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def _with_source(club):
     """Return a stable public club record with optional enrichment slots.
 
@@ -201,6 +218,9 @@ def _with_source(club):
     recruitment details, events, and additional sources without changing the
     templates or route layer.
     """
+    overrides = _load_club_overrides(club.get("slug", ""))
+    club = {**club, **overrides}
+
     sources = list(club.get("sources", [])) or [
         {
             "type": "official",
