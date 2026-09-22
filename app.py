@@ -26,6 +26,7 @@ from attendance_state import build_attendance_state
 from academic_calendar import TEACHING_DAYS, TEACHING_CLASSES_PER_DAY, CALENDAR_EVENTS
 from clubs import get_club, get_clubs
 from events import get_events, get_events_for_club
+from event_submissions import create_event_submission
 from scenario_engine import (
     calculate_today_scenario, get_effective_starting_state,
     calculate_date_range_scenario, calculate_date_selection_scenario,
@@ -314,6 +315,51 @@ def subjects_page():
 def events_page():
     """Show the TEIN-wide event feed."""
     return render_template("events.html", events=get_events(), page="events")
+
+
+@app.route("/events/submit", methods=["GET", "POST"])
+def submit_event_page():
+    """Collect an event lead for verification before publication."""
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        event_date = request.form.get("date", "").strip()
+        source_type = request.form.get("source_type", "").strip()
+
+        allowed_sources = {
+            "instagram", "whatsapp", "telegram", "poster",
+            "word_of_mouth", "club_submission",
+            "student_submission", "department_submission",
+        }
+
+        if not title or not event_date or source_type not in allowed_sources:
+            return render_template(
+                "event_submit.html",
+                page="events",
+                error="Please provide the event title, date, and a valid source.",
+                form=request.form,
+            ), 400
+
+        submission_id = create_event_submission({
+            "title": title,
+            "club": request.form.get("club", "").strip(),
+            "date": event_date,
+            "time": request.form.get("time", "").strip(),
+            "venue": request.form.get("venue", "").strip(),
+            "description": request.form.get("description", "").strip(),
+            "registration_link": request.form.get("registration_link", "").strip(),
+            "source_type": source_type,
+            "source_reference": request.form.get("source_reference", "").strip(),
+            "proof_reference": request.form.get("proof_reference", "").strip(),
+            "submitted_by": request.form.get("submitted_by", "").strip(),
+        })
+        return render_template(
+            "event_submit.html",
+            page="events",
+            submitted=True,
+            submission_id=submission_id,
+        )
+
+    return render_template("event_submit.html", page="events", form={})
 
 
 @app.route("/clubs")
