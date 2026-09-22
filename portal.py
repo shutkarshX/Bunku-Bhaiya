@@ -429,38 +429,6 @@ def get_attendance(username, password):
 
             page.on("response", handle_response)
 
-            # TEMP TIMETABLE DISCOVERY: capture network requests while opening Scheduler.
-            # This is intentionally diagnostic only; remove after the real timetable endpoint is identified.
-            timetable_requests = []
-
-            def handle_timetable_request(request):
-                url = request.url
-                if any(token in url.lower() for token in (
-                    "timetable", "schedule", "routine", "calendar", "lecture", "period",
-                )):
-                    entry = {
-                        "method": request.method,
-                        "url": url,
-                    }
-                    timetable_requests.append(entry)
-                    print("[TIMETABLE REQUEST]", entry, flush=True)
-
-            def handle_timetable_response(response):
-                url = response.url
-                if any(token in url.lower() for token in (
-                    "timetable", "schedule", "routine", "calendar", "lecture", "period",
-                )):
-                    print(
-                        "[TIMETABLE RESPONSE]",
-                        response.status,
-                        response.request.method,
-                        url,
-                        flush=True,
-                    )
-
-            page.on("request", handle_timetable_request)
-            page.on("response", handle_timetable_response)
-
             # Open Academic Functions.
             try:
                 academic = page.locator('a[pid="20009"]')
@@ -482,21 +450,6 @@ def get_attendance(username, password):
                 raise PortalUnavailableError(
                     "The NIET portal did not respond correctly while opening courses."
                 )
-
-            # TEMP TIMETABLE DISCOVERY: if a Scheduler control exists on the current page,
-            # open it and let its network requests reveal the underlying timetable source.
-            try:
-                scheduler = page.locator('a, button').filter(
-                    has_text=__import__("re").compile(r"scheduler|timetable", __import__("re").IGNORECASE)
-                ).first
-                scheduler.wait_for(state="visible", timeout=5000)
-                print("[TIMETABLE] Opening:", scheduler.inner_text().strip(), flush=True)
-                scheduler.click()
-                page.wait_for_timeout(3000)
-                print("[TIMETABLE] Current URL:", page.url, flush=True)
-                print("[TIMETABLE] Captured requests:", timetable_requests, flush=True)
-            except Exception as e:
-                print("[TIMETABLE] Scheduler was not opened:", e, flush=True)
 
             # Open Attendance. NIET has served the attendance control in
             # more than one shape over time. Prefer the known tab selector,
