@@ -451,15 +451,37 @@ def get_attendance(username, password):
                     "The NIET portal did not respond correctly while opening courses."
                 )
 
-            # Open Attendance. This triggers the aggregate attendance request.
+            # Open Attendance. NIET has served the attendance control in
+            # more than one shape over time. Prefer the known tab selector,
+            # then fall back to a visible Attendance link/button on the
+            # current courses page instead of assuming one fixed DOM.
             try:
                 attendance_button = page.locator(
                     'button[data-tab="attendanceTab"]'
+                ).first
+
+                try:
+                    attendance_button.wait_for(state="visible", timeout=5000)
+                except Exception:
+                    attendance_button = page.locator(
+                        'a, button'
+                    ).filter(has_text=__import__("re").compile(r"attendance", __import__("re").IGNORECASE)).first
+                    attendance_button.wait_for(state="visible", timeout=10000)
+
+                print(
+                    "Opening NIET attendance control:",
+                    attendance_button.inner_text().strip()
                 )
-                attendance_button.wait_for(state="visible", timeout=10000)
                 attendance_button.click()
             except Exception as e:
                 print("Attendance section could not be opened:", e)
+                try:
+                    print(
+                        "Attendance-like controls on current page:",
+                        page.locator('a, button').all_inner_texts()
+                    )
+                except Exception:
+                    pass
                 raise PortalUnavailableError(
                     "The NIET attendance page could not be opened."
                 )
