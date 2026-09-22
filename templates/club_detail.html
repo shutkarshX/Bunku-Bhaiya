@@ -11,15 +11,41 @@
     <header class="dashboard-header">
         <div><h1>TEIN</h1><p>Clubs</p></div>
     </header>
+
     <a class="club-detail-back" href="{{ url_for('clubs_page') }}">← All clubs</a>
+
     <section class="summary">
         <div class="club-detail-header">
             <div class="club-detail-mark">{{ club.mark or "C" }}</div>
-            <div><h2>{{ club.name }}</h2><span class="club-detail-label">{{ club.category or "Student Club" }}</span></div>
+            <div>
+                <span class="clubs-kicker">TEIN · CLUB</span>
+                <h2>{{ club.name }}</h2>
+                <span class="club-detail-label">{{ club.category or "Student Club" }}</span>
+            </div>
         </div>
-        <div class="club-detail-section"><h3>About</h3><p>{{ club.description }}</p></div>
-        <div class="club-detail-section"><h3>Events</h3><p>Upcoming club events will appear here once published.</p></div>
-        <div class="club-detail-section"><h3>Recruitment</h3><p>Recruitment information will appear here when the club opens applications.</p></div>
+
+        <div class="club-detail-section">
+            <h3>About</h3>
+            <p>{{ club.description }}</p>
+        </div>
+
+        <div class="club-detail-grid">
+            <div class="club-info-panel">
+                <span>Events</span>
+                <strong>No events published yet</strong>
+                <small>TEIN will show verified upcoming events here.</small>
+            </div>
+            <div class="club-info-panel">
+                <span>Recruitment</span>
+                <strong>No recruitment published yet</strong>
+                <small>Applications will appear here when officially announced.</small>
+            </div>
+        </div>
+
+        <div class="club-detail-section club-source">
+            <span>Official information</span>
+            <a href="{{ club.source_url }}" target="_blank" rel="noopener noreferrer">View NIET club information ↗</a>
+        </div>
     </section>
 </div>
 </body>
