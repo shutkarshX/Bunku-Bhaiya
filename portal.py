@@ -24,6 +24,7 @@ _SUBJECT_DETAILS_CACHE = {}
 _PORTAL_SESSION_CACHE = {}
 _PROFILE_PHOTO_CACHE = {}
 _TODAY_ATTENDANCE_CACHE = {}
+_SCHEDULE_CACHE = {}
 
 
 def get_subject_details(details_token):
@@ -46,6 +47,7 @@ def clear_portal_session(details_token):
     _PORTAL_SESSION_CACHE.pop(details_token, None)
     _PROFILE_PHOTO_CACHE.pop(details_token, None)
     _TODAY_ATTENDANCE_CACHE.pop(details_token, None)
+    _SCHEDULE_CACHE.pop(details_token, None)
 
 
 def get_portal_profile(details_token):
@@ -217,8 +219,7 @@ def get_today_attendance_details(details_token):
                         str(record.get("etime") or "").strip(),
                     )
                     if value
-                ),
-                "session": str(record.get("sessionNo") or "").strip(),
+                ),                "session": str(record.get("sessionNo") or "").strip(),
                 "status": status,
                 "status_label": raw_status or "Not marked",
                 "classes": count,
@@ -239,11 +240,94 @@ def get_today_attendance_details(details_token):
         "logged": today_logged,
         "remaining": remaining_today,
         "classes": today_classes,
+        "schedule": load_today_schedule(details_token),
     }
     _TODAY_ATTENDANCE_CACHE[details_token] = result
     return result
 
 
+
+def _normalize_subject_id(value):
+    """Normalize portal subject IDs for reliable cross-API matching."""
+    return "" if value is None else str(value).strip()
+
+
+def _get_attendance_subject_name(subject):
+    """Return the human-readable name from an attendance subject record."""
+    return (subject.get("subjectName") or subject.get("courseName")
+            or subject.get("subject_name") or subject.get("subName")
+            or subject.get("name"))
+
+
+def load_today_schedule(details_token):
+    """Load today's NIET timetable and resolve IDs to attendance names."""
+    if not details_token:
+        raise PortalUnavailableError("Today's schedule is not available for this session.")
+    if details_token in _SCHEDULE_CACHE:
+        return _SCHEDULE_CACHE[details_token]
+    portal_session = _get_portal_session(details_token)
+    if not portal_session:
+        raise PortalUnavailableError("The saved portal session is no longer available. Please log in again.")
+    today = date.today()
+    with sync_playwright() as p:
+        browser = None
+        try:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(storage_state=portal_session["storage_state"])
+            response = context.request.get(
+                "https://nietcloud.niet.co.in/stu_getTodaysScheduleForStudentLoggedIn.json",
+                params={"date": today.strftime("%b %d,%Y")}, timeout=15000,
+            )
+            if not response.ok:
+                raise RuntimeError(f"HTTP {response.status} while retrieving today's schedule")
+            payload = response.json()
+            timetable = []
+            if isinstance(payload, list):
+                for group in payload:
+                    if isinstance(group, dict) and isinstance(group.get("timetable"), list):
+                        timetable.extend(x for x in group["timetable"] if isinstance(x, dict))
+            subject_names = {}
+            for subject in portal_session.get("attendance_subjects") or []:
+                if not isinstance(subject, dict):
+                    continue
+                subject_id = subject.get("subjectId") or subject.get("subjectID") or subject.get("subject_id")
+                subject_name = _get_attendance_subject_name(subject)
+                if subject_id and subject_name:
+                    subject_names[_normalize_subject_id(subject_id)] = subject_name
+            schedule = []
+            for item in timetable:
+                subject_id = _normalize_subject_id(item.get("subjectId"))
+                subject_name = subject_names.get(subject_id) or item.get("sub") or item.get("subShortName") or "Unknown subject"
+                schedule.append({
+                    "subject_id": subject_id,
+                    "subject": subject_name,
+                    "code": item.get("subShortName") or item.get("sub") or "",
+                    "start_time": item.get("startTimeHHMMA") or item.get("startTimeHM") or "",
+                    "end_time": item.get("endTimeHHMMA") or item.get("endTimeHM") or "",
+                    "type": item.get("lecDesc") or "",
+                })
+            def schedule_sort_key(item):
+                value = str(item.get("start_time") or "")
+                for fmt in ("%I:%M %p", "%H:%M:%S"):
+                    try:
+                        return datetime.strptime(value, fmt)
+                    except ValueError:
+                        pass
+                return datetime.max
+            schedule.sort(key=schedule_sort_key)
+            _SCHEDULE_CACHE[details_token] = schedule
+            return schedule
+        except PortalUnavailableError:
+            raise
+        except Exception as e:
+            print("Could not load today's NIET schedule:", e)
+            raise PortalUnavailableError("The portal did not return today's timetable.")
+        finally:
+            if browser is not None:
+                try:
+                    browser.close()
+                except Exception as e:
+                    print("Browser cleanup warning:", e)
 def get_today_attendance(details_token):
     """Return today's counts for the existing planner flow."""
     details = get_today_attendance_details(details_token)
@@ -437,8 +521,7 @@ def get_attendance(username, password):
             except Exception as e:
                 print("Academic Functions could not be opened:", e)
                 raise PortalUnavailableError(
-                    "The NIET portal did not respond correctly after login."
-                )
+                    "The NIET portal did not respond correctly after login."                )
 
             # Open Courses. This also triggers the course-list request.
             try:
@@ -513,6 +596,7 @@ def get_attendance(username, password):
                 "storage_state": page.context.storage_state(),
                 "course_data": list(course_data),
                 "profile_photo_url": profile_photo_url,
+                "attendance_subjects": list(attendance_data),
                 # Keep the authenticated photo endpoint; the browser session
                 # remains available server-side for serving it later.
             }
