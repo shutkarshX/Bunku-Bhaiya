@@ -25,7 +25,7 @@ from bunk_calculator import (
 from attendance_state import build_attendance_state
 from academic_calendar import TEACHING_DAYS, TEACHING_CLASSES_PER_DAY, CALENDAR_EVENTS
 from clubs import get_club, get_clubs
-from events import get_events_for_club
+from events import get_events, get_events_for_club
 from scenario_engine import (
     calculate_today_scenario, get_effective_starting_state,
     calculate_date_range_scenario, calculate_date_selection_scenario,
@@ -308,6 +308,12 @@ def subjects_page():
         )
 
     return render_dashboard(attendance_data, page="subjects")
+
+
+@app.route("/events")
+def events_page():
+    """Show the TEIN-wide event feed."""
+    return render_template("events.html", events=get_events(), page="events")
 
 
 @app.route("/clubs")
