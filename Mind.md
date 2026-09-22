@@ -691,3 +691,30 @@ If a change cannot satisfy these conditions, it needs a deliberate architecture 
 Calculation/state changes should be protected by focused tests. Scenario tests use a fixed logical “today” so they do not expire merely because the real calendar moves forward. Attendance-state tests cover subject-record authority, legacy-total fallback, unmarked classes, and remaining-today normalization.
 
 Do not make production date logic depend on test dates; tests control the clock explicitly.
+
+
+## 25. Clubs
+
+Clubs are the first TEIN campus module beyond attendance.
+
+Current routes:
+- /clubs
+- /clubs/<slug>
+
+clubs.py owns the published club directory and lookup behavior.
+
+The initial directory is curated from NIET's public student-club and departmental club pages. Do not invent club names, events, recruitment status, contacts, or social links.
+
+Club data should eventually move behind the planned PostgreSQL content layer. The UI should not need to change when the storage source changes.
+
+The intended club model is:
+
+- club identity
+- category
+- description
+- logo/media
+- events
+- recruitment
+- official/social links
+
+Events and recruitment are separate concepts and should become first-class records rather than being embedded as arbitrary text in a club description.
