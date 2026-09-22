@@ -34,6 +34,12 @@
                     <strong>Reach a target</strong>
                     <small>Find the classes needed to reach a chosen attendance.</small>
                 </button>
+
+                <button type="button" class="unified-choice" data-plan-action="safe-leaves"
+                        onclick="selectUnifiedAction('safe-leaves')">
+                    <strong>Safe leaves</strong>
+                    <small>Find the maximum classes you can skip while staying at your target.</small>
+                </button>
             </div>
         </div>
 
@@ -98,9 +104,15 @@
             const horizonStep = document.getElementById("unified-horizon-step");
             const targetStep = document.getElementById("unified-target-step");
 
-            if (action === "target") {
+            if (action === "target" || action === "safe-leaves") {
                 horizonStep.hidden = true;
                 targetStep.hidden = false;
+                targetStep.querySelector(".what-if-kicker").textContent =
+                    action === "safe-leaves" ? "2 · SAFE LEAVES" : "2 · TARGET";
+                targetStep.querySelector("p").textContent =
+                    action === "safe-leaves"
+                        ? "Continue to calculate the maximum classes you can skip while staying at your target."
+                        : "Continue to enter your target attendance and calculate what you need.";
             } else {
                 horizonStep.hidden = false;
                 targetStep.hidden = true;
@@ -120,6 +132,11 @@
 
             if (state.action === "target") {
                 window.location.href = "/what-if?scenario=target";
+                return;
+            }
+
+            if (state.action === "safe-leaves") {
+                window.location.href = "/what-if?scenario=safe-leaves";
                 return;
             }
 
