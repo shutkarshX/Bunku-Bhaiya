@@ -20,6 +20,8 @@
         <a href="/events" class="active">Events</a>
     </nav>
 
+    <div class="club-detail-back"><a href="{{ url_for('submit_event_page') }}">+ Submit an event</a></div>
+
     <section class="summary clubs-hero">
         <span class="clubs-kicker">TEIN · CAMPUS</span>
         <h2>What's happening?</h2>
@@ -43,7 +45,7 @@
     {% else %}
     <section class="summary">
         <h3>No verified events yet</h3>
-        <p>TEIN is ready for events from official college pages, clubs, departments, notices, posters, and trusted submissions.</p>
+        <p>TEIN collects event reports from Instagram, WhatsApp, Telegram, posters, word of mouth, and club/student/department submissions. Reports are verified before publication.</p>
     </section>
     {% endif %}
 </div>
