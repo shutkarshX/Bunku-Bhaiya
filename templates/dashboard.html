@@ -297,8 +297,7 @@
                 type="password"
                 name="password"
                 placeholder="College password"
-                required
-            >
+                required            >
 
             <button
                 type="submit"
@@ -539,7 +538,7 @@
             <button type="button" class="today-attendance-details-toggle"
                     id="today-attendance-details-toggle"
                     onclick="toggleTodayAttendanceDetails()" hidden>
-                View today's classes
+                View today's journey
             </button>
 
             <div id="today-attendance-details" class="today-attendance-details" hidden></div>
@@ -598,7 +597,6 @@
             <tbody>
 
             {% for subject in attendance.subjects %}
-
                 <tr
                     class="subject-attendance-row"
                     data-subject-index="{{ loop.index0 }}"
@@ -874,14 +872,14 @@ async function loadTodayAttendance() {
         document.getElementById("today-present-count").textContent = data.present + " Present";
         document.getElementById("today-absent-count").textContent = data.absent + " Absent";
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
-        summary.textContent = "Classes recorded by the college portal, in time order.";
+        summary.textContent = "Your scheduled classes, matched to attendance by subject ID.";
 
         renderTodayAttendanceDetails();
         result.hidden = false;
         button.hidden = true;
 
         const detailsToggle = document.getElementById("today-attendance-details-toggle");
-        if (detailsToggle) detailsToggle.hidden = data.classes.length === 0;
+        if (detailsToggle) detailsToggle.hidden = !(data.schedule || []).length;
     } catch (loadError) {
         error.textContent = loadError.message;
         error.hidden = false;
@@ -895,91 +893,62 @@ function renderTodayAttendanceDetails() {
     if (!details || !todayAttendanceData) return;
 
     const markedClasses = todayAttendanceData.classes || [];
-    const remainingCount = Math.max(0, Number(todayAttendanceData.remaining || 0));
+    const schedule = todayAttendanceData.schedule || [];
 
-    if (!markedClasses.length && !remainingCount) {
-        details.innerHTML = "<p class=\"today-attendance-empty\">No classes were marked today.</p>";
+    if (!schedule.length && !markedClasses.length) {
+        details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for today.</p>";
         return;
     }
 
-    function attendanceTimeMinutes(value) {
-        const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    function timeMinutes(value) {
+        const match = String(value || "").trim().match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
         if (!match) return Number.MAX_SAFE_INTEGER;
-
         let hour = Number(match[1]);
         const minute = Number(match[2]);
         const period = match[3].toUpperCase();
-
         if (period === "AM" && hour === 12) hour = 0;
         if (period === "PM" && hour !== 12) hour += 12;
-
         return hour * 60 + minute;
     }
 
-    const markedRows = markedClasses.map(function(item) {
-        const statusClass = item.status === "present"
-            ? "present"
-            : item.status === "absent"
-                ? "absent"
-                : "unknown";
+    function normalizeTime(value) {
+        return String(value || "").replace(/\\s+/g, " ").trim().toUpperCase();
+    }
 
-        return {
-            time: item.time || "Time not available",
-            subject: item.subject || "Unknown subject",
-            statusClass: statusClass,
-            statusLabel: item.status === "present"
-                ? "Present"
-                : item.status === "absent"
-                    ? "Absent"
-                    : (item.status_label || "Not marked"),
-            classes: item.classes || 1,
-            sortKey: attendanceTimeMinutes(item.time)
-        };
+    function findMarkedClass(item) {
+        const subject = String(item.subject || "").trim();
+        const start = normalizeTime(item.start_time);
+        const end = normalizeTime(item.end_time);
+        return markedClasses.find(function(marked) {
+            const markedSubject = String(marked.subject || "").trim();
+            const markedTime = normalizeTime(marked.time);
+            return markedSubject === subject && (!start || !end || markedTime.includes(start) || markedTime.includes(end));
+        });
+    }
+
+    const rows = schedule.map(function(item) {
+        const marked = findMarkedClass(item);
+        const statusClass = marked ? (marked.status === "present" ? "present" : marked.status === "absent" ? "absent" : "unknown") : "unknown";
+        const statusLabel = marked ? (marked.status === "present" ? "Present" : marked.status === "absent" ? "Absent" : (marked.status_label || "Not marked")) : "Upcoming";
+        const time = item.start_time && item.end_time ? item.start_time + " - " + item.end_time : item.start_time || item.end_time || "Time not available";
+        return { time: time, subject: item.subject || item.code || "Unknown subject", statusClass: statusClass, statusLabel: statusLabel, sortKey: timeMinutes(item.start_time) };
     });
 
-    markedRows.sort(function(a, b) {
-        return a.sortKey - b.sortKey;
-    });
+    rows.sort(function(a, b) { return a.sortKey - b.sortKey; });
 
-    const rows = markedRows.map(function(item) {
-        const countLabel = item.classes > 1
-            ? item.classes + " classes"
-            : "1 class";
-
-        return `
-            <div class="today-attendance-timeline-item ${item.statusClass}">
-                <div class="today-attendance-time">
-                    ${escapeTodayAttendanceText(item.time)}
-                </div>
-                <div class="today-attendance-tube">
-                    <div class="today-attendance-tube-fill"></div>
-                </div>
-                <div class="today-attendance-class">
-                    <strong>${escapeTodayAttendanceText(item.subject)}</strong>
-                    <small>${countLabel}</small>
-                    <span class="today-attendance-status">
-                        ${item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "—"}
-                        ${escapeTodayAttendanceText(item.statusLabel)}
-                    </span>
-                </div>
-            </div>
-        `;
+    details.innerHTML = rows.map(function(item) {
+        return "<div class=\"today-attendance-timeline-item " + item.statusClass + "\">"
+            + "<div class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</div>"
+            + "<div class=\"today-attendance-tube\"><div class=\"today-attendance-tube-fill\"></div></div>"
+            + "<div class=\"today-attendance-class\">"
+            + "<strong>" + escapeTodayAttendanceText(item.subject) + "</strong>"
+            + "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
+            + "<span class=\"today-attendance-status\">"
+            + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "·")
+            + " " + escapeTodayAttendanceText(item.statusLabel)
+            + "</span></div></div>";
     }).join("");
-
-    const remainingHtml = remainingCount > 0 ? `
-        <div class="today-attendance-remaining">
-            <div class="today-attendance-remaining-time">Next</div>
-            <div class="today-attendance-remaining-tube"></div>
-            <div>
-                <strong>${remainingCount} class${remainingCount === 1 ? "" : "es"} remaining</strong>
-                <small>Future subjects and timings will appear when the college portal records them.</small>
-            </div>
-        </div>
-    ` : "";
-
-    details.innerHTML = rows + remainingHtml;
 }
-
 function toggleTodayAttendanceDetails() {
     const details = document.getElementById("today-attendance-details");
     const button = document.getElementById("today-attendance-details-toggle");
@@ -987,7 +956,7 @@ function toggleTodayAttendanceDetails() {
 
     const hidden = details.hidden;
     details.hidden = !hidden;
-    button.textContent = hidden ? "Hide today's classes" : "View today's classes";
+    button.textContent = hidden ? "Hide today's journey" : "View today's classes";
 }
 
 function escapeTodayAttendanceText(value) {
@@ -1198,7 +1167,6 @@ function formatLeave(totalClasses) {
 /* =========================================
    GET FORM VALUES
    ========================================= */
-
 function getLeaveValues(form) {
 
     const daysInput =
@@ -1524,4 +1492,3 @@ function showLoading() {
 </body>
 
 </html>
-
