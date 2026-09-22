@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEIN - Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header class="dashboard-header">
+        <div><h1>TEIN</h1><p>Events</p></div>
+    </header>
+
+    <nav class="page-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/what-if">What-If</a>
+        <a href="/subjects">Subject Attendance</a>
+        <a href="/clubs">Clubs</a>
+        <a href="/events" class="active">Events</a>
+    </nav>
+
+    <section class="summary clubs-hero">
+        <span class="clubs-kicker">TEIN · CAMPUS</span>
+        <h2>What's happening?</h2>
+        <p>Events collected from the places students normally have to search.</p>
+    </section>
+
+    {% if events %}
+    <section class="clubs-directory" aria-label="TEIN events">
+        {% for event in events %}
+        <article class="club-card">
+            <div class="club-card-top">
+                <div class="club-card-mark">{{ event.date or "•" }}</div>
+            </div>
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.description }}</p>
+            {% if event.venue %}<div class="club-card-meta">{{ event.venue }}</div>{% endif %}
+            {% if event.source %}<a href="{{ event.source }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <section class="summary">
+        <h3>No verified events yet</h3>
+        <p>TEIN is ready for events from official college pages, clubs, departments, notices, posters, and trusted submissions.</p>
+    </section>
+    {% endif %}
+</div>
+</body>
+</html>
