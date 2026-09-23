@@ -50,6 +50,27 @@
         "cross_club_activity",
         "historical_records"
       ]
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — Khushiyaan Baaton Club additional report pages",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "supports": [
+        "events",
+        "activities",
+        "historical_records",
+        "people"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -173,6 +194,113 @@
       "summary": "Street Q&A and riddle activity combined with cloth collection for donation.",
       "source_pages": [
         96
+      ]
+    },
+    {
+      "name": "Raksha Bandhan / Bandhan",
+      "summary": "Students tied rakhis to security guards and Rainbow School children participated by tying rakhis to NIET students.",
+      "source_pages": [
+        85
+      ]
+    },
+    {
+      "name": "Madad",
+      "summary": "Students shared acts of social service through photos/videos; selected participants received recognition on the club's official page.",
+      "source_pages": [
+        85
+      ]
+    },
+    {
+      "name": "Dog Feeding",
+      "date": "2023-09-14",
+      "summary": "Third-year students fed biscuits to stray dogs, emphasizing responsibility and compassion.",
+      "source_pages": [
+        86
+      ]
+    },
+    {
+      "name": "Engineer's Day",
+      "summary": "Video activity showing the daily life, challenges, creativity and problem-solving of an engineer.",
+      "source_pages": [
+        86
+      ]
+    },
+    {
+      "name": "Balidani Veer",
+      "summary": "Event honoring Indian freedom fighters and their sacrifices.",
+      "source_pages": [
+        87
+      ]
+    },
+    {
+      "name": "Apna Apna Bharat",
+      "summary": "Independence Day activity inviting participants to create videos sharing what they find beautiful about India.",
+      "source_pages": [
+        87
+      ]
+    },
+    {
+      "name": "Food Donation Drive",
+      "summary": "Republic Day food donation activity providing meals to people in need.",
+      "source_pages": [
+        88
+      ]
+    },
+    {
+      "name": "Forgotten Heroes",
+      "summary": "Series under DSW guidance and faculty coordination highlighting forgotten freedom heroes and national heritage.",
+      "source_pages": [
+        88
+      ]
+    },
+    {
+      "name": "Udaan — Men's Mental Health",
+      "summary": "Collaboration with Hope in Darkness using skits, talks and music to raise awareness about men's mental health.",
+      "source_pages": [
+        89
+      ]
+    },
+    {
+      "name": "Expo Visit",
+      "summary": "Visit to Expo Mart to explore technologies and connect with industry participants.",
+      "source_pages": [
+        89
+      ]
+    },
+    {
+      "name": "National Yuva Diwas",
+      "date": "2024-01-12",
+      "summary": "Youth-focused celebration honoring Swami Vivekananda's birth anniversary.",
+      "source_pages": [
+        90
+      ]
+    },
+    {
+      "name": "NEP Ki Samajh",
+      "summary": "Short-video competition encouraging students to reflect on the National Education Policy.",
+      "source_pages": [
+        90
+      ]
+    },
+    {
+      "name": "New Year Celebration",
+      "summary": "New Year video revisiting memories and events from the club's year.",
+      "source_pages": [
+        91
+      ]
+    },
+    {
+      "name": "NIET's Got Talent",
+      "summary": "Sanskriti talent showcase featuring singing, dance and instrumental performances.",
+      "source_pages": [
+        91
+      ]
+    },
+    {
+      "name": "Women's Day",
+      "summary": "Programme honoring female faculty members and gathering their signatures and ideas.",
+      "source_pages": [
+        92
       ]
     }
   ],
