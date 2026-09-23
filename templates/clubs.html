@@ -55,7 +55,7 @@
             <div class="club-card-top">
                 <div class="club-card-media">
                     {% if club.image_url %}
-                    <img class="club-card-cover" src="{{ club.image_url }}" alt="" loading="lazy">
+                    <img class="club-card-cover" src="{{ club.image_url }}" alt="" decoding="async" onerror="this.hidden=true;">
                     {% endif %}
                     <div class="club-card-profile-wrap">
                         {% if club.instagram_profile_image %}
