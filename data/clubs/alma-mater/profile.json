@@ -1,11 +1,87 @@
 {
-  "aliases": ["Alma-mater Club", "Alma Maters", "Alumni Interaction Club"],
+  "aliases": [
+    "Alma-mater Club",
+    "Alma Maters",
+    "Alumni Interaction Club"
+  ],
   "scope": "student_chapter",
   "handbook_summary": "Alma Maters is described as NIET's official alumni club, intended to keep graduates engaged, connected and able to share experiences and collaborate.",
-  "activities": ["Alumni interaction", "Experience sharing", "Alumni collaboration"],
-  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[41],"supports":["identity","description","activities"],"preview":true}],
-  "curation_status":"handbook-enriched",
-  "last_reviewed":"2026-09-23",
-  "handbook_facts":[{"label":"Role","text":"The handbook calls Alma Maters the official alumni club of NIET."},{"label":"Purpose","text":"It is intended to foster enduring connections among graduates and provide a community for alumni engagement, experience sharing and collaboration."}],
-  "handbook_pages":[41]
+  "activities": [
+    "Alumni interaction",
+    "Experience sharing",
+    "Alumni collaboration",
+    "Reunions",
+    "Networking events",
+    "Mentorship programs",
+    "Community service initiatives"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        41
+      ],
+      "supports": [
+        "identity",
+        "description",
+        "activities"
+      ],
+      "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — Alma Maters Club report",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        74,
+        75
+      ],
+      "supports": [
+        "leadership",
+        "description",
+        "activities",
+        "historical_records"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
+  "handbook_facts": [
+    {
+      "label": "Role",
+      "text": "The handbook calls Alma Maters the official alumni club of NIET."
+    },
+    {
+      "label": "Purpose",
+      "text": "It is intended to foster enduring connections among graduates and provide a community for alumni engagement, experience sharing and collaboration."
+    }
+  ],
+  "handbook_pages": [
+    41
+  ],
+  "leadership_2023_24": [
+    {
+      "role": "President",
+      "name": "Kushal Pratap Singh"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Tanya Srivastava"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Dhanya Dwivedi"
+    }
+  ],
+  "events": [
+    {
+      "name": "Alumni Meet 2.0",
+      "summary": "Annual alumni gathering bringing graduates from different batches together with students and faculty to reconnect, share professional journeys and provide insights to current students.",
+      "source_pages": [
+        75
+      ]
+    }
+  ]
 }
