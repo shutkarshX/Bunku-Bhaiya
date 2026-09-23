@@ -1,11 +1,87 @@
 {
-  "aliases": ["EmergeX", "Emerging Technologies Club"],
+  "aliases": [
+    "EmergeX",
+    "Emerging Technologies Club"
+  ],
   "scope": "student_chapter",
   "handbook_summary": "EmergeX brings together students interested in AI, Machine Learning, IoT, Data Science and Biotechnology, with workshops, projects and events around emerging technologies.",
-  "activities": ["AI", "Machine Learning", "IoT", "Data Science", "Biotechnology", "Workshops", "Projects", "Technical events"],
-  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[42],"supports":["identity","description","activities"],"preview":true}],
-  "curation_status":"handbook-enriched",
-  "last_reviewed":"2026-09-23",
-  "handbook_facts":[{"label":"Focus","text":"The handbook describes EmergeX around AI, Machine Learning, IoT, Data Science and Biotechnology."},{"label":"Activities","text":"It organises workshops, projects and events to help students learn and work with emerging technologies."}],
-  "handbook_pages":[42]
+  "activities": [
+    "AI",
+    "Machine Learning",
+    "IoT",
+    "Data Science",
+    "Biotechnology",
+    "Workshops",
+    "Projects",
+    "Technical events"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        42
+      ],
+      "supports": [
+        "identity",
+        "description",
+        "activities"
+      ],
+      "preview": true
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse Newsletter Jan 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter_Jan_2026.pdf",
+      "supports": [
+        "events",
+        "event_descriptions",
+        "event_dates"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse Newsletter Feb 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "events",
+        "event_descriptions",
+        "event_dates"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
+  "handbook_facts": [
+    {
+      "label": "Focus",
+      "text": "The handbook describes EmergeX around AI, Machine Learning, IoT, Data Science and Biotechnology."
+    },
+    {
+      "label": "Activities",
+      "text": "It organises workshops, projects and events to help students learn and work with emerging technologies."
+    }
+  ],
+  "handbook_pages": [
+    42
+  ],
+  "events": [
+    {
+      "title": "COD-RUSH: Coding Competition",
+      "date": "2025-09-19",
+      "description": "EmergeX Technical Club organized a coding competition with MCQ-based and coding challenges, guided by faculty coordinator Mr Sachin Singh.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter_Jan_2026.pdf",
+      "source_label": "NIET Pulse Newsletter Jan 2026",
+      "source_type": "publication"
+    },
+    {
+      "title": "Hands-on Session on Full Stack Development",
+      "date": "2026-01-16",
+      "description": "EmergeX organized an offline hands-on session attended by 67 students, covering frontend, backend and database integration through live demonstrations and interactive exercises.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "source_label": "NIET Pulse Newsletter Feb 2026",
+      "source_type": "publication"
+    }
+  ]
 }
