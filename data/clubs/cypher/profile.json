@@ -1,0 +1,11 @@
+{
+  "aliases": ["Cypher", "Rap Singing Club"],
+  "scope": "student_chapter",
+  "handbook_summary": "Cypher is described as a rap singing club offering space for dance, rap and beatboxing while celebrating hip-hop culture at NIET.",
+  "activities": ["Dance", "Rap", "Beatboxing", "Hip-hop culture"],
+  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[40],"supports":["identity","description","activities"],"preview":true}],
+  "curation_status":"handbook-enriched",
+  "last_reviewed":"2026-09-23",
+  "handbook_facts":[{"label":"Purpose","text":"Cypher aims to give students a space to explore and express talents in dance, rap and beatboxing."},{"label":"Culture","text":"The handbook describes it as a hub for celebrating and elevating hip-hop culture at NIET."}],
+  "handbook_pages":[40]
+}
