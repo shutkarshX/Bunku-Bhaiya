@@ -31,9 +31,32 @@
         "identity",
         "activities",
         "historical_note"
-      ]
+      ],
+      "preview": true
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23"
+  "last_reviewed": "2026-09-23",
+  "handbook_facts": [
+    {
+      "label": "Photography",
+      "text": "Megapixels is the Photography Club and is open to beginners and experienced photographers."
+    },
+    {
+      "label": "Activities",
+      "text": "The handbook lists workshops, outings, exhibitions, photo walks and editing challenges."
+    },
+    {
+      "label": "Community",
+      "text": "Regular discussions, contests, critique sessions and collaborative projects are listed."
+    },
+    {
+      "label": "Established",
+      "text": "An older handbook section states the photography club was established in 2015."
+    }
+  ],
+  "handbook_pages": [
+    40,
+    46
+  ]
 }
