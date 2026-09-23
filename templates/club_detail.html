@@ -22,7 +22,23 @@
         {% endif %}
 
         <div class="club-detail-header">
-            <div class="club-detail-mark">{{ club.mark or "C" }}</div>
+            <div class="club-detail-avatar">
+                {% if club.instagram_profile_image %}
+                <img src="{{ club.instagram_profile_image }}"
+                     alt="{{ club.name }} Instagram profile photo"
+                     loading="lazy"
+                     onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                <span class="club-detail-mark" hidden>{{ club.mark or "C" }}</span>
+                {% elif club.image_url %}
+                <img src="{{ club.image_url }}"
+                     alt="{{ club.name }} club image"
+                     loading="lazy"
+                     onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                <span class="club-detail-mark" hidden>{{ club.mark or "C" }}</span>
+                {% else %}
+                <span class="club-detail-mark">{{ club.mark or "C" }}</span>
+                {% endif %}
+            </div>
             <div>
                 <span class="clubs-kicker">TEIN · CLUB</span>
                 <h2>{{ club.name }}</h2>
