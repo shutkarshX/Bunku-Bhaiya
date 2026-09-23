@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "CSI Students Chapter",
+    "Computer Society of India Student Chapter"
+  ],
+  "scope": "student_chapter",
+  "handbook_summary": "NIET describes the CSI student chapter as a connection to a nationwide network of technology professionals, with resources and events in software development, computing and IT innovation.",
+  "activities": [
+    "Software development",
+    "Computing and IT activities",
+    "Workshops",
+    "Hackathons",
+    "Industry collaborations"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        44
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "technical_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
