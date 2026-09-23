@@ -249,6 +249,12 @@
                 <div>
                     <strong>{{ item.title }}</strong>
                     {% if item.date %}<small>{{ item.date }}</small>{% endif %}
+                    {% if item.media_source_url %}
+                    <a class="club-event-media" href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">
+                        <img src="{{ url_for('event_preview_image', url=item.media_source_url) }}" alt="{{ item.title }} event photo" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true;">
+                        <span>Official event coverage ↗</span>
+                    </a>
+                    {% endif %}
                     {% if item.description %}<small>{{ item.description }}</small>{% endif %}
                     {% if item.source_url %}<a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}
                 </div>
