@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "Varnam – The Communication Club"
+  ],
+  "department": "NIET Business School",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; separately documented by current NIET public pages or newsletters.",
+  "activities": [],
+  "events": [
+    {
+      "title": "Picture to Podium",
+      "date": "2026-01-16",
+      "description": "The Communication Club organized Picture to Podium, an impromptu speaking activity using visual prompts. 18 students participated.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET official source — Varnam – The Communication Club",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
