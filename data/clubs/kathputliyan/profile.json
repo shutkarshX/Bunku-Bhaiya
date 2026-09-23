@@ -27,9 +27,29 @@
         "identity",
         "theatre_context",
         "activities"
-      ]
+      ],
+      "preview": true
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23"
+  "last_reviewed": "2026-09-23",
+  "handbook_facts": [
+    {
+      "label": "Theatre",
+      "text": "Kathputliyan is identified as the Theater Club and described around storytelling and performing arts."
+    },
+    {
+      "label": "Theatre structure",
+      "text": "The theatre club has street and stage sections: Kathputliyaan and The Jokers respectively."
+    },
+    {
+      "label": "Independent groups",
+      "text": "NIET says multiple independent theatre groups are regularly mentored by the clubs and founding groups."
+    }
+  ],
+  "handbook_pages": [
+    39,
+    45,
+    46
+  ]
 }
