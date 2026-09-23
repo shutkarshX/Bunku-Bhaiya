@@ -53,12 +53,22 @@
            data-category="{{ club.category }}"
            data-search="{{ (club.name ~ ' ' ~ club.category ~ ' ' ~ club.description)|lower }}">
             <div class="club-card-top">
-                <div class="club-card-mark">{{ club.mark or "C" }}</div>
+                <div class="club-card-media">
+                    {% if club.image_url %}
+                    <img src="{{ club.image_url }}" alt="" loading="lazy">
+                    {% else %}
+                    <div class="club-card-fallback" aria-hidden="true">
+                        <span>{{ club.category or "Club" }}</span>
+                    </div>
+                    {% endif %}
+                </div>
                 <span class="club-card-arrow" aria-hidden="true">↗</span>
             </div>
-            <h3>{{ club.name }}</h3>
+            <div class="club-card-copy">
+                <span class="club-card-category">{{ club.category or "Student Club" }}</span>
+                <h3>{{ club.name }}</h3>
             <p>{{ club.description }}</p>
-            <div class="club-card-meta">{{ club.category or "Student Club" }}</div>
+            </div>
         </a>
         {% endfor %}
     </section>
