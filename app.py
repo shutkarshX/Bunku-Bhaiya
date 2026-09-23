@@ -334,7 +334,7 @@ def event_media_image(club_slug, event_index):
         return ("", 404)
 
     try:
-        path = extract_event_image(source_url, page_number, f"{club_slug}-{index}-{source_url}-{page_number}")
+        path = extract_event_image(source_url, page_number, f"extractor-v2-{club_slug}-{index}-{source_url}-{page_number}")
     except Exception as exc:
         print("Event media extraction failed:", exc)
         return ("", 404)
