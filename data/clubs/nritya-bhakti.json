@@ -1,13 +1,24 @@
 {
   "name": "Nrityabhakti",
   "category": "Traditional Dance",
-  "description": "A traditional dance club celebrating cultural diversity through classical, folk, and other dance forms.",
+  "description": "NIET's traditional dance club focused on cultural diversity and appreciation through classical, folk, Bollywood, and other traditional dance forms.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
