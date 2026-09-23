@@ -481,17 +481,29 @@ def get_attendance(username, password):
                 print("Could not submit login:", e)
                 raise PortalUnavailableError("The NIET login page could not be used.")
 
+            # NIET can complete the navigation to home.htm without
+            # Playwright's wait_for_url() resolving reliably. Treat the
+            # final browser URL as the source of truth after a short grace
+            # period instead of turning a navigation timeout into a login
+            # failure.
             try:
                 page.wait_for_url("**/home.htm", timeout=15000)
             except Exception:
+                page.wait_for_timeout(1000)
+
+            current_url = page.url.rstrip("/")
+
+            if not current_url.endswith("/home.htm"):
                 print("NIET login failed. Current URL:", page.url)
-                if "nietcloud.niet.co.in" not in page.url:
+                if "nietcloud.niet.co.in" not in current_url:
                     raise PortalUnavailableError(
                         "The NIET portal became unreachable."
                     )
                 raise PortalLoginError(
                     "The NIET portal was reached, but login was not successful."
                 )
+
+            print("NIET login successful. Current URL:", page.url)
 
             # The profile image is already present in the logged-in portal DOM
             # when the home page renders. Read it without waiting on it so a
