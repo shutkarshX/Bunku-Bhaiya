@@ -81,7 +81,10 @@
       "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
       "source_label": "NIET Times Jan-Jun 2025",
       "source_type": "publication",
-      "media_source_url": "https://www.niet.co.in/happenings/events/sanskriti-30"
+      "media_source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "media_type": "publication_page",
+      "media_page": 17,
+      "media_label": "NIET Times · page 17"
     },
     {
       "title": "NIET Theatre Workshop",
@@ -89,7 +92,11 @@
       "description": "One-week theatre workshop organized by Kathputliyan covering trust-building, expression, voice modulation, method acting, scriptwriting and story development.",
       "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20July-Dec%2025.pdf",
       "source_label": "NIET Times Jul-Dec 2025",
-      "source_type": "publication"
+      "source_type": "publication",
+      "media_source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20July-Dec%2025.pdf",
+      "media_type": "publication_page",
+      "media_page": 13,
+      "media_label": "NIET Times · page 13"
     }
   ],
   "images": [
