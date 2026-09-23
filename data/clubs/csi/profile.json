@@ -26,10 +26,20 @@
         "technical_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "publication",
+      "label": "NIET IT Newsletter Jan 2020",
+      "url": "https://www.niet.co.in/pdf/btech-it-news/newsletter-jan-2020.pdf",
+      "supports": [
+        "events",
+        "event_descriptions",
+        "event_dates"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "CSI chapter",
@@ -46,5 +56,22 @@
   ],
   "handbook_pages": [
     44
+  ],
+  "events": [
+    {
+      "title": "CSI Debate Competition",
+      "date": "2019-08-30",
+      "description": "CSI Student Chapter organized a debate competition open to students across institute branches, covering technical and social topics.",
+      "source_url": "https://www.niet.co.in/pdf/btech-it-news/newsletter-jan-2020.pdf",
+      "source_label": "NIET IT Newsletter Jan 2020",
+      "source_type": "publication"
+    },
+    {
+      "title": "CSI Guest Lectures",
+      "description": "IT department organized guest lectures in coordination with the CSI chapter, including sessions with speakers from CMC Ltd and interaction with institute leadership and students.",
+      "source_url": "https://www.niet.co.in/pdf/btech-it-news/newsletter-jan-2020.pdf",
+      "source_label": "NIET IT Newsletter Jan 2020",
+      "source_type": "publication"
+    }
   ]
 }
