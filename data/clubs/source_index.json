@@ -1,0 +1,113 @@
+{
+  "purpose": "Official NIET source registry for complete club-information enrichment in TEIN.",
+  "scope": "Collect club identity, descriptions, activities, people, events, achievements, media, facilities, links and historical/current published information. Preserve source provenance and do not treat one source as the complete truth.",
+  "sources": [
+    {
+      "id": "niet_club_directory",
+      "type": "official_club_directory",
+      "label": "NIET Student Societies & Club",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": ["identity", "category", "description", "activities", "official_images", "official_social_links"]
+    },
+    {
+      "id": "niet_handbook",
+      "type": "official_handbook",
+      "label": "NIET Student's Handbook",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "supports": ["historical_identity", "club_structure", "descriptions", "activities", "sports", "cultural_clubs", "technical_clubs", "facilities", "history"]
+    },
+    {
+      "id": "niet_pulse",
+      "type": "official_publication_archive",
+      "label": "NIET Pulse Newsletter archive",
+      "url": "https://www.niet.co.in/quick-links/pulse-newsletter",
+      "supports": ["events", "dates", "participants", "coordinators", "achievements", "event_descriptions", "event_media"]
+    },
+    {
+      "id": "niet_times",
+      "type": "official_publication",
+      "label": "NIET Times",
+      "url": "https://www.niet.co.in/quick-links/times",
+      "supports": ["events", "achievements", "activities", "event_media", "historical_records"]
+    },
+    {
+      "id": "niet_sangam",
+      "type": "official_publication",
+      "label": "Sangam Magazine",
+      "url": "https://www.niet.co.in/quick-links/sangam-newsletter",
+      "supports": ["cultural_events", "club_activities", "people", "achievements", "event_media", "historical_records"]
+    },
+    {
+      "id": "niet_happenings",
+      "type": "official_event_archive",
+      "label": "NIET Happenings — Events",
+      "url": "https://www.niet.co.in/happenings/events",
+      "supports": ["events", "dates", "descriptions", "participants", "event_media"]
+    },
+    {
+      "id": "niet_workshops",
+      "type": "official_event_archive",
+      "label": "NIET Happenings — Workshop and Activity",
+      "url": "https://www.niet.co.in/happenings/workshop-and-activity",
+      "supports": ["workshops", "activities", "dates", "descriptions", "event_media"]
+    },
+    {
+      "id": "niet_hackathons",
+      "type": "official_event_archive",
+      "label": "NIET Happenings — Hackathon",
+      "url": "https://www.niet.co.in/happenings/hackathon",
+      "supports": ["hackathons", "events", "achievements", "event_media"]
+    },
+    {
+      "id": "niet_department_pages",
+      "type": "official_department_pages",
+      "label": "NIET department technical-club pages",
+      "url": "https://www.niet.co.in/department",
+      "supports": ["identity", "department", "description", "activities", "official_images", "people", "events"]
+    }
+  ],
+  "verified_examples": [
+    {
+      "club": "reboot",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/reboot",
+      "supports": ["description", "activities", "official_images"]
+    },
+    {
+      "club": "gdsc",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/gdsc",
+      "supports": ["description", "activities", "program_context"]
+    },
+    {
+      "club": "geeksforgeeks",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/geeksforgeeks",
+      "supports": ["description", "activities", "workshops", "seminars", "internship_support"]
+    },
+    {
+      "club": "codechef-niet",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/codechef",
+      "supports": ["description", "competitive_coding", "activities"]
+    },
+    {
+      "club": "pronetix",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/pronetix",
+      "supports": ["description", "eligibility", "workshops", "seminars", "projects", "networking"]
+    },
+    {
+      "club": "emergex",
+      "url": "https://www.niet.co.in/department/artificial-intelligence/technical-clubs/emergex",
+      "supports": ["description", "emerging_technology_events"]
+    },
+    {
+      "club": "ekume",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/ekume",
+      "supports": ["description", "goals", "activities", "student_development"]
+    }
+  ],
+  "rules": [
+    "Keep official NIET statements separate from club/social-source claims.",
+    "Attach a source to every non-trivial enrichment.",
+    "Keep historical information instead of silently replacing it with newer wording.",
+    "Do not invent missing coordinators, dates, achievements or images.",
+    "Do not download or store an image until its club/event/source relationship is identified."
+  ]
+}
