@@ -1,13 +1,24 @@
 {
   "name": "Dodge Gaming Club",
   "category": "Gaming",
-  "description": "A gaming community for competitive and recreational gaming, skill development, and student collaboration.",
+  "description": "A dynamic and inclusive gaming community for competitive and recreational gamers to develop their skills and explore opportunities.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
