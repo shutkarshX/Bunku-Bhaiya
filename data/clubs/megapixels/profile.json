@@ -62,6 +62,16 @@
         "description",
         "event_media"
       ]
+    },
+    {
+      "type": "publication",
+      "label": "Sangam 2022-23",
+      "url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "supports": [
+        "historical_leadership",
+        "club_description",
+        "activities"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -148,6 +158,24 @@
     {
       "role": "Vice-President",
       "name": "Naveen Kumar"
+    }
+  ],
+  "historical_leadership": [
+    {
+      "year": "2022-23",
+      "president": "Mr. Aryan Srivastava",
+      "vice_presidents": [
+        "Mr. Ujjwal Sinha",
+        "Mr. Naveen Kumar"
+      ]
+    }
+  ],
+  "historical_notes": [
+    {
+      "year": "2022-23",
+      "summary": "Regular gatherings, educational workshops, photo excursions, exhibitions and group photoshoots.",
+      "source_url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "source_type": "publication"
     }
   ]
 }
