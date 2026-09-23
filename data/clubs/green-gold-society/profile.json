@@ -26,10 +26,31 @@
         "social_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — Green Gold Club report",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "supports": [
+        "events",
+        "activities",
+        "historical_records",
+        "people"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Environment",
@@ -48,5 +69,100 @@
     41,
     46
   ],
-  "facility_note": "The handbook's older section describes plantation programmes in and around Greater Noida and awareness work around greenery and the healthy benefits of nature."
+  "facility_note": "The handbook's older section describes plantation programmes in and around Greater Noida and awareness work around greenery and the healthy benefits of nature.",
+  "events": [
+    {
+      "name": "Green Sync Week — Ironless Tuesdays",
+      "summary": "Encouraged reduced energy use by avoiding irons for a day and sharing alternative clothing-care practices.",
+      "source_pages": [
+        63
+      ]
+    },
+    {
+      "name": "Green Sync Week — Watering Wednesdays",
+      "summary": "Promoted water conservation and responsible watering techniques.",
+      "source_pages": [
+        63
+      ]
+    },
+    {
+      "name": "Green Sync Week — Public Transit Thursdays",
+      "summary": "Promoted public transportation as a sustainable alternative to private vehicles.",
+      "source_pages": [
+        64
+      ]
+    },
+    {
+      "name": "Green Sync Week — Plastic Free Fridays",
+      "summary": "Raised awareness of single-use plastics and alternatives.",
+      "source_pages": [
+        64
+      ]
+    },
+    {
+      "name": "Green Sync Week — Only Stairs Saturdays",
+      "summary": "Encouraged stair use for physical activity and energy conservation.",
+      "source_pages": [
+        65
+      ]
+    },
+    {
+      "name": "Green Sync Week — Seeding Sundays",
+      "summary": "Encouraged planting native seeds and biodiversity conservation.",
+      "source_pages": [
+        65
+      ]
+    },
+    {
+      "name": "Animal Feeding Drive",
+      "summary": "Volunteers distributed food and supplies to stray animals.",
+      "source_pages": [
+        66
+      ]
+    },
+    {
+      "name": "National Pollution Control Day",
+      "summary": "Educational workshops, tree planting, waste segregation, street plays and cleanliness activities.",
+      "source_pages": [
+        66
+      ]
+    },
+    {
+      "name": "Zigly Foundation talk",
+      "summary": "Talk by Noyonika Gogoi on responsible pet ownership and animal welfare.",
+      "source_pages": [
+        67
+      ]
+    },
+    {
+      "name": "Plantation Collaboration",
+      "summary": "Plantation activity framed around environmental conservation, climate mitigation and community engagement.",
+      "source_pages": [
+        67
+      ]
+    },
+    {
+      "name": "Rabies Vaccination Drive",
+      "date": "2023-09-28",
+      "summary": "Participation in a FIAPO and MC FUREVER drive providing rabies vaccinations to community dogs.",
+      "source_pages": [
+        68
+      ]
+    },
+    {
+      "name": "Swachhta Hi Seva Hai",
+      "summary": "Campus cleanup with students, faculty and the Director participating.",
+      "source_pages": [
+        69
+      ]
+    },
+    {
+      "name": "Hari Swatantrata Saptah",
+      "date": "2023-08-08/2023-08-14",
+      "summary": "Week-long environmental initiative including plantation, cleanliness, water-saving, recycling and waste-reduction activities.",
+      "source_pages": [
+        69
+      ]
+    }
+  ]
 }
