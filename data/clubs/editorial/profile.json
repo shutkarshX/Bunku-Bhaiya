@@ -19,15 +19,35 @@
       "label": "NIET Student's Handbook — Clubs of NIET",
       "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
       "pages": [
-        40
+        40,
+        46
       ],
       "supports": [
         "alternate_name",
         "activities",
         "hobby_club_context"
-      ]
+      ],
+      "preview": true
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23"
+  "last_reviewed": "2026-09-23",
+  "handbook_facts": [
+    {
+      "label": "Editorial",
+      "text": "The handbook describes the Editorial Club as a platform for developing students through extracurricular activity."
+    },
+    {
+      "label": "Speaking",
+      "text": "It organizes debates and symposia to help students speak and overcome stage fear."
+    },
+    {
+      "label": "Skills",
+      "text": "The newer description highlights poetry, scripting, stand-up comedy, anchoring and technical writing."
+    }
+  ],
+  "handbook_pages": [
+    40,
+    46
+  ]
 }
