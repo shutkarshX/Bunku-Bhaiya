@@ -28,7 +28,7 @@
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Dance",
@@ -47,5 +47,13 @@
     39,
     45
   ],
-  "facility_note": "The handbook's broader Dance Club section says the dance club brings students together, helps members enhance their skills, helps students overcome fears, and organises theme-based events around social causes."
+  "facility_note": "The handbook's broader Dance Club section says the dance club brings students together, helps members enhance their skills, helps students overcome fears, and organises theme-based events around social causes.",
+  "images": [
+    {
+      "type": "official_club_image",
+      "url": "https://www.niet.co.in/assets/frontend/images/juventas-dance%3D-group.webp",
+      "source_url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "source_label": "NIET Student Societies & Club page"
+    }
+  ]
 }
