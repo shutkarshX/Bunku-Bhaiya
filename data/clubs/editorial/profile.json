@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "Editorial Club",
+    "Sang Rachna"
+  ],
+  "scope": "campus",
+  "handbook_summary": "The handbook lists Sang Rachna as the Editorial Club and describes work around poetry, scripting, stand-up comedy, anchoring and technical writing, with an emphasis on public speaking and literary and technical expression.",
+  "activities": [
+    "Poetry",
+    "Scripting",
+    "Stand-up comedy",
+    "Anchoring",
+    "Technical writing",
+    "Public speaking"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        40
+      ],
+      "supports": [
+        "alternate_name",
+        "activities",
+        "hobby_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
