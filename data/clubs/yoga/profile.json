@@ -1,0 +1,28 @@
+{
+  "aliases": [
+    "Yoga Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "Listed by NIET under the Sports Club. The handbook says students can pursue yoga among the institute's fitness activities and notes coaching facilities for sports.",
+  "activities": [
+    "Yoga practice",
+    "Wellness activities",
+    "Sports and fitness"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        39
+      ],
+      "supports": [
+        "identity",
+        "sports_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
