@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "Reboot",
+    "CodeEncoder Club"
+  ],
+  "scope": "student_chapter",
+  "handbook_summary": "NIET describes Reboot as a technical club focused on innovation, technical expertise, STEM collaboration and developing technology leadership.",
+  "activities": [
+    "STEM exploration",
+    "Technical learning",
+    "Innovation",
+    "Peer collaboration",
+    "Technical projects"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        42
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "technical_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
