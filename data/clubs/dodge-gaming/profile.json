@@ -1,0 +1,28 @@
+{
+  "aliases": [
+    "Dodge Gaming",
+    "Dodge Gaming - eSports Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "Listed by NIET under the Sports Club as Dodge Gaming - eSports Club.",
+  "activities": [
+    "eSports",
+    "Gaming"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        39
+      ],
+      "supports": [
+        "identity",
+        "sports_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
