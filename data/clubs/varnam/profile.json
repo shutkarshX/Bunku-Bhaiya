@@ -12,6 +12,13 @@
       "description": "The Communication Club organized Picture to Podium, an impromptu speaking activity using visual prompts. 18 students participated.",
       "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
       "source_type": "publication"
+    },
+    {
+      "title": "NextGen Recruit",
+      "date": "2026-04-22",
+      "description": "Varnam – The Communication Club conducted an intensive interview simulation for 100 PGDM students; a panel of 12 faculty evaluated subject knowledge, communication and problem-solving and gave personalized feedback.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter_May%202026.pdf",
+      "source_type": "publication"
     }
   ],
   "sources": [
@@ -24,6 +31,17 @@
         "activities",
         "events",
         "descriptions"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse — NextGen Recruit",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter_May%202026.pdf",
+      "supports": [
+        "event",
+        "date",
+        "description",
+        "event_media"
       ]
     }
   ],
