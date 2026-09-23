@@ -1,13 +1,24 @@
 {
   "name": "Spectrum",
   "category": "Cinematography",
-  "description": "A cinematography club for filmmakers and creators exploring visual storytelling, workshops, and practical filmmaking.",
+  "description": "NIET's cinematography club for filmmakers and cinematographers, combining collaboration with workshops and practical sessions around filmmaking and visual storytelling.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
