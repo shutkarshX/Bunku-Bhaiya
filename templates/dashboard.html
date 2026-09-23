@@ -424,11 +424,11 @@
 
     <div class="summary">
 
-        <h2>Attendance Summary</h2>
+        <span class="what-if-kicker">YOUR ATTENDANCE</span>
+        <h2>Where you stand</h2>
 
         <p>
-            Your college site attendance and
-            TEIN effective attendance are shown.
+            A quick view of your current attendance. Effective attendance is used by TEIN for planning.
         </p>
 
         {% if phase_1 %}
@@ -519,6 +519,7 @@
     <div class="summary today-attendance-card" id="today-attendance-card">
         <div class="today-attendance-heading">
             <div>
+                <span class="what-if-kicker">TODAY</span>
                 <h2>Today's Journey</h2>
                 <p id="today-attendance-summary">Check which classes were marked present or absent.</p>
             </div>
@@ -566,11 +567,11 @@
 
     <div class="summary">
 
-        <h2>Subject-wise Attendance</h2>
+        <span class="what-if-kicker">ACADEMICS</span>
+                <h2>Subject attendance</h2>
 
         <p>
-            Attendance retrieved directly from the
-            college portal.
+            Tap a subject to open its attendance history and filter present or absent classes.
         </p>
 
     </div>
