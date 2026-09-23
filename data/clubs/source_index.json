@@ -182,6 +182,53 @@
         "faculty_coordinators",
         "event_media"
       ]
+    },
+    {
+      "id": "niet_rotaract_2025",
+      "type": "official_society_source",
+      "label": "NIET Rotaract Club",
+      "url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20July-Dec%2025.pdf",
+      "supports": [
+        "identity",
+        "service_projects",
+        "activities",
+        "historical_records"
+      ]
+    },
+    {
+      "id": "niet_red_cross_2025",
+      "type": "official_society_source",
+      "label": "Indian Red Cross Society of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/Notices%20Nomination%20for%20Rotaract%20Club%20and%20Indian%20Red%20Cross%20Society%20of%20NIET.pdf",
+      "supports": [
+        "identity",
+        "membership",
+        "activities",
+        "benefits"
+      ]
+    },
+    {
+      "id": "niet_nexus_2025",
+      "type": "official_event_source",
+      "label": "NEXUS 2025",
+      "url": "https://www.niet.co.in/happenings/news/nexus-2025-the-ultimate-tech-quiz-showdown",
+      "supports": [
+        "event",
+        "date",
+        "description"
+      ]
+    },
+    {
+      "id": "niet_sanskriti_2025",
+      "type": "official_publication_source",
+      "label": "Sanskriti 3.0 / MegaPixels",
+      "url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "supports": [
+        "event",
+        "date",
+        "description",
+        "event_media"
+      ]
     }
   ],
   "verified_examples": [
