@@ -25,10 +25,29 @@
         "cultural_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — Nritya Bhakti Club report",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "supports": [
+        "leadership",
+        "events",
+        "activities",
+        "cross_club_activity",
+        "event_media"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Traditional dance",
@@ -46,5 +65,73 @@
   "handbook_pages": [
     40,
     45
+  ],
+  "events": [
+    {
+      "name": "Humari Parampara @PadharoMhareDes",
+      "summary": "Traditional-dance performance welcoming juniors and celebrating Indian heritage.",
+      "source_pages": [
+        48
+      ]
+    },
+    {
+      "name": "Garbotsav 23",
+      "summary": "Garba-night collaboration with Sangrachna, HID and Megapixels.",
+      "source_pages": [
+        49
+      ]
+    },
+    {
+      "name": "Groove-a-Thon",
+      "date": "2024-03-14",
+      "summary": "Dance event for first-year students blending Bollywood, Bhangra and Classical forms.",
+      "source_pages": [
+        49
+      ]
+    },
+    {
+      "name": "Republic Day Celebration 2024",
+      "date": "2024-01-26",
+      "summary": "Saraswati Vandana performed by Aashna, Minal Saxena, Khushi Chauhan, Manya Gupta and Meenal Srivastava; choreographed by Minal Saxena.",
+      "source_pages": [
+        50
+      ]
+    },
+    {
+      "name": "Jagmag 2.0",
+      "summary": "Collaborative cultural event featuring performances by Harmonics, Juventas, Nrityabhakti, Kalakriti, Sangrachna, Kathputliyan and Megapixels.",
+      "source_pages": [
+        50
+      ]
+    },
+    {
+      "name": "Reelit-Feelit",
+      "date": "2024-04-06",
+      "summary": "Online dance event inviting classical, contemporary, hip-hop and other dance videos for Instagram showcase.",
+      "source_pages": [
+        51
+      ]
+    },
+    {
+      "name": "Smart India Hackathon Internal",
+      "summary": "Nritya Bhakti and Yoga contributed cultural/wellness elements while Megapixels documented the event.",
+      "source_pages": [
+        48
+      ]
+    }
+  ],
+  "leadership_2023_24": [
+    {
+      "role": "President",
+      "name": "Shambhavi Dixit"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Shivam Sanket"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Ananya"
+    }
   ]
 }
