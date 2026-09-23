@@ -46,6 +46,7 @@ CLUBS = (
         "category": "Indoor Sports",
         "mark": "T",
         "description": "A welcoming space for table-tennis players, friendly matches, tournaments, and skill development.",
+        "image_url": "https://www.niet.co.in/assets/frontend/images/table-tanis.webp",
     },
     {
         "slug": "chess",
@@ -60,6 +61,7 @@ CLUBS = (
         "category": "Gaming",
         "mark": "D",
         "description": "A gaming community for competitive and recreational gaming, skill development, and student collaboration.",
+        "image_url": "https://www.niet.co.in/assets/frontend/images/gaming-club.webp",
     },
     {
         "slug": "yoga",
@@ -151,6 +153,7 @@ CLUBS = (
         "category": "Cultural & Hobby",
         "mark": "C",
         "description": "NIET's Model United Nations society, focused on discussion, diplomacy, public speaking, research, and conference-style simulations.",
+        "image_url": "https://www.niet.co.in/assets/frontend/images/conventus-club.webp",
     },
     {
         "slug": "reboot",
