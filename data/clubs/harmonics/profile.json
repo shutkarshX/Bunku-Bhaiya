@@ -25,10 +25,20 @@
         "cultural_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "publication",
+      "label": "Sangam 2022-23",
+      "url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "supports": [
+        "historical_leadership",
+        "club_description",
+        "activities"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Official music club",
@@ -47,5 +57,23 @@
     39,
     45
   ],
-  "facility_note": "The handbook lists a dedicated Music Room, Room 306, and says the Music Club represents the institute at cultural festivals and local competitions outside the institute."
+  "facility_note": "The handbook lists a dedicated Music Room, Room 306, and says the Music Club represents the institute at cultural festivals and local competitions outside the institute.",
+  "historical_leadership": [
+    {
+      "year": "2022-23",
+      "president": "Mr. Shariq Saifi",
+      "vice_presidents": [
+        "Ms. Surbhi Sukanya",
+        "Mr. Anirudh J"
+      ]
+    }
+  ],
+  "historical_notes": [
+    {
+      "year": "2022-23",
+      "summary": "Bringing musicians and music lovers together; weekly jamming meet-ups; explored classical, semi-classical, band, instrumental and qawwali forms.",
+      "source_url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "source_type": "publication"
+    }
+  ]
 }
