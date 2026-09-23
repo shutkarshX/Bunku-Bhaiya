@@ -1,6 +1,9 @@
 import json
 import os
 from datetime import date
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+import re
 
 from flask import Flask, Response, jsonify, redirect, render_template, request, session
 
@@ -309,6 +312,31 @@ def subjects_page():
         )
 
     return render_dashboard(attendance_data, page="subjects")
+
+
+@app.route("/media/event-preview")
+def event_preview_image():
+    """Redirect to the og:image exposed by an official NIET event page."""
+    source_url = (request.args.get("url") or "").strip()
+    parsed = urlparse(source_url)
+    if parsed.scheme != "https" or parsed.netloc.lower() not in {"niet.co.in", "www.niet.co.in"}:
+        return Response("", status=400)
+    try:
+        req = Request(source_url, headers={"User-Agent": "TEIN/1.0"})
+        with urlopen(req, timeout=8) as response:
+            html = response.read(750_000).decode("utf-8", "ignore")
+        match = re.search(r'<meta[^>]+(?:property|name)=[\"\\\']og:image[\"\\\'][^>]+content=[\"\\\']([^\"\\\']+)', html, re.I)
+        if not match:
+            match = re.search(r'<meta[^>]+content=[\"\\\']([^\"\\\']+)[\"\\\'][^>]+(?:property|name)=[\"\\\']og:image[\"\\\']', html, re.I)
+        if not match:
+            return Response("", status=404)
+        image_url = match.group(1).replace("&amp;", "&")
+        image_parsed = urlparse(image_url)
+        if image_parsed.scheme not in {"http", "https"} or image_parsed.netloc.lower() not in {"niet.co.in", "www.niet.co.in"}:
+            return Response("", status=404)
+        return redirect(image_url)
+    except Exception:
+        return Response("", status=404)
 
 
 @app.route("/events")
