@@ -1,13 +1,24 @@
 {
   "name": "Megapixels",
   "category": "Photography & Videography",
-  "description": "A photography and videography community focused on visual storytelling, learning, collaboration, and creative expression.",
+  "description": "NIET's official Photography & Videography club, bringing together experienced and emerging creators to explore, learn, share, and practice visual storytelling.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
