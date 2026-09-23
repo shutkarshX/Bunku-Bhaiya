@@ -49,6 +49,15 @@
         "event_descriptions",
         "event_dates"
       ]
+    },
+    {
+      "type": "web",
+      "label": "NIET EmergeX technical-club page",
+      "url": "https://www.niet.co.in/department/artificial-intelligence/technical-clubs/emergex",
+      "supports": [
+        "description",
+        "activities"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
