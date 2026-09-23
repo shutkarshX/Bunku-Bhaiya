@@ -313,6 +313,58 @@
         "events",
         "event_media"
       ]
+    },
+    {
+      "id": "niet_technex_2026",
+      "type": "official_club_source",
+      "label": "Technex Club — Pulse Feb 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "achievements",
+        "event_media"
+      ]
+    },
+    {
+      "id": "niet_karmic_2026",
+      "type": "official_club_source",
+      "label": "Karmic Club — Pulse Feb 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "achievements",
+        "event_media"
+      ]
+    },
+    {
+      "id": "niet_vistaar_pradhwani_genai_cloud_2026",
+      "type": "official_club_source",
+      "label": "Business/Data/GenAI/Cloud club records — Pulse Apr 2026",
+      "url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "achievements",
+        "event_media"
+      ]
+    },
+    {
+      "id": "niet_csi_2026",
+      "type": "official_club_source",
+      "label": "CSI NIET Student Chapter — Pulse May 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter_May%202026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "achievements",
+        "event_media"
+      ]
     }
   ],
   "verified_examples": [
