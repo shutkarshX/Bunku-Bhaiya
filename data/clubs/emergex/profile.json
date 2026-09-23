@@ -58,6 +58,16 @@
         "description",
         "activities"
       ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse Newsletter March 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf",
+      "supports": [
+        "events",
+        "dates",
+        "descriptions"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -90,6 +100,14 @@
       "description": "EmergeX organized an offline hands-on session attended by 67 students, covering frontend, backend and database integration through live demonstrations and interactive exercises.",
       "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
       "source_label": "NIET Pulse Newsletter Feb 2026",
+      "source_type": "publication"
+    },
+    {
+      "title": "Hands-on Workshop on Web3 Development",
+      "date": "2026-02-20",
+      "description": "EmergeX organized a hands-on Web3 workshop covering blockchain fundamentals, Web1-to-Web3 evolution, wallets, cryptocurrencies, smart contracts, NFTs, DeFi and DAOs. Student lead Om Tiwari worked under faculty coordinators Dr Atul Pratap Singh and Ms Ruchika.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf",
+      "source_label": "NIET Pulse Newsletter March 2026",
       "source_type": "publication"
     }
   ]
