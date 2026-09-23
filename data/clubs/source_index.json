@@ -143,6 +143,45 @@
         "people",
         "events"
       ]
+    },
+    {
+      "id": "niet_sangam_archive",
+      "type": "official_publication_archive",
+      "label": "Sangam Magazine archive",
+      "url": "https://www.niet.co.in/quick-links/sangam-newsletter",
+      "supports": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
+        "club_reports",
+        "historical_records"
+      ]
+    },
+    {
+      "id": "niet_pulse_2026",
+      "type": "official_publication_archive",
+      "label": "NIET Pulse 2026 issues",
+      "url": "https://www.niet.co.in/quick-links/pulse-newsletter",
+      "supports": [
+        "events",
+        "dates",
+        "participants",
+        "coordinators",
+        "event_media"
+      ]
+    },
+    {
+      "id": "niet_july_update_2025",
+      "type": "official_publication",
+      "label": "NIET July Update Newsletter 2025",
+      "url": "https://www.niet.co.in/uploads/pdf/69805a3ece5841770019390.pdf",
+      "supports": [
+        "events",
+        "speakers",
+        "faculty_coordinators",
+        "event_media"
+      ]
     }
   ],
   "verified_examples": [
@@ -212,6 +251,33 @@
         "goals",
         "activities",
         "student_development"
+      ]
+    },
+    {
+      "club": "reboot",
+      "url": "https://www.niet.co.in/uploads/pdf/69805a3ece5841770019390.pdf",
+      "supports": [
+        "Aarambh",
+        "speaker",
+        "faculty_coordinators"
+      ]
+    },
+    {
+      "club": "gdsc",
+      "url": "https://www.niet.co.in/pdf/newsletter/Newsletter-2023-Odd-Semester.pdf",
+      "supports": [
+        "Google Cloud Study Jam",
+        "participants",
+        "skill_badges"
+      ]
+    },
+    {
+      "club": "emergex",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf",
+      "supports": [
+        "Web3 workshop",
+        "student_lead",
+        "faculty_coordinators"
       ]
     }
   ],
