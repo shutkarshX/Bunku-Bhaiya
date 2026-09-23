@@ -27,10 +27,20 @@
         "technical_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "publication",
+      "label": "CSE 2023 Newsletter",
+      "url": "https://www.niet.co.in/pdf/newsletter/Newsletter-2023-Odd-Semester.pdf",
+      "supports": [
+        "events",
+        "event_descriptions",
+        "event_dates"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Google programme",
@@ -47,5 +57,15 @@
   ],
   "handbook_pages": [
     43
+  ],
+  "events": [
+    {
+      "title": "GDSC NIET Club Orientation",
+      "date": "2023-08-24",
+      "description": "GDSC-NIET's orientation introduced the club, membership, opportunities, benefits and working model; about 400 students participated and a small club-related activity was conducted.",
+      "source_url": "https://www.niet.co.in/pdf/newsletter/Newsletter-2023-Odd-Semester.pdf",
+      "source_label": "CSE 2023 Newsletter",
+      "source_type": "publication"
+    }
   ]
 }
