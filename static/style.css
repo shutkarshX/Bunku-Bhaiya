@@ -3613,3 +3613,16 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 @media (max-width: 700px) {
     .club-detail-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Club source-enrichment UI */
+.club-detail-image-wrap{margin:0 0 1.25rem;border-radius:20px;overflow:hidden;background:#f3f3f3}
+.club-detail-image{display:block;width:100%;max-height:420px;object-fit:cover}
+.club-activity-list,.club-link-list{display:flex;flex-wrap:wrap;gap:.55rem}
+.club-activity-list span,.club-link-list a{padding:.55rem .75rem;border:1px solid rgba(0,0,0,.08);border-radius:999px;background:rgba(255,255,255,.7);text-decoration:none}
+.club-link-list a{color:inherit}
+.club-history-list{display:grid;gap:.65rem}
+.club-history-list>div{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;padding:.7rem .8rem;border:1px solid rgba(0,0,0,.08);border-radius:12px}
+.club-history-list small{opacity:.65}
+.club-history-list a{margin-left:auto;color:inherit}
+.club-source{display:flex;flex-direction:column;gap:.35rem}
