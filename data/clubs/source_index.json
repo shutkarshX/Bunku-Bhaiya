@@ -229,6 +229,78 @@
         "description",
         "event_media"
       ]
+    },
+    {
+      "id": "niet_techno_crate_2026",
+      "type": "official_club_source",
+      "label": "Techno Crate Club — Pulse Jan 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter_Jan_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    },
+    {
+      "id": "niet_pratidhwani_2026",
+      "type": "official_club_source",
+      "label": "Pratidhwani — Pulse Feb 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    },
+    {
+      "id": "niet_varnam_2026",
+      "type": "official_club_source",
+      "label": "Varnam — Pulse Feb 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    },
+    {
+      "id": "niet_genesis_2026",
+      "type": "official_club_source",
+      "label": "Genesis Club — Pulse Mar 2026",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    },
+    {
+      "id": "niet_vistaar_2026",
+      "type": "official_club_source",
+      "label": "VISTAAR — Pulse Apr 2026",
+      "url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    },
+    {
+      "id": "niet_entrepreneurial_cell",
+      "type": "official_club_source",
+      "label": "NIET Entrepreneurial Cell",
+      "url": "https://www.niet.co.in/entrepreneurial-cell",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
     }
   ],
   "verified_examples": [
