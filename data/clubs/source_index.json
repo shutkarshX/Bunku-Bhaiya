@@ -301,6 +301,18 @@
         "events",
         "descriptions"
       ]
+    },
+    {
+      "id": "niet_genai_club_2026",
+      "type": "official_club_source",
+      "label": "GenAI Club — Pulse April 2026",
+      "url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "event_media"
+      ]
     }
   ],
   "verified_examples": [
