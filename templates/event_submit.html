@@ -8,73 +8,52 @@
 </head>
 <body>
 <div class="container">
-    <header class="dashboard-header">
-        <div><h1>TEIN</h1><p>Submit an event</p></div>
-    </header>
-
+    <header class="dashboard-header"><div><h1>TEIN</h1><p>Submit an event</p></div></header>
     <nav class="page-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/what-if">What-If</a>
-        <a href="/subjects">Subject Attendance</a>
-        <a href="/clubs">Clubs</a>
-        <a href="/events" class="active">Events</a>
+        <a href="/">Home</a><a href="/what-if">What-If</a><a href="/subjects">Subject Attendance</a><a href="/clubs">Clubs</a><a href="/events" class="active">Events</a>
     </nav>
 
     {% if submitted %}
-    <section class="summary">
+    <section class="event-success">
         <span class="clubs-kicker">SUBMITTED · PENDING REVIEW</span>
-        <h2>Got it.</h2>
-        <p>Your event report has been saved for verification. It will not appear in the public feed until it is checked.</p>
-        <p><strong>Submission #{{ submission_id }}</strong></p>
-        <a class="club-detail-back" href="/events">← Back to events</a>
+        <div class="event-success-icon">✓</div>
+        <h2>Event received.</h2>
+        <p>Your report has been saved for verification. It won't appear in the public feed until it is checked.</p>
+        <strong>Submission #{{ submission_id }}</strong>
+        <a href="/events">← Back to events</a>
     </section>
     {% else %}
-    <section class="summary">
+    <section class="summary event-form-intro">
+        <a class="event-back" href="/events">← Events</a>
         <span class="clubs-kicker">TEIN · EVENT COLLECTION</span>
-        <h2>Found something students should know?</h2>
-        <p>Send us the details. It can be from Instagram, WhatsApp, Telegram, a poster, word of mouth, or a club/department announcement.</p>
+        <h2>Tell us what's happening.</h2>
+        <p>Have an event from Instagram, WhatsApp, a poster, a club or a department? Put the details here. We'll verify it before publishing.</p>
     </section>
 
-    {% if error %}
-    <section class="summary"><p><strong>{{ error }}</strong></p></section>
-    {% endif %}
+    {% if error %}<div class="event-form-error">{{ error }}</div>{% endif %}
 
-    <form class="summary" method="post">
-        <label>Event title<br><input name="title" required value="{{ form.get('title', '') }}"></label><br><br>
-        <label>Club / organiser<br><input name="club" value="{{ form.get('club', '') }}"></label><br><br>
-        <label>Date<br><input type="date" name="date" required value="{{ form.get('date', '') }}"></label><br><br>
-        <label>Time<br><input type="text" name="time" placeholder="e.g. 10:00 AM – 1:00 PM" value="{{ form.get('time', '') }}"></label><br><br>
-        <label>Venue<br><input name="venue" value="{{ form.get('venue', '') }}"></label><br><br>
-        <label>Description<br><textarea name="description" rows="4">{{ form.get('description', '') }}</textarea></label><br><br>
-        <label>Registration link<br><input type="url" name="registration_link" value="{{ form.get('registration_link', '') }}"></label><br><br>
+    <form class="event-form" method="post">
+        <div class="event-form-section"><span>01</span><div><h3>Event basics</h3><p>The information students need first.</p></div></div>
+        <div class="event-form-grid">
+            <label class="event-field event-field-wide">Event title<input name="title" required placeholder="e.g. Hackathon 2026" value="{{ form.get('title', '') }}"></label>
+            <label class="event-field">Club / organiser<input name="club" placeholder="e.g. GDSC" value="{{ form.get('club', '') }}"></label>
+            <label class="event-field">Date<input type="date" name="date" required value="{{ form.get('date', '') }}"></label>
+            <label class="event-field">Time<input type="text" name="time" placeholder="10:00 AM – 1:00 PM" value="{{ form.get('time', '') }}"></label>
+            <label class="event-field">Venue<input name="venue" placeholder="Main Auditorium" value="{{ form.get('venue', '') }}"></label>
+            <label class="event-field event-field-wide">Description<textarea name="description" rows="4" placeholder="What should students know?">{{ form.get('description', '') }}</textarea></label>
+            <label class="event-field event-field-wide">Registration link<input type="url" name="registration_link" placeholder="https://..." value="{{ form.get('registration_link', '') }}"></label>
+        </div>
 
-        <label>Where did you see/hear it?<br>
-            <select name="source_type" required>
-                <option value="">Choose a source</option>
-                <option value="instagram">Instagram</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="telegram">Telegram</option>
-                <option value="poster">Poster / PDF</option>
-                <option value="word_of_mouth">Word of mouth</option>
-                <option value="club_submission">Club submission</option>
-                <option value="student_submission">Student submission</option>
-                <option value="department_submission">Department submission</option>
-            </select>
-        </label><br><br>
-
-        <label>Source link / reference (optional)<br>
-            <input name="source_reference" placeholder="Public post/link or short description" value="{{ form.get('source_reference', '') }}">
-        </label><br><br>
-
-        <label>Proof reference (optional)<br>
-            <input name="proof_reference" placeholder="Poster image name, screenshot reference, etc." value="{{ form.get('proof_reference', '') }}">
-        </label><br><br>
-
-        <label>Your name / identifier (optional)<br>
-            <input name="submitted_by" value="{{ form.get('submitted_by', '') }}">
-        </label><br><br>
-
-        <button type="submit">Submit for verification</button>
+        <div class="event-form-section"><span>02</span><div><h3>Where did it come from?</h3><p>Source information helps TEIN verify the event.</p></div></div>
+        <div class="event-form-grid">
+            <label class="event-field event-field-wide">Source<select name="source_type" required>
+                <option value="">Choose a source</option><option value="instagram">Instagram</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="poster">Poster / PDF</option><option value="word_of_mouth">Word of mouth</option><option value="club_submission">Club submission</option><option value="student_submission">Student submission</option><option value="department_submission">Department submission</option>
+            </select></label>
+            <label class="event-field event-field-wide">Source link / reference<input name="source_reference" placeholder="Public post/link or short description" value="{{ form.get('source_reference', '') }}"></label>
+            <label class="event-field">Proof reference<input name="proof_reference" placeholder="Poster or screenshot reference" value="{{ form.get('proof_reference', '') }}"></label>
+            <label class="event-field">Your name / identifier<input name="submitted_by" placeholder="Optional" value="{{ form.get('submitted_by', '') }}"></label>
+        </div>
+        <div class="event-form-footer"><span>Your submission stays private until reviewed.</span><button type="submit">Submit for verification <span>→</span></button></div>
     </form>
     {% endif %}
 </div>
