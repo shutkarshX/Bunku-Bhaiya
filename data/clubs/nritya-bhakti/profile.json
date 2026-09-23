@@ -133,5 +133,13 @@
       "role": "Vice-President",
       "name": "Ananya"
     }
+  ],
+  "images": [
+    {
+      "type": "official_club_image",
+      "url": "https://www.niet.co.in/assets/frontend/images/nritya-bhakti-club.webp",
+      "source_url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "source_label": "NIET Student Societies & Club page"
+    }
   ]
 }
