@@ -87,5 +87,13 @@
       "source_label": "NIET Times Jan-Jun 2025",
       "source_type": "publication"
     }
+  ],
+  "images": [
+    {
+      "type": "official_club_image",
+      "url": "https://www.niet.co.in/assets/frontend/images/table-tanis.webp",
+      "source_url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "source_label": "NIET Student Societies & Club page"
+    }
   ]
 }
