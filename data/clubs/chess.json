@@ -1,13 +1,24 @@
 {
   "name": "Chess Club",
   "category": "Indoor Sports",
-  "description": "A strategy-focused club for casual games, tournaments, and improving chess skills.",
+  "description": "A space for casual games and intense tournaments where students can sharpen strategic thinking and engage with the game of chess.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
