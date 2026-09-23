@@ -42,5 +42,8 @@
     }
   ],
   "curation_status": "official-source-enriched",
-  "last_reviewed": "2026-09-24"
+  "last_reviewed": "2026-09-24",
+  "name": "Technex Club",
+  "category": "Technical",
+  "description": "A Data Science student club focused on analytics, visualization, higher-study guidance, and career development."
 }
