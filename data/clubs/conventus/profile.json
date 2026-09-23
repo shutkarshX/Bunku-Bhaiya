@@ -27,10 +27,26 @@
         "hobby_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — Conventus Club report",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        77,
+        78,
+        79
+      ],
+      "supports": [
+        "events",
+        "activities",
+        "historical_records",
+        "cross_club_activity"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Model United Nations",
@@ -47,5 +63,30 @@
   ],
   "handbook_pages": [
     40
+  ],
+  "events": [
+    {
+      "name": "Red Fort Biennale Art Exhibition and Cultural Stroll",
+      "date": "2024-03-16",
+      "summary": "First-year members visited the Red Fort for guided tours, art exhibitions, interactive sessions and a cultural interaction drive.",
+      "source_pages": [
+        78
+      ]
+    },
+    {
+      "name": "Prithvi 2.0",
+      "summary": "Earth Day activity focused on environmental awareness, sustainability and community involvement; Conventus members anchored and managed the event.",
+      "source_pages": [
+        79
+      ]
+    },
+    {
+      "name": "Padharo Mhare Desh",
+      "date": "2023-10-01",
+      "summary": "Conventus served as primary anchors for a college cultural event featuring diverse performances.",
+      "source_pages": [
+        79
+      ]
+    }
   ]
 }
