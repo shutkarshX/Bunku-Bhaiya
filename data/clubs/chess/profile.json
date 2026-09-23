@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "Chess",
+    "Chess Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "Listed by NIET under the Sports Club. The handbook groups Chess with the campus indoor games facilities.",
+  "activities": [
+    "Indoor chess",
+    "Practice and play",
+    "Sports activities"
+  ],
+  "facility_note": "The handbook lists indoor games including Chess, Table Tennis and Carrom among the campus facilities.",
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        39,
+        47
+      ],
+      "supports": [
+        "identity",
+        "indoor_facilities"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
