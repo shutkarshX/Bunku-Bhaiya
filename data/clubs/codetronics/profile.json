@@ -1,0 +1,11 @@
+{
+  "aliases": ["CodeTronics"],
+  "scope": "student_chapter",
+  "handbook_summary": "CodeTronics is an Electronics and Communication Engineering club focused on departmental technical events.",
+  "activities": ["ECE technical events"],
+  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[43],"supports":["identity","department","activities"],"preview":true}],
+  "curation_status":"handbook-enriched",
+  "last_reviewed":"2026-09-23",
+  "handbook_facts":[{"label":"Department","text":"The handbook identifies CodeTronics as a club of Electronics and Communication Engineering."},{"label":"Role","text":"It is focused on technical events of the department."}],
+  "handbook_pages":[43]
+}
