@@ -17,15 +17,35 @@
       "label": "NIET Student's Handbook — Clubs of NIET",
       "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
       "pages": [
+        37,
         39,
         47
       ],
       "supports": [
         "identity",
         "indoor_facilities"
-      ]
+      ],
+      "preview": true
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23"
+  "last_reviewed": "2026-09-23",
+  "handbook_facts": [
+    {
+      "label": "Indoor sport",
+      "text": "Chess is listed under the Sports Club's indoor activities."
+    },
+    {
+      "label": "Common-room context",
+      "text": "NIET describes student common rooms as providing indoor sports and board-game facilities."
+    },
+    {
+      "label": "Sports programme",
+      "text": "The handbook frames sports as part of student wellness, leadership and team development."
+    }
+  ],
+  "handbook_pages": [
+    37,
+    39
+  ]
 }
