@@ -4457,3 +4457,19 @@ tbody tr:last-child td { border-bottom: 0; }
 .club-handbook-preview .club-profile-section-head p{margin:4px 0 0;color:#858d98;font-size:11px}
 .club-handbook-preview iframe{display:block;width:100%;height:520px;border:1px solid var(--tein-line);border-radius:15px;background:#f2f3f5}
 @media(max-width:760px){.club-fact-row{grid-template-columns:1fr;gap:5px}.club-handbook-preview iframe{height:430px}}
+
+
+/* Club knowledge base media */
+.club-image-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.club-source-image{position:relative;display:block;min-height:180px;border:1px solid var(--tein-line);border-radius:15px;overflow:hidden;background:#f4f5f7;color:#fff;text-decoration:none}
+.club-source-image img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover;transition:transform .25s ease}
+.club-source-image:hover img{transform:scale(1.025)}
+.club-source-image span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 11px;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:10px;font-weight:700}
+.club-history-list{display:grid;gap:8px}
+.club-history-list>div{display:grid;gap:4px;padding:14px 15px;border:1px solid var(--tein-line);border-radius:14px;background:#fafbfc}
+.club-history-list strong{font-size:13px}
+.club-history-list small{color:#68717d;font-size:11.5px;line-height:1.55}
+.club-history-list a{width:max-content;color:#303640;font-size:11px;font-weight:800;text-decoration:none}
+.club-history-list a:hover{text-decoration:underline}
+@media(max-width:760px){.club-image-grid{grid-template-columns:1fr 1fr}.club-source-image,.club-source-image img{min-height:130px}}
+@media(max-width:480px){.club-image-grid{grid-template-columns:1fr}}
