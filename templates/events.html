@@ -8,44 +8,55 @@
 </head>
 <body>
 <div class="container">
-    <header class="dashboard-header">
-        <div><h1>TEIN</h1><p>Events</p></div>
-    </header>
-
+    <header class="dashboard-header"><div><h1>TEIN</h1><p>Events</p></div></header>
     <nav class="page-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/what-if">What-If</a>
-        <a href="/subjects">Subject Attendance</a>
-        <a href="/clubs">Clubs</a>
-        <a href="/events" class="active">Events</a>
+        <a href="/">Home</a><a href="/what-if">What-If</a><a href="/subjects">Subject Attendance</a><a href="/clubs">Clubs</a><a href="/events" class="active">Events</a>
     </nav>
 
-    <div class="club-detail-back"><a href="{{ url_for('submit_event_page') }}">+ Submit an event</a></div>
+    <section class="summary events-hero">
+        <div>
+            <span class="clubs-kicker">TEIN · CAMPUS EVENTS</span>
+            <h2>Know what's happening.</h2>
+            <p>One place for campus events, instead of hunting through chats, posters and scattered posts.</p>
+        </div>
+        <a class="events-submit-button" href="{{ url_for('submit_event_page') }}"><span>＋</span> Submit an event</a>
+    </section>
 
-    <section class="summary clubs-hero">
-        <span class="clubs-kicker">TEIN · CAMPUS</span>
-        <h2>What's happening?</h2>
-        <p>Events collected from the places students normally have to search.</p>
+    <section class="events-trust">
+        <div><strong>Source-aware</strong><span>Every event keeps its source.</span></div>
+        <div><strong>Review first</strong><span>Submissions stay pending until checked.</span></div>
+        <div><strong>Built for campus</strong><span>Clubs, departments and students can report events.</span></div>
     </section>
 
     {% if events %}
-    <section class="clubs-directory" aria-label="TEIN events">
+    <section class="events-list" aria-label="TEIN events">
         {% for event in events %}
-        <article class="club-card">
-            <div class="club-card-top">
-                <div class="club-card-mark">{{ event.date or "•" }}</div>
+        <article class="event-card">
+            <div class="event-date">
+                <span>{{ event.date or "—" }}</span>
             </div>
-            <h3>{{ event.title }}</h3>
-            <p>{{ event.description }}</p>
-            {% if event.venue %}<div class="club-card-meta">{{ event.venue }}</div>{% endif %}
-            {% if event.source %}<a href="{{ event.source }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}
+            <div class="event-main">
+                <div class="event-eyebrow">{{ event.club or "CAMPUS EVENT" }}</div>
+                <h3>{{ event.title }}</h3>
+                {% if event.description %}<p>{{ event.description }}</p>{% endif %}
+                <div class="event-meta">
+                    {% if event.time %}<span>◷ {{ event.time }}</span>{% endif %}
+                    {% if event.venue %}<span>⌖ {{ event.venue }}</span>{% endif %}
+                </div>
+            </div>
+            <div class="event-source">
+                {% if event.source %}<a href="{{ event.source }}" target="_blank" rel="noopener noreferrer">View source ↗</a>{% endif %}
+            </div>
         </article>
         {% endfor %}
     </section>
     {% else %}
-    <section class="summary">
-        <h3>No verified events yet</h3>
-        <p>TEIN collects event reports from Instagram, WhatsApp, Telegram, posters, word of mouth, and club/student/department submissions. Reports are verified before publication.</p>
+    <section class="events-empty">
+        <div class="events-empty-icon">✦</div>
+        <span class="clubs-kicker">WAITING FOR THE FIRST VERIFIED EVENT</span>
+        <h3>Nothing published yet.</h3>
+        <p>When an event is found through Instagram, WhatsApp, Telegram, posters, clubs, departments or students, TEIN can collect it here after verification.</p>
+        <a class="events-empty-action" href="{{ url_for('submit_event_page') }}">Be the first to submit one →</a>
     </section>
     {% endif %}
 </div>
