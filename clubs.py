@@ -2987,6 +2987,7 @@ def _with_source(club):
     templates or route layer.
     """
     overrides = _load_club_overrides(club.get("slug", ""))
+    # Club-specific local assets live in profile.json so deployment does not depend on external image hosts.
     handbook = HANDBOOK_CLUB_DETAILS.get(club.get("slug", ""), {})
     handbook_context = list(HANDBOOK_CLUB_CONTEXT.get("all", []))
     handbook_context.extend(HANDBOOK_CLUB_CONTEXT.get(handbook.get("department_note", ""), []))
@@ -3028,6 +3029,7 @@ def _with_source(club):
         },
         # Keep this field for existing templates/consumers while sources grow.
         "source_url": club.get("source_url", CLUB_SOURCE_URL),
+        "assets": dict(club.get("assets", {})),
     }
 
 
