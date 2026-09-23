@@ -1,13 +1,24 @@
 {
   "name": "Yoga Club",
   "category": "Wellness",
-  "description": "A student community promoting physical and mental well-being through yoga practice.",
+  "description": "A student community promoting physical and mental well-being through yoga, with practice opportunities for beginners through advanced students.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
