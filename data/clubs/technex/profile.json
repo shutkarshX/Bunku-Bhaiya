@@ -1,0 +1,46 @@
+{
+  "aliases": [
+    "Technex Club"
+  ],
+  "department": "CSE (Data Science)",
+  "scope": "technical_club",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; identified in NIET's 2026 official Pulse newsletter.",
+  "activities": [
+    "Data science",
+    "Analytics",
+    "Higher studies guidance",
+    "Career development",
+    "Data visualization"
+  ],
+  "events": [
+    {
+      "title": "Tableau Lab Inauguration",
+      "date": "2026-01-19",
+      "description": "Department of Data Science collaborated with Technex Club to inaugurate the Tableau Lab, creating a platform for data analytics and visualization skills.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "source_type": "publication"
+    },
+    {
+      "title": "Career Mindset and Higher Study Workshop",
+      "date": "2026-01-30",
+      "description": "Technex Club organized a workshop with Beyond Immigration covering career mindset, higher-study opportunities abroad, courses, entrance examinations, eligibility and career prospects.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET Pulse — Technex Club",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "event_media"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
