@@ -4473,3 +4473,27 @@ tbody tr:last-child td { border-bottom: 0; }
 .club-history-list a:hover{text-decoration:underline}
 @media(max-width:760px){.club-image-grid{grid-template-columns:1fr 1fr}.club-source-image,.club-source-image img{min-height:130px}}
 @media(max-width:480px){.club-image-grid{grid-template-columns:1fr}}
+
+
+/* Source-backed event photography */
+.club-event-media {
+    display: block;
+    margin: 12px 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #111;
+    text-decoration: none;
+}
+.club-event-media img {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+}
+.club-event-media span {
+    display: block;
+    padding: 9px 12px;
+    color: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
