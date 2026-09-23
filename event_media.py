@@ -82,7 +82,7 @@ def extract_event_image(source_url, page_number, cache_key):
         raise ValueError("Publication page must be 1 or greater.")
 
     os.makedirs(CACHE_DIR, exist_ok=True)
-    digest = hashlib.sha256(str(cache_key).encode("utf-8")).hexdigest()[:20]
+    digest = hashlib.sha256(f"v2-photo|{cache_key}".encode("utf-8")).hexdigest()[:20]
     output_path = os.path.join(CACHE_DIR, f"{digest}.jpg")
     if os.path.exists(output_path) and os.path.getsize(output_path) > 0:
         return output_path
@@ -108,21 +108,44 @@ def extract_event_image(source_url, page_number, cache_key):
 
         page = document[page_number - 1]
         candidates = []
+        page_area = abs(page.rect.width * page.rect.height)
 
-        for image in page.get_images(full=True):
-            xref = image[0]
+        # PDF newsletters commonly place a full-page parchment/texture/background
+        # image behind the actual photographs. Use placement geometry so the
+        # background cannot win merely because its raw pixel dimensions are huge.
+        image_infos = page.get_image_info(xrefs=True)
+
+        for image_info in image_infos:
+            xref = image_info.get("xref")
+            bbox = image_info.get("bbox")
+            if not xref or not bbox:
+                continue
+
+            bbox_area = abs(bbox[2] - bbox[0]) * abs(bbox[3] - bbox[1])
+            placement_ratio = bbox_area / page_area if page_area else 1
+
+            # Treat images covering most of the page as layout/background assets.
+            if placement_ratio >= 0.78:
+                continue
+
             try:
                 info = document.extract_image(xref)
                 score = _photo_score(document, xref, info)
-                if score is not None:
-                    candidates.append((score, xref, info))
+                if score is None:
+                    continue
+
+                # Prefer substantial photo regions, while strongly penalizing
+                # tiny decorative icons/logos.
+                placement_score = max(0.15, min(1.0, placement_ratio * 2.2))
+                score *= placement_score
+                candidates.append((score, bbox_area, xref, info))
             except Exception:
                 continue
 
         if not candidates:
             raise ValueError("No photographic image was found on the cited page.")
 
-        _, xref, info = max(candidates, key=lambda item: item[0])
+        _, _, xref, info = max(candidates, key=lambda item: item[0])
 
         # Preserve JPEG bytes when possible; otherwise convert the selected image.
         image_bytes = info["image"]
