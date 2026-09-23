@@ -1,0 +1,777 @@
+{
+  "source": {
+    "id": "niet_sangam_2023_24",
+    "title": "Sangam 2023-24",
+    "publisher": "Noida Institute of Engineering and Technology",
+    "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+    "type": "official_publication",
+    "publication_year": "2023-24",
+    "pdf_pages": 182,
+    "club_report_section": "PDF pages 19-127 (printed club-report pages 16-119)",
+    "note": "Structured extract from the official Sangam 2023-24 club-report section. Names, roles, events and achievements are historical to the publication period and must not be treated as current leadership."
+  },
+  "reports": [
+    {
+      "club_slug": "editorial",
+      "published_name": "Sangrachna Club",
+      "printed_pages": "16-31",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Ananya Rajeev"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Aditya Juyal"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Shantanu Suman"
+        }
+      ],
+      "description": "Editorial club focused on expression through words, writing abilities, discussions, open mics, current affairs awareness and participation in inter-college competitions.",
+      "events": [
+        {
+          "name": "Ghalib aur Chhuttan",
+          "date": "2023-11-04",
+          "summary": "Shayari performance centered on satire, societal issues, cultural nuances and current affairs."
+        },
+        {
+          "name": "Republic Day Celebrations",
+          "date": "2024-01-26",
+          "summary": "Flag hoisting, cultural performances and a speech on democracy and constitutional values."
+        },
+        {
+          "name": "Constitution Day",
+          "date": "2023-11-25",
+          "summary": "Essay writing, constitutional quiz and poster-making activities."
+        },
+        {
+          "name": "Har Umar Ki Diwali",
+          "summary": "Storytelling around how the meaning of Diwali changes across different phases of life."
+        },
+        {
+          "name": "Khula Asmaan",
+          "summary": "Open creative writing/poetry activity without conventional constraints."
+        },
+        {
+          "name": "Khula Asmaan 2.0",
+          "summary": "Poetry and creative-writing gathering held in a garden setting."
+        },
+        {
+          "name": "Stree",
+          "summary": "International Women's Day tribute using a poem created and presented by club members."
+        },
+        {
+          "name": "Preamble",
+          "summary": "Interactive activity focused on creativity, critical thinking, collaboration and communication through preamble creation."
+        },
+        {
+          "name": "Ramotsav",
+          "summary": "Social-media information series about the construction, architecture and spiritual significance of Ram Mandir."
+        },
+        {
+          "name": "Yaadon Ka Bandhan",
+          "summary": "Rakshabandhan memory-sharing reel focused on sibling memories."
+        },
+        {
+          "name": "Rangbhare Alfaz",
+          "summary": "Holi/Holika Dahan themed creative-cultural content."
+        },
+        {
+          "name": "Navroop",
+          "summary": "Nine-day Navratri social-media series highlighting the nine goddesses and their symbolism."
+        },
+        {
+          "name": "Milaap",
+          "summary": "Alumni reconnection event."
+        },
+        {
+          "name": "Kacche Chitthey",
+          "summary": "Alumni memories and nostalgia-focused interaction."
+        },
+        {
+          "name": "Geetotsav",
+          "summary": "Poetry and music-oriented gathering."
+        },
+        {
+          "name": "Garbotsav",
+          "summary": "Garba evening organised with Nritya Bhakti, Hope in Darkness and Megapixel."
+        }
+      ]
+    },
+    {
+      "club_slug": "harmonics",
+      "published_name": "Harmonics Club",
+      "printed_pages": "32-34",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Shariq Saifi"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Surbhi Sukanya"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Anirudh J"
+        }
+      ],
+      "description": "Music club bringing musicians and music lovers together; supports talent development through college events and weekly jamming sessions.",
+      "activities": [
+        "Classical music",
+        "Semi-classical",
+        "Band performances",
+        "Instrumental performances",
+        "Qawwali",
+        "Weekly jam sessions"
+      ],
+      "events": [
+        {
+          "name": "Republic Day celebration",
+          "summary": "Harmonium mashup of patriotic songs and guitar performance of Jai Ho."
+        },
+        {
+          "name": "Jagmag 2.0",
+          "summary": "Diwali fest involving Harmonics and other cultural clubs, with live bands, solo acts, traditional music, workshops and dance performances."
+        },
+        {
+          "name": "BAZM",
+          "summary": "College musical jam session combining diverse musical traditions and genres."
+        },
+        {
+          "name": "Musicanas",
+          "summary": "Singing-focused event featuring solo and group performances."
+        }
+      ]
+    },
+    {
+      "club_slug": "spectrum",
+      "published_name": "Spectrum Club",
+      "printed_pages": "35-37",
+      "leadership_2023_24": [
+        {
+          "role": "Vice-President",
+          "name": "Hardik Ojha"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Kapil Gangwar"
+        }
+      ],
+      "description": "Creative hub for cinematic shooting, editing, graphic designing and photoshoots, centered on visual storytelling.",
+      "events": [
+        {
+          "name": "Video Walk",
+          "summary": "Learning-through-the-lens activity at Garden of Five Senses, Saket, focused on cinematic shots and visual storytelling."
+        },
+        {
+          "name": "Aarambh",
+          "summary": "Entrepreneurship and freelancing session with a guest speaker."
+        },
+        {
+          "name": "Lights Camera Diwali",
+          "summary": "Short-video challenge around Diwali, with selected work shared through club social media."
+        },
+        {
+          "name": "Safar",
+          "summary": "Short film about the four-year engineering journey shown during the alumni meet."
+        }
+      ],
+      "cross_club_documentation": [
+        "Cloth Distribution for Khushiyan Baaton Club",
+        "Rainbow School activity documentation"
+      ]
+    },
+    {
+      "club_slug": "kalakriti",
+      "published_name": "Kalakriti Club",
+      "printed_pages": "38-41",
+      "description": "Fine-arts and creative-expression club using paint, visual installations, storytelling graffiti, sculptures and performances.",
+      "events": [
+        {
+          "name": "Art-room clean-up and mural",
+          "summary": "Members reorganized the art space and created a collaborative mural symbolizing creativity and unity."
+        },
+        {
+          "name": "Independence Day",
+          "summary": "Artistic activity associated with Independence Day celebrations."
+        },
+        {
+          "name": "Visual Delight of the Week",
+          "summary": "Open showcase of artistic expression through paint, cameras, sculptures, installations, graffiti and performances."
+        },
+        {
+          "name": "Nav Darshan",
+          "summary": "Art exhibition celebrating Navratri 2023."
+        }
+      ]
+    },
+    {
+      "club_slug": "juventas",
+      "published_name": "Juventas Club",
+      "printed_pages": "53-55",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Rahul Yadav"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Sharanya"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Shiwansh Tripathi"
+        }
+      ],
+      "description": "Dance club welcoming multiple dance forms, providing performance opportunities and regular practice.",
+      "dance_forms": [
+        "Freestyle",
+        "Hip-Hop",
+        "Classical",
+        "Rajasthani",
+        "Bollywood"
+      ],
+      "events": [
+        {
+          "name": "Independence Day celebration",
+          "summary": "Energetic patriotic dance performance."
+        },
+        {
+          "name": "Teacher's Day celebration",
+          "summary": "Performance featuring classical and Hip-Hop forms."
+        },
+        {
+          "name": "Jagmag 2.0",
+          "summary": "Rajasthani folk group dance and duet performances."
+        }
+      ]
+    },
+    {
+      "club_slug": "green-gold-society",
+      "published_name": "Green Gold Club",
+      "printed_pages": "56-57",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Vishwajeet Singh"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Sahil Yadav"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Rishi Srivastava"
+        }
+      ],
+      "description": "Environmental-awareness club focused on sustainability and environmental responsibility.",
+      "events": [
+        {
+          "name": "Animal Feeding Drive",
+          "summary": "Food and water distribution for stray animals with volunteer participation."
+        },
+        {
+          "name": "National Pollution Control Day",
+          "summary": "Educational workshops, interactive sessions, tree planting, waste segregation and street plays promoting sustainable practices."
+        }
+      ]
+    },
+    {
+      "club_slug": "conventus",
+      "published_name": "Conventus Club",
+      "printed_pages": "71-74",
+      "description": "MUN-oriented society providing leadership, teamwork, world-affairs awareness, conference participation, competitions and professional networking.",
+      "events": [
+        {
+          "name": "Inter-college Model United Nations",
+          "summary": "Members participated in NIET's first inter-college MUN conference at Amity University."
+        },
+        {
+          "name": "Sahitya Aaj Tak meet-and-greet",
+          "summary": "Literary event featuring Tanisha Tiwari, SP Mittson and Pranay Bhalerao; more than 500 participants; discussions on reading, writing and publishing."
+        },
+        {
+          "name": "Cultural interaction drive",
+          "summary": "Collaborative interaction activity focused on cultural exploration and responsibility."
+        },
+        {
+          "name": "Prithvi 2.0",
+          "summary": "Earth Day activity focused on environmental awareness, sustainability and community involvement."
+        }
+      ]
+    },
+    {
+      "club_slug": "khushiyan-baaton",
+      "published_name": "Khushiyan Baaton Club",
+      "printed_pages": "84-91",
+      "events": [
+        {
+          "name": "Expo Visit",
+          "summary": "Visit to Expo Mart to explore technologies and connect with industry participants."
+        },
+        {
+          "name": "Udaan",
+          "summary": "Activity centered on dialogue, empathy and community support."
+        },
+        {
+          "name": "National Yuva Diwas",
+          "date": "2024-01-12",
+          "summary": "Youth-focused celebration."
+        },
+        {
+          "name": "NEP ki Samajh",
+          "summary": "Short-video competition reflecting on the National Education Policy."
+        },
+        {
+          "name": "NIET's Got Talent",
+          "summary": "Talent showcase during Sanskriti featuring singing, dance and instrumental performances."
+        },
+        {
+          "name": "Women's Day",
+          "summary": "College programme honoring female faculty members and collecting their signatures and ideas."
+        },
+        {
+          "name": "Langar Seva",
+          "summary": "Volunteer service activity centered on nourishment, equality, compassion and community."
+        },
+        {
+          "name": "Padharo Mhare Desh / Rangmanch",
+          "summary": "Cultural performances including Taal Tarang, Retro to Metro and Kiske Kanha."
+        },
+        {
+          "name": "Zindagi",
+          "summary": "Collaboration with Hope in Darkness focused on mental-health awareness, empathy and support."
+        },
+        {
+          "name": "Chandrayaan 3",
+          "date": "2023-07-14",
+          "summary": "Live broadcast of Chandrayaan 3 launch with educational discussion and STEM-interest framing."
+        },
+        {
+          "name": "Daastan-e-Reel",
+          "summary": "Reel around Chhath Puja using innovation, visuals and storytelling."
+        },
+        {
+          "name": "Nukkad Natak",
+          "summary": "Street play addressing social themes through humour, drama and performance."
+        },
+        {
+          "name": "Q&A session",
+          "summary": "Student interaction around passions, dreams and aspirations."
+        },
+        {
+          "name": "Happiness Walk",
+          "summary": "Street Q&A/riddle activity combined with cloth collection for donation."
+        }
+      ]
+    },
+    {
+      "club_slug": "jetsetters",
+      "published_name": "Jetsetters Club",
+      "printed_pages": "92-93",
+      "description": "Travel and heritage-focused club promoting discovery, connection and adventure.",
+      "events": [
+        {
+          "name": "Vrindavan trip",
+          "date": "2023-10-08",
+          "participants": 24,
+          "summary": "Spiritual and cultural visit to Vrindavan."
+        },
+        {
+          "name": "Rishikesh trip",
+          "date": "2023-06-21/2023-06-23",
+          "participants": 14,
+          "summary": "Adventure trip featuring river rapids, landscapes and group bonding."
+        }
+      ]
+    },
+    {
+      "club_slug": "athletics",
+      "published_name": "Athletics Club",
+      "printed_pages": "98-99",
+      "leadership_2023_24": [
+        {
+          "role": "Athletic Students' President",
+          "name": "Abhilekh Yadav"
+        },
+        {
+          "role": "Vice President",
+          "name": "Garima"
+        }
+      ],
+      "achievements": [
+        {
+          "competition": "Zonal level",
+          "result": "6 gold medals; qualified for AKTU State Level Sports Fest"
+        },
+        {
+          "competition": "Dr. Abdul Kalam Inter-Technical Sports Fest 2023-24",
+          "result": "2 silver medals and 2 bronze medals"
+        },
+        {
+          "competition": "Ebullience 2024 Inter-Branch Tournament",
+          "result": "Multiple event performances and podium finishes"
+        },
+        {
+          "competition": "Open Javelin Throw Championship 2024",
+          "result": "Himanshu 1st, Pragya 1st, Vansh 3rd"
+        }
+      ],
+      "individual_results": [
+        {
+          "name": "Animesh Kumar",
+          "event": "400 M Race",
+          "position": "3rd",
+          "competition": "Athletics State Level"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "100 M Race",
+          "position": "3rd",
+          "competition": "Athletics State Level"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "Long Jump",
+          "position": "2nd",
+          "competition": "Athletics State Level"
+        },
+        {
+          "name": "Ritika Raj",
+          "event": "4x100 M Relay",
+          "position": "2nd",
+          "competition": "Athletics State Level"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "100M Race",
+          "position": "1st",
+          "competition": "Ebullience 2024"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "200M Race",
+          "position": "1st",
+          "competition": "Ebullience 2024"
+        },
+        {
+          "name": "Sonakshi",
+          "event": "Shotput",
+          "position": "1st",
+          "competition": "Ebullience 2024"
+        }
+      ]
+    },
+    {
+      "club_slug": "basketball",
+      "published_name": "Basketball Club",
+      "printed_pages": "100-102",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Arpit Kumar Shukla"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Mudika Dhyani"
+        }
+      ],
+      "achievements": [
+        "Major competition and Ebullience 2023 awards",
+        "Ebullience inter-branch boys: CSE winner, Mechanical runner-up"
+      ]
+    },
+    {
+      "club_slug": "cricket",
+      "published_name": "Cricket Club",
+      "printed_pages": "103-104",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Kalash Tyagi"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Charit Sharma"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Animesh"
+        }
+      ],
+      "description": "Organized matches and events, building community and competitive participation.",
+      "achievements": [
+        "Multiple awards at Ebullience 2023"
+      ]
+    },
+    {
+      "club_slug": "dodge-gaming",
+      "published_name": "Dodge Gaming Club",
+      "printed_pages": "105-106",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Divyanshu Raj Nirala"
+        },
+        {
+          "role": "President",
+          "name": "Nishchal Dwivedi"
+        }
+      ],
+      "description": "Competitive gaming and technology community with tournaments, showcases and custom gaming experiences.",
+      "events": [
+        {
+          "name": "RUSH BGMI Tournament"
+        },
+        {
+          "name": "Valorant Vanguard Event"
+        },
+        {
+          "name": "Ebullience Team Fest custom racing game setup"
+        }
+      ]
+    },
+    {
+      "club_slug": "football",
+      "published_name": "Football Club",
+      "printed_pages": "106-108",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Anurag Singh Chauhan"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Priyanshu Chauhaan"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Milind Singh"
+        }
+      ],
+      "events": [
+        "AIMT tournament",
+        "IILM tournament",
+        "Ebullience 2023"
+      ],
+      "achievements": [
+        "Ebullience boys inter-branch: 1st Year winner, ECE runner-up",
+        "Ebullience girls inter-branch: Team RED winner"
+      ]
+    },
+    {
+      "club_slug": "badminton",
+      "published_name": "Badminton Club",
+      "printed_pages": "110-111",
+      "leadership_2023_24": [
+        {
+          "role": "Head",
+          "name": "Anand Singh"
+        },
+        {
+          "role": "Member/leader",
+          "name": "Ojasvi"
+        },
+        {
+          "role": "Member/leader",
+          "name": "Saksham Singh"
+        },
+        {
+          "role": "Member/leader",
+          "name": "Shrasti"
+        }
+      ],
+      "achievements": [
+        "AKTU Zonal participation and prizes",
+        "Ebullience 2023/2024 participation and medals"
+      ],
+      "notable_results": [
+        {
+          "event": "Ebullience 2024 Inter-Branch",
+          "category": "Boys Singles",
+          "position": "1st",
+          "name": "Ojasvi"
+        },
+        {
+          "event": "Ebullience 2024 Inter-Branch",
+          "category": "Girls Singles",
+          "position": "1st",
+          "name": "Nandini Shukla"
+        },
+        {
+          "event": "Ebullience 2024 Inter-Branch",
+          "category": "Boys Doubles",
+          "position": "1st",
+          "name": "Yuvraj Tomar and Abhishek"
+        },
+        {
+          "event": "Ebullience 2024 Inter-Branch",
+          "category": "Girls Doubles",
+          "position": "1st",
+          "name": "Nandini Shukla and Ishita Garg"
+        }
+      ]
+    },
+    {
+      "club_slug": "table-tennis",
+      "published_name": "Table Tennis Club",
+      "printed_pages": "109-112",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Ankit Kumar Prajapati"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Akshat Raghav"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Ishita Garg"
+        }
+      ],
+      "description": "Regular practice, internal tournaments and inter-college representation; reached AKTU Zonal semifinals and performed strongly at Ebullience.",
+      "notable_results": [
+        {
+          "event": "Ebullience Inter-Branch",
+          "category": "Boys Singles",
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "names": [
+            "Adarsh Ranjan",
+            "Akshat Raghav",
+            "Prathmesh Rai"
+          ]
+        },
+        {
+          "event": "Ebullience Inter-Branch",
+          "category": "Girls Singles",
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "names": [
+            "Ishita Garg",
+            "Shreya Semalti",
+            "Gayatri Soni"
+          ]
+        }
+      ]
+    },
+    {
+      "club_slug": "chess",
+      "published_name": "Chess Club",
+      "printed_pages": "112-113",
+      "notable_results": [
+        {
+          "competition": "Inter University Chess Tournament 2023",
+          "summary": "Represented AKTU and NIET."
+        },
+        {
+          "competition": "AKTU state-level chess tournament",
+          "summary": "Ankit Kumar Prajapati 4th; Kunal 7th."
+        },
+        {
+          "competition": "AKTU Zonal Level Sports Fest 2023",
+          "summary": "Team gold medal through combined efforts of Ankit Kumar Prajapati and Kunal."
+        },
+        {
+          "competition": "Ebullience 2023",
+          "summary": "Girls winners listed as Divyanshi Bajpai, Shweta Gupta, Ishita Garg; boys winners Kunal, Piyush, Ankit Kumar Gupta."
+        }
+      ]
+    },
+    {
+      "club_slug": "kabaddi",
+      "published_name": "Kabaddi Club",
+      "printed_pages": "114-115",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Dev Singh Lamba"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Uday Gaur"
+        },
+        {
+          "role": "Faculty Coordinator",
+          "name": "Dr. Sanjay Kumar"
+        }
+      ],
+      "achievements": [
+        "Top honours at AKTU zonal and Ebullience 2024",
+        "Ebullience inter-branch boys winner IoT; girls winner CSBS"
+      ]
+    },
+    {
+      "club_slug": "kho-kho",
+      "published_name": "Kho-Kho Club",
+      "printed_pages": "116-117",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Akansha Chaudhary"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Saad Alam"
+        }
+      ],
+      "achievements": [
+        {
+          "competition": "Dr. Abdul Kalam Inter-Zonal Sports Fest 2023",
+          "result": "Boys semifinalists; girls semifinalists"
+        },
+        {
+          "competition": "Ebullience 2024 Inter-Branch",
+          "result": "Girls winner B.Tech, runner-up MBA; boys winner AIML, runner-up IoT"
+        },
+        {
+          "competition": "URJA 24 - IIMT College of Polytechnic",
+          "result": "Girls runner-up"
+        },
+        {
+          "competition": "Gurjar Virasat and Sankalp Kumbh 2024",
+          "result": "Boys winner"
+        }
+      ]
+    },
+    {
+      "club_slug": "volleyball",
+      "published_name": "Volleyball Club",
+      "printed_pages": "118-119",
+      "leadership_2023_24": [
+        {
+          "role": "President",
+          "name": "Ravi Tomar"
+        },
+        {
+          "role": "Vice-President",
+          "name": "Aditya Sethi"
+        }
+      ],
+      "achievements": [
+        {
+          "competition": "Ebullience 2024 Inter-Branch",
+          "result": "Boys: IoT winner, AI runner-up; Girls: Team Ananya winner, Team Priyanka runner-up"
+        },
+        {
+          "competition": "Local Tournament (IEC)",
+          "result": "Boys Team NIET winner"
+        },
+        {
+          "competition": "AKTU Zonals",
+          "result": "Team NIET"
+        }
+      ]
+    }
+  ]
+}
