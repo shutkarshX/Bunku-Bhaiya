@@ -51,6 +51,17 @@
         "event_media",
         "historical_records"
       ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Times Jan-Jun 2025 — Sanskriti 3.0",
+      "url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "supports": [
+        "event",
+        "date",
+        "description",
+        "event_media"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -115,6 +126,14 @@
       "source_pages": [
         73
       ]
+    },
+    {
+      "title": "Sanskriti 3.0 — A Night of Cinematic Glory",
+      "date": "2025-04-10",
+      "description": "MegaPixels Club hosted Sanskriti 3.0 under the Department of Student Welfare, themed Retro vs Bollywood, combining cinematic nostalgia with live dialogues, dance and cultural performances.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "source_label": "NIET Times Jan-Jun 2025",
+      "source_type": "publication"
     }
   ],
   "leadership_2023_24": [
