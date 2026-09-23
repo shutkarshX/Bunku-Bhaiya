@@ -2,33 +2,26 @@
 
     <div class="what-if-header">
         <div>
-            <span class="what-if-kicker">WHAT-IF</span>
-            <h2>How many classes can you skip today?</h2>
-            <p>
-                Try a plan without changing your real attendance.
-                BunkMaster starts from your effective attendance right now.
-            </p>
+            <span class="what-if-kicker">TODAY</span>
+            <h2>Plan today</h2>
+            <p>Set how many of today's remaining classes you will attend or skip.</p>
         </div>
     </div>
 
     <div class="what-if-start">
-        <span>Starting effective attendance</span>
-        <strong>
-            {{ today_scenario_start.attended }} /
-            {{ today_scenario_start.total }}
-        </strong>
+        <span>Current attendance</span>
+        <strong>{{ today_scenario_start.attended }} / {{ today_scenario_start.total }}</strong>
         <small>{{ today_scenario_start.percentage }}%</small>
     </div>
 
     <div class="what-if-remaining">
-        <span>Remaining classes today</span>
+        <span>Classes remaining today</span>
         <strong>{{ today_scenario_start.today_remaining }}</strong>
     </div>
 
     {% if today_scenario_start.event_classes > 0 %}
     <p class="what-if-note">
-        {{ today_scenario_start.event_classes }} event class(es) are already
-        accounted for in the planning state.
+        {{ today_scenario_start.event_classes }} event class(es) already included.
     </p>
     {% endif %}
 
@@ -43,17 +36,10 @@
             <div class="what-if-field">
                 <label for="scenario_attended">Attend</label>
                 <div class="what-if-input">
-                    <input
-                        type="number"
-                        id="scenario_attended"
-                        name="attended"
-                        min="0"
-                        max="{{ today_total }}"
-                        value="{{ today_scenario.attended if today_scenario else 0 }}"
-                        data-today-split="attend"
-                        inputmode="numeric"
-                        required
-                    >
+                    <input type="number" id="scenario_attended" name="attended"
+                           min="0" max="{{ today_total }}"
+                           value="{{ today_scenario.attended if today_scenario else 0 }}"
+                           inputmode="numeric" required>
                     <span>classes</span>
                 </div>
             </div>
@@ -61,17 +47,10 @@
             <div class="what-if-field">
                 <label for="scenario_leave">Skip</label>
                 <div class="what-if-input">
-                    <input
-                        type="number"
-                        id="scenario_leave"
-                        name="leave"
-                        min="0"
-                        max="{{ today_total }}"
-                        value="{{ today_scenario.leave if today_scenario else 0 }}"
-                        data-today-split="skip"
-                        inputmode="numeric"
-                        required
-                    >
+                    <input type="number" id="scenario_leave" name="leave"
+                           min="0" max="{{ today_total }}"
+                           value="{{ today_scenario.leave if today_scenario else 0 }}"
+                           inputmode="numeric" required>
                     <span>classes</span>
                 </div>
             </div>
@@ -79,8 +58,7 @@
         </div>
 
         <p class="what-if-note today-split-note">
-            Choose either side — the other automatically adjusts.
-            <strong>{{ today_total }} classes must be accounted for.</strong>
+            Attend + Skip = {{ today_total }} classes.
         </p>
 
         <script>
@@ -89,9 +67,7 @@
             const skipInput = document.getElementById("scenario_leave");
             const total = Number({{ today_total }});
 
-            if (!attendInput || !skipInput || !Number.isFinite(total)) {
-                return;
-            }
+            if (!attendInput || !skipInput || !Number.isFinite(total)) return;
 
             function clamp(value) {
                 return Math.min(total, Math.max(0, Number.isFinite(value) ? value : 0));
@@ -116,22 +92,19 @@
 
         {% if today_scenario and not today_scenario.valid %}
         <div class="what-if-error">
-            <strong>That plan is too large.</strong>
+            <strong>Plan is too large.</strong>
             <span>{{ today_scenario.error }}</span>
         </div>
         {% endif %}
 
-        <button type="submit" class="attendance-button">
-            See What Happens
-        </button>
-
+        <button type="submit" class="attendance-button">See result</button>
     </form>
 
     {% else %}
 
     <div class="what-if-empty">
-        <strong>No unaccounted classes left today.</strong>
-        <span>There is nothing left to simulate for today.</span>
+        <strong>No classes left today.</strong>
+        <span>There is nothing left to plan.</span>
     </div>
 
     {% endif %}
@@ -141,22 +114,15 @@
     <div class="what-if-result">
 
         <div class="what-if-result-header">
-            <span>YOUR PLAN</span>
-            <strong>
-                Attend {{ today_scenario.attended }}
-                · Skip {{ today_scenario.leave }}
-            </strong>
+            <span>PLAN</span>
+            <strong>Attend {{ today_scenario.attended }} · Skip {{ today_scenario.leave }}</strong>
         </div>
 
         <div class="what-if-projection">
-
             <div>
-                <span>Right now</span>
+                <span>Now</span>
                 <strong>{{ today_scenario.starting.percentage }}%</strong>
-                <small>
-                    {{ today_scenario.starting.attended }} /
-                    {{ today_scenario.starting.total }}
-                </small>
+                <small>{{ today_scenario.starting.attended }} / {{ today_scenario.starting.total }}</small>
             </div>
 
             <div class="what-if-arrow">→</div>
@@ -164,30 +130,14 @@
             <div>
                 <span>After today</span>
                 <strong>{{ today_scenario.projected_percentage }}%</strong>
-                <small>
-                    {{ today_scenario.projected_attended }} /
-                    {{ today_scenario.projected_total }}
-                </small>
+                <small>{{ today_scenario.projected_attended }} / {{ today_scenario.projected_total }}</small>
             </div>
-
         </div>
 
-        {% if today_scenario.leave > 0 and today_scenario.attended == 0 %}
         <p class="what-if-verdict">
-            If you skip all planned classes, your effective attendance becomes
+            Your projected attendance after this plan is
             <strong>{{ today_scenario.projected_percentage }}%</strong>.
         </p>
-        {% elif today_scenario.leave > 0 %}
-        <p class="what-if-verdict">
-            With this plan, your effective attendance becomes
-            <strong>{{ today_scenario.projected_percentage }}%</strong>.
-        </p>
-        {% else %}
-        <p class="what-if-verdict">
-            If you attend all planned classes, your effective attendance becomes
-            <strong>{{ today_scenario.projected_percentage }}%</strong>.
-        </p>
-        {% endif %}
 
         {% if today_scenario.remaining_after_plan > 0 %}
         <p class="what-if-note">
