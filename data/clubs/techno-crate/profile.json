@@ -28,5 +28,8 @@
     }
   ],
   "curation_status": "official-source-enriched",
-  "last_reviewed": "2026-09-24"
+  "last_reviewed": "2026-09-24",
+  "name": "Techno Crate Club",
+  "category": "Technical",
+  "description": "A technical club documented by NIET through workshops and hands-on technology activities."
 }
