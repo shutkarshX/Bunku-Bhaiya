@@ -1,0 +1,11 @@
+{
+  "aliases": ["Design Thinkers Club", "Design Thinking Club"],
+  "scope": "student_chapter",
+  "handbook_summary": "Design Thinkers is a hub for creative minds, problem-solvers and future leaders using design thinking to address real-world challenges.",
+  "activities": ["Design thinking", "Problem solving", "Real-world challenges", "Collaboration"],
+  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[44],"supports":["identity","description","activities"],"preview":true}],
+  "curation_status":"handbook-enriched",
+  "last_reviewed":"2026-09-23",
+  "handbook_facts":[{"label":"Purpose","text":"The handbook describes the club as bringing together creative minds, problem-solvers and future leaders."},{"label":"Approach","text":"Members tackle real-world challenges through innovative design thinking, collaboration and bold ideas."}],
+  "handbook_pages":[44]
+}
