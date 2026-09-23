@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "Hope In Darkness",
+    "HID-Hope In Darkness",
+    "HID"
+  ],
+  "scope": "campus",
+  "handbook_summary": "NIET describes Hope In Darkness as a mental-wellness club promoting mental-health awareness and personal growth, with open dialogue and creative forms of awareness.",
+  "activities": [
+    "Mental-health awareness",
+    "Open dialogue",
+    "Creative awareness activities",
+    "Personal growth",
+    "Communication and relationship skills"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        41
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "social_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
