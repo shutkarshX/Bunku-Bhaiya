@@ -36,6 +36,17 @@
         "event_descriptions",
         "event_dates"
       ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse — Inter-College Prompt Engineering Workshop",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter_May%202026.pdf",
+      "supports": [
+        "event",
+        "date",
+        "description",
+        "event_media"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -71,6 +82,13 @@
       "description": "IT department organized guest lectures in coordination with the CSI chapter, including sessions with speakers from CMC Ltd and interaction with institute leadership and students.",
       "source_url": "https://www.niet.co.in/pdf/btech-it-news/newsletter-jan-2020.pdf",
       "source_label": "NIET IT Newsletter Jan 2020",
+      "source_type": "publication"
+    },
+    {
+      "title": "Inter-College Prompt Engineering Workshop",
+      "date": "2026-04-10",
+      "description": "The CSI NIET Student Chapter hosted an inter-college Prompt Engineering Workshop with hands-on exposure to AI fundamentals and prompt engineering.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter_May%202026.pdf",
       "source_type": "publication"
     }
   ]
