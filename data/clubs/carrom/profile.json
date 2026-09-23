@@ -1,11 +1,37 @@
 {
-  "aliases": ["Carrom"],
+  "aliases": [
+    "Carrom"
+  ],
   "scope": "campus",
   "handbook_summary": "Carrom is listed among the clubs comprising NIET's Sports Club.",
-  "activities": ["Carrom"],
-  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[39],"supports":["identity","sports_club_context"],"preview":true}],
-  "curation_status":"handbook-enriched",
-  "last_reviewed":"2026-09-23",
-  "handbook_facts":[{"label":"Sports Club","text":"Carrom is listed among the Sports Club's constituent clubs."}],
-  "handbook_pages":[39]
+  "activities": [
+    "Carrom"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        39
+      ],
+      "supports": [
+        "identity",
+        "sports_club_context"
+      ],
+      "preview": true
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23",
+  "handbook_facts": [
+    {
+      "label": "Sports Club",
+      "text": "Carrom is listed among the Sports Club's constituent clubs."
+    }
+  ],
+  "handbook_pages": [
+    39
+  ],
+  "facility_note": "The handbook lists indoor games facilities for Chess, Table Tennis and Carrom at three locations: Plot 19 C Block Boys Hostel, Sarojini Girls Hostel and Plot 14 OM Boys Hostel."
 }
