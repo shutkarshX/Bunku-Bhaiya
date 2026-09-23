@@ -1,13 +1,24 @@
 {
   "name": "Harmonics",
   "category": "Music",
-  "description": "NIET's music club, encouraging musical development and giving students opportunities to perform and collaborate.",
+  "description": "NIET's music club encouraging and promoting all kinds of music, musical exchange and development, regular musical events, and performance opportunities.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
