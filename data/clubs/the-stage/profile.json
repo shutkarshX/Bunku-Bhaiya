@@ -1,0 +1,10 @@
+{
+  "aliases":["The Stage","Personality Development Club"],
+  "scope":"student_chapter",
+  "handbook_summary":"The Stage is a personality development club focused on interpersonal skills, confidence, creative expression, impromptu speaking and personality-building workshops.",
+  "activities":["Impromptu speaking","Personality development","Interpersonal skills","Confidence building","Workshops","Creative expression"],
+  "sources":[{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[45],"supports":["identity","description","activities"],"preview":true}],
+  "curation_status":"handbook-enriched","last_reviewed":"2026-09-23",
+  "handbook_facts":[{"label":"Purpose","text":"The handbook says The Stage provides a medium to enhance interpersonal skills, build confidence and express creatively."},{"label":"Activities","text":"It organises impromptu speaking sessions and personality-building workshops and brings together different art forms and ideas for holistic growth."}],
+  "handbook_pages":[45]
+}
