@@ -250,10 +250,16 @@
                     <strong>{{ item.title }}</strong>
                     {% if item.date %}<small>{{ item.date }}</small>{% endif %}
                     {% if item.media_source_url %}
-                    <a class="club-event-media" href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">
-                        <img src="{{ url_for('event_preview_image', url=item.media_source_url) }}" alt="{{ item.title }} event photo" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true;">
-                        <span>Official event coverage ↗</span>
-                    </a>
+                    <div class="club-event-media">
+                        {% if item.media_type == "image" %}
+                        <a href="{{ item.media_source_url }}" target="_blank" rel="noopener noreferrer">
+                            <img src="{{ item.media_source_url }}" alt="{{ item.title }} event photo" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true;">
+                        </a>
+                        {% elif item.media_type == "publication_page" %}
+                        <iframe src="{{ item.media_source_url }}{% if item.media_page %}#page={{ item.media_page }}{% endif %}" title="{{ item.title }} — official NIET publication page"></iframe>
+                        {% endif %}
+                        <span>{{ item.media_label or "Official event coverage" }} ↗</span>
+                    </div>
                     {% endif %}
                     {% if item.description %}<small>{{ item.description }}</small>{% endif %}
                     {% if item.source_url %}<a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}
