@@ -51,12 +51,20 @@
             {% endif %}
         </div>
 
-        {% if club.handbook_facts or club.activities or club.facility_note or club.history_note or club.theatre_note %}
+        {% if club.handbook_facts or club.activities or club.facility_note or club.history_note or club.theatre_note or club.aliases %}
         <div class="club-profile-section">
             <div class="club-profile-section-head">
-                <span class="club-section-kicker">FROM NIET'S RECORD</span>
-                <h3>What this club is about</h3>
+                <span class="club-section-kicker">CLUB PROFILE</span>
+                <h3>Everything TEIN has on this club</h3>
+                <p>A student-facing version of the information available in the NIET handbook and TEIN's curated club record.</p>
             </div>
+
+            {% if club.aliases %}
+            <div class="club-fact">
+                <span>Also known as</span>
+                <p>{{ club.aliases|join(" · ") }}</p>
+            </div>
+            {% endif %}
 
             {% if club.handbook_facts %}
             <div class="club-fact-list">
@@ -64,31 +72,47 @@
                 <div class="club-fact-row"><span>{{ fact.label }}</span><p>{{ fact.text }}</p></div>
                 {% endfor %}
             </div>
-            {% elif club.activities %}
-            <div class="club-activity-grid">
-                {% for activity in club.activities %}<div class="club-activity-item">{{ activity }}</div>{% endfor %}
+            {% endif %}
+
+            {% if club.activities %}
+            <div class="club-profile-subsection">
+                <span class="club-section-kicker">ACTIVITIES & INTERESTS</span>
+                <div class="club-activity-grid">
+                    {% for activity in club.activities %}<div class="club-activity-item">{{ activity }}</div>{% endfor %}
+                </div>
             </div>
             {% endif %}
 
             <div class="club-fact-grid">
                 {% if club.facility_note %}
-                <div class="club-fact">
-                    <span>Facilities</span>
-                    <p>{{ club.facility_note }}</p>
-                </div>
+                <div class="club-fact"><span>Facilities</span><p>{{ club.facility_note }}</p></div>
                 {% endif %}
                 {% if club.history_note %}
-                <div class="club-fact">
-                    <span>Historical note</span>
-                    <p>{{ club.history_note }}</p>
-                </div>
+                <div class="club-fact"><span>Historical note</span><p>{{ club.history_note }}</p></div>
                 {% endif %}
                 {% if club.theatre_note %}
-                <div class="club-fact">
-                    <span>Theatre structure</span>
-                    <p>{{ club.theatre_note }}</p>
-                </div>
+                <div class="club-fact"><span>Theatre structure</span><p>{{ club.theatre_note }}</p></div>
                 {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if club.sources %}
+        <div class="club-profile-section">
+            <div class="club-profile-section-head">
+                <span class="club-section-kicker">SOURCE MAP</span>
+                <h3>What the source actually covers</h3>
+            </div>
+            <div class="club-fact-list">
+                {% for source in club.sources %}
+                <div class="club-fact-row">
+                    <span>{{ source.label or source.title or "Source" }}</span>
+                    <p>
+                        {% if source.supports %}{{ source.supports|replace("_", " ")|join(", ")|title }}{% else %}Club information{% endif %}
+                        {% if source.pages %} · handbook pages {{ source.pages|join(", ") }}{% endif %}
+                    </p>
+                </div>
+                {% endfor %}
             </div>
         </div>
         {% endif %}
