@@ -1,0 +1,247 @@
+{
+  "purpose": "Official NIET public-source discovery pass for the TEIN club knowledge base. This file records sources and facts discovered beyond the handbook/club-directory baseline.",
+  "last_reviewed": "2026-09-24",
+  "source_rules": [
+    "NIET website/publications only in this pass",
+    "Historical leadership is time-scoped to the publication year",
+    "Do not treat a department page's current wording as proof of current student leadership",
+    "Do not attribute a general department event to a club unless NIET explicitly links the club to it"
+  ],
+  "sources": [
+    {
+      "id": "sangam_2023_24",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "scope": "club reports and technical/cultural/sports activity",
+      "status": "extracted",
+      "local_extract": "data/clubs/publications/sangam_2023_24.json"
+    },
+    {
+      "id": "codechef_coders_cafe",
+      "url": "https://www.niet.co.in/happenings/workshop-and-activity/coders-caf-s",
+      "scope": "CodeChef event",
+      "status": "verified"
+    },
+    {
+      "id": "aerobots_ece_newsletter",
+      "url": "https://www.niet.co.in/pdf/ECE/NEWSLETTER-JUNE.pdf",
+      "scope": "Aerobots history, launch, drone activities",
+      "status": "verified"
+    },
+    {
+      "id": "codetronics_ece_newsletter",
+      "url": "https://www.niet.co.in/pdf/ECE/NEWSLETTER-JUNE.pdf",
+      "scope": "CodeTronics Mind Fizz / Tech Utsav 2023",
+      "status": "verified"
+    },
+    {
+      "id": "codetronics_science_breaker",
+      "url": "https://www.niet.co.in/uploads/pdf/664746a2e089b1715947170.pdf",
+      "scope": "CodeTronics Science Breaker, 24 Mar 2023",
+      "status": "verified"
+    },
+    {
+      "id": "reboot_page",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/reboot",
+      "scope": "Reboot identity, quizzes, coding, unique rounds, collaboration",
+      "status": "verified"
+    },
+    {
+      "id": "emergex_page",
+      "url": "https://www.niet.co.in/department/artificial-intelligence/technical-clubs/emergex",
+      "scope": "EmergeX identity and emerging-technology event themes",
+      "status": "verified"
+    },
+    {
+      "id": "codechef_page",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/codechef",
+      "scope": "CodeChef competitive coding identity",
+      "status": "verified"
+    },
+    {
+      "id": "technocrafts_page",
+      "url": "https://www.niet.co.in/department/information-technology/technical-clubs/technocrafts-club",
+      "scope": "Technocrafts page; current page content describes CSI student chapter activities",
+      "status": "verified"
+    },
+    {
+      "id": "technical_handbook",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "scope": "technical club descriptions including CloudShastra, Metaverse, Design Thinkers, CyberInvaders, InnoMinds, CSI, Ekume, PratibiMBA, NEXUS",
+      "status": "verified"
+    }
+  ],
+  "club_discoveries": [
+    {
+      "club_slug": "aerobots",
+      "facts": [
+        "Launched by ECE department on 2013-03-17",
+        "Focused on drone technology",
+        "Activities include drone carnivals, workshops, competitions and collaboration with other clubs"
+      ],
+      "sources": [
+        "aerobots_ece_newsletter"
+      ]
+    },
+    {
+      "club_slug": "codetronics",
+      "facts": [
+        "Mind Fizz held 2023-03-24 under Tech Utsav/Ebullience 2K23",
+        "Two-round team quiz plus Sudoku/jumble activities",
+        "Science Breaker held 2023-03-24 with puzzle-solving and circuit-building rounds"
+      ],
+      "sources": [
+        "codetronics_ece_newsletter",
+        "codetronics_science_breaker"
+      ]
+    },
+    {
+      "club_slug": "codechef-niet",
+      "facts": [
+        "NIET CodeChef student chapter promotes competitive coding",
+        "Coder's Cafe held 2023-11-03",
+        "Contest had one round, four programming questions, total 90 marks and no negative marking"
+      ],
+      "sources": [
+        "codechef_page",
+        "codechef_coders_cafe"
+      ]
+    },
+    {
+      "club_slug": "reboot",
+      "facts": [
+        "Technical hub focused on innovation and competition",
+        "Quiz competitions, coding adventures and unique rounds",
+        "Explicit emphasis on discovery and collaboration"
+      ],
+      "sources": [
+        "reboot_page"
+      ]
+    },
+    {
+      "club_slug": "emergex",
+      "facts": [
+        "AI-department technical club",
+        "Promotes awareness of emerging technologies",
+        "Examples named by NIET: AI Meet, Data Science Day and Emerging Week"
+      ],
+      "sources": [
+        "emergex_page"
+      ]
+    },
+    {
+      "club_slug": "technocrafts",
+      "facts": [
+        "NIET page is titled Technocrafts Club but its published body describes the CSI student chapter",
+        "CSI students participate in and organize technical events throughout the year"
+      ],
+      "sources": [
+        "technocrafts_page"
+      ]
+    },
+    {
+      "club_slug": "cloudshastra",
+      "facts": [
+        "Handbook describes tech talks with industry experts and a platform to explore, learn and grow in the evolving technology landscape"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "metaverse",
+      "facts": [
+        "Handbook describes AR, VR and MR focus",
+        "Hands-on projects and collaborative learning",
+        "Focus on immersive digital interaction and virtual experiences"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "design-thinkers",
+      "facts": [
+        "Handbook describes creative problem-solving around real-world challenges using design thinking",
+        "Collaboration and community impact are emphasized"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "cyber-invaders",
+      "facts": [
+        "Handbook describes cybersecurity focus",
+        "Workshops, hackathons and training sessions",
+        "Ethical hacking, threat analysis and cybersecurity defense"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "innominds",
+      "facts": [
+        "Handbook describes CS technical club",
+        "Cutting-edge technology, talk shows and designing",
+        "Collaboration and future technology exploration"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "csi",
+      "facts": [
+        "Handbook describes NIET CSI student chapter as linked to a national professional network",
+        "Workshops, hackathons and industry collaborations",
+        "2019 CSI debate competition and guest lectures are documented in IT newsletter"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "ekume",
+      "facts": [
+        "Handbook describes CSE-R departmental club",
+        "Technical events mapped to trending technology",
+        "Practical application of learning emphasized"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "pratibimba",
+      "facts": [
+        "Handbook describes PratibiMBA as a core business club",
+        "HR, Finance, Marketing and Economics",
+        "Case studies, simulations and expert sessions"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    },
+    {
+      "club_slug": "nexus",
+      "facts": [
+        "Handbook describes AI-focused community",
+        "Artificial intelligence and machine learning",
+        "Workshops and projects"
+      ],
+      "sources": [
+        "technical_handbook"
+      ]
+    }
+  ],
+  "next_source_families": [
+    "NIET Pulse archive 2024-2026",
+    "NIET Times 2024-2026",
+    "NIET Happenings Events",
+    "NIET Happenings Workshop and Activity",
+    "NIET Happenings Hackathon",
+    "department newsletters for ECE/IT/CSE/Cyber/AI/IoT/Mechanical",
+    "older Sangam issues"
+  ]
+}
