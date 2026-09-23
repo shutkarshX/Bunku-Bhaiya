@@ -28,10 +28,20 @@
         "hobby_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "publication",
+      "label": "Sangam 2022-23",
+      "url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "supports": [
+        "historical_leadership",
+        "club_description",
+        "activities"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Fine arts",
@@ -50,5 +60,24 @@
     40,
     46
   ],
-  "facility_note": "The handbook says Kalakriti creates posters, banners and artwork for campus events and organises poster-making competitions and similar activities through the year."
+  "facility_note": "The handbook says Kalakriti creates posters, banners and artwork for campus events and organises poster-making competitions and similar activities through the year.",
+  "historical_leadership": [
+    {
+      "year": "2022-23",
+      "president": "Ms Ayushika Singh",
+      "vice_presidents": [
+        "Ms. Aashi Sharma",
+        "Mr. Ankit Mehra",
+        "Ms. Mahak"
+      ]
+    }
+  ],
+  "historical_notes": [
+    {
+      "year": "2022-23",
+      "summary": "Fine arts club focused on artistic expression, campus decoration and creative work during hackathons and cultural events.",
+      "source_url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "source_type": "publication"
+    }
+  ]
 }
