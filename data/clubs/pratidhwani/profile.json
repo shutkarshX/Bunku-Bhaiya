@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "Pratidhwani – The Marketing Club"
+  ],
+  "department": "NIET Business School",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; separately documented by current NIET public pages or newsletters.",
+  "activities": [],
+  "events": [
+    {
+      "title": "AD MAD SHOW – Finale",
+      "date": "2026-01-17",
+      "description": "The Marketing Club organized the AD MAD SHOW Finale, where shortlisted teams presented advertisements through skits, role plays, jingles and storytelling. 45 students participated.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET official source — Pratidhwani – The Marketing Club",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
