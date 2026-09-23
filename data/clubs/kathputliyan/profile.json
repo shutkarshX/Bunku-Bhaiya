@@ -12,7 +12,7 @@
     "Stage performances",
     "Street and stage theatre"
   ],
-  "theatre_note": "The handbook's cultural-club section says NIET's theatre club includes street and stage sections, naming Kathputliyaan and The Jokers respectively.",
+  "theatre_note": "The handbook says the Theatre Club has both street and stage sections, Kathputliyaan and The Jokers, and that independent theatre groups are mentored by the clubs and their founding groups.",
   "sources": [
     {
       "type": "pdf",
@@ -51,5 +51,6 @@
     39,
     45,
     46
-  ]
+  ],
+  "facility_note": "The handbook says the Theatre Club has both street and stage sections, Kathputliyaan and The Jokers, and that independent theatre groups are mentored by the clubs and their founding groups."
 }
