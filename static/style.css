@@ -3785,9 +3785,8 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 
 .club-card-profile-wrap {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
+    left: 12px;
+    bottom: 12px;
     z-index: 2;
 }
 
