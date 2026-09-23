@@ -1,0 +1,40 @@
+{
+  "aliases": [
+    "Karmic Club"
+  ],
+  "department": "NIET Business School",
+  "scope": "business_club",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; identified in NIET's 2026 official Pulse newsletter.",
+  "activities": [
+    "Group discussions",
+    "Communication",
+    "Critical thinking",
+    "Teamwork",
+    "Leadership",
+    "Placement readiness"
+  ],
+  "events": [
+    {
+      "title": "GD Bootcamp: Pathways to Profession",
+      "date": "2025-12-16 / 2026-01-19",
+      "description": "Karmic Club, the HR Club of NIET Business School, conducted the bootcamp in two phases for 185 PGDM students, using structured group discussions and expert evaluation to build communication, critical thinking, teamwork, leadership and placement readiness.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET Pulse — Karmic Club",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "event_media"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
