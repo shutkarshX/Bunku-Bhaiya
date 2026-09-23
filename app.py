@@ -2,7 +2,7 @@ import json
 import os
 from datetime import date
 
-from flask import Flask, Response, jsonify, redirect, render_template, request, session
+from flask import Flask, Response, jsonify, redirect, render_template, request, session, send_file
 
 from portal import (
     get_attendance,
@@ -26,6 +26,7 @@ from attendance_state import build_attendance_state
 from academic_calendar import TEACHING_DAYS, TEACHING_CLASSES_PER_DAY, CALENDAR_EVENTS
 from clubs import get_club, get_clubs
 from events import get_events, get_events_for_club
+from event_media import extract_event_image
 from event_submissions import create_event_submission
 from scenario_engine import (
     calculate_today_scenario, get_effective_starting_state,
@@ -309,6 +310,36 @@ def subjects_page():
         )
 
     return render_dashboard(attendance_data, page="subjects")
+
+
+@app.route("/media/event/<club_slug>/<event_index>")
+def event_media_image(club_slug, event_index):
+    """Extract and serve the real photograph embedded in an official NIET publication."""
+    club = get_club(club_slug)
+    if not club:
+        return ("", 404)
+    try:
+        index = int(event_index)
+    except (TypeError, ValueError):
+        return ("", 404)
+
+    events = club.get("events") or []
+    if index < 0 or index >= len(events):
+        return ("", 404)
+
+    event = events[index]
+    source_url = event.get("media_source_url")
+    page_number = event.get("media_page")
+    if event.get("media_type") != "publication_image" or not source_url or not page_number:
+        return ("", 404)
+
+    try:
+        path = extract_event_image(source_url, page_number, f"{club_slug}-{index}-{source_url}-{page_number}")
+    except Exception as exc:
+        print("Event media extraction failed:", exc)
+        return ("", 404)
+
+    return send_file(path, mimetype="image/jpeg", max_age=86400)
 
 
 @app.route("/events")
