@@ -28,10 +28,20 @@
         "hobby_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "publication",
+      "label": "Sangam 2022-23",
+      "url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "supports": [
+        "historical_leadership",
+        "club_description",
+        "activities"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Editorial",
@@ -50,5 +60,23 @@
     40,
     46
   ],
-  "facility_note": "The handbook's older Editorial Club section says it organises debates and symposia to give students a platform to speak and overcome stage fear."
+  "facility_note": "The handbook's older Editorial Club section says it organises debates and symposia to give students a platform to speak and overcome stage fear.",
+  "historical_leadership": [
+    {
+      "year": "2022-23",
+      "president": "Ms. Ananya Rajeev",
+      "vice_presidents": [
+        "Mr. Aditya Juyal",
+        "Mr. Shantanu Suman"
+      ]
+    }
+  ],
+  "historical_notes": [
+    {
+      "year": "2022-23",
+      "summary": "Sangrachna was described as NIET's editorial club, using discussions, open mics and other activities to strengthen writing, expression and participation in inter-college competitions.",
+      "source_url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "source_type": "publication"
+    }
+  ]
 }
