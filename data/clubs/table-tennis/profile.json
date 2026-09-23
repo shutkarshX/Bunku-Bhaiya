@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "Table Tennis"
+  ],
+  "scope": "campus",
+  "handbook_summary": "Listed by NIET under the Sports Club. The handbook describes indoor activities across the academic session and lists Table Tennis among the sports clubs.",
+  "activities": [
+    "Indoor sports",
+    "Practice and play",
+    "Participation in the annual sports fest"
+  ],
+  "facility_note": "NIET's handbook lists indoor games including Table Tennis, Chess and Carrom among campus facilities.",
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        39,
+        47
+      ],
+      "supports": [
+        "club_listing",
+        "sports_context",
+        "indoor_facilities"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
