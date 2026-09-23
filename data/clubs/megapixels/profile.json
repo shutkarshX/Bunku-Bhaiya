@@ -1,0 +1,39 @@
+{
+  "aliases": [
+    "Megapixels",
+    "Megapixel",
+    "Photography Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "NIET describes Megapixels as a photography community open to beginners and experienced students, with workshops, outings, exhibitions, photo walks, editing challenges, discussions, contests, critique sessions and collaborative projects.",
+  "activities": [
+    "Photography",
+    "Workshops",
+    "Photo walks",
+    "Outings",
+    "Exhibitions",
+    "Editing challenges",
+    "Contests",
+    "Critique sessions",
+    "Collaborative projects"
+  ],
+  "history_note": "The handbook's older cultural-club section states that NIET's photography club was established in 2015.",
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        40,
+        46
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "historical_note"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
