@@ -146,6 +146,13 @@ CLUBS = (
         "description": "A cinematography club for filmmakers and creators exploring visual storytelling, workshops, and practical filmmaking.",
     },
     {
+        "slug": "conventus",
+        "name": "Conventus",
+        "category": "Cultural & Hobby",
+        "mark": "C",
+        "description": "NIET's Model United Nations society, focused on discussion, diplomacy, public speaking, research, and conference-style simulations.",
+    },
+    {
         "slug": "reboot",
         "name": "Reboot",
         "category": "Technical",
