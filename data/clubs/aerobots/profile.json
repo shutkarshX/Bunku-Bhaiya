@@ -35,6 +35,17 @@
         "activities",
         "events"
       ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse — Aerotrack F1 — 1st Place",
+      "url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "supports": [
+        "event",
+        "date",
+        "description",
+        "event_media"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -60,6 +71,13 @@
       "source_pages": [
         "ECE Newsletter — June"
       ]
+    },
+    {
+      "title": "Aerotrack F1 — 1st Place",
+      "date": "2026",
+      "description": "NIET Aerobots Club secured 1st place in the national-level Aerotrack F1 competition and won a ₹1 lakh cash prize.",
+      "source_url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "source_type": "publication"
     }
   ]
 }
