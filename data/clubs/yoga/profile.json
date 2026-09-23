@@ -26,7 +26,7 @@
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "NIET sports context",
@@ -45,5 +45,13 @@
     38,
     39
   ],
-  "facility_note": "The handbook places Yoga within the Sports Club and states that sports and fitness activities are supported by qualified coaches, with indoor/outdoor facilities available across both campuses."
+  "facility_note": "The handbook places Yoga within the Sports Club and states that sports and fitness activities are supported by qualified coaches, with indoor/outdoor facilities available across both campuses.",
+  "images": [
+    {
+      "type": "official_club_image",
+      "url": "https://www.niet.co.in/assets/frontend/images/yoga-club.webp",
+      "source_url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "source_label": "NIET Student Societies & Club page"
+    }
+  ]
 }
