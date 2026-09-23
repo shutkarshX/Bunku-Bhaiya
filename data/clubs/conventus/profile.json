@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "Conventus",
+    "Model United Nations"
+  ],
+  "scope": "campus",
+  "handbook_summary": "NIET describes Conventus as a platform for aspiring leaders and communicators, focused on Model United Nations conferences and debate competitions, with anchoring, guest-speaker sessions, author meet-ups and writing.",
+  "activities": [
+    "Model United Nations",
+    "Debates",
+    "Anchoring",
+    "Guest-speaker sessions",
+    "Author meet-ups",
+    "Creative and technical writing"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        40
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "hobby_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
