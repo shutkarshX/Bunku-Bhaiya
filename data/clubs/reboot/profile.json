@@ -19,7 +19,7 @@
       "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
       "pages": [
         42,
-        44
+        42
       ],
       "supports": [
         "identity",
@@ -46,6 +46,6 @@
     }
   ],
   "handbook_pages": [
-    44
+    42
   ]
 }
