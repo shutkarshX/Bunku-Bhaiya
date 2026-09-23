@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "Techno Crate Club"
+  ],
+  "department": "School of Computer Applications",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; separately documented by current NIET public pages or newsletters.",
+  "activities": [],
+  "events": [
+    {
+      "title": "Full Stack Development guest lecture",
+      "date": "2025-12-01",
+      "description": "Techno Crate Club, with the DSW Committee and School of Computer Applications, organized a guest lecture covering React, Node.js, Express.js, MongoDB and MERN stack technologies, with practical demonstrations and industry insights.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter_Jan_2026.pdf",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET official source — Techno Crate Club",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter_Jan_2026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
