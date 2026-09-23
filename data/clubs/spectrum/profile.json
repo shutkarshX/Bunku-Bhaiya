@@ -29,7 +29,7 @@
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Videography",
@@ -46,5 +46,13 @@
   ],
   "handbook_pages": [
     40
+  ],
+  "images": [
+    {
+      "type": "official_club_image",
+      "url": "https://www.niet.co.in/assets/frontend/images/Spectrum-Club-societies.webp",
+      "source_url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "source_label": "NIET Student Societies & Club page"
+    }
   ]
 }
