@@ -1,11 +1,101 @@
 {
-  "aliases": ["Jetsetters", "Youth Tourism Club"],
+  "aliases": [
+    "Jetsetters",
+    "Youth Tourism Club"
+  ],
   "scope": "student_chapter",
   "handbook_summary": "Jetsetters is described as NIET's youth tourism club focused on discovering India's heritage, landscapes and historical places through exploration and heritage walks.",
-  "activities": ["Heritage walks", "Tourism exploration", "Exploring historical treasures", "Cultural discovery"],
-  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[41],"supports":["identity","description","activities"],"preview":true}],
-  "curation_status":"handbook-enriched",
-  "last_reviewed":"2026-09-23",
-  "handbook_facts":[{"label":"Focus","text":"The handbook presents Jetsetters as a tourism club exploring India's heritage and diverse landscapes."},{"label":"Heritage walks","text":"The club is described as organising heritage walks focused on historical treasures and cultural narratives."}],
-  "handbook_pages":[41]
+  "activities": [
+    "Heritage walks",
+    "Tourism exploration",
+    "Exploring historical treasures",
+    "Cultural discovery"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        41
+      ],
+      "supports": [
+        "identity",
+        "description",
+        "activities"
+      ],
+      "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — Jetsetters Club report",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        97,
+        98
+      ],
+      "supports": [
+        "leadership",
+        "events",
+        "activities",
+        "historical_records"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
+  "handbook_facts": [
+    {
+      "label": "Focus",
+      "text": "The handbook presents Jetsetters as a tourism club exploring India's heritage and diverse landscapes."
+    },
+    {
+      "label": "Heritage walks",
+      "text": "The club is described as organising heritage walks focused on historical treasures and cultural narratives."
+    }
+  ],
+  "handbook_pages": [
+    41
+  ],
+  "events": [
+    {
+      "name": "Vrindavan Exploration",
+      "date": "2023-10-08",
+      "participants": 24,
+      "summary": "Spiritual and cultural exploration of Vrindavan.",
+      "source_pages": [
+        98
+      ]
+    },
+    {
+      "name": "Rishikesh Exploration",
+      "date": "2023-06-21/2023-06-23",
+      "participants": 14,
+      "summary": "Adventure and cultural trip to Rishikesh.",
+      "source_pages": [
+        98
+      ]
+    },
+    {
+      "name": "Talash 2.0",
+      "summary": "Travel/tourism-oriented club activity documented at the end of the Jetsetters section.",
+      "source_pages": [
+        96
+      ]
+    }
+  ],
+  "leadership_2023_24": [
+    {
+      "role": "President",
+      "name": "Priyanka"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Taruna Khosla"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Deepashu Prajapati"
+    }
+  ]
 }
