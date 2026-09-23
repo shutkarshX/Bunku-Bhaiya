@@ -1,11 +1,65 @@
 {
-  "aliases": ["AEROBOTS CLUB", "Aerobots Club"],
+  "aliases": [
+    "AEROBOTS CLUB",
+    "Aerobots Club"
+  ],
   "scope": "student_chapter",
   "handbook_summary": "Aerobots focuses on designing, constructing and operating robotic devices, including drones and robots.",
-  "activities": ["Robotics", "Drone design", "Robot construction", "Robot operation"],
-  "sources": [{"type":"pdf","label":"NIET Student's Handbook — Clubs of NIET","url":"https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf","pages":[42],"supports":["identity","description","activities"],"preview":true}],
-  "curation_status":"handbook-enriched",
-  "last_reviewed":"2026-09-23",
-  "handbook_facts":[{"label":"Focus","text":"The handbook describes activities around the design, construction and operation of robotic devices that can navigate and perform specific tasks."},{"label":"Resources","text":"It says the club provides technology, tools and resources for innovation with drones and robots."}],
-  "handbook_pages":[42]
+  "activities": [
+    "Robotics",
+    "Drone design",
+    "Robot construction",
+    "Robot operation"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        42
+      ],
+      "supports": [
+        "identity",
+        "description",
+        "activities"
+      ],
+      "preview": true
+    },
+    {
+      "type": "web",
+      "label": "NIET ECE Newsletter — AEROBOTS launch",
+      "url": "https://www.niet.co.in/pdf/ECE/NEWSLETTER-JUNE.pdf",
+      "supports": [
+        "history",
+        "activities",
+        "events"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
+  "handbook_facts": [
+    {
+      "label": "Focus",
+      "text": "The handbook describes activities around the design, construction and operation of robotic devices that can navigate and perform specific tasks."
+    },
+    {
+      "label": "Resources",
+      "text": "It says the club provides technology, tools and resources for innovation with drones and robots."
+    }
+  ],
+  "handbook_pages": [
+    42
+  ],
+  "events": [
+    {
+      "name": "Club launch",
+      "date": "2013-03-17",
+      "summary": "ECE department launched AEROBOTS as a club dedicated to drone technology; NIET described drone carnivals, workshops, competitions and collaboration with other clubs.",
+      "source_pages": [
+        "ECE Newsletter — June"
+      ]
+    }
+  ]
 }
