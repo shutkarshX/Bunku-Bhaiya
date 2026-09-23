@@ -29,10 +29,30 @@
         "activities"
       ],
       "preview": true
+    },
+    {
+      "type": "publication",
+      "label": "NIET Times Jan-Jun 2025",
+      "url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "supports": [
+        "events",
+        "event_descriptions",
+        "event_dates"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Times Jul-Dec 2025",
+      "url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20July-Dec%2025.pdf",
+      "supports": [
+        "events",
+        "event_descriptions",
+        "event_dates"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Theatre",
@@ -52,5 +72,23 @@
     45,
     46
   ],
-  "facility_note": "The handbook says the Theatre Club has both street and stage sections, Kathputliyaan and The Jokers, and that independent theatre groups are mentored by the clubs and their founding groups."
+  "facility_note": "The handbook says the Theatre Club has both street and stage sections, Kathputliyaan and The Jokers, and that independent theatre groups are mentored by the clubs and their founding groups.",
+  "events": [
+    {
+      "title": "Sanskriti 3.0",
+      "date": "2025-03-29",
+      "description": "Cultural event organized by Kathputliyan in collaboration with SPIC MACAY, featuring a Bharatnatyam performance by Ms. Ragini Chandershekar and a focus on Indian classical arts and heritage.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "source_label": "NIET Times Jan-Jun 2025",
+      "source_type": "publication"
+    },
+    {
+      "title": "NIET Theatre Workshop",
+      "date": "2025-09-11/2025-09-19",
+      "description": "One-week theatre workshop organized by Kathputliyan covering trust-building, expression, voice modulation, method acting, scriptwriting and story development.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20July-Dec%2025.pdf",
+      "source_label": "NIET Times Jul-Dec 2025",
+      "source_type": "publication"
+    }
+  ]
 }
