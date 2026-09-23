@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "Spectrum",
+    "Videography Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "NIET describes Spectrum as a creative hub for cinematic shooting, editing, graphic design and photoshoots, centered on visual storytelling.",
+  "activities": [
+    "Cinematic shooting",
+    "Video editing",
+    "Graphic design",
+    "Photoshoots",
+    "Visual storytelling"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        40
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "hobby_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
