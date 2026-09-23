@@ -51,18 +51,22 @@
             {% endif %}
         </div>
 
-        {% if club.activities or club.facility_note or club.history_note or club.theatre_note %}
+        {% if club.handbook_facts or club.activities or club.facility_note or club.history_note or club.theatre_note %}
         <div class="club-profile-section">
             <div class="club-profile-section-head">
                 <span class="club-section-kicker">FROM NIET'S RECORD</span>
                 <h3>What this club is about</h3>
             </div>
 
-            {% if club.activities %}
-            <div class="club-activity-grid">
-                {% for activity in club.activities %}
-                <div class="club-activity-item">{{ activity }}</div>
+            {% if club.handbook_facts %}
+            <div class="club-fact-list">
+                {% for fact in club.handbook_facts %}
+                <div class="club-fact-row"><span>{{ fact.label }}</span><p>{{ fact.text }}</p></div>
                 {% endfor %}
+            </div>
+            {% elif club.activities %}
+            <div class="club-activity-grid">
+                {% for activity in club.activities %}<div class="club-activity-item">{{ activity }}</div>{% endfor %}
             </div>
             {% endif %}
 
@@ -141,6 +145,18 @@
                 </div>
                 {% endfor %}
             </div>
+        </div>
+        {% endif %}
+
+        {% set pdf_source = (club.sources | selectattr("type", "equalto", "pdf") | list | first) %}
+        {% if pdf_source and pdf_source.preview and pdf_source.pages %}
+        <div class="club-handbook-preview">
+            <div class="club-profile-section-head">
+                <span class="club-section-kicker">HANDBOOK</span>
+                <h3>See the original NIET page</h3>
+                <p>Page {{ pdf_source.pages[0] }} of the Student's Handbook, including its original visual layout.</p>
+            </div>
+            <iframe src="{{ pdf_source.url }}#page={{ pdf_source.pages[0] }}" title="NIET Student's Handbook preview"></iframe>
         </div>
         {% endif %}
 
