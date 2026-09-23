@@ -26,10 +26,34 @@
         "social_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — Khushiyaan Baaton Club report",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "supports": [
+        "leadership",
+        "events",
+        "activities",
+        "cross_club_activity",
+        "historical_records"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Socio-welfare",
@@ -47,5 +71,123 @@
   "handbook_pages": [
     41
   ],
-  "facility_note": "The handbook says members visit orphanages and old-age homes and organise cloth-donation, stationery-distribution and sweet-distribution camps."
+  "facility_note": "The handbook says members visit orphanages and old-age homes and organise cloth-donation, stationery-distribution and sweet-distribution camps.",
+  "events": [
+    {
+      "name": "Chalo Kuch Nhi Karte Hain",
+      "summary": "Theme 'Simple Act, Big Impact' promoting environmental consciousness and sustainable everyday actions.",
+      "source_pages": [
+        81
+      ]
+    },
+    {
+      "name": "Chalo Shukriyada Karein 2.0",
+      "summary": "Gratitude-focused event exploring appreciation, reflection and community connection.",
+      "source_pages": [
+        81
+      ]
+    },
+    {
+      "name": "Cloth Donation",
+      "summary": "Clothes donation drive supporting underprivileged people; Spectrum documented the activity.",
+      "source_pages": [
+        82
+      ]
+    },
+    {
+      "name": "Rainbow School Reunion",
+      "date": "2024-02-10",
+      "summary": "Reunion with children at Rainbow School involving playful activities and guidance; Spectrum documented the activity.",
+      "source_pages": [
+        83
+      ]
+    },
+    {
+      "name": "Milaap",
+      "summary": "Alumni-meet performance exploring childhood, youth, adulthood and old age.",
+      "source_pages": [
+        84
+      ]
+    },
+    {
+      "name": "Sunderkand Path",
+      "date": "2024-04-15",
+      "summary": "Organized at Sankatmochan Hanuman Mandir with langar and prasad distribution.",
+      "source_pages": [
+        84
+      ]
+    },
+    {
+      "name": "Langar Seva",
+      "summary": "Selfless-service activity centered on nourishment, equality and community sharing.",
+      "source_pages": [
+        92
+      ]
+    },
+    {
+      "name": "Rangmanch / Padharo Mhare Desh",
+      "summary": "Cultural event featuring Taal Tarang, Retro to Metro and Kiske Kanha performances.",
+      "source_pages": [
+        93
+      ]
+    },
+    {
+      "name": "Zindagi",
+      "date": "2023-10-01",
+      "summary": "Collaboration with HID focused on mental-health awareness through a human chain, discussions and interactive activities.",
+      "source_pages": [
+        93
+      ]
+    },
+    {
+      "name": "Chandrayaan 3",
+      "date": "2023-07-14",
+      "summary": "Live broadcast and educational discussion around the Chandrayaan 3 launch.",
+      "source_pages": [
+        94
+      ]
+    },
+    {
+      "name": "Daastan-e-Reel",
+      "summary": "Chhath Puja themed reel using visual storytelling and cultural content.",
+      "source_pages": [
+        94
+      ]
+    },
+    {
+      "name": "Nukkad Natak",
+      "summary": "Street play addressing social themes through humour, drama and performance.",
+      "source_pages": [
+        95
+      ]
+    },
+    {
+      "name": "Q&A Session",
+      "summary": "Student interaction around passions, dreams and aspirations.",
+      "source_pages": [
+        95
+      ]
+    },
+    {
+      "name": "Happiness Walk",
+      "summary": "Street Q&A and riddle activity combined with cloth collection for donation.",
+      "source_pages": [
+        96
+      ]
+    }
+  ],
+  "leadership_2023_24": [
+    {
+      "role": "President",
+      "name": "Pratik Srivastava"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Sujal Arora"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Avarnita Srivastava"
+    }
+  ]
 }
