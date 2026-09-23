@@ -1,13 +1,24 @@
 {
   "name": "GDSC",
   "category": "Technical",
-  "description": "A technology-focused student community covering coding, development, workshops, seminars, and practical learning.",
+  "description": "GDSC Student Chapter is a technology, coding, and development community using workshops and seminars to build practical skills, hands-on experience, and industry readiness.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET CSE technical-club page",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/gdsc",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
