@@ -55,7 +55,11 @@
             <div class="club-card-top">
                 <div class="club-card-media">
                     {% if club.image_url %}
-                    <img src="{{ club.image_url }}" alt="" loading="lazy">
+                    <img src="{{ club.image_url }}" alt="" loading="lazy"
+                         onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                    <div class="club-card-fallback" aria-hidden="true" hidden>
+                        <span>{{ club.category or "Club" }}</span>
+                    </div>
                     {% else %}
                     <div class="club-card-fallback" aria-hidden="true">
                         <span>{{ club.category or "Club" }}</span>
@@ -67,7 +71,7 @@
             <div class="club-card-copy">
                 <span class="club-card-category">{{ club.category or "Student Club" }}</span>
                 <h3>{{ club.name }}</h3>
-            <p>{{ club.description }}</p>
+                <p>{{ club.description }}</p>
             </div>
         </a>
         {% endfor %}
