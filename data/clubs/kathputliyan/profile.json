@@ -1,0 +1,35 @@
+{
+  "aliases": [
+    "Kathputliyan",
+    "Kathpuliyaan",
+    "Theater Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "NIET describes Kathputliyan as a theatre club built around storytelling and performing arts, bringing dedicated students together to create stage productions.",
+  "activities": [
+    "Theatre",
+    "Storytelling",
+    "Stage performances",
+    "Street and stage theatre"
+  ],
+  "theatre_note": "The handbook's cultural-club section says NIET's theatre club includes street and stage sections, naming Kathputliyaan and The Jokers respectively.",
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        39,
+        45,
+        46
+      ],
+      "supports": [
+        "identity",
+        "theatre_context",
+        "activities"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
