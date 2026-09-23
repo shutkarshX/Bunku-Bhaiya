@@ -428,7 +428,7 @@ tbody tr:hover {
     }
 
     header h1 {
-        font-size: 28px;
+        font-size: 24px;
     }
 
     .stats {
@@ -3755,18 +3755,29 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 
 .club-card-top {
     position: relative;
-    display: block;
-    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 84px;
     margin: -12px -12px 15px;
+    padding: 12px;
     overflow: hidden;
-    background: #eef1f4;
+    background: #f7f8fa;
 }
 
-.club-card-media,
+.club-card-media {
+    width: 84px;
+    height: 84px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 84px;
+    background: transparent;
+}
+
 .club-card-media img,
 .club-card-fallback {
-    width: 100%;
-    height: 100%;
+    width: 84px;
+    height: 84px;
 }
 
 .club-card-media img {
@@ -4018,9 +4029,9 @@ tbody tr:last-child td { border-bottom: 0; }
         #f0f2f5;
 }
 
-.club-card-profile-image {
-    width: 96px !important;
-    height: 96px !important;
+ .club-card-profile-image {
+    width: 72px !important;
+    height: 72px !important;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid #fff;
@@ -4037,8 +4048,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .club-card-fallback span {
     display: grid;
     place-items: center;
-    width: 96px;
-    height: 96px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     background: #e5e8ed;
     color: #59616d;
@@ -4095,4 +4106,11 @@ tbody tr:last-child td { border-bottom: 0; }
         width: 64px;
         height: 64px;
     }
+}
+
+
+/* Hidden fallback must stay hidden until an image fails. */
+.club-card-fallback[hidden],
+.club-detail-mark[hidden] {
+    display: none !important;
 }
