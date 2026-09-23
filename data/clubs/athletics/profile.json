@@ -44,6 +44,15 @@
         "participation",
         "sports"
       ]
+    },
+    {
+      "type": "publication",
+      "label": "Sangam 2022-23 — Athletics achievements",
+      "url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf",
+      "supports": [
+        "achievements",
+        "results"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -84,6 +93,137 @@
       "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
       "source_label": "NIET Times Jan-Jun 2025",
       "source_type": "publication"
+    }
+  ],
+  "achievements": [
+    {
+      "competition": "Dr. Abdul Kalam Inter-Technical University Sports Fest 2023-24",
+      "level": "state",
+      "results": [
+        {
+          "name": "Animesh Kumar",
+          "event": "400 M Race",
+          "position": "3rd"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "100 M Race",
+          "position": "3rd"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "Long Jump",
+          "position": "2nd"
+        },
+        {
+          "name": "Ritika Raj",
+          "event": "4x100 M Relay Race",
+          "position": "2nd"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "4x100 M Relay Race",
+          "position": "2nd"
+        },
+        {
+          "name": "Ananya Singh",
+          "event": "4x100 M Relay Race",
+          "position": "2nd"
+        },
+        {
+          "name": "Divya",
+          "event": "4x100 M Relay Race",
+          "position": "2nd"
+        }
+      ],
+      "source_url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf"
+    },
+    {
+      "competition": "Ebullience 2024 Inter-Branch Tournament",
+      "results": [
+        {
+          "name": "Riya Tyagi",
+          "event": "100M Race",
+          "position": "1st"
+        },
+        {
+          "name": "Tanu Pandey",
+          "event": "100M Race",
+          "position": "2nd"
+        },
+        {
+          "name": "Ritika Raj",
+          "event": "100M Race",
+          "position": "3rd"
+        },
+        {
+          "name": "Riya Tyagi",
+          "event": "200M Race",
+          "position": "1st"
+        },
+        {
+          "name": "Madhurima Chatterjee",
+          "event": "200M Race",
+          "position": "2nd"
+        },
+        {
+          "name": "Ritika Raj",
+          "event": "100M Race",
+          "position": "3rd"
+        },
+        {
+          "name": "Sonakshi",
+          "event": "Shotput",
+          "position": "1st"
+        },
+        {
+          "name": "Anupriya",
+          "event": "Shotput",
+          "position": "2nd"
+        },
+        {
+          "name": "Ritika Raj",
+          "event": "Shotput",
+          "position": "3rd"
+        },
+        {
+          "name": "Sonakshi",
+          "event": "Discuss",
+          "position": "1st"
+        },
+        {
+          "name": "Sonali Yadav",
+          "event": "Discuss",
+          "position": "2nd"
+        },
+        {
+          "name": "Sakshi Singh",
+          "event": "Discuss",
+          "position": "3rd"
+        }
+      ],
+      "source_url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf"
+    },
+    {
+      "competition": "Open Javelin Throw Championship 2024",
+      "results": [
+        {
+          "name": "Himanshu",
+          "event": "Javelin throw",
+          "position": "1st"
+        },
+        {
+          "name": "Pragya",
+          "event": "Javelin throw",
+          "position": "1st"
+        },
+        {
+          "name": "Vansh",
+          "event": "Javelin throw",
+          "position": "3rd"
+        }
+      ],
+      "source_url": "https://www.niet.co.in/uploads/images/676fadb0734241735372208.pdf"
     }
   ]
 }
