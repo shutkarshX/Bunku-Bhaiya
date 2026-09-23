@@ -35,5 +35,8 @@
     }
   ],
   "curation_status": "official-source-enriched",
-  "last_reviewed": "2026-09-24"
+  "last_reviewed": "2026-09-24",
+  "name": "GenAI Club",
+  "category": "Technical",
+  "description": "A technology club documented by NIET through cybersecurity-awareness activity and responsible digital behaviour."
 }
