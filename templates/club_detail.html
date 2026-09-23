@@ -17,14 +17,14 @@
     <section class="summary club-profile">
         {% if club.image_url %}
         <div class="club-detail-image-wrap">
-            <img class="club-detail-image" src="{{ club.image_url }}" alt="{{ club.name }} club image" loading="lazy">
+            <img class="club-detail-image" src="{{ club.image_url }}" alt="{{ club.name }} club image" decoding="async" onerror="this.parentElement.hidden=true;">
         </div>
         {% endif %}
 
         <div class="club-detail-header">
             <div class="club-detail-avatar">
                 {% if club.instagram_profile_image %}
-                <img src="{{ club.instagram_profile_image }}" alt="{{ club.name }} Instagram profile photo" loading="lazy"
+                <img src="{{ club.instagram_profile_image }}" alt="{{ club.name }} Instagram profile photo" decoding="async"
                      onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                 <span class="club-detail-mark" hidden>{{ club.mark or "C" }}</span>
                 {% else %}
@@ -123,7 +123,7 @@
                 <div class="club-fact-row">
                     <span>{{ source.label or source.title or "Source" }}</span>
                     <p>
-                        {% if source.supports %}{{ source.supports|replace("_", " ")|join(", ")|title }}{% else %}Club information{% endif %}
+                        {% if source.supports %}{% for item in source.supports %}{{ item|replace("_", " ")|title }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}Club information{% endif %}
                         {% if source.pages %} · handbook pages {{ source.pages|join(", ") }}{% endif %}
                     </p>
                 </div>
