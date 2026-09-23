@@ -249,19 +249,10 @@
                 <div>
                     <strong>{{ item.title }}</strong>
                     {% if item.date %}<small>{{ item.date }}</small>{% endif %}
-                    {% if item.media_source_url %}
+                    {% if item.media_source_url and item.media_type == "publication_image" %}
                     <div class="club-event-media">
-                        {% if item.media_type == "image" %}
-                        <a href="{{ item.media_source_url }}" target="_blank" rel="noopener noreferrer">
-                            <img src="{{ item.media_source_url }}" alt="{{ item.title }} event photo" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true;">
-                        </a>
-                        {% else %}
-                        <a class="club-event-source-card" href="{{ item.media_source_url }}{% if item.media_page %}#page={{ item.media_page }}{% endif %}" target="_blank" rel="noopener noreferrer">
-                            <span class="club-event-source-kicker">OFFICIAL PUBLICATION</span>
-                            <strong>{{ item.media_label or "NIET publication" }}</strong>
-                            <small>Open the original source{% if item.media_page %} · page {{ item.media_page }}{% endif %} ↗</small>
-                        </a>
-                        {% endif %}
+                        <img src="{{ url_for('event_media_image', club_slug=club.slug, event_index=loop.index0) }}" alt="{{ item.title }} event photo" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true;">
+                        <span>{{ item.media_label or "Official NIET event photo" }}</span>
                     </div>
                     {% endif %}
                     {% if item.description %}<small>{{ item.description }}</small>{% endif %}
