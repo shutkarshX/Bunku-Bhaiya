@@ -4,85 +4,78 @@
     {% if not scenario %}
 
     <div class="summary unified-planner-intro">
-        <span class="what-if-kicker">WHAT-IF PLANNER</span>
-        <h2>Make a plan before you bunk.</h2>
-        <p>
-            Choose what you want to know. TEIN runs the calculation without changing your real attendance.
-        </p>
+        <span class="what-if-kicker">WHAT-IF</span>
+        <h2>Plan your attendance</h2>
+        <p>Choose what you want to check.</p>
     </div>
 
     <div class="what-if-unified-planner" id="unified-planner">
 
         <div class="unified-planner-step">
-            <span class="what-if-kicker">1 · WHAT ARE YOU PLANNING?</span>
+            <span class="what-if-kicker">1 · PLAN</span>
 
             <div class="unified-choice-grid" role="group" aria-label="What are you planning?">
                 <button type="button" class="unified-choice active" data-plan-action="attend"
                         onclick="selectUnifiedAction('attend')">
                     <strong>Attend</strong>
-                    <small>See what your attendance becomes if you attend.</small>
+                    <small>See your attendance if you attend.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="skip"
                         onclick="selectUnifiedAction('skip')">
                     <strong>Skip</strong>
-                    <small>See how many classes you can miss or what happens if you skip.</small>
+                    <small>See what happens if you skip.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="target"
                         onclick="selectUnifiedAction('target')">
                     <strong>Reach a target</strong>
-                    <small>Find the classes needed to reach a chosen attendance.</small>
+                    <small>Find the classes needed to reach a percentage.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="safe-leaves"
                         onclick="selectUnifiedAction('safe-leaves')">
                     <strong>Safe leaves</strong>
-                    <small>Find the maximum classes you can skip while staying at your target.</small>
+                    <small>Find how many classes you can skip.</small>
                 </button>
             </div>
         </div>
 
         <div class="unified-planner-step" id="unified-horizon-step">
-            <span class="what-if-kicker">2 · UNTIL WHEN?</span>
+            <span class="what-if-kicker">2 · UNTIL</span>
 
             <div class="unified-choice-grid unified-horizon-grid" role="group" aria-label="Planning horizon">
                 <button type="button" class="unified-choice active" data-plan-horizon="today"
                         onclick="selectUnifiedHorizon('today')">
                     <strong>Today</strong>
-                    <small>Only today's remaining classes.</small>
+                    <small>Today's remaining classes.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-horizon="sessional"
                         onclick="selectUnifiedHorizon('sessional')">
                     <strong>Sessional</strong>
-                    <small>Plan through the sessional checkpoints.</small>
+                    <small>Through the sessional checkpoints.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-horizon="until-date"
                         onclick="selectUnifiedHorizon('until-date')">
                     <strong>Choose a date</strong>
-                    <small>Plan exact teaching days between today and a date.</small>
+                    <small>Plan up to a specific date.</small>
                 </button>
             </div>
         </div>
 
         <div class="unified-planner-step unified-target-preview" id="unified-target-step" hidden>
             <span class="what-if-kicker">2 · TARGET</span>
-            <p>
-                Continue to enter your target attendance and calculate what you need.
-            </p>
+            <p></p>
         </div>
 
         <div class="unified-planner-footer">
             <div>
                 <span>Planning only</span>
-                <small>Your actual NIET attendance stays unchanged.</small>
+                <small>Your actual attendance will not change.</small>
             </div>
-
-            <button type="button" class="attendance-button" onclick="startUnifiedPlanner()">
-                Continue
-            </button>
+            <button type="button" class="attendance-button" onclick="startUnifiedPlanner()">Continue</button>
         </div>
 
     </div>
@@ -111,8 +104,8 @@
                     action === "safe-leaves" ? "2 · SAFE LEAVES" : "2 · TARGET";
                 targetStep.querySelector("p").textContent =
                     action === "safe-leaves"
-                        ? "Continue to calculate the maximum classes you can skip while staying at your target."
-                        : "Continue to enter your target attendance and calculate what you need.";
+                        ? "Set your minimum attendance and calculate your safe leaves."
+                        : "Set your target attendance and find the classes you need.";
             } else {
                 horizonStep.hidden = false;
                 targetStep.hidden = true;
@@ -140,11 +133,7 @@
                 return;
             }
 
-            const scenario = state.horizon;
-
-            if (scenario === "today" || scenario === "sessional" || scenario === "until-date") {
-                window.location.href = "/what-if?scenario=" + encodeURIComponent(scenario);
-            }
+            window.location.href = "/what-if?scenario=" + encodeURIComponent(state.horizon);
         };
     })();
     </script>
@@ -159,18 +148,18 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">WHAT-IF · TODAY</span>
+            <span class="what-if-kicker">TODAY</span>
             <h2>Today</h2>
-            <p>What happens to your effective attendance if you attend or skip today's remaining classes?</p>
+            <p>Plan the classes you will attend or skip today.</p>
         </div>
 
         {% if not planner_loaded %}
         <div class="summary">
-            <h3>Ready to calculate</h3>
-            <p>TEIN needs today's class information before this plan can be calculated.</p>
+            <h3>Load today's classes</h3>
+            <p>TEIN needs today's attendance before it can calculate your plan.</p>
             <form action="/load-planner" method="POST" onsubmit="showLoading()">
                 <input type="hidden" name="next" value="/what-if?scenario=today">
-                <button type="submit" class="attendance-button">Start Today's Plan</button>
+                <button type="submit" class="attendance-button">Load attendance</button>
             </form>
         </div>
         {% elif not session.get("planner_event_checked", False) %}
@@ -185,18 +174,18 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">WHAT-IF · SESSIONAL</span>
+            <span class="what-if-kicker">SESSIONAL</span>
             <h2>Sessional Checkpoints</h2>
-            <p>Plan attendance through the First, Second and Third Sessional checkpoints.</p>
+            <p>Plan your attendance through the sessional checkpoints.</p>
         </div>
 
         {% if not planner_loaded %}
         <div class="summary">
-            <h3>Ready to calculate</h3>
-            <p>TEIN needs today's class information before checkpoint planning can begin.</p>
+            <h3>Load today's classes</h3>
+            <p>TEIN needs today's attendance before checkpoint planning can begin.</p>
             <form action="/load-planner" method="POST" onsubmit="showLoading()">
                 <input type="hidden" name="next" value="/what-if?scenario=sessional">
-                <button type="submit" class="attendance-button">Start Sessional Plan</button>
+                <button type="submit" class="attendance-button">Load attendance</button>
             </form>
         </div>
         {% elif not session.get("planner_event_checked", False) %}
@@ -205,10 +194,10 @@
         {% elif planner_target_required %}
         <div class="summary">
             <h3>Set your attendance requirement</h3>
-            <p>Choose it once. The same minimum attendance percentage applies to all sessional checkpoints.</p>
+            <p>This minimum will be used for all sessional checkpoints.</p>
             <form action="/planner-target" method="POST">
                 <input type="hidden" name="return_to" value="/what-if?scenario=sessional">
-                <label for="what_if_target_attendance">Required attendance percentage</label>
+                <label for="what_if_target_attendance">Required attendance</label>
                 <div class="target-input-row">
                     <input type="number" id="what_if_target_attendance" name="target_attendance"
                            min="1" max="100" step="1" value="75" required autofocus>
@@ -226,7 +215,7 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">WHAT-IF · PLANNING</span>
+            <span class="what-if-kicker">PLANNING</span>
             <h2>
                 {% if scenario == "until-date" %}
                 Plan Between Dates
@@ -238,22 +227,22 @@
             </h2>
             <p>
                 {% if scenario == "until-date" %}
-                Project attendance across the exact teaching days you choose.
+                Plan attendance up to a date.
                 {% elif scenario == "target" %}
-                Find how many future classes you need to attend to reach your target.
+                Find the classes needed to reach your target.
                 {% else %}
-                Calculate the maximum classes you can miss while staying at your target.
+                Find how many classes you can safely skip.
                 {% endif %}
             </p>
         </div>
 
         {% if not planner_loaded %}
         <div class="summary">
-            <h3>Ready to calculate</h3>
-            <p>TEIN needs today's class information before this plan can be calculated.</p>
+            <h3>Load today's classes</h3>
+            <p>TEIN needs today's attendance before planning can begin.</p>
             <form action="/load-planner" method="POST" onsubmit="showLoading()">
                 <input type="hidden" name="next" value="/what-if?scenario={{ scenario }}">
-                <button type="submit" class="attendance-button">Start Planning</button>
+                <button type="submit" class="attendance-button">Load attendance</button>
             </form>
         </div>
         {% elif not session.get("planner_event_checked", False) %}
