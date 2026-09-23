@@ -1,0 +1,39 @@
+{
+  "aliases": [
+    "GenAI Club"
+  ],
+  "department": "NIET",
+  "scope": "technical_club",
+  "handbook_summary": "Not listed in the original handbook-based 51-club baseline; identified from a 2026 NIET Pulse newsletter as an active club.",
+  "activities": [
+    "Cybersecurity awareness",
+    "Responsible digital behaviour",
+    "Digital literacy",
+    "Interactive awareness sessions"
+  ],
+  "events": [
+    {
+      "title": "CyberSmart: Advancing Cybersecurity Awareness",
+      "date": "2026",
+      "description": "GenAI Club organized CyberSmart with police officers as special guests. The session covered phishing, hacking, identity theft, cyber fraud, preventive measures, legal aspects and reporting procedures.",
+      "source_url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "source_label": "NIET Pulse — April 2026",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET Pulse — April 2026",
+      "url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "supports": [
+        "identity",
+        "event",
+        "activities",
+        "event_media"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
