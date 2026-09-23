@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "GDSC",
+    "Google Developers Student Club"
+  ],
+  "scope": "student_chapter",
+  "handbook_summary": "NIET describes Google Developer Student Clubs as a programme for university students to learn and practise mobile and web development, gain practical experience with Google technologies, and connect with peers and professionals.",
+  "activities": [
+    "Mobile development",
+    "Web development",
+    "Google technologies",
+    "Practical learning",
+    "Peer and professional networking"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        43
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "technical_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
