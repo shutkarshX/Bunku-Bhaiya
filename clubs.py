@@ -209,15 +209,25 @@ CLUBS = (
 
 def _load_club_overrides(slug):
     """Load optional human-editable curation data for one club."""
-    path = CLUB_DATA_DIR / f"{slug}.json"
-    if not path.exists():
-        return {}
-    try:
-        with path.open("r", encoding="utf-8") as handle:
-            data = json.load(handle)
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return data if isinstance(data, dict) else {}
+    legacy_path = CLUB_DATA_DIR / f"{slug}.json"
+    profile_path = CLUB_DATA_DIR / slug / "profile.json"
+
+    data = {}
+
+    # New folder-based model. Keep the old flat JSON as a compatibility
+    # fallback while clubs are migrated incrementally.
+    for path in (legacy_path, profile_path):
+        if not path.exists():
+            continue
+        try:
+            with path.open("r", encoding="utf-8") as handle:
+                loaded = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(loaded, dict):
+            data.update(loaded)
+
+    return data
 
 
 def _with_source(club):
