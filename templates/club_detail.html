@@ -14,7 +14,7 @@
 
     <a class="club-detail-back" href="{{ url_for('clubs_page') }}">← All clubs</a>
 
-    <section class="summary">
+    <section class="summary club-profile">
         {% if club.image_url %}
         <div class="club-detail-image-wrap">
             <img class="club-detail-image" src="{{ club.image_url }}" alt="{{ club.name }} club image" loading="lazy">
@@ -24,9 +24,7 @@
         <div class="club-detail-header">
             <div class="club-detail-avatar">
                 {% if club.instagram_profile_image %}
-                <img src="{{ club.instagram_profile_image }}"
-                     alt="{{ club.name }} Instagram profile photo"
-                     loading="lazy"
+                <img src="{{ club.instagram_profile_image }}" alt="{{ club.name }} Instagram profile photo" loading="lazy"
                      onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                 <span class="club-detail-mark" hidden>{{ club.mark or "C" }}</span>
                 {% else %}
@@ -36,35 +34,67 @@
             <div>
                 <span class="clubs-kicker">TEIN · CLUB</span>
                 <h2>{{ club.name }}</h2>
-                <span class="club-detail-label">{{ club.category or "Student Club" }}</span>
+                <div class="club-profile-tags">
+                    <span class="club-detail-label">{{ club.category or "Student Club" }}</span>
+                    {% if club.scope %}
+                    <span class="club-scope">{{ club.scope|replace("_", " ")|title }}</span>
+                    {% endif %}
+                </div>
             </div>
         </div>
 
-        <div class="club-detail-section">
-            <h3>About</h3>
-            <p>{{ club.description }}</p>
+        <div class="club-profile-intro">
+            <span class="club-section-kicker">ABOUT</span>
+            <h3>{{ club.description }}</h3>
             {% if club.handbook_summary %}
-            <p class="club-detail-note">{{ club.handbook_summary }}</p>
+            <p>{{ club.handbook_summary }}</p>
             {% endif %}
         </div>
 
         {% if club.activities or club.facility_note or club.history_note or club.theatre_note %}
-        <div class="club-detail-section">
-            <h3>More about the club</h3>
+        <div class="club-profile-section">
+            <div class="club-profile-section-head">
+                <span class="club-section-kicker">FROM NIET'S RECORD</span>
+                <h3>What this club is about</h3>
+            </div>
+
             {% if club.activities %}
-            <div class="club-activity-list">
-                {% for activity in club.activities %}<span>{{ activity }}</span>{% endfor %}
+            <div class="club-activity-grid">
+                {% for activity in club.activities %}
+                <div class="club-activity-item">{{ activity }}</div>
+                {% endfor %}
             </div>
             {% endif %}
-            {% if club.facility_note %}<p class="club-detail-note"><strong>Facilities:</strong> {{ club.facility_note }}</p>{% endif %}
-            {% if club.history_note %}<p class="club-detail-note"><strong>Historical note:</strong> {{ club.history_note }}</p>{% endif %}
-            {% if club.theatre_note %}<p class="club-detail-note"><strong>Theatre structure:</strong> {{ club.theatre_note }}</p>{% endif %}
+
+            <div class="club-fact-grid">
+                {% if club.facility_note %}
+                <div class="club-fact">
+                    <span>Facilities</span>
+                    <p>{{ club.facility_note }}</p>
+                </div>
+                {% endif %}
+                {% if club.history_note %}
+                <div class="club-fact">
+                    <span>Historical note</span>
+                    <p>{{ club.history_note }}</p>
+                </div>
+                {% endif %}
+                {% if club.theatre_note %}
+                <div class="club-fact">
+                    <span>Theatre structure</span>
+                    <p>{{ club.theatre_note }}</p>
+                </div>
+                {% endif %}
+            </div>
         </div>
         {% endif %}
 
         {% if club.links %}
-        <div class="club-detail-section">
-            <h3>Links</h3>
+        <div class="club-profile-section">
+            <div class="club-profile-section-head">
+                <span class="club-section-kicker">OFFICIAL LINKS</span>
+                <h3>Where to find more</h3>
+            </div>
             <div class="club-link-list">
                 {% for label, url in club.links.items() %}
                 <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ label|capitalize }} ↗</a>
@@ -73,44 +103,61 @@
         </div>
         {% endif %}
 
-        <div class="club-detail-grid">
-            <div class="club-info-panel">
-                <span>Events</span>
+        <div class="club-live-grid">
+            <div class="club-live-card">
+                <span>EVENTS</span>
                 {% if events %}
                 <strong>{{ events|length }} published event{{ "" if events|length == 1 else "s" }}</strong>
-                <small>Verified events collected by TEIN will appear here.</small>
+                <small>Verified events collected by TEIN.</small>
                 {% else %}
-                <strong>No events published yet</strong>
-                <small>TEIN is building this from scattered campus sources.</small>
+                <strong>Nothing published yet</strong>
+                <small>Events will appear when TEIN has a verified source.</small>
                 {% endif %}
             </div>
-            <div class="club-info-panel">
-                <span>Recruitment</span>
-                <strong>No recruitment published yet</strong>
-                <small>Applications will appear here when officially announced.</small>
+            <div class="club-live-card">
+                <span>RECRUITMENT</span>
+                {% if club.recruitment %}
+                <strong>Recruitment available</strong>
+                <small>{{ club.recruitment.title or "See official recruitment information." }}</small>
+                {% else %}
+                <strong>Nothing published yet</strong>
+                <small>Applications will appear when officially announced.</small>
+                {% endif %}
             </div>
         </div>
 
         {% if club.events %}
-        <div class="club-detail-section">
-            <h3>From the NIET record</h3>
+        <div class="club-profile-section">
+            <div class="club-profile-section-head">
+                <span class="club-section-kicker">RECORD</span>
+                <h3>Published club events</h3>
+            </div>
             <div class="club-history-list">
                 {% for item in club.events %}
-                <div><strong>{{ item.title }}</strong>{% if item.date %}<small>{{ item.date }}</small>{% endif %}{% if item.source_url %}<a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}</div>
+                <div>
+                    <strong>{{ item.title }}</strong>
+                    {% if item.date %}<small>{{ item.date }}</small>{% endif %}
+                    {% if item.source_url %}<a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}
+                </div>
                 {% endfor %}
             </div>
         </div>
         {% endif %}
 
-        <div class="club-detail-section club-source">
-            <span>Sources</span>
+        <div class="club-profile-source">
+            <div>
+                <span class="club-section-kicker">PROVENANCE</span>
+                <h3>Where this information came from</h3>
+            </div>
             {% for source in club.sources %}
             <div class="club-source-item">
                 <a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label or source.title or "Source" }} ↗</a>
                 {% if source.pages %}<small>Pages {{ source.pages|join(", ") }}</small>{% endif %}
             </div>
             {% endfor %}
-            {% if club.curation and club.curation.last_reviewed %}<small>Last reviewed {{ club.curation.last_reviewed }}</small>{% endif %}
+            {% if club.curation and club.curation.last_reviewed %}
+            <small class="club-reviewed">Last reviewed {{ club.curation.last_reviewed }}</small>
+            {% endif %}
         </div>
     </section>
 </div>
