@@ -15,12 +15,6 @@
     <a class="club-detail-back" href="{{ url_for('clubs_page') }}">← All clubs</a>
 
     <section class="summary">
-        {% if club.image_url %}
-        <div class="club-detail-image-wrap">
-            <img class="club-detail-image" src="{{ club.image_url }}" alt="{{ club.name }} on NIET's official club page" loading="lazy">
-        </div>
-        {% endif %}
-
         <div class="club-detail-header">
             <div class="club-detail-avatar">
                 {% if club.instagram_profile_image %}
@@ -28,13 +22,13 @@
                      alt="{{ club.name }} Instagram profile photo"
                      loading="lazy"
                      onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                <span class="club-detail-mark" hidden>{{ club.mark or "C" }}</span>
+                <span class="club-detail-mark">{{ club.mark or "C" }}</span>
                 {% elif club.image_url %}
                 <img src="{{ club.image_url }}"
                      alt="{{ club.name }} club image"
                      loading="lazy"
                      onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                <span class="club-detail-mark" hidden>{{ club.mark or "C" }}</span>
+                <span class="club-detail-mark">{{ club.mark or "C" }}</span>
                 {% else %}
                 <span class="club-detail-mark">{{ club.mark or "C" }}</span>
                 {% endif %}
