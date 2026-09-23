@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "Rotaract Club of NIET",
+    "Rotaract Club NIET"
+  ],
+  "scope": "campus_society",
+  "status": "additional_official_society",
+  "handbook_summary": "Not listed in the current 51-club baseline; NIET separately documented Rotaract membership and service activity in 2025.",
+  "activities": [
+    "Social service projects",
+    "Humanitarian relief",
+    "Community initiatives",
+    "Health awareness",
+    "Education and literacy",
+    "Environmental responsibility",
+    "Hygiene",
+    "Animal welfare",
+    "Peace-building"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Notice — Rotaract Club and Indian Red Cross Society membership 2025-26",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/Notices%20Nomination%20for%20Rotaract%20Club%20and%20Indian%20Red%20Cross%20Society%20of%20NIET.pdf",
+      "supports": [
+        "membership",
+        "activities",
+        "benefits"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Times Jul-Dec 2025 — Rotaract Club",
+      "url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20July-Dec%2025.pdf",
+      "supports": [
+        "activities",
+        "projects",
+        "historical_records"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
+  "events": [
+    {
+      "title": "Project HOPE and social service initiatives",
+      "date": "2025",
+      "description": "NIET Times describes sustained Rotaract initiatives across health awareness, education and literacy, environmental responsibility, hygiene, animal welfare and peace-building.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20July-Dec%2025.pdf"
+    }
+  ]
+}
