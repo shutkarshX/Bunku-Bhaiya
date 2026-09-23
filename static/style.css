@@ -4004,3 +4004,95 @@ tbody tr:last-child td { border-bottom: 0; }
     .today-attendance-button { width: 100%; }
     .what-if-scenario-box { padding: 16px; }
 }
+
+
+/* =========================================
+   CLUB IDENTITY AVATARS
+   ========================================= */
+
+.club-card-media {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.9), transparent 34%),
+        #f0f2f5;
+}
+
+.club-card-profile-image {
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 24px rgba(15,23,42,.12);
+}
+
+.club-card-fallback {
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+}
+
+.club-card-fallback span {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #e5e8ed;
+    color: #59616d;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.club-detail-header {
+    align-items: center;
+}
+
+.club-detail-avatar {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+}
+
+.club-detail-avatar img,
+.club-detail-avatar .club-detail-mark {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+}
+
+.club-detail-avatar img {
+    display: block;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 24px rgba(15,23,42,.12);
+}
+
+.club-detail-avatar .club-detail-mark {
+    flex: 0 0 76px;
+    border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+    .club-detail-header {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .club-detail-avatar {
+        flex-basis: 64px;
+        width: 64px;
+        height: 64px;
+    }
+
+    .club-detail-avatar img,
+    .club-detail-avatar .club-detail-mark {
+        width: 64px;
+        height: 64px;
+    }
+}
