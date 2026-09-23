@@ -4248,3 +4248,202 @@ tbody tr:last-child td { border-bottom: 0; }
     color: #98a2b3;
     font-size: 11px;
 }
+
+/* =========================================
+   CLUB PROFILES — SOURCE-DRIVEN LAYOUT
+   ========================================= */
+
+.club-profile {
+    padding: 28px;
+}
+
+.club-profile-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+}
+
+.club-scope {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border: 1px solid var(--tein-line);
+    border-radius: 999px;
+    color: #747c87;
+    background: #fafbfc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.club-profile-intro {
+    margin-top: 28px;
+    padding: 24px 0 26px;
+    border-top: 1px solid var(--tein-line);
+    border-bottom: 1px solid var(--tein-line);
+}
+
+.club-section-kicker {
+    display: block;
+    margin-bottom: 8px;
+    color: #9299a4;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+.club-profile-intro h3 {
+    max-width: 820px;
+    margin: 0 0 9px;
+    color: var(--tein-ink);
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.25;
+    letter-spacing: -.035em;
+}
+
+.club-profile-intro p {
+    max-width: 820px;
+    margin: 0;
+    color: var(--tein-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.club-profile-section {
+    padding: 27px 0;
+    border-bottom: 1px solid var(--tein-line);
+}
+
+.club-profile-section-head {
+    margin-bottom: 17px;
+}
+
+.club-profile-section-head h3,
+.club-profile-source h3 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -.025em;
+}
+
+.club-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.club-activity-item {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    padding: 13px 14px;
+    border: 1px solid var(--tein-line);
+    border-radius: 13px;
+    background: #fafbfc;
+    color: #303640;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.club-fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.club-fact {
+    padding: 16px;
+    border-radius: 14px;
+    background: #f7f8fa;
+}
+
+.club-fact span,
+.club-live-card > span {
+    display: block;
+    margin-bottom: 7px;
+    color: #8b929d;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.club-fact p {
+    margin: 0;
+    color: #626b77;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.club-live-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--tein-line);
+}
+
+.club-live-card {
+    min-height: 118px;
+    padding: 17px;
+    border: 1px solid var(--tein-line);
+    border-radius: 15px;
+    background: #fafbfc;
+}
+
+.club-live-card strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+    letter-spacing: -.02em;
+}
+
+.club-live-card small {
+    color: #7b838e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.club-profile-source {
+    display: grid;
+    gap: 0;
+    padding-top: 27px;
+}
+
+.club-profile-source > div:first-child {
+    margin-bottom: 9px;
+}
+
+.club-profile-source .club-source-item {
+    padding: 11px 0;
+}
+
+.club-reviewed {
+    margin-top: 10px;
+    color: #9aa1ab;
+    font-size: 10px;
+}
+
+@media (max-width: 760px) {
+    .club-profile {
+        padding: 20px;
+    }
+
+    .club-activity-grid,
+    .club-fact-grid,
+    .club-live-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .club-profile-intro {
+        margin-top: 22px;
+        padding: 21px 0;
+    }
+
+    .club-profile-section {
+        padding: 22px 0;
+    }
+}
