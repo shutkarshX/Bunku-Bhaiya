@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "Genesis Club"
+  ],
+  "department": "Department of CSBS",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; separately documented by current NIET public pages or newsletters.",
+  "activities": [],
+  "events": [
+    {
+      "title": "AD-MAD Show",
+      "date": "2026-02-06",
+      "description": "Genesis Club organized an AD-MAD Show under the theme Innovation with Tradition, featuring live advertisements and emphasizing teamwork, public speaking and marketing awareness.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET official source — Genesis Club",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
