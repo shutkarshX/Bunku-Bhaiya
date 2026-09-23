@@ -59,6 +59,13 @@
                 <p>A student-facing version of the information available in the NIET handbook and TEIN's curated club record.</p>
             </div>
 
+            {% if club.department_note %}
+            <div class="club-fact">
+                <span>Club type</span>
+                <p>{{ club.department_note }}</p>
+            </div>
+            {% endif %}
+
             {% if club.aliases %}
             <div class="club-fact">
                 <span>Also known as</span>
