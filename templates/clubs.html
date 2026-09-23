@@ -54,25 +54,23 @@
            data-search="{{ (club.name ~ ' ' ~ club.category ~ ' ' ~ club.description)|lower }}">
             <div class="club-card-top">
                 <div class="club-card-media">
-                    {% if club.instagram_profile_image %}
-                    <img class="club-card-profile-image" src="{{ club.instagram_profile_image }}"
-                         alt="{{ club.name }} Instagram profile photo" loading="lazy"
-                         onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                    <div class="club-card-fallback" aria-hidden="true" hidden>
-                        <span>{{ club.mark or "C" }}</span>
-                    </div>
-                    {% elif club.image_url %}
-                    <img class="club-card-profile-image" src="{{ club.image_url }}"
-                         alt="{{ club.name }} club image" loading="lazy"
-                         onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                    <div class="club-card-fallback" aria-hidden="true" hidden>
-                        <span>{{ club.mark or "C" }}</span>
-                    </div>
-                    {% else %}
-                    <div class="club-card-fallback" aria-hidden="true">
-                        <span>{{ club.mark or "C" }}</span>
-                    </div>
+                    {% if club.image_url %}
+                    <img class="club-card-cover" src="{{ club.image_url }}" alt="" loading="lazy">
                     {% endif %}
+                    <div class="club-card-profile-wrap">
+                        {% if club.instagram_profile_image %}
+                        <img class="club-card-profile-image" src="{{ club.instagram_profile_image }}"
+                             alt="{{ club.name }} Instagram profile photo" loading="lazy"
+                             onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="club-card-fallback" aria-hidden="true" hidden>
+                            <span>{{ club.mark or "C" }}</span>
+                        </div>
+                        {% else %}
+                        <div class="club-card-fallback" aria-hidden="true">
+                            <span>{{ club.mark or "C" }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
                 </div>
                 <span class="club-card-arrow" aria-hidden="true">↗</span>
             </div>
