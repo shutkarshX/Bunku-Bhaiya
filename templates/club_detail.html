@@ -15,9 +15,9 @@
     <a class="club-detail-back" href="{{ url_for('clubs_page') }}">← All clubs</a>
 
     <section class="summary club-profile">
-        {% if club.image_url %}
+        {% if club.assets and club.assets.get("cover") or club.image_url %}
         <div class="club-detail-image-wrap">
-            <img class="club-detail-image" src="{{ club.image_url }}" alt="{{ club.name }} club image" decoding="async" onerror="this.parentElement.hidden=true;">
+            <img class="club-detail-image" src="{{ (club.assets.get("cover") if club.assets else None) or club.image_url }}" alt="{{ club.name }} club image" decoding="async" onerror="this.parentElement.hidden=true;">
         </div>
         {% endif %}
 
