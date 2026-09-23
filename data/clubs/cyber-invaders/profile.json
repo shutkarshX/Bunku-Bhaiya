@@ -1,0 +1,34 @@
+{
+  "aliases": [
+    "CyberInvaders",
+    "Cyber Invaders",
+    "Cybersecurity Club"
+  ],
+  "scope": "student_chapter",
+  "handbook_summary": "NIET describes CyberInvaders as a cybersecurity club focused on digital-security knowledge and skills, with workshops, hackathons and training in ethical hacking, threat analysis and cybersecurity defence.",
+  "activities": [
+    "Cybersecurity workshops",
+    "Hackathons",
+    "Training sessions",
+    "Ethical hacking",
+    "Threat analysis",
+    "Cybersecurity defence"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        44
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "technical_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
