@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "Entrepreneurial Cell"
+  ],
+  "department": "NIET Greater Noida",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; separately documented by current NIET public pages or newsletters.",
+  "activities": [],
+  "events": [
+    {
+      "title": "Entrepreneurship awareness",
+      "date": "2026",
+      "description": "NIET describes the Entrepreneurial Cell as a student-run non-profit organization that creates entrepreneurship awareness through workshops, speaker sessions and related programs.",
+      "source_url": "https://www.niet.co.in/entrepreneurial-cell",
+      "source_type": "web"
+    }
+  ],
+  "sources": [
+    {
+      "type": "web",
+      "label": "NIET official source — Entrepreneurial Cell",
+      "url": "https://www.niet.co.in/entrepreneurial-cell",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
