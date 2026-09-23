@@ -37,6 +37,7 @@
     <form action="/scenario/today" method="POST" class="what-if-form">
         <input type="hidden" name="return_to" value="/what-if/today">
 
+        {% set today_total = today_scenario_start.today_remaining %}
         <div class="what-if-options">
 
             <div class="what-if-field">
@@ -47,8 +48,10 @@
                         id="scenario_attended"
                         name="attended"
                         min="0"
-                        max="{{ today_scenario_start.today_remaining }}"
+                        max="{{ today_total }}"
                         value="{{ today_scenario.attended if today_scenario else 0 }}"
+                        data-today-split="attend"
+                        inputmode="numeric"
                         required
                     >
                     <span>classes</span>
@@ -63,8 +66,10 @@
                         id="scenario_leave"
                         name="leave"
                         min="0"
-                        max="{{ today_scenario_start.today_remaining }}"
+                        max="{{ today_total }}"
                         value="{{ today_scenario.leave if today_scenario else 0 }}"
+                        data-today-split="skip"
+                        inputmode="numeric"
                         required
                     >
                     <span>classes</span>
@@ -72,6 +77,42 @@
             </div>
 
         </div>
+
+        <p class="what-if-note today-split-note">
+            Choose either side — the other automatically adjusts.
+            <strong>{{ today_total }} classes must be accounted for.</strong>
+        </p>
+
+        <script>
+        (function () {
+            const attendInput = document.getElementById("scenario_attended");
+            const skipInput = document.getElementById("scenario_leave");
+            const total = Number({{ today_total }});
+
+            if (!attendInput || !skipInput || !Number.isFinite(total)) {
+                return;
+            }
+
+            function clamp(value) {
+                return Math.min(total, Math.max(0, Number.isFinite(value) ? value : 0));
+            }
+
+            function syncFromAttend() {
+                const attend = clamp(parseInt(attendInput.value, 10));
+                attendInput.value = attend;
+                skipInput.value = total - attend;
+            }
+
+            function syncFromSkip() {
+                const skip = clamp(parseInt(skipInput.value, 10));
+                skipInput.value = skip;
+                attendInput.value = total - skip;
+            }
+
+            attendInput.addEventListener("input", syncFromAttend);
+            skipInput.addEventListener("input", syncFromSkip);
+        })();
+        </script>
 
         {% if today_scenario and not today_scenario.valid %}
         <div class="what-if-error">
