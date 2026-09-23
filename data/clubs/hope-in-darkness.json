@@ -1,13 +1,24 @@
 {
   "name": "Hope in Darkness",
   "category": "Well-being",
-  "description": "A club focused on conversations around mental well-being, personal development, workshops, and supportive community.",
+  "description": "A club focused on mental health and personal development through open discussions, conversations, workshops, support, empathy, understanding, and growth.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
