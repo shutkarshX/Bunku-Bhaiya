@@ -51,7 +51,7 @@
            href="{{ url_for('club_detail_page', slug=club.slug) }}"
            data-club-card
            data-category="{{ club.category }}"
-           data-search="{{ (club.name ~ ' ' ~ club.category ~ ' ' ~ club.description)|lower }}">
+           data-search="{{ (club.name ~ ' ' ~ club.category ~ ' ' ~ club.description ~ ' ' ~ (club.aliases|join(' ')) ~ ' ' ~ (club.activities|join(' ')))|lower }}">
             <div class="club-card-top">
                 <div class="club-card-media">
                     {% if club.image_url %}
