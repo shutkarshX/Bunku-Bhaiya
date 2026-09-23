@@ -1,0 +1,34 @@
+{
+  "aliases": [
+    "Kalakriti",
+    "Fine Arts and Paint Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "NIET describes Kalakriti as a fine-arts and paint club covering art, craft and decor. The handbook mentions workshops, exhibitions, collaborative projects and campus decoration.",
+  "activities": [
+    "Art and craft",
+    "Decor",
+    "Workshops",
+    "Exhibitions",
+    "Collaborative projects",
+    "Campus decoration"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        40,
+        46
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "hobby_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
