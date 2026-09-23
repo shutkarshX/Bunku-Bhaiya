@@ -379,6 +379,33 @@ CLUBS = (
 # Complete club-section enrichment extracted from NIET Student's Handbook (Section 18, pp. 38–47).
 # This is deliberately kept as a data-layer fallback so every published club can expose
 # the handbook material even when its individual profile file has not been fully curated.
+HANDBOOK_CLUB_CONTEXT = {
+    "all": [
+        {
+            "label": "Club system",
+            "text": "NIET's Student Welfare Committee (SWC), headed by the Dean Students Welfare, provides a platform for student opinions, suggestions, complaints and demands. The handbook states that various clubs are formed under the SWC to organize co-curricular and extra-curricular activities."
+        },
+        {
+            "label": "Student-led activities",
+            "text": "The handbook describes club and team activities as student-driven and says new initiatives are welcomed."
+        }
+    ],
+    "Sports Club": [
+        {
+            "label": "Sports context",
+            "text": "Sports activities are described as being supported by qualified coaches and regular practice, with emphasis on wellness, team cohesion, sportsmanship, leadership and team skills."
+        },
+        {
+            "label": "Sports events",
+            "text": "The handbook says a mega annual sports fest is organized on campus and that students participate in sports activities throughout the academic session."
+        },
+        {
+            "label": "Sports facilities",
+            "text": "Indoor and outdoor sports facilities are available at both campuses, with a full-time Sports Officer responsible for sports and gymnasium facilities. The handbook also mentions affiliated Football Club and 22 Yards Cricket Club."
+        }
+    ],
+}
+
 HANDBOOK_CLUB_DETAILS = {
     "basketball": {
         "department": "Sports Club",
