@@ -36,6 +36,26 @@
         "description",
         "activities"
       ]
+    },
+    {
+      "type": "publication",
+      "label": "CSE 2023 Newsletter",
+      "url": "https://www.niet.co.in/pdf/newsletter/Newsletter-2023-Odd-Semester.pdf",
+      "supports": [
+        "events",
+        "dates",
+        "descriptions"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET July Update Newsletter 2025",
+      "url": "https://www.niet.co.in/uploads/pdf/69805a3ece5841770019390.pdf",
+      "supports": [
+        "events",
+        "dates",
+        "descriptions"
+      ]
     }
   ],
   "curation_status": "official-source-enriched",
@@ -56,5 +76,23 @@
   ],
   "handbook_pages": [
     42
+  ],
+  "events": [
+    {
+      "title": "CULT-TECH",
+      "date": "2022-09-09",
+      "description": "Coding-focused event for second-year students intended to build insight into competitive coding and coding culture; NIET reported 200+ student engagement.",
+      "source_url": "https://www.niet.co.in/pdf/newsletter/Newsletter-2023-Odd-Semester.pdf",
+      "source_label": "CSE 2023 Newsletter",
+      "source_type": "publication"
+    },
+    {
+      "title": "Aarambh: Exclusive GATE Speaker Session",
+      "date": "2025-03-07",
+      "description": "Reboot Club session featuring Kuldeep Singh Rathore, M.Tech IIT Delhi, GATE AIR 29 and ISRO Scientist-qualified, with guidance on GATE, ISRO and ESE preparation.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/69805a3ece5841770019390.pdf",
+      "source_label": "NIET July Update Newsletter 2025",
+      "source_type": "publication"
+    }
   ]
 }
