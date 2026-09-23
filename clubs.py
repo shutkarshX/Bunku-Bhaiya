@@ -445,7 +445,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -492,7 +492,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -539,7 +539,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -586,7 +586,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -634,7 +634,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39,
                     47
@@ -683,7 +683,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39,
                     47
@@ -731,7 +731,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -779,7 +779,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -827,7 +827,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -874,7 +874,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -922,7 +922,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39,
                     47
@@ -971,7 +971,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39,
                     47
@@ -1019,7 +1019,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39
                 ]
@@ -1069,7 +1069,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39,
                     45
@@ -1121,7 +1121,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39,
                     45
@@ -1173,7 +1173,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     39,
                     45,
@@ -1224,7 +1224,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     40,
                     45
@@ -1274,7 +1274,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     40
                 ]
@@ -1327,7 +1327,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     40,
                     46
@@ -1383,7 +1383,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     40,
                     46
@@ -1435,7 +1435,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     40
                 ]
@@ -1484,7 +1484,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     40
                 ]
@@ -1538,7 +1538,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     40,
                     46
@@ -1590,7 +1590,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     41,
                     46
@@ -1643,7 +1643,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     41,
                     46
@@ -1694,7 +1694,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     41
                 ]
@@ -1743,7 +1743,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     41
                 ]
@@ -1792,7 +1792,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     41
                 ]
@@ -1844,7 +1844,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     42
                 ]
@@ -1892,7 +1892,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     42
                 ]
@@ -1940,7 +1940,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     42
                 ]
@@ -1990,7 +1990,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     42
                 ]
@@ -2040,7 +2040,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     42
                 ]
@@ -2092,7 +2092,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     42
                 ]
@@ -2144,7 +2144,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     43
                 ]
@@ -2191,7 +2191,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     43
                 ]
@@ -2239,7 +2239,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     43
                 ]
@@ -2289,7 +2289,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     43
                 ]
@@ -2339,7 +2339,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     43
                 ]
@@ -2388,7 +2388,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     43
                 ]
@@ -2439,7 +2439,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     43,
                     44
@@ -2491,7 +2491,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44
                 ]
@@ -2540,7 +2540,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44
                 ]
@@ -2591,7 +2591,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44
                 ]
@@ -2640,7 +2640,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44
                 ]
@@ -2690,7 +2690,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44
                 ]
@@ -2738,7 +2738,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44
                 ]
@@ -2790,7 +2790,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44
                 ]
@@ -2843,7 +2843,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     44,
                     45
@@ -2894,7 +2894,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     45
                 ]
@@ -2945,7 +2945,7 @@ HANDBOOK_CLUB_DETAILS = {
                     "history",
                     "club_structure"
                 ],
-                "preview": true,
+                "preview": True,
                 "pages": [
                     45
                 ]
