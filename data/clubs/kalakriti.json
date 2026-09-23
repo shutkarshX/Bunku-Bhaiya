@@ -1,13 +1,24 @@
 {
   "name": "Kalakriti",
   "category": "Fine Arts",
-  "description": "The fine-arts and paint club, offering students a platform for artistic exploration, exhibitions, workshops, and competitions.",
+  "description": "NIET's official fine arts and paint club, providing a platform for creativity through art exhibitions, workshops, competitions, and cultural performances.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
