@@ -3,10 +3,43 @@
   "category": "Theatre",
   "description": "NIET's theatre club offering a platform for storytelling through theatre plays, nukkad nataks, and films, with an emphasis on creative experimentation and emotional expression.",
   "aliases": [],
-  "links": {},
-  "activities": [],
+  "links": {
+    "official": "https://www.niet.co.in/students-life/student-clubs-societies"
+  },
+  "activities": [
+    "Theatre plays",
+    "Nukkad nataks",
+    "Films",
+    "Creative experiments"
+  ],
   "recruitment": null,
-  "events": [],
+  "events": [
+    {
+      "title": "Independence Day Performance",
+      "date": "2023",
+      "source_url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf"
+    },
+    {
+      "title": "Anxiety Nukkad Natak",
+      "date": "2023",
+      "source_url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf"
+    },
+    {
+      "title": "Jagmag 2.0",
+      "date": "2023",
+      "source_url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf"
+    },
+    {
+      "title": "Republic Day Nukkad Natak",
+      "date": "2024",
+      "source_url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf"
+    },
+    {
+      "title": "Eating Disorder Nukkad Natak",
+      "date": "2024",
+      "source_url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf"
+    }
+  ],
   "sources": [
     {
       "type": "official",
@@ -15,10 +48,21 @@
       "supports": [
         "identity",
         "category",
-        "description"
+        "description",
+        "image"
+      ]
+    },
+    {
+      "type": "official",
+      "label": "NIET Sangam 2023–24",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "supports": [
+        "activities",
+        "historical_events"
       ]
     }
   ],
-  "curation_status": "official-baseline",
-  "last_reviewed": "2026-09-23"
+  "curation_status": "source-enriched",
+  "last_reviewed": "2026-09-23",
+  "image_url": "https://niet.co.in/assets/frontend/images/kathputliyaan-club.webp"
 }
