@@ -15,6 +15,12 @@
     <a class="club-detail-back" href="{{ url_for('clubs_page') }}">← All clubs</a>
 
     <section class="summary">
+        {% if club.image_url %}
+        <div class="club-detail-image-wrap">
+            <img class="club-detail-image" src="{{ club.image_url }}" alt="{{ club.name }} on NIET's official club page" loading="lazy">
+        </div>
+        {% endif %}
+
         <div class="club-detail-header">
             <div class="club-detail-mark">{{ club.mark or "C" }}</div>
             <div>
@@ -28,6 +34,26 @@
             <h3>About</h3>
             <p>{{ club.description }}</p>
         </div>
+
+        {% if club.activities %}
+        <div class="club-detail-section">
+            <h3>What they do</h3>
+            <div class="club-activity-list">
+                {% for activity in club.activities %}<span>{{ activity }}</span>{% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if club.links %}
+        <div class="club-detail-section">
+            <h3>Links</h3>
+            <div class="club-link-list">
+                {% for label, url in club.links.items() %}
+                <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ label|capitalize }} ↗</a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
 
         <div class="club-detail-grid">
             <div class="club-info-panel">
@@ -47,9 +73,21 @@
             </div>
         </div>
 
+        {% if club.events %}
+        <div class="club-detail-section">
+            <h3>From the NIET record</h3>
+            <div class="club-history-list">
+                {% for item in club.events %}
+                <div><strong>{{ item.title }}</strong>{% if item.date %}<small>{{ item.date }}</small>{% endif %}{% if item.source_url %}<a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
         <div class="club-detail-section club-source">
-            <span>Official information</span>
+            <span>Source</span>
             <a href="{{ club.source_url }}" target="_blank" rel="noopener noreferrer">View NIET club information ↗</a>
+            {% if club.curation and club.curation.last_reviewed %}<small>Last reviewed {{ club.curation.last_reviewed }}</small>{% endif %}
         </div>
     </section>
 </div>
