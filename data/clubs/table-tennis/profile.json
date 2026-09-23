@@ -47,5 +47,8 @@
   "handbook_pages": [
     37,
     39
-  ]
+  ],
+  "assets": {
+    "cover": "/static/assets/clubs/table-tennis/cover.webp"
+  }
 }
