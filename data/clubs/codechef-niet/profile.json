@@ -54,6 +54,14 @@
       "source_url": "https://www.niet.co.in/happenings/workshop-and-activity/coders-caf-s",
       "source_label": "NIET Happenings",
       "source_type": "event"
+    },
+    {
+      "name": "Coder's Cafe",
+      "date": "2023-11-03",
+      "summary": "CodeChef Club coding contest with one round, four programming questions, 90 marks total and no negative marking.",
+      "source_pages": [
+        "NIET Happenings"
+      ]
     }
   ]
 }
