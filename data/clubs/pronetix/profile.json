@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "ProNetiX Club",
+    "ProNetiX"
+  ],
+  "scope": "student_chapter",
+  "handbook_summary": "NIET describes ProNetiX as a technical club that develops technical skills and logical thinking through workshops, hands-on activities, problem-solving challenges and industry guest lectures.",
+  "activities": [
+    "Technical workshops",
+    "Hands-on activities",
+    "Problem-solving challenges",
+    "Industry guest lectures",
+    "Networking and community outreach"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        42
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "technical_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
