@@ -43,14 +43,22 @@
         <div class="club-detail-section">
             <h3>About</h3>
             <p>{{ club.description }}</p>
+            {% if club.handbook_summary %}
+            <p class="club-detail-note">{{ club.handbook_summary }}</p>
+            {% endif %}
         </div>
 
-        {% if club.activities %}
+        {% if club.activities or club.facility_note or club.history_note or club.theatre_note %}
         <div class="club-detail-section">
-            <h3>What they do</h3>
+            <h3>More about the club</h3>
+            {% if club.activities %}
             <div class="club-activity-list">
                 {% for activity in club.activities %}<span>{{ activity }}</span>{% endfor %}
             </div>
+            {% endif %}
+            {% if club.facility_note %}<p class="club-detail-note"><strong>Facilities:</strong> {{ club.facility_note }}</p>{% endif %}
+            {% if club.history_note %}<p class="club-detail-note"><strong>Historical note:</strong> {{ club.history_note }}</p>{% endif %}
+            {% if club.theatre_note %}<p class="club-detail-note"><strong>Theatre structure:</strong> {{ club.theatre_note }}</p>{% endif %}
         </div>
         {% endif %}
 
@@ -95,8 +103,13 @@
         {% endif %}
 
         <div class="club-detail-section club-source">
-            <span>Source</span>
-            <a href="{{ club.source_url }}" target="_blank" rel="noopener noreferrer">View NIET club information ↗</a>
+            <span>Sources</span>
+            {% for source in club.sources %}
+            <div class="club-source-item">
+                <a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label or source.title or "Source" }} ↗</a>
+                {% if source.pages %}<small>Pages {{ source.pages|join(", ") }}</small>{% endif %}
+            </div>
+            {% endfor %}
             {% if club.curation and club.curation.last_reviewed %}<small>Last reviewed {{ club.curation.last_reviewed }}</small>{% endif %}
         </div>
     </section>
