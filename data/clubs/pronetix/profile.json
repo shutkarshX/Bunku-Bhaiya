@@ -18,15 +18,34 @@
       "label": "NIET Student's Handbook — Clubs of NIET",
       "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
       "pages": [
-        42
+        42,
+        44
       ],
       "supports": [
         "identity",
         "activities",
         "technical_club_context"
-      ]
+      ],
+      "preview": true
     }
   ],
   "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23"
+  "last_reviewed": "2026-09-23",
+  "handbook_facts": [
+    {
+      "label": "Technical skills",
+      "text": "ProNetiX focuses on technical skills and logical thinking through workshops and hands-on activities."
+    },
+    {
+      "label": "Problem solving",
+      "text": "The handbook mentions problem-solving challenges and guest lectures from industry professionals."
+    },
+    {
+      "label": "Community",
+      "text": "Community outreach and networking events are listed."
+    }
+  ],
+  "handbook_pages": [
+    44
+  ]
 }
