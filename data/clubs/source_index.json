@@ -472,6 +472,10 @@
     "Do not download or store an image until its club/event/source relationship is identified.",
     "Preserve the exact designation terminology used by the source; do not normalize President, Vice President, Lead, Coordinator, Faculty Coordinator, Student Coordinator, etc.",
     "Leadership and role records are time-scoped snapshots. Historical records do not imply that a club is discontinued.",
-    "Before adding or revising a designation, prefer the source that explicitly names the role; if sources conflict, preserve both with their dates/source provenance rather than silently choosing one."
+    "Before adding or revising a designation, prefer the source that explicitly names the role; if sources conflict, preserve both with their dates/source provenance rather than silently choosing one.",
+    "Prefer stable official NIET image URLs over downloading duplicate image files into the repository.",
+    "Store image provenance with the original NIET URL, club/event relationship, publication/source and page when known.",
+    "If NIET exposes only a PDF/page and no standalone image URL, keep the PDF/page provenance instead of inventing an image URL.",
+    "Download an image into static assets only when a stable official remote image cannot be used reliably or a local asset is explicitly required."
   ]
 }
