@@ -27,10 +27,27 @@
         "social_club_context"
       ],
       "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "Sangam 2023-24 — HID Club report",
+      "url": "https://www.niet.co.in/pdf/dsw/magazine/2023-24.pdf",
+      "pages": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "supports": [
+        "leadership",
+        "events",
+        "activities",
+        "historical_records"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Mental wellness",
@@ -48,5 +65,60 @@
   "handbook_pages": [
     41
   ],
-  "facility_note": "The handbook describes Hope In Darkness as promoting mental-health awareness and personal growth through open dialogue and creative art forms, with emphasis on communication and healthy relationships."
+  "facility_note": "The handbook describes Hope In Darkness as promoting mental-health awareness and personal growth through open dialogue and creative art forms, with emphasis on communication and healthy relationships.",
+  "events": [
+    {
+      "name": "Jugnu / Zindagi Human Chain Suicide Prevention Ribbon",
+      "summary": "Human-chain activity using speeches, artistic expression and personal stories to promote community support and suicide-prevention awareness.",
+      "source_pages": [
+        53,
+        54
+      ]
+    },
+    {
+      "name": "Eating Disorders Nukkad Natak",
+      "summary": "Street play addressing eating disorders, understanding, support and early intervention.",
+      "source_pages": [
+        53
+      ]
+    },
+    {
+      "name": "Zindagi",
+      "date": "2023-10-01",
+      "summary": "Collaboration with Khushiyan Baaton Club using a human chain, discussions and interactive activities to promote mental-health awareness.",
+      "source_pages": [
+        54
+      ]
+    },
+    {
+      "name": "Udaan",
+      "date": "2023-10-01",
+      "summary": "Collaboration with Khushiyan Baaton Club featuring dance, music, drama and other artistic expressions.",
+      "source_pages": [
+        54
+      ]
+    },
+    {
+      "name": "Gratitude Day",
+      "date": "2023-10-06",
+      "summary": "World Smile Day programme with presentation, gratitude workshops, Smile Challenge and Gratitude Wall.",
+      "source_pages": [
+        55
+      ]
+    }
+  ],
+  "leadership_2023_24": [
+    {
+      "role": "President",
+      "name": "Tejasv Gupta"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Disha Dubey"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Rashi Dixit"
+    }
+  ]
 }
