@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "VISTAAR – International Business Club"
+  ],
+  "department": "NIET Business School",
+  "handbook_summary": "Not part of the original 51-club handbook baseline; separately documented by current NIET public pages or newsletters.",
+  "activities": [],
+  "events": [
+    {
+      "title": "The International Merger Drama",
+      "date": "2026-03-11",
+      "description": "VISTAAR conducted an interactive merger simulation in which students enacted cross-cultural company merger scenarios to explore communication, leadership, negotiation, conflict management and teamwork.",
+      "source_url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "source_type": "publication"
+    }
+  ],
+  "sources": [
+    {
+      "type": "publication",
+      "label": "NIET official source — VISTAAR – International Business Club",
+      "url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "supports": [
+        "identity",
+        "activities",
+        "events",
+        "descriptions"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24"
+}
