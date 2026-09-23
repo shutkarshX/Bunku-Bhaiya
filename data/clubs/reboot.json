@@ -1,13 +1,24 @@
 {
   "name": "Reboot",
   "category": "Technical",
-  "description": "A technical club combining coding, quizzes, competitions, and hands-on technology exploration.",
+  "description": "Welcome to Reboot Club, a technical club built around quiz competitions, coding challenges, creative rounds, discovery, collaboration, and technology exploration.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET CSE technical-club page",
+      "url": "https://www.niet.co.in/department/computer-science-engineering/technical-clubs/reboot",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
