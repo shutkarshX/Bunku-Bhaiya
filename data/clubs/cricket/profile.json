@@ -1,0 +1,30 @@
+{
+  "aliases": [
+    "Cricket Club",
+    "22 Yards Cricket Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "Listed by NIET under the Sports Club. The handbook describes cricket as one of the sports students pursue during the academic session and also mentions an affiliated 22 Yards Cricket Club.",
+  "activities": [
+    "Cricket practice",
+    "Sports activities",
+    "Annual sports fest"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        39
+      ],
+      "supports": [
+        "identity",
+        "sports_context",
+        "alternate_name"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
