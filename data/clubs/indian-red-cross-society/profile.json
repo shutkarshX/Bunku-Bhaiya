@@ -1,0 +1,47 @@
+{
+  "aliases": [
+    "Indian Red Cross Society of NIET"
+  ],
+  "scope": "campus_society",
+  "status": "additional_official_society",
+  "activities": [
+    "Blood donation drives",
+    "Disaster preparedness",
+    "Humanitarian service",
+    "Awareness programs",
+    "Social service"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Notice — Rotaract Club and Indian Red Cross Society membership 2025-26",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/Notices%20Nomination%20for%20Rotaract%20Club%20and%20Indian%20Red%20Cross%20Society%20of%20NIET.pdf",
+      "supports": [
+        "membership",
+        "activities",
+        "benefits"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse March 2026 — Blood Donation Drive",
+      "url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf",
+      "supports": [
+        "event",
+        "date",
+        "participation",
+        "collaboration"
+      ]
+    }
+  ],
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
+  "events": [
+    {
+      "title": "Blood Donation Drive",
+      "date": "2026-02-24",
+      "description": "NIET organized a blood donation drive at EPAC, Plot 15 in collaboration with Rotary Club, Rotaract Club NIET, NSS and Indian Red Cross Society.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/Pulse%20Newsletter%20March%202026.pdf"
+    }
+  ]
+}
