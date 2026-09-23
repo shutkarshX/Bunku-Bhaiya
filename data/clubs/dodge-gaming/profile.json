@@ -45,5 +45,8 @@
     38,
     39
   ],
-  "facility_note": "The handbook explicitly identifies Dodge Gaming as an eSports Club within the Sports Club."
+  "facility_note": "The handbook explicitly identifies Dodge Gaming as an eSports Club within the Sports Club.",
+  "assets": {
+    "cover": "/static/assets/clubs/dodge-gaming/cover.webp"
+  }
 }
