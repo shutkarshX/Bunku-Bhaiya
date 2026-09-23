@@ -23,10 +23,30 @@
         "sports_context"
       ],
       "preview": true
+    },
+    {
+      "type": "pdf",
+      "label": "NIET notice — Nominations for Ebullience 2024-25 / AKTU Zonal sports trials",
+      "url": "https://niet.co.in/uploads/notification/6925605900d3f1764057177.pdf",
+      "supports": [
+        "historical_2025_leadership",
+        "sports_list"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Times Jan-Jun 2025 — Ebullience Sports Meet",
+      "url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "supports": [
+        "event",
+        "date",
+        "participation",
+        "sports"
+      ]
     }
   ],
-  "curation_status": "handbook-enriched",
-  "last_reviewed": "2026-09-23",
+  "curation_status": "official-source-enriched",
+  "last_reviewed": "2026-09-24",
   "handbook_facts": [
     {
       "label": "Sports Club",
@@ -45,5 +65,29 @@
     38,
     39
   ],
-  "facility_note": "The handbook lists two volleyball courts: one at Plot 19 and one at Plot 14."
+  "facility_note": "The handbook lists two volleyball courts: one at Plot 19 and one at Plot 14.",
+  "leadership_2025": [
+    {
+      "role": "President",
+      "name": "Kamakshi"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Ankit Chaudhary"
+    },
+    {
+      "role": "Vice-President",
+      "name": "Shubham Singh"
+    }
+  ],
+  "events": [
+    {
+      "title": "Ebullience Sports Meet 2025",
+      "date": "2025-03-08",
+      "description": "NIET's annual sports meet concluded after three months of interdepartmental competitions. The sports programme included athletics, cricket, football, volleyball, kho-kho, kabaddi, basketball, badminton, table tennis and chess; 2,342 students and 47 faculty members participated.",
+      "source_url": "https://www.niet.co.in/uploads/pdf/NIET_Times%20Jan-Jun%2025.pdf",
+      "source_label": "NIET Times Jan-Jun 2025",
+      "source_type": "publication"
+    }
+  ]
 }
