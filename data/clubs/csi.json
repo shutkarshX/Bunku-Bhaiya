@@ -1,13 +1,24 @@
 {
   "name": "CSI Student Chapter",
   "category": "Technical",
-  "description": "The Computer Society of India student chapter at NIET, with students participating in and organizing technical activities.",
+  "description": "NIET's CSI Student Chapter is a student chapter where enthusiastic students participate in and organize technical events throughout the year.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
