@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "Nritya Bhakti",
+    "Traditional Dance Club"
+  ],
+  "scope": "campus",
+  "handbook_summary": "NIET describes Nritya Bhakti as a traditional dance club celebrating diversity and cultural appreciation through classical, folk and other dance forms.",
+  "activities": [
+    "Classical dance",
+    "Folk dance",
+    "Cultural performances"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        40,
+        45
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "cultural_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
