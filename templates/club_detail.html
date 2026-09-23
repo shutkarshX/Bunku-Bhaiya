@@ -73,6 +73,14 @@
             </div>
             {% endif %}
 
+            {% if club.handbook_context %}
+            <div class="club-fact-list">
+                {% for context in club.handbook_context %}
+                <div class="club-fact-row"><span>{{ context.label }}</span><p>{{ context.text }}</p></div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
             {% if club.handbook_facts %}
             <div class="club-fact-list">
                 {% for fact in club.handbook_facts %}
