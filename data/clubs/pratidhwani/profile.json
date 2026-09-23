@@ -12,6 +12,13 @@
       "description": "The Marketing Club organized the AD MAD SHOW Finale, where shortlisted teams presented advertisements through skits, role plays, jingles and storytelling. 45 students participated.",
       "source_url": "https://www.niet.co.in/uploads/pdf/Pulse_Newsletter._Feb_2026.pdf",
       "source_type": "publication"
+    },
+    {
+      "title": "Persona Parade: Walk the Brand",
+      "date": "2026-03-18",
+      "description": "Pradhwani Marketing Club conducted a brand-personification activity; 11 teams participated, strengthening public speaking, storytelling, non-verbal communication, confidence and teamwork.",
+      "source_url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "source_type": "publication"
     }
   ],
   "sources": [
@@ -24,6 +31,17 @@
         "activities",
         "events",
         "descriptions"
+      ]
+    },
+    {
+      "type": "publication",
+      "label": "NIET Pulse — Persona Parade: Walk the Brand",
+      "url": "https://www.niet.co.in/uploads/images/69e5c62367f7a1776666147.pdf",
+      "supports": [
+        "event",
+        "date",
+        "description",
+        "event_media"
       ]
     }
   ],
