@@ -1,13 +1,24 @@
 {
   "name": "Juventas",
   "category": "Dance",
-  "description": "NIET's dance club, welcoming different dance forms and providing opportunities for practice, performances, and competitions.",
+  "description": "NIET's dance club welcoming all dance forms and providing opportunities for artistic exploration, practice, events, competitions, and performances.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
