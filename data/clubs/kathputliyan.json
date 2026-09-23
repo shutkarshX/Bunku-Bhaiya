@@ -1,13 +1,24 @@
 {
   "name": "Kathputliyan",
   "category": "Theatre",
-  "description": "The theatre club provides a stage for storytelling, performance, creativity, and collaborative productions.",
+  "description": "NIET's theatre club offering a platform for storytelling through theatre plays, nukkad nataks, and films, with an emphasis on creative experimentation and emotional expression.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
