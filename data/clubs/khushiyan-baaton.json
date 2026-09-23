@@ -1,13 +1,24 @@
 {
   "name": "Khushiyan Baaton",
   "category": "Social Service",
-  "description": "A community-driven club focused on spreading happiness through social initiatives, support for underprivileged communities, and creative activities.",
+  "description": "A community-driven club focused on spreading happiness through meaningful action, support for underprivileged communities, donations, NGO collaboration, and creative activities.",
   "aliases": [],
   "links": {},
   "activities": [],
   "recruitment": null,
   "events": [],
-  "sources": [],
-  "curation_status": "baseline",
-  "last_reviewed": null
+  "sources": [
+    {
+      "type": "official",
+      "label": "NIET Student Clubs & Societies",
+      "url": "https://www.niet.co.in/students-life/student-clubs-societies",
+      "supports": [
+        "identity",
+        "category",
+        "description"
+      ]
+    }
+  ],
+  "curation_status": "official-baseline",
+  "last_reviewed": "2026-09-23"
 }
