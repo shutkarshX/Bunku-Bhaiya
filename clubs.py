@@ -2988,7 +2988,9 @@ def _with_source(club):
     """
     overrides = _load_club_overrides(club.get("slug", ""))
     handbook = HANDBOOK_CLUB_DETAILS.get(club.get("slug", ""), {})
-    merged = {**handbook, **overrides}
+    handbook_context = list(HANDBOOK_CLUB_CONTEXT.get("all", []))
+    handbook_context.extend(HANDBOOK_CLUB_CONTEXT.get(handbook.get("department_note", ""), []))
+    merged = {**handbook, **overrides, "handbook_context": handbook_context}
     # Preserve handbook facts/sources that were already curated per club, while
     # allowing the individual profile file to remain the higher-priority layer.
     if handbook.get("handbook_facts") and overrides.get("handbook_facts"):
