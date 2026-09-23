@@ -325,9 +325,9 @@ def event_preview_image():
         req = Request(source_url, headers={"User-Agent": "TEIN/1.0"})
         with urlopen(req, timeout=8) as response:
             html = response.read(750_000).decode("utf-8", "ignore")
-        match = re.search(r'<meta[^>]+(?:property|name)=[\"\\\']og:image[\"\\\'][^>]+content=[\"\\\']([^\"\\\']+)', html, re.I)
+        match = re.search(r"<meta[^>]+(?:property|name)=['\\\"]og:image['\\\"][^>]+content=['\\\"]([^'\\\"]+)", html, re.I)
         if not match:
-            match = re.search(r'<meta[^>]+content=[\"\\\']([^\"\\\']+)[\"\\\'][^>]+(?:property|name)=[\"\\\']og:image[\"\\\']', html, re.I)
+            match = re.search(r"<meta[^>]+content=['\\\"]([^'\\\"]+)['\\\"][^>]+(?:property|name)=['\\\"]og:image['\\\"]", html, re.I)
         if not match:
             return Response("", status=404)
         image_url = match.group(1).replace("&amp;", "&")
