@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "Geeks for Geeks NIET Chapter",
+    "GeeksforGeeks Student Chapter"
+  ],
+  "scope": "student_chapter",
+  "handbook_summary": "NIET describes its GeeksforGeeks student chapter as a university community for students interested in computer science and core technical competencies, using peer-to-peer learning and current technology trends.",
+  "activities": [
+    "Computer science learning",
+    "Peer-to-peer learning",
+    "Technical problem solving",
+    "Technology trends"
+  ],
+  "sources": [
+    {
+      "type": "pdf",
+      "label": "NIET Student's Handbook — Clubs of NIET",
+      "url": "https://www.niet.co.in/assets/frontend/pdf/NIET-Students-Handbook.pdf",
+      "pages": [
+        43
+      ],
+      "supports": [
+        "identity",
+        "activities",
+        "technical_club_context"
+      ]
+    }
+  ],
+  "curation_status": "handbook-enriched",
+  "last_reviewed": "2026-09-23"
+}
