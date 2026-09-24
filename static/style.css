@@ -4512,3 +4512,240 @@ tbody tr:last-child td { border-bottom: 0; }
     font-size: 0.78rem;
     font-weight: 600;
 }
+
+
+
+/* =========================================
+   GLOBAL UI CLEANUP — PASS 1
+   Keep this block last so it normalizes older page-specific rules.
+   ========================================= */
+
+:root {
+    --ui-bg: #f6f7f9;
+    --ui-surface: #ffffff;
+    --ui-line: #e8eaee;
+    --ui-ink: #15181d;
+    --ui-muted: #727985;
+    --ui-radius: 16px;
+    --ui-shadow: 0 4px 18px rgba(15, 23, 42, .035);
+}
+
+/* Give every page the same quiet baseline. */
+body {
+    background: var(--ui-bg);
+    color: var(--ui-ink);
+}
+
+.container {
+    width: min(1160px, calc(100% - 32px));
+    margin: 20px auto 56px;
+}
+
+/* Keep the shell compact; content should carry the page. */
+.dashboard-header {
+    min-height: 70px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+    box-shadow: none;
+}
+
+.dashboard-header h1 {
+    font-size: 23px;
+}
+
+.dashboard-header p {
+    font-size: 11px;
+}
+
+.page-nav {
+    margin-bottom: 14px;
+    box-shadow: none;
+    background: rgba(255,255,255,.9);
+}
+
+/* Flatten nested-card overload. */
+.summary,
+.bunk-card,
+.what-if-unified-planner,
+.what-if-scenario-box {
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow);
+}
+
+.summary {
+    padding: 22px;
+    margin-bottom: 14px;
+}
+
+.summary h2 {
+    margin-bottom: 5px;
+}
+
+.summary p {
+    margin-bottom: 6px;
+}
+
+/* Headings should be strong without shouting. */
+.what-if-kicker,
+.plan-step,
+.club-section-kicker {
+    letter-spacing: .1em;
+}
+
+.what-if-page {
+    gap: 10px;
+}
+
+.unified-planner-intro {
+    padding: 24px;
+}
+
+.what-if-unified-planner {
+    padding: 21px;
+}
+
+.what-if-scenario-box {
+    padding: 19px;
+}
+
+.what-if-scenario-heading {
+    padding: 2px 2px 16px;
+    margin-bottom: 15px;
+}
+
+/* Inputs and actions share one visual language. */
+form {
+    margin-top: 15px;
+    gap: 10px;
+}
+
+form input,
+form select,
+.leave-inputs input {
+    border-color: #dfe2e7;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+form input:focus,
+.leave-inputs input:focus {
+    border-color: #9aa1ab;
+    box-shadow: 0 0 0 3px rgba(17,24,39,.055);
+}
+
+.attendance-button {
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.attendance-button:hover {
+    box-shadow: 0 5px 14px rgba(15,23,42,.09);
+}
+
+/* Stats are information, not separate giant cards. */
+.stats {
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.stat-card {
+    min-height: 108px;
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.stat-card strong {
+    font-size: 27px;
+}
+
+/* Tables stay dense and readable. */
+.table-container {
+    border-radius: 16px;
+    box-shadow: var(--ui-shadow);
+}
+
+th,
+td {
+    padding: 12px 14px;
+}
+
+/* Secondary boxes should look secondary. */
+.flow-card,
+.safe-leave-box,
+.projection-box,
+.plan-attendance,
+.carried-grid > div,
+.club-live-card,
+.club-fact,
+.club-activity-item {
+    box-shadow: none;
+}
+
+/* Avoid fixed tracker competing with the main page. */
+.sessional-tracker {
+    box-shadow: 0 8px 24px rgba(15,23,42,.055);
+}
+
+/* Loading state is intentionally simple. */
+.loading-screen {
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow);
+}
+
+/* Mobile: less chrome, more content. */
+@media (max-width: 760px) {
+    .container {
+        width: calc(100% - 24px);
+        margin: 12px auto 36px;
+    }
+
+    .dashboard-header {
+        padding: 13px 15px;
+        border-radius: 15px;
+    }
+
+    .page-nav {
+        margin-bottom: 12px;
+        border-radius: 12px;
+    }
+
+    .summary {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .unified-planner-intro,
+    .what-if-unified-planner,
+    .what-if-scenario-box {
+        padding: 17px;
+    }
+
+    .stat-card {
+        min-height: 82px;
+        padding: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: calc(100% - 18px);
+    }
+
+    .dashboard-header {
+        border-radius: 13px;
+    }
+
+    .summary {
+        padding: 15px;
+    }
+
+    .attendance-button {
+        min-height: 43px;
+    }
+}
