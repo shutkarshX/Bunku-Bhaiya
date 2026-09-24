@@ -2,10 +2,7 @@
 
 <div class="summary">
     <h3>One quick question about today</h3>
-    <p>
-        Today's event information is shared across every scenario that needs
-        today's actual attendance, so you only need to answer this once.
-    </p>
+    <p>Used across your planning scenarios, so you only answer this once.</p>
 
     <form action="/event" method="POST" style="display:inline;">
         <input type="hidden" name="return_to" value="{{ today_context_return_to }}">
@@ -32,8 +29,7 @@
                 required
             >
             <p>
-                Maximum possible event coverage:
-                <strong>{{ attendance.subjects[0].get('_bunkmaster_remaining_today', 0) if attendance.subjects else 0 }}</strong>
+                Up to <strong>{{ attendance.subjects[0].get('_bunkmaster_remaining_today', 0) if attendance.subjects else 0 }}</strong> classes can be covered.
             </p>
             <p>Did you attend the event?</p>
             <label>
