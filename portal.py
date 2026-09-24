@@ -472,14 +472,62 @@ def get_attendance(username, password):
                     "The NIET college portal is currently unreachable."
                 )
 
-            # Login.
+            # Login. If the expected selectors are missing, capture what NIET
+            # actually returned before classifying the failure.
             try:
-                page.locator("#j_username").fill(username)
-                page.locator("#password-1").fill(password)
+                username_input = page.locator("#j_username")
+                password_input = page.locator("#password-1")
+
+                username_input.wait_for(state="visible", timeout=10000)
+                password_input.wait_for(state="visible", timeout=5000)
+
+                username_input.fill(username)
+                password_input.fill(password)
                 page.locator("button[type='submit']").click()
             except Exception as e:
-                print("Could not submit login:", e)
-                raise PortalUnavailableError("The NIET login page could not be used.")
+                print("Could not use the expected NIET login form:", e)
+                print("NIET diagnostic URL:", page.url)
+
+                try:
+                    print("NIET diagnostic title:", page.title())
+                except Exception as title_error:
+                    print("Could not read NIET page title:", title_error)
+
+                try:
+                    inputs = page.locator("input")
+                    count = inputs.count()
+                    print("NIET input count:", count)
+                    for index in range(min(count, 20)):
+                        field = inputs.nth(index)
+                        print(
+                            "NIET input",
+                            index,
+                            "type=", field.get_attribute("type"),
+                            "name=", field.get_attribute("name"),
+                            "id=", field.get_attribute("id"),
+                            "placeholder=", field.get_attribute("placeholder"),
+                        )
+                except Exception as input_error:
+                    print("Could not inspect NIET inputs:", input_error)
+
+                try:
+                    body_text = page.locator("body").inner_text(timeout=3000)
+                    print("NIET visible text:")
+                    print(body_text[:5000])
+                except Exception as body_error:
+                    print("Could not read NIET page text:", body_error)
+
+                try:
+                    page.screenshot(path="niet_login_diagnostic.png", full_page=True)
+                    with open("niet_login_diagnostic.html", "w", encoding="utf-8") as diagnostic_file:
+                        diagnostic_file.write(page.content())
+                    print("NIET diagnostic files saved: niet_login_diagnostic.html and niet_login_diagnostic.png")
+                except Exception as capture_error:
+                    print("Could not save NIET diagnostic files:", capture_error)
+
+                raise PortalUnavailableError(
+                    "The NIET login page did not expose the expected login form."
+                )
 
             # NIET can complete the navigation to home.htm without
             # Playwright's wait_for_url() resolving reliably. Treat the
