@@ -215,7 +215,9 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">PLANNING</span>
+            <span class="what-if-kicker">
+                {% if scenario == "until-date" %}SCENARIO 3{% elif scenario == "target" %}SCENARIO 4{% else %}SCENARIO 5{% endif %}
+            </span>
             <h2>
                 {% if scenario == "until-date" %}
                 Plan Between Dates
