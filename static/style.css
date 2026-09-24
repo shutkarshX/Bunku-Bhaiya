@@ -4804,3 +4804,59 @@ td {
         padding: 13px 14px;
     }
 }
+
+
+/* =========================================
+   UI CLEANUP — SECONDARY COPY + SECTION RHYTHM
+   ========================================= */
+
+/* Headings carry the hierarchy; supporting copy should stay quiet. */
+.summary > p:last-child,
+.club-profile-section-head > p,
+.events-hero > p,
+.event-form-intro > p {
+    max-width: 720px;
+    color: var(--ui-muted);
+}
+
+/* Section headers should not look like another full card. */
+.club-profile-section-head {
+    margin-bottom: 14px;
+}
+
+.club-profile-section-head h3 {
+    margin: 2px 0 4px;
+}
+
+/* Keep long club profiles readable without excessive vertical gaps. */
+.club-profile-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.club-profile-section + .club-profile-section {
+    border-top: 1px solid var(--ui-line);
+}
+
+/* Sessional checkpoint cards are a flow, not three copies of the same giant panel. */
+.bunk-card {
+    box-shadow: none;
+}
+
+.bunk-card > h3 {
+    margin-bottom: 4px;
+}
+
+.bunk-card > p {
+    color: var(--ui-muted);
+}
+
+.flow-card {
+    border-radius: 12px;
+}
+
+/* Result/status copy should read as one block instead of nested cards. */
+.sessional-status + .attendance-flow,
+.sessional-status + .safe-leave-box {
+    margin-top: 14px;
+}
