@@ -1,11 +1,5 @@
 {% if scenario == "until-date" %}
 <div class="what-if-card">
-    <div class="what-if-header">
-        <span class="what-if-kicker">SCENARIO 3</span>
-        <h2>Plan Between Dates</h2>
-        <p>Starting from today's attendance, choose the exact teaching days you want to attend or skip.</p>
-    </div>
-
     <div class="what-if-start">
         <div>
             <span>Starting point</span>
@@ -508,12 +502,6 @@
 
 {% elif scenario == "target" %}
 <div class="what-if-card">
-    <div class="what-if-header">
-        <span class="what-if-kicker">SCENARIO 4</span>
-        <h2>Reach a Target</h2>
-        <p>See the highest attendance you can reach first, then choose a target within that limit.</p>
-    </div>
-
     <div class="target-capacity-card">
         <span>Maximum reachable attendance</span>
         <strong>{{ target_capacity.maximum_percentage }}%</strong>
@@ -635,12 +623,6 @@
 
 {% elif scenario == "safe-leaves" %}
 <div class="what-if-card">
-    <div class="what-if-header">
-        <span class="what-if-kicker">SCENARIO 5</span>
-        <h2>Safe Leaves</h2>
-        <p>See the maximum classes you can miss through the end of the current academic calendar while staying at your target.</p>
-    </div>
-
     <form action="/scenario/safe-leaves" method="POST" class="what-if-form">
         <div class="what-if-field">
             <label for="safe_target_attendance">Minimum attendance</label>
