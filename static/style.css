@@ -4860,3 +4860,533 @@ td {
 .sessional-status + .safe-leave-box {
     margin-top: 14px;
 }
+
+
+/* =========================================
+   BUNKMASTER UI — PHASE 2
+   Intentional visual system
+   ========================================= */
+
+:root {
+    --bm-bg: #f4f5f7;
+    --bm-surface: #ffffff;
+    --bm-surface-soft: #f8f9fb;
+    --bm-ink: #17191d;
+    --bm-muted: #737983;
+    --bm-faint: #9aa0a9;
+    --bm-line: #e5e7eb;
+    --bm-line-strong: #d8dbe0;
+    --bm-accent: #17191d;
+    --bm-accent-soft: #f0f1f3;
+    --bm-radius-lg: 20px;
+    --bm-radius-md: 14px;
+    --bm-radius-sm: 10px;
+    --bm-shadow: 0 10px 30px rgba(15, 23, 42, .045);
+    --bm-shadow-hover: 0 14px 34px rgba(15, 23, 42, .075);
+}
+
+/* Page */
+body {
+    background:
+        radial-gradient(circle at 50% -120px, rgba(255,255,255,.95), transparent 520px),
+        var(--bm-bg);
+    color: var(--bm-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1120px;
+}
+
+/* Header: quiet brand, clear account action */
+.dashboard-header {
+    position: relative;
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(229,231,235,.9);
+    box-shadow: 0 4px 20px rgba(15,23,42,.025);
+    backdrop-filter: blur(10px);
+}
+
+.dashboard-header > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-weight: 850;
+    letter-spacing: -.055em;
+}
+
+.dashboard-header p {
+    margin: 0;
+    color: var(--bm-faint);
+    font-weight: 650;
+    letter-spacing: .01em;
+}
+
+/* Main navigation becomes a compact control, not a second header */
+.page-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--bm-line);
+    border-radius: 13px;
+    background: rgba(255,255,255,.82);
+}
+
+.page-nav a,
+.page-nav-refresh,
+.page-nav-logout {
+    padding: 8px 13px;
+    min-height: 36px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #737983;
+    font-size: 12px;
+    font-weight: 750;
+    transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+
+.page-nav a:hover,
+.page-nav-refresh:hover,
+.page-nav-logout:hover {
+    background: var(--bm-surface-soft);
+    color: var(--bm-ink);
+    border-color: transparent;
+}
+
+.page-nav a.active {
+    background: var(--bm-ink);
+    color: #fff;
+    border-color: var(--bm-ink);
+    box-shadow: 0 2px 5px rgba(15,23,42,.12);
+}
+
+/* Profile */
+.profile-menu-trigger {
+    border: 2px solid #fff !important;
+    box-shadow: 0 0 0 1px var(--bm-line), 0 3px 12px rgba(15,23,42,.08);
+}
+
+/* Cards: one consistent surface language */
+.summary,
+.what-if-unified-planner,
+.what-if-scenario-box,
+.bunk-card,
+.flow-card,
+.safe-leave-box,
+.projection-box {
+    border: 1px solid var(--bm-line);
+    background: rgba(255,255,255,.96);
+    border-radius: var(--bm-radius-lg);
+    box-shadow: var(--bm-shadow);
+}
+
+.summary {
+    padding: 25px;
+}
+
+.summary:hover,
+.what-if-scenario-box:hover {
+    box-shadow: var(--bm-shadow-hover);
+}
+
+/* Section labels */
+.what-if-kicker,
+.plan-step,
+.club-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    min-height: 18px;
+    color: var(--bm-faint);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .13em;
+    line-height: 1;
+}
+
+/* Typography */
+.summary h2,
+.what-if-scenario-heading h2 {
+    color: var(--bm-ink);
+    font-weight: 800;
+    letter-spacing: -.045em;
+}
+
+.summary > p,
+.what-if-scenario-heading > p {
+    color: var(--bm-muted);
+    line-height: 1.6;
+}
+
+/* Attendance hero stats */
+.stats {
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.stat-card {
+    position: relative;
+    min-height: 118px;
+    padding: 17px 18px;
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-md);
+    background: var(--bm-surface-soft);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--bm-line-strong);
+    box-shadow: 0 8px 22px rgba(15,23,42,.055);
+}
+
+.stat-card span {
+    color: var(--bm-muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .035em;
+}
+
+.stat-card strong {
+    margin-top: 9px;
+    color: var(--bm-ink);
+    font-size: 30px;
+    font-weight: 850;
+    letter-spacing: -.055em;
+}
+
+.stat-card small {
+    color: var(--bm-faint);
+}
+
+.stat-card.overall {
+    background: var(--bm-ink);
+    border-color: var(--bm-ink);
+}
+
+.stat-card.overall span,
+.stat-card.overall strong,
+.stat-card.overall small {
+    color: #fff;
+}
+
+.stat-card.overall small {
+    opacity: .58;
+}
+
+/* Today: make the action feel like the natural next step */
+.today-attendance-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.today-attendance-heading {
+    align-items: center;
+}
+
+.today-attendance-heading h2 {
+    margin-top: 5px;
+    letter-spacing: -.04em;
+}
+
+.today-attendance-button,
+.attendance-button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: var(--bm-radius-sm);
+    font-weight: 800;
+    letter-spacing: -.01em;
+}
+
+.attendance-button {
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.attendance-button:hover {
+    transform: translateY(-1px);
+}
+
+/* What-If: turn the flow into a deliberate planning interface */
+.unified-planner-intro {
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-lg);
+    background:
+        radial-gradient(circle at 100% 0, rgba(23,25,29,.055), transparent 32%),
+        #fff;
+    box-shadow: var(--bm-shadow);
+}
+
+.unified-choice-grid {
+    gap: 10px;
+}
+
+.unified-choice {
+    position: relative;
+    min-height: 104px;
+    padding: 16px;
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-md);
+    background: #fff;
+    transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+
+.unified-choice:hover {
+    transform: translateY(-1px);
+    border-color: var(--bm-line-strong);
+    background: var(--bm-surface-soft);
+}
+
+.unified-choice.active {
+    border-color: var(--bm-ink);
+    background: #f7f7f8;
+    box-shadow: inset 0 0 0 1px var(--bm-ink);
+}
+
+.what-if-scenario-box {
+    padding: 22px;
+}
+
+.what-if-scenario-heading {
+    padding: 3px 2px 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--bm-line);
+}
+
+.what-if-scenario-heading h2 {
+    font-size: clamp(25px, 4vw, 34px);
+    margin: 5px 0 6px;
+}
+
+.what-if-scenario-heading p {
+    max-width: 650px;
+}
+
+/* Forms */
+form input,
+form select,
+.leave-inputs input {
+    min-height: 42px;
+    border: 1px solid var(--bm-line-strong);
+    border-radius: var(--bm-radius-sm);
+    background: #fff;
+    color: var(--bm-ink);
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+form input:hover,
+form select:hover {
+    border-color: #c8ccd2;
+}
+
+form input:focus,
+form select:focus,
+.leave-inputs input:focus {
+    border-color: #8d939c;
+    box-shadow: 0 0 0 3px rgba(23,25,29,.055);
+}
+
+/* Tables */
+.table-container {
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-lg);
+    background: #fff;
+    box-shadow: var(--bm-shadow);
+    overflow: hidden;
+}
+
+thead th {
+    background: #f8f9fa;
+    color: #858b94;
+    font-size: 9px;
+    letter-spacing: .1em;
+    border-bottom: 1px solid var(--bm-line);
+}
+
+tbody td {
+    color: #353a42;
+    border-bottom-color: #eef0f2;
+}
+
+tbody tr {
+    transition: background .12s ease;
+}
+
+/* Subject detail */
+.subject-detail-panel .summary {
+    box-shadow: none;
+    background: var(--bm-surface-soft);
+}
+
+.subject-attendance-filter {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid var(--bm-line);
+    border-radius: 11px;
+    background: var(--bm-surface-soft);
+}
+
+.subject-filter-button {
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--bm-muted);
+    font-weight: 750;
+}
+
+.subject-filter-button.active {
+    background: #fff;
+    color: var(--bm-ink);
+    box-shadow: 0 1px 4px rgba(15,23,42,.08);
+}
+
+/* Checkpoint tracker */
+.sessional-tracker {
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-lg);
+    background: #fff;
+    box-shadow: var(--bm-shadow);
+}
+
+.sessional-status {
+    border-color: var(--bm-line);
+    background: var(--bm-surface-soft);
+}
+
+.sessional-status h3 {
+    letter-spacing: -.02em;
+}
+
+/* Clubs: editorial directory rather than generic cards */
+.club-card {
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-lg);
+    background: #fff;
+    box-shadow: var(--bm-shadow);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.club-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--bm-line-strong);
+    box-shadow: var(--bm-shadow-hover);
+}
+
+.club-card-top {
+    border-radius: 15px 15px 0 0;
+}
+
+.club-card-profile-image,
+.club-card-profile-wrap .club-card-fallback {
+    box-shadow: 0 5px 18px rgba(15,23,42,.16);
+}
+
+.club-profile {
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-lg);
+    background: #fff;
+    box-shadow: var(--bm-shadow);
+}
+
+.club-profile-intro {
+    margin-top: 24px;
+}
+
+.club-profile-section {
+    border-bottom-color: var(--bm-line);
+}
+
+/* Events */
+.events-hero,
+.event-form-intro {
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-lg);
+    background: #fff;
+    box-shadow: var(--bm-shadow);
+}
+
+.event-card {
+    border: 1px solid var(--bm-line);
+    border-radius: var(--bm-radius-md);
+    background: #fff;
+    box-shadow: none;
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--bm-line-strong);
+    box-shadow: 0 8px 22px rgba(15,23,42,.055);
+}
+
+/* Loading */
+.loading-screen {
+    border: 1px solid var(--bm-line);
+    background: #fff;
+    box-shadow: var(--bm-shadow);
+}
+
+/* Remove old "box everywhere" feeling from utility blocks */
+.attendance-note,
+.sessional-muted {
+    color: var(--bm-muted);
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .dashboard-header > div:first-child {
+        gap: 6px;
+    }
+
+    .page-nav {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .page-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .page-nav a,
+    .page-nav-refresh,
+    .page-nav-logout {
+        flex: 0 0 auto;
+    }
+
+    .summary {
+        padding: 20px;
+        border-radius: 17px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        min-height: 92px;
+    }
+
+    .what-if-scenario-box {
+        padding: 17px;
+    }
+
+    .unified-choice {
+        min-height: 88px;
+    }
+
+    .subject-attendance-filter {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .subject-filter-button {
+        flex: 1 0 auto;
+    }
+}
