@@ -4749,3 +4749,58 @@ td {
         min-height: 43px;
     }
 }
+
+
+/* =========================================
+   UI CLEANUP — NESTED CONTENT + REPETITION
+   ========================================= */
+
+/* A summary inside a planner card is a status message, not another card. */
+.what-if-scenario-box > .summary,
+.what-if-card > .summary,
+.bunk-card > .summary {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--ui-line);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+/* Sessional status blocks stay visible without creating a card stack. */
+.sessional-status {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--ui-line);
+    border-radius: 12px;
+    background: var(--ui-surface);
+}
+
+.sessional-status h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.sessional-status p {
+    margin: 4px 0;
+}
+
+.sessional-muted,
+.attendance-note {
+    color: var(--ui-muted);
+}
+
+.attendance-note {
+    margin-top: 10px;
+}
+
+/* Don't let repeated explanatory cards create vertical noise. */
+.summary + .summary,
+.what-if-card + .what-if-card {
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .sessional-status {
+        padding: 13px 14px;
+    }
+}
