@@ -17,7 +17,7 @@ Bunku-Bhaiya retrieves college attendance, normalizes it into portal/site/effect
 - Preserves portal subject-wise attendance details for the dashboard
 - Shows Today's Journey using the NIET timetable matched to attendance subjects by subject ID
 - Offers a previous teaching-day history view without changing today's planner
-- Looks up attendance for a selected past/current date and distinguishes “No record” from absence
+- Provides an **Attendance by Date** lookup for a selected past/current date and distinguishes “No record” from absence
 - Provides a student-focused web dashboard
 
 ## → Attendance model
@@ -77,11 +77,19 @@ Bunku-Bhaiya/
 ├── attendance_state.py       # P/A/U attendance normalization
 ├── bunk_calculator.py        # Attendance planning and projections
 ├── academic_calendar.py      # Teaching-day calendar
-├── test_portal.py            # Manual portal diagnostic
+├── scenario_engine.py        # Shared What-If and planning logic
+├── clubs.py                  # Curated campus club directory
+├── events.py                 # Campus event handling
+├── event_sources.py          # Event source definitions
+├── event_media.py            # Event media handling
+├── event_submissions.py      # Event submissions
+├── Mind.md                   # Internal project memory and architecture decisions
+├── test_attendance_state.py  # Attendance normalization tests
+├── test_scenario_engine.py   # Scenario calculation tests
+├── test_portal.py            # Portal diagnostic/tests
 ├── .gitignore
 ├── static/
-│   ├── style.css
-│   └── loading.mp4
+│   └── style.css
 └── templates/
     ├── dashboard.html
     └── _subject_attendance_details.html
