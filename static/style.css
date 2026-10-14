@@ -5390,3 +5390,65 @@ tbody tr {
         flex: 1 0 auto;
     }
 }
+
+
+/* Date planner: every selected day's available classes split between Attend and Skip */
+.selected-plan-row.mixed {
+    border-color: var(--bm-line-strong);
+    background: var(--bm-surface-soft);
+}
+
+.plan-split-controls {
+    display: grid;
+    grid-template-columns: auto minmax(54px, 72px) auto minmax(54px, 72px);
+    align-items: center;
+    gap: 6px 8px;
+    margin-left: auto;
+}
+
+.plan-split-controls label {
+    color: var(--bm-muted);
+    font-size: .78rem;
+    font-weight: 650;
+}
+
+.plan-split-controls input {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 8px;
+    border: 1px solid var(--bm-line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--bm-ink);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+}
+
+.plan-split-controls input:focus {
+    outline: 2px solid color-mix(in srgb, var(--bm-accent) 24%, transparent);
+    border-color: var(--bm-accent);
+}
+
+.plan-split-total {
+    grid-column: 1 / -1;
+    color: var(--bm-muted);
+    font-size: .72rem;
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .selected-plan-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .plan-split-controls {
+        width: 100%;
+        margin-left: 0;
+        grid-template-columns: auto minmax(48px, 1fr) auto minmax(48px, 1fr);
+    }
+
+    .plan-split-total {
+        text-align: left;
+    }
+}
