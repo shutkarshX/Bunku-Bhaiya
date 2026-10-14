@@ -891,12 +891,6 @@ async function loadAttendanceJourney(url, isPrevious) {
 
     const activeButton = isPrevious ? previousButton : todayButton;
     const originalText = activeButton.textContent;
-    const controller = new AbortController();
-    const timeoutMs = 30000;
-    const timeoutId = window.setTimeout(function() {
-        controller.abort();
-    }, timeoutMs);
-
     activeButton.disabled = true;
     activeButton.textContent = "Loading...";
     error.hidden = true;
@@ -904,8 +898,7 @@ async function loadAttendanceJourney(url, isPrevious) {
     try {
         const response = await fetch(url, {
             headers: {"Accept": "application/json"},
-            cache: "no-store",
-            signal: controller.signal
+            cache: "no-store"
         });
         const data = await response.json();
         if (!response.ok) {
@@ -913,7 +906,6 @@ async function loadAttendanceJourney(url, isPrevious) {
         }
 
         todayAttendanceData = data;
-
         document.getElementById("today-present-count").textContent = data.present + " Present";
         document.getElementById("today-absent-count").textContent = data.absent + " Absent";
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
@@ -942,15 +934,10 @@ async function loadAttendanceJourney(url, isPrevious) {
             detailsToggle.textContent = "View " + (data.is_today ? "today's" : "previous day's") + " journey";
         }
     } catch (loadError) {
-        error.textContent = loadError.name === "AbortError"
-            ? "The college portal is taking too long to respond. Please try again."
-            : (loadError.message || "Attendance history could not be loaded.");
+        error.textContent = loadError.message;
         error.hidden = false;
-        activeButton.textContent = originalText;
-    } finally {
-        window.clearTimeout(timeoutId);
         activeButton.disabled = false;
-        previousButton.disabled = false;
+        activeButton.textContent = originalText;
     }
 }
 
