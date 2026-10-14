@@ -104,7 +104,17 @@
 
     const plan = {};
     initialPlan.forEach(function (item) {
-        plan[item.date] = { action: item.action, classes: item.classes };
+        const total = Number(item.total ?? item.classes ?? classesPerDay);
+        if (item.attend !== undefined && item.bunk !== undefined) {
+            plan[item.date] = { attend: Number(item.attend), bunk: Number(item.bunk), total: total };
+        } else {
+            const chosen = Math.max(0, Math.min(total, Number(item.classes) || total));
+            plan[item.date] = {
+                attend: item.action === "attend" ? chosen : total - chosen,
+                bunk: item.action === "bunk" ? chosen : total - chosen,
+                total: total
+            };
+        }
     });
 
     let mode = "attend";
