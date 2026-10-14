@@ -113,14 +113,20 @@ def get_profile_photo_response(details_token):
 
 
 def _extract_profile_photo_url(page):
-    """Return the authenticated student's profile photo endpoint."""
+    """Return the authenticated student's profile photo endpoint without blocking login."""
     try:
         photo = page.locator("#studentProfilePhoto")
-        src = photo.get_attribute("src")
+        # count() does not wait for a missing element; get_attribute() alone
+        # can wait for Playwright's full default timeout when it is absent.
+        if photo.count() == 0:
+            print("No #studentProfilePhoto element on NIET home page.")
+            return None
+
+        src = photo.get_attribute("src", timeout=1500)
         if src:
             return urljoin(page.url, src)
     except Exception as e:
-        print("Could not read student profile photo:", e)
+        print("Could not read student profile photo (non-fatal):", e)
 
     return None
 
@@ -583,15 +589,72 @@ def get_attendance(username, password):
 
             page.on("response", handle_response)
 
-            # Open Academic Functions.
+            # Open Academic Functions. If the known selector has changed,
+            # log the actual navigation controls before deciding what to fix.
             try:
                 academic = page.locator('a[pid="20009"]')
-                academic.wait_for(state="visible", timeout=10000)
+                if academic.count() == 0:
+                    raise RuntimeError('Expected selector a[pid="20009"] was not present')
+                academic.wait_for(state="visible", timeout=5000)
                 academic.click()
             except Exception as e:
                 print("Academic Functions could not be opened:", e)
+                print("NIET post-login URL:", page.url)
+                try:
+                    print("NIET post-login title:", page.title())
+                except Exception as title_error:
+                    print("Could not read NIET title:", title_error)
+
+                # Report navigation controls only; avoid dumping the full
+                # page text, which can contain personal attendance details.
+                for frame_index, frame in enumerate(page.frames):
+                    print(
+                        f"NIET frame {frame_index}:",
+                        "url=", frame.url,
+                        "name=", frame.name,
+                    )
+                    try:
+                        controls = frame.locator(
+                            'a, button, [role="menuitem"], [role="tab"]'
+                        )
+                        count = controls.count()
+                        print(f"NIET frame {frame_index} navigation control count:", count)
+                        for control_index in range(min(count, 100)):
+                            control = controls.nth(control_index)
+                            try:
+                                label = " ".join(control.inner_text(timeout=500).split())
+                                pid = control.get_attribute("pid", timeout=500)
+                                href = control.get_attribute("href", timeout=500)
+                                role = control.get_attribute("role", timeout=500)
+                                if label or pid or href or role:
+                                    print(
+                                        "  control",
+                                        control_index,
+                                        "label=", label[:120],
+                                        "pid=", pid,
+                                        "href=", href,
+                                        "role=", role,
+                                    )
+                            except Exception:
+                                continue
+                    except Exception as frame_error:
+                        print("Could not inspect navigation controls:", frame_error)
+
+                try:
+                    page.screenshot(path="niet_post_login_diagnostic.png", full_page=True)
+                    with open("niet_post_login_diagnostic.html", "w", encoding="utf-8") as diagnostic_file:
+                        diagnostic_file.write(page.content())
+                    print(
+                        "Saved local post-login diagnostics: "
+                        "niet_post_login_diagnostic.html and niet_post_login_diagnostic.png"
+                    )
+                except Exception as capture_error:
+                    print("Could not save post-login diagnostics:", capture_error)
+
                 raise PortalUnavailableError(
-                    "The NIET portal did not respond correctly after login."                )
+                    "NIET login succeeded, but the Academic Functions navigation control "
+                    "could not be found. Check the post-login diagnostic output."
+                )
 
             # Open Courses. This also triggers the course-list request.
             try:
