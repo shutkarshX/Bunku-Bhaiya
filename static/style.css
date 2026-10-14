@@ -5458,3 +5458,38 @@ tbody tr {
     border-color: var(--bm-line-strong);
     background: linear-gradient(135deg, #eaf4ff 0 50%, #fff1ed 50% 100%);
 }
+
+
+/* Today's Journey: explicit switch between today's data and history */
+.today-attendance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.today-attendance-previous {
+    border: 1px solid var(--bm-line-strong);
+    background: #fff;
+    color: var(--bm-ink);
+}
+
+.today-attendance-previous:hover {
+    background: var(--bm-surface-soft);
+}
+
+.today-attendance-actions button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+@media (max-width: 760px) {
+    .today-attendance-actions {
+        width: 100%;
+    }
+
+    .today-attendance-actions button {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
