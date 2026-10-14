@@ -156,7 +156,7 @@ def load_subject_details(details_token):
     with sync_playwright() as p:
         browser = None
         try:
-            browser = p.chromium.launch(headless=True, timeout=10000)
+            browser = p.chromium.launch(headless=True)
             context = browser.new_context(
                 storage_state=portal_session["storage_state"]
             )
@@ -328,7 +328,7 @@ def load_today_schedule(details_token, target_date=None):
     with sync_playwright() as p:
         browser = None
         try:
-            browser = p.chromium.launch(headless=True, timeout=10000)
+            browser = p.chromium.launch(headless=True)
             context = browser.new_context(storage_state=portal_session["storage_state"])
             response = context.request.get(
                 "https://nietcloud.niet.co.in/stu_getTodaysScheduleForStudentLoggedIn.json",
