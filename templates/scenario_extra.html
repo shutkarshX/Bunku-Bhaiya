@@ -397,12 +397,12 @@
     function renderPlan() {
         const list = document.getElementById("selected-plan-list");
         const count = document.getElementById("selected-plan-count");
-        const attend = Object.values(plan).filter(item => item.action === "attend");
-        const bunk = Object.values(plan).filter(item => item.action === "bunk");
-        const attendClasses = attend.reduce((sum, item) => sum + item.classes, 0);
-        const bunkClasses = bunk.reduce((sum, item) => sum + item.classes, 0);
-
         const entries = Object.entries(plan).sort((a, b) => a[0].localeCompare(b[0]));
+        const attendClasses = entries.reduce((sum, entry) => sum + entry[1].attend, 0);
+        const bunkClasses = entries.reduce((sum, entry) => sum + entry[1].bunk, 0);
+        const attendDays = entries.filter(entry => entry[1].attend > 0).length;
+        const bunkDays = entries.filter(entry => entry[1].bunk > 0).length;
+
         count.textContent = entries.length
             ? entries.length + (entries.length === 1 ? " day selected" : " days selected")
             : "No days selected";
@@ -412,34 +412,58 @@
             const key = entry[0];
             const item = entry[1];
             const row = document.createElement("div");
-            row.className = "selected-plan-row " + item.action;
+            row.className = "selected-plan-row " + dayAction(item);
 
             const label = document.createElement("span");
             const d = new Date(key + "T00:00:00");
             label.textContent = d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 
-            const action = document.createElement("strong");
-            action.textContent = item.action === "attend" ? "Attend" : "Skip";
+            const split = document.createElement("div");
+            split.className = "plan-split-controls";
 
-            const classes = document.createElement("span");
-            classes.textContent = item.classes + " classes";
+            const attendLabel = document.createElement("label");
+            attendLabel.textContent = "Attend";
+            const attendInput = document.createElement("input");
+            attendInput.type = "number";
+            attendInput.min = "0";
+            attendInput.max = String(item.total);
+            attendInput.value = String(item.attend);
+            attendInput.setAttribute("aria-label", "Classes to attend on " + label.textContent);
 
-            const adjust = document.createElement("input");
-            adjust.type = "number";
-            adjust.min = "1";
-            adjust.max = String(classesFor(d));
-            adjust.value = String(item.classes);
-            adjust.setAttribute("aria-label", "Classes for " + label.textContent);
-            adjust.addEventListener("click", function (event) { event.stopPropagation(); });
-            adjust.addEventListener("input", function () {
-                let value = parseInt(adjust.value || "0", 10);
+            const skipLabel = document.createElement("label");
+            skipLabel.textContent = "Skip";
+            const skipInput = document.createElement("input");
+            skipInput.type = "number";
+            skipInput.min = "0";
+            skipInput.max = String(item.total);
+            skipInput.value = String(item.bunk);
+            skipInput.setAttribute("aria-label", "Classes to skip on " + label.textContent);
+
+            function updateSplit(source) {
+                let value = parseInt(source.value || "0", 10);
                 if (!Number.isFinite(value)) value = 0;
-                value = Math.max(1, Math.min(value, classesFor(d)));
-                plan[key].classes = value;
-                adjust.value = value;
+                value = Math.max(0, Math.min(value, item.total));
+                if (source === attendInput) {
+                    plan[key].attend = value;
+                    plan[key].bunk = item.total - value;
+                } else {
+                    plan[key].bunk = value;
+                    plan[key].attend = item.total - value;
+                }
                 renderPlan();
                 renderCalendar();
+            }
+
+            [attendInput, skipInput].forEach(function (input) {
+                input.addEventListener("click", function (event) { event.stopPropagation(); });
             });
+            attendInput.addEventListener("change", function () { updateSplit(attendInput); });
+            skipInput.addEventListener("change", function () { updateSplit(skipInput); });
+
+            const total = document.createElement("small");
+            total.className = "plan-split-total";
+            total.textContent = "of " + item.total + " classes";
+            split.append(attendLabel, attendInput, skipLabel, skipInput, total);
 
             const remove = document.createElement("button");
             remove.type = "button";
@@ -453,17 +477,15 @@
             });
 
             row.appendChild(label);
-            row.appendChild(action);
-            row.appendChild(classes);
-            row.appendChild(adjust);
+            row.appendChild(split);
             row.appendChild(remove);
             list.appendChild(row);
         });
 
         document.getElementById("summary-attend").textContent =
-            attend.length + (attend.length === 1 ? " day" : " days") + " · " + attendClasses + " classes";
+            attendDays + (attendDays === 1 ? " day" : " days") + " · " + attendClasses + " classes";
         document.getElementById("summary-bunk").textContent =
-            bunk.length + (bunk.length === 1 ? " day" : " days") + " · " + bunkClasses + " classes";
+            bunkDays + (bunkDays === 1 ? " day" : " days") + " · " + bunkClasses + " classes";
 
         const starting = {{ (until_date_scenario.starting if until_date_scenario else today_scenario_start) | tojson }};
         const projectedAttended = starting.attended + attendClasses;
