@@ -50,7 +50,9 @@
                     class="profile-avatar"
                     src="{{ url_for('profile_photo') }}"
                     alt="Student profile photo"
+                    onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
                 >
+                <span class="profile-avatar profile-avatar-fallback" style="display:none;">👤</span>
                 {% else %}
                 <span class="profile-avatar profile-avatar-fallback">👤</span>
                 {% endif %}
@@ -62,7 +64,9 @@
                     class="profile-menu-photo"
                     src="{{ url_for('profile_photo') }}"
                     alt=""
+                    onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
                 >
+                <span class="profile-menu-photo profile-avatar-fallback" style="display:none;">👤</span>
                 {% else %}
                 <span class="profile-menu-photo profile-avatar-fallback">👤</span>
                 {% endif %}

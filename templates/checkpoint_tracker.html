@@ -39,7 +39,7 @@
                 <div class="checkpoint-marker">✓</div>
 
                 <div class="checkpoint-copy">
-                    <strong>{{ checkpoint.name }}</strong>
+                    <strong>{{ checkpoint.checkpoint or checkpoint.name }}</strong>
 
                     {% if checkpoint.state == "completed" %}
                         <span>Passed</span>
