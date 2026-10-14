@@ -104,7 +104,7 @@
 
     const plan = {};
     initialPlan.forEach(function (item) {
-        const total = Number(item.total ?? item.classes ?? classesPerDay);
+        const total = classesFor(new Date(item.date + "T00:00:00"));
         if (item.attend !== undefined && item.bunk !== undefined) {
             plan[item.date] = { attend: Number(item.attend), bunk: Number(item.bunk), total: total };
         } else {
