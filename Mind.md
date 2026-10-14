@@ -179,7 +179,9 @@ Week selection applies the current Attend or Skip mode. Non-teaching days are ne
 
 Day clicking and drag/pointer painting remain available.
 
-Why: users naturally plan by both specific days and whole weeks, so the week control belongs directly to each week row.
+Each selected date can also split its available classes between Attend and Skip. The two numeric controls are complementary: changing one recalculates the other so their sum remains that date's available class count. A day with both values above zero is displayed as Mixed. Today's selectable capacity uses the portal's remaining-today count; later teaching days use the academic-calendar classes/day value.
+
+Why: users naturally plan by both specific days and whole weeks, so the week control belongs directly to each week row. The per-day split supports partial-day planning without introducing a second calculation model.
 
 ## 11. Scenario 4 — Reach a Target
 
@@ -241,9 +243,13 @@ The Subject Attendance page has a separate **Attendance by Date** tool:
 - This historical lookup is display-only and must not change planner/What-If state.
 - The endpoint returns a client error for invalid/future dates and a portal error when retrieval fails.
 
-### Known issue to investigate
+### Timeout and recovery
 
-As of 2026-10-15, the user reports that clicking **Check Today's Classes** can leave the button showing **Loading...**. The current browser code disables the button while awaiting `/today-attendance` and has no client-side timeout. The route can perform Playwright/NIET work. This is unresolved: diagnose the request/portal path, then ensure the UI recovers with a clear error/timeout rather than remaining disabled indefinitely. Do not mark fixed until verified.
+The Today Journey browser request now uses an `AbortController` with a 30-second client-side deadline. If the response does not arrive in time, the UI shows a portal-timeout message and re-enables the action buttons in a `finally` block. Ordinary HTTP/JSON errors also restore the button instead of leaving it disabled.
+
+Important limitation: aborting the browser's fetch stops the client from waiting; it does not guarantee that synchronous Playwright work already running inside Flask is cancelled. If requests repeatedly time out, inspect the server-side portal path and keep its browser/API operations bounded as well.
+
+Runtime verification is still required in the user's local environment: test both **Check Today's Classes** and **View Previous Teaching Day**, including a slow/unavailable portal, and confirm that each action either renders data or returns to an actionable state with an error.
 
 Do not conflate the Today Journey request with the separate Attendance by Date loader.
 
@@ -443,6 +449,16 @@ Today's journey JSON: /today-attendance (supports date=previous for previous tea
 
 Date-specific attendance JSON: /attendance-by-date?date=YYYY-MM-DD
 
+Club directory: /clubs
+
+Club profile: /clubs/<slug>
+
+Published event feed: /events
+
+Event submission form: /events/submit (new submissions remain pending review)
+
+Official club/event media: /media/event/<club_slug>/<event_index>
+
 Unified What-If: /what-if
 
 Underlying scenario routes:
@@ -574,7 +590,15 @@ FILES: portal.py, app.py, templates/dashboard.html, static/style.css.
 WHY: Let the student inspect actual scheduled classes and date-specific attendance without polluting the current planner with historical data.
 WHAT WE DELIBERATELY DID NOT DO: Do not invent timetable subjects/times; do not classify a missing subject record as absent; do not let historical date lookup mutate What-If/planner state; do not duplicate attendance calculations in JavaScript.
 TEST: Changes were pushed to version-D, but runtime/browser verification has not yet been confirmed.
-RESULT: Feature code is present. Open issue: Check Today’s Classes may remain on “Loading…” if the /today-attendance request stalls; timeout/recovery and verification remain pending.
+RESULT: Feature code is present. The client-side loading state is now bounded by a 30-second abort and recovery path; local browser verification remains pending.
+
+DATE: 2026-10-15
+CHANGE: Audited the current version-D implementation and recorded the mixed Attend/Skip date planner, club profile data/overrides, event source registry, pending event submission store, and official-PDF media extraction.
+FILES: templates/scenario_extra.html, scenario_engine.py, app.py, clubs.py, events.py, event_sources.py, event_submissions.py, event_media.py, templates/clubs.html, templates/club_detail.html, templates/events.html, templates/event_submit.html, static/style.css.
+WHY: These implementation details were present in the branch but were not sufficiently represented in the project memory/change log. The distinction between curated/published information and unverified submissions is a core product rule.
+WHAT WE DELIBERATELY DID NOT DO: Do not invent campus events; do not automatically claim access to private messaging channels; do not publish pending submissions; do not allow arbitrary external URLs into the PDF image extractor.
+TEST: Source files and route implementations were reviewed through the version-D branch. No local Flask/browser test was run in this environment.
+RESULT: Project memory now reflects the current branch inventory. Today's Journey has a client-side timeout/recovery path, but live portal behavior still needs local verification.
 
 
 ## 36. Engineering decision layer
@@ -712,28 +736,30 @@ Calculation/state changes should be protected by focused tests. Scenario tests u
 Do not make production date logic depend on test dates; tests control the clock explicitly.
 
 
-## 25. Clubs
+## 41. Clubs, Events, and Event Collection
 
-Clubs are the first TEIN campus module beyond attendance.
+Clubs are TEIN's first campus module beyond attendance.
 
-Current routes:
-- /clubs
-- /clubs/<slug>
+### Club directory and profiles
 
-clubs.py owns the published club directory and lookup behavior.
+- `clubs.py` owns the baseline club directory, stable slugs, profile lookup, source metadata, aliases, links, activities, images, achievements, historical notes, recruitment metadata, and curation status.
+- Routes: `/clubs` and `/clubs/<slug>`.
+- `data/clubs/<slug>/profile.json` can add profile-backed club records or override curated profile details without changing the templates.
+- The directory/profile UI supports search, category filters, individual club profiles, official/social links, media, and sourced information.
+- Keep club information curated. Do not invent names, events, contacts, recruitment status, achievements, or social links. A source is evidence for curation, not automatic proof that every detail is current.
 
-The initial directory is curated from NIET's public student-club and departmental club pages. Do not invent club names, events, recruitment status, contacts, or social links.
+### Events and submissions
 
-Club data should eventually move behind the planned PostgreSQL content layer. The UI should not need to change when the storage source changes.
+- `events.py` owns the published event feed. `EVENTS` is intentionally empty until there are verified/published records; never add invented sample events just to fill the UI.
+- `event_sources.py` lists collection channels: Instagram, WhatsApp, Telegram, posters/PDFs, word of mouth, and club/student/department submissions. This is a source registry, not a claim of automatic access to private chats.
+- Routes: `/events` for the published feed and `/events/submit` for the submission form.
+- `event_submissions.py` stores reports in SQLite (`data/tein_events.db` by default; `EVENT_DB_PATH` can override it). New reports default to `pending`; they must not appear in the public feed until reviewed and published.
+- Preserve the distinction between collecting a report and verifying/publishing an event. Store source type and source/proof references where provided.
 
-The intended club model is:
+### Media extraction
 
-- club identity
-- category
-- description
-- logo/media
-- events
-- recruitment
-- official/social links
+- `event_media.py` lazily extracts candidate photos from official NIET PDF sources using PyMuPDF and caches extracted media under `static/assets/events`.
+- Only HTTPS PDF URLs on the explicit NIET host allowlist are accepted. Keep source validation and image-quality filtering; do not turn this into unrestricted URL fetching.
+- `/media/event/<club_slug>/<event_index>` is the app's media-serving route.
 
-Events and recruitment are separate concepts and should become first-class records rather than being embedded as arbitrary text in a club description.
+Longer term, the club/event content should be movable behind a database-backed content layer without forcing a rewrite of the presentation layer. Keep verified event records, raw submissions, and club profiles as separate concepts.
