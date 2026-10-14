@@ -10,6 +10,7 @@ from portal import (
     load_subject_details,
     get_today_attendance,
     get_today_attendance_details,
+    get_previous_teaching_day,
     PortalUnavailableError,
     PortalLoginError,
     clear_portal_session,
@@ -486,15 +487,17 @@ def get_attendance_page():
 
 @app.route("/today-attendance")
 def today_attendance():
-    """Return today's class history and remaining classes from the shared portal cache."""
+    """Return today's journey or the previous teaching day's history."""
     attendance_data = get_user_attendance()
     token = get_planner_token(attendance_data)
     if not token:
         return jsonify({"error": "Attendance session is not available."}), 404
     try:
+        if request.args.get("date") == "previous":
+            return jsonify(get_previous_teaching_day(token))
         return jsonify(get_today_attendance_details(token))
     except PortalUnavailableError as e:
-        print("\nToday's attendance load failed\n", e)
+        print("\nAttendance journey load failed\n", e)
         return jsonify({"error": str(e)}), 503
 
 
