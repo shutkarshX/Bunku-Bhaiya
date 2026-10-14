@@ -5196,27 +5196,27 @@ td {
    ========================================= */
 
 :root {
-    --bm-bg: #f4f5f7;
+    --bm-bg: #f8fafc;
     --bm-surface: #ffffff;
-    --bm-surface-soft: #f8f9fb;
-    --bm-ink: #17191d;
-    --bm-muted: #737983;
-    --bm-faint: #9aa0a9;
-    --bm-line: #e5e7eb;
-    --bm-line-strong: #d8dbe0;
-    --bm-accent: #17191d;
-    --bm-accent-soft: #f0f1f3;
-    --bm-radius-lg: 20px;
+    --bm-surface-soft: #f1f5f9;
+    --bm-ink: #0f172a;
+    --bm-muted: #64748b;
+    --bm-faint: #94a3b8;
+    --bm-line: #e2e8f0;
+    --bm-line-strong: #cbd5e1;
+    --bm-accent: #2563eb;
+    --bm-accent-soft: #eff6ff;
+    --bm-radius-lg: 18px;
     --bm-radius-md: 14px;
     --bm-radius-sm: 10px;
-    --bm-shadow: 0 10px 30px rgba(15, 23, 42, .045);
-    --bm-shadow-hover: 0 14px 34px rgba(15, 23, 42, .075);
+    --bm-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+    --bm-shadow-hover: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 
 /* Page */
 body {
     background:
-        radial-gradient(circle at 50% -120px, rgba(255,255,255,.95), transparent 520px),
+        radial-gradient(circle at 50% 0%, #ffffff 0%, #f8fafc 100%),
         var(--bm-bg);
     color: var(--bm-ink);
     -webkit-font-smoothing: antialiased;
