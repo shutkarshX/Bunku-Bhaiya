@@ -921,12 +921,18 @@ function renderTodayAttendanceDetails() {
 
     const markedClasses = todayAttendanceData.classes || [];
     const schedule = todayAttendanceData.schedule || [];
+    const isToday = todayAttendanceData.is_today !== false;
+    const dateLabel = todayAttendanceData.date_label || (isToday ? "Today" : "previous teaching day");
 
     if (!schedule.length && !markedClasses.length) {
-        details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for today.</p>";
-        return;    }
+        details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for "
+            + escapeTodayAttendanceText(dateLabel)
+            + ". You can view the previous teaching day instead.</p>";
+        return;
+    }
 
-    function timeMinutes(value) {        const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    function timeMinutes(value) {
+        const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
         if (!match) return Number.MAX_SAFE_INTEGER;
         let hour = Number(match[1]);
         const minute = Number(match[2]);
@@ -956,13 +962,41 @@ function renderTodayAttendanceDetails() {
         });
     }
 
-    const rows = schedule.map(function(item) {
-        const marked = findMarkedClass(item);
-        const statusClass = marked ? (marked.status === "present" ? "present" : marked.status === "absent" ? "absent" : "unknown") : "unknown";
-        const statusLabel = marked ? (marked.status === "present" ? "Present" : marked.status === "absent" ? "Absent" : (marked.status_label || "Not marked")) : "Upcoming";
-        const time = item.start_time && item.end_time ? item.start_time + " - " + item.end_time : item.start_time || item.end_time || "Time not available";
-        return { time: time, subject: item.subject || item.code || "Unknown subject", statusClass: statusClass, statusLabel: statusLabel, sortKey: timeMinutes(item.start_time) };
-    });
+    let rows;
+    if (schedule.length) {
+        rows = schedule.map(function(item) {
+            const marked = findMarkedClass(item);
+            const statusClass = marked
+                ? (marked.status === "present" ? "present" : marked.status === "absent" ? "absent" : "unknown")
+                : "unknown";
+            const statusLabel = marked
+                ? (marked.status === "present" ? "Present" : marked.status === "absent" ? "Absent" : (marked.status_label || "Not marked"))
+                : (isToday ? "Upcoming" : "Not marked");
+            const time = item.start_time && item.end_time
+                ? item.start_time + " - " + item.end_time
+                : item.start_time || item.end_time || "Time not available";
+            return {
+                time: time,
+                subject: item.subject || item.code || "Unknown subject",
+                statusClass: statusClass,
+                statusLabel: statusLabel,
+                sortKey: timeMinutes(item.start_time)
+            };
+        });
+    } else {
+        // If the timetable endpoint returned nothing, still show the date's
+        // actual attendance records instead of treating the journey as empty.
+        rows = markedClasses.map(function(item) {
+            const timeParts = String(item.time || "").split(" - ");
+            return {
+                time: item.time || "Time not available",
+                subject: item.subject || "Unknown subject",
+                statusClass: item.status === "present" ? "present" : item.status === "absent" ? "absent" : "unknown",
+                statusLabel: item.status === "present" ? "Present" : item.status === "absent" ? "Absent" : (item.status_label || "Not marked"),
+                sortKey: timeMinutes(timeParts[0])
+            };
+        });
+    }
 
     rows.sort(function(a, b) { return a.sortKey - b.sortKey; });
 
@@ -979,6 +1013,7 @@ function renderTodayAttendanceDetails() {
             + "</span></div></div>";
     }).join("");
 }
+
 function toggleTodayAttendanceDetails() {
     const details = document.getElementById("today-attendance-details");
     const button = document.getElementById("today-attendance-details-toggle");
@@ -986,7 +1021,10 @@ function toggleTodayAttendanceDetails() {
 
     const hidden = details.hidden;
     details.hidden = !hidden;
-    button.textContent = hidden ? "Hide today's journey" : "View today's journey";
+    const label = todayAttendanceData && todayAttendanceData.is_today === false
+        ? "previous day's"
+        : "today's";
+    button.textContent = hidden ? "Hide " + label + " journey" : "View " + label + " journey";
 }
 
 function escapeTodayAttendanceText(value) {
