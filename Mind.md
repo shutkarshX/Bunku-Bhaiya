@@ -580,7 +580,7 @@ FILES: portal.py, app.py, templates/dashboard.html, static/style.css.
 WHY: Let the student inspect actual scheduled classes and date-specific attendance without polluting the current planner with historical data.
 WHAT WE DELIBERATELY DID NOT DO: Do not invent timetable subjects/times; do not classify a missing subject record as absent; do not let historical date lookup mutate What-If/planner state; do not duplicate attendance calculations in JavaScript.
 TEST: Changes were pushed to version-D, but runtime/browser verification has not yet been confirmed.
-RESULT: Feature code is present. The client-side loading state is now bounded by a 30-second abort and recovery path; local browser verification remains pending.
+RESULT AT THAT POINT: Feature code was present. A 30-second abort/recovery path was temporarily tried, then deliberately reverted after the user asked to restore the original behavior. See the 2026-10-15 follow-up entry for the final loading-state fix.
 
 DATE: 2026-10-15
 CHANGE: Audited the current version-D implementation and recorded the mixed Attend/Skip date planner, club profile data/overrides, event source registry, pending event submission store, and official-PDF media extraction.
@@ -588,7 +588,7 @@ FILES: templates/scenario_extra.html, scenario_engine.py, app.py, clubs.py, even
 WHY: These implementation details were present in the branch but were not sufficiently represented in the project memory/change log. The distinction between curated/published information and unverified submissions is a core product rule.
 WHAT WE DELIBERATELY DID NOT DO: Do not invent campus events; do not automatically claim access to private messaging channels; do not publish pending submissions; do not allow arbitrary external URLs into the PDF image extractor.
 TEST: Source files and route implementations were reviewed through the version-D branch; the changed browser loader passed a JavaScript syntax parse. No local Flask/browser test was run in this environment.
-RESULT: Project memory now reflects the current branch inventory. Today's Journey has a 30-second client-side timeout/recovery path and 10-second browser-startup limits for its two portal retrieval steps; live portal behavior still needs local verification.
+RESULT AT THAT POINT: Project memory reflected the branch inventory. The temporary 30-second client timeout and 10-second browser-startup limits were subsequently reverted; do not treat those timeout settings as current behavior. See the latest Today's Journey entry below.
 
 
 ## 36. Engineering decision layer
@@ -753,3 +753,11 @@ Clubs are TEIN's first campus module beyond attendance.
 - `/media/event/<club_slug>/<event_index>` is the app's media-serving route.
 
 Longer term, the club/event content should be movable behind a database-backed content layer without forcing a rewrite of the presentation layer. Keep verified event records, raw submissions, and club profiles as separate concepts.
+
+DATE: 2026-10-15
+CHANGE: Polished the Today's Journey presentation, then fixed the stuck Loading... label with a guaranteed client-side cleanup path. The final fix adds a `finally` block to `loadAttendanceJourney()` so both action buttons are re-enabled and any leftover Loading... label is restored even if response rendering throws. The CSS-only UI polish improves timetable spacing, class-status badges, summary counts, error styling, and mobile layout.
+FILES: templates/dashboard.html, static/style.css.
+WHY: The endpoint was returning valid JSON and the timetable/result could render, but the button could remain in a transient loading state. The cleanup belongs in the browser interaction lifecycle; the UI polish belongs in CSS.
+WHAT WE DELIBERATELY DID NOT DO: Do not add AbortController or a new client timeout; do not add browser-startup timeouts in portal.py; do not change attendance calculations, endpoint payloads, portal fetching, caching, or the timetable matching logic. The earlier timeout experiment was explicitly reverted. Do not edit main; development remains on version-D.
+TEST: User pulled the final dashboard change and confirmed that the Loading... issue now works. GitHub source was re-fetched after commits to confirm the final dashboard includes the `finally` cleanup and that the timeout experiment is absent. UI styling was committed separately in static/style.css. No independent local browser automation was run by the assistant.
+RESULT: Final fix commit `5dff52e`; UI-only styling commit `a3d34c3`. User confirmed the button now works. If the issue recurs, inspect browser console/runtime errors and cached page state before adding timeouts or changing backend behavior.
