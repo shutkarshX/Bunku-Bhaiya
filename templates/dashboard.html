@@ -913,6 +913,12 @@ async function loadAttendanceJourney(url, isPrevious) {
         }
 
         todayAttendanceData = data;
+
+        // Reset labels before changing visibility, so a stale Loading... label
+        // cannot remain if a hidden button is exposed by a browser/style override.
+        todayButton.textContent = "Check Today's Classes";
+        previousButton.textContent = "View Previous Teaching Day";
+
         document.getElementById("today-present-count").textContent = data.present + " Present";
         document.getElementById("today-absent-count").textContent = data.absent + " Absent";
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
