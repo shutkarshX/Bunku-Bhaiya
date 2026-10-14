@@ -260,6 +260,14 @@ def get_today_attendance_details(details_token, target_date=None):
     else:
         remaining = 0
 
+    try:
+        schedule = load_today_schedule(details_token, target_date)
+    except PortalUnavailableError as error:
+        # Attendance history can still be useful even when the timetable API
+        # is empty or temporarily unavailable.
+        print(f"Timetable unavailable for {target_date.isoformat()}; using attendance records only:", error)
+        schedule = []
+
     result = {
         "date": target_date.isoformat(),
         "is_today": is_today,
@@ -269,7 +277,7 @@ def get_today_attendance_details(details_token, target_date=None):
         "logged": day_logged,
         "remaining": remaining,
         "classes": day_classes,
-        "schedule": load_today_schedule(details_token, target_date),
+        "schedule": schedule,
     }
     _TODAY_ATTENDANCE_CACHE[cache_key] = result
     return result
