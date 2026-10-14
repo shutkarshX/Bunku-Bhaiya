@@ -247,6 +247,8 @@ The Subject Attendance page has a separate **Attendance by Date** tool:
 
 The Today Journey browser request now uses an `AbortController` with a 30-second client-side deadline. If the response does not arrive in time, the UI shows a portal-timeout message and re-enables the action buttons in a `finally` block. Ordinary HTTP/JSON errors also restore the button instead of leaving it disabled.
 
+The two Playwright browser launches used by this flow (`load_subject_details` and `load_today_schedule`) now have an explicit 10-second startup timeout.
+
 Important limitation: aborting the browser's fetch stops the client from waiting; it does not guarantee that synchronous Playwright work already running inside Flask is cancelled. If requests repeatedly time out, inspect the server-side portal path and keep its browser/API operations bounded as well.
 
 Runtime verification is still required in the user's local environment: test both **Check Today's Classes** and **View Previous Teaching Day**, including a slow/unavailable portal, and confirm that each action either renders data or returns to an actionable state with an error.
@@ -598,7 +600,7 @@ FILES: templates/scenario_extra.html, scenario_engine.py, app.py, clubs.py, even
 WHY: These implementation details were present in the branch but were not sufficiently represented in the project memory/change log. The distinction between curated/published information and unverified submissions is a core product rule.
 WHAT WE DELIBERATELY DID NOT DO: Do not invent campus events; do not automatically claim access to private messaging channels; do not publish pending submissions; do not allow arbitrary external URLs into the PDF image extractor.
 TEST: Source files and route implementations were reviewed through the version-D branch. No local Flask/browser test was run in this environment.
-RESULT: Project memory now reflects the current branch inventory. Today's Journey has a client-side timeout/recovery path, but live portal behavior still needs local verification.
+RESULT: Project memory now reflects the current branch inventory. Today's Journey has a 30-second client-side timeout/recovery path and 10-second browser-startup limits for its two portal retrieval steps; live portal behavior still needs local verification.
 
 
 ## 36. Engineering decision layer
