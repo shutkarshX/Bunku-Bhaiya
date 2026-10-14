@@ -765,12 +765,3 @@ Clubs are TEIN's first campus module beyond attendance.
 - `/media/event/<club_slug>/<event_index>` is the app's media-serving route.
 
 Longer term, the club/event content should be movable behind a database-backed content layer without forcing a rewrite of the presentation layer. Keep verified event records, raw submissions, and club profiles as separate concepts.
-
-
-### Today's Journey button-state fix (15 October 2026)
-
-- The `/today-attendance` endpoint was confirmed to return HTTP 200 with the expected eight-class timetable; the reported issue was the UI button remaining on `Loading...`, not a failure to retrieve the schedule.
-- In `templates/dashboard.html`, reset both Today/Previous button labels immediately after a successful response, before the current-day button is hidden or the previous-day state is selected. This prevents stale loading text from remaining if the element is shown again.
-- In `static/style.css`, explicitly apply `display: none !important` to hidden buttons inside the Today's Journey card so author button styling cannot accidentally override the HTML `hidden` attribute.
-- Intended states: while requesting, the clicked button says `Loading...`; after today's data loads, the details toggle says `View today's journey` and the previous-day button remains available; when viewing the previous day, the main button says `Back to Today`.
-- Verification: source-level changes and selectors checked; a fresh local browser test is still required. Do not claim the live NIET/browser flow is fully verified until tested locally.
