@@ -5452,3 +5452,9 @@ tbody tr {
         text-align: left;
     }
 }
+
+
+.calendar-day.mixed {
+    border-color: var(--bm-line-strong);
+    background: linear-gradient(135deg, #eaf4ff 0 50%, #fff1ed 50% 100%);
+}
