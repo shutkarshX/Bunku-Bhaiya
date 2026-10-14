@@ -157,13 +157,30 @@ class DateSelectionScenarioTests(ScenarioDateTests):
         self.assertEqual(result["attended"], 5)
         self.assertEqual(result["planned_classes"], 5)
 
-    def test_selected_day_can_use_custom_class_count(self):
+    def test_selected_day_custom_attend_count_assigns_remainder_to_skip(self):
+        plan = {"2026-09-21": {"attend": 7, "bunk": 1}}
+        result = calculate_date_selection_scenario(attendance(8), None, plan)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["attended"], 7)
+        self.assertEqual(result["leave"], 1)
+        self.assertEqual(result["planned_classes"], 8)
+        self.assertEqual(result["projected_total"], 271)
+
+    def test_today_split_uses_only_remaining_today_classes(self):
+        plan = {"2026-09-18": {"attend": 4, "bunk": 1}}
+        result = calculate_date_selection_scenario(attendance(5), None, plan)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["attended"], 4)
+        self.assertEqual(result["leave"], 1)
+        self.assertEqual(result["planned_classes"], 5)
+
+    def test_legacy_partial_skip_assigns_remainder_to_attend(self):
         plan = {"2026-09-21": {"action": "bunk", "classes": 3}}
         result = calculate_date_selection_scenario(attendance(8), None, plan)
         self.assertTrue(result["valid"])
-        self.assertEqual(result["bunk_days"], 1)
+        self.assertEqual(result["attended"], 5)
         self.assertEqual(result["leave"], 3)
-        self.assertEqual(result["planned_classes"], 3)
+        self.assertEqual(result["planned_classes"], 8)
 
     def test_non_teaching_selected_date_is_rejected(self):
         plan = {"2026-09-19": {"action": "bunk"}}
