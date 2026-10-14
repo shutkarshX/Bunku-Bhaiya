@@ -243,18 +243,6 @@ The Subject Attendance page has a separate **Attendance by Date** tool:
 - This historical lookup is display-only and must not change planner/What-If state.
 - The endpoint returns a client error for invalid/future dates and a portal error when retrieval fails.
 
-### Timeout and recovery
-
-The Today Journey browser request now uses an `AbortController` with a 30-second client-side deadline. If the response does not arrive in time, the UI shows a portal-timeout message and re-enables the action buttons in a `finally` block. Ordinary HTTP/JSON errors also restore the button instead of leaving it disabled.
-
-The two Playwright browser launches used by this flow (`load_subject_details` and `load_today_schedule`) now have an explicit 10-second startup timeout.
-
-Important limitation: aborting the browser's fetch stops the client from waiting; it does not guarantee that synchronous Playwright work already running inside Flask is cancelled. If requests repeatedly time out, inspect the server-side portal path and keep its browser/API operations bounded as well.
-
-Runtime verification is still required in the user's local environment: test both **Check Today's Classes** and **View Previous Teaching Day**, including a slow/unavailable portal, and confirm that each action either renders data or returns to an actionable state with an error.
-
-Do not conflate the Today Journey request with the separate Attendance by Date loader.
-
 ## 14. Portal architecture
 
 Reliable baseline:
