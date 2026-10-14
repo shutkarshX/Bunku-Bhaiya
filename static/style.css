@@ -6090,3 +6090,122 @@ tbody tr {
     }
 }
 
+/* =========================================
+   WHAT-IF & SESSIONAL CHECKPOINT ENHANCEMENTS
+   ========================================= */
+.what-if-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 24px;
+    transition: all 0.2s ease;
+}
+
+.what-if-choice-grid,
+.unified-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.unified-choice {
+    padding: 18px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.unified-choice:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+}
+
+.unified-choice.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.unified-choice.active strong {
+    color: #1d4ed8;
+}
+
+.sessional-status {
+    padding: 18px 20px;
+    border-radius: 12px;
+    margin-top: 16px;
+    border: 1px solid transparent;
+}
+
+.sessional-status h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.sessional-status p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Color coded sessional banners */
+.bunk-card:has(.sessional-status) {
+    border-left: 4px solid #3b82f6;
+}
+
+/* Date Range and Calendar Polish */
+.date-planner {
+    margin-top: 18px;
+    padding: 20px;
+    background: #fafbfc;
+    border-radius: 14px;
+    border: 1px solid #eef0f2;
+}
+
+.date-plan-summary {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-top: 16px;
+}
+
+.date-plan-summary div span {
+    font-size: 12px;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.date-plan-summary div strong {
+    font-size: 16px;
+    color: #111827;
+    margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+    .unified-choice-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .what-if-card {
+        padding: 18px;
+    }
+}
+
+
