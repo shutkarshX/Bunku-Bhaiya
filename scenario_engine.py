@@ -210,10 +210,12 @@ def calculate_date_selection_scenario(
     pending_event=None,
     plan=None,
 ):
-    """Project attendance from today's effective state using selected teaching dates.
+    """Project attendance for selected dates, splitting each day's available classes.
 
-    plan maps ISO dates to {"action": "attend"|"bunk", "classes": optional int}.
-    A selected day defaults to its full available class count.
+    New plan entries use {"attend": int, "bunk": int}. Every available class
+    on a selected day is allocated to exactly one of those outcomes. Legacy
+    {"action": ..., "classes": ...} entries are accepted and the unallocated
+    remainder is assigned to the opposite outcome.
     """
     starting = get_effective_starting_state(attendance_data, pending_event)
     plan = plan if isinstance(plan, dict) else {}
@@ -229,16 +231,7 @@ def calculate_date_selection_scenario(
             invalid_dates.append(str(date_key))
             continue
 
-        if selected_date < today:
-            invalid_dates.append(str(date_key))
-            continue
-
-        if not is_teaching_day(selected_date.isoformat()):
-            invalid_dates.append(str(date_key))
-            continue
-
-        action = item.get("action") if isinstance(item, dict) else str(item)
-        if action not in {"attend", "bunk"}:
+        if selected_date < today or not is_teaching_day(selected_date.isoformat()):
             invalid_dates.append(str(date_key))
             continue
 
@@ -247,19 +240,32 @@ def calculate_date_selection_scenario(
             if selected_date == today
             else CLASSES_PER_DAY
         )
-
-        requested_classes = available
-        if isinstance(item, dict) and item.get("classes") not in (None, ""):
-            requested_classes = _safe_nonnegative_int(item.get("classes"))
-            requested_classes = min(requested_classes, available)
-
-        if requested_classes <= 0:
+        if available <= 0:
             continue
+
+        if isinstance(item, dict) and (
+            "attend" in item or "bunk" in item
+        ):
+            attended = min(_safe_nonnegative_int(item.get("attend")), available)
+            bunk = available - attended
+        else:
+            action = item.get("action") if isinstance(item, dict) else str(item)
+            if action not in {"attend", "bunk"}:
+                invalid_dates.append(str(date_key))
+                continue
+            requested = available
+            if isinstance(item, dict) and item.get("classes") not in (None, ""):
+                requested = min(_safe_nonnegative_int(item.get("classes")), available)
+            if action == "attend":
+                attended, bunk = requested, available - requested
+            else:
+                bunk, attended = requested, available - requested
 
         selected.append({
             "date": selected_date,
-            "action": action,
-            "classes": requested_classes,
+            "attend": attended,
+            "bunk": bunk,
+            "classes": available,
         })
 
     if invalid_dates:
@@ -270,13 +276,8 @@ def calculate_date_selection_scenario(
         }
 
     selected.sort(key=lambda item: item["date"])
-
-    attended_classes = sum(
-        item["classes"] for item in selected if item["action"] == "attend"
-    )
-    bunk_classes = sum(
-        item["classes"] for item in selected if item["action"] == "bunk"
-    )
+    attended_classes = sum(item["attend"] for item in selected)
+    bunk_classes = sum(item["bunk"] for item in selected)
     planned_classes = attended_classes + bunk_classes
 
     projected_attended = starting["attended"] + attended_classes
@@ -289,15 +290,22 @@ def calculate_date_selection_scenario(
             {
                 "date": item["date"].isoformat(),
                 "date_display": item["date"].strftime("%d %b"),
-                "action": item["action"],
+                "action": (
+                    "attend" if item["attend"] == item["classes"]
+                    else "bunk" if item["bunk"] == item["classes"]
+                    else "mixed"
+                ),
                 "classes": item["classes"],
+                "total": item["classes"],
+                "attend": item["attend"],
+                "bunk": item["bunk"],
             }
             for item in selected
         ],
         "attended": attended_classes,
         "leave": bunk_classes,
-        "attended_days": sum(1 for item in selected if item["action"] == "attend"),
-        "bunk_days": sum(1 for item in selected if item["action"] == "bunk"),
+        "attended_days": sum(1 for item in selected if item["attend"] > 0),
+        "bunk_days": sum(1 for item in selected if item["bunk"] > 0),
         "planned_days": len(selected),
         "planned_classes": planned_classes,
         "projected_attended": projected_attended,
