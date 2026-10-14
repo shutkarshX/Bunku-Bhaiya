@@ -139,6 +139,20 @@
         return iso(date) === "{{ today_date }}" ? todayClasses : classesPerDay;
     }
 
+    function setDayAction(date, action) {
+        const total = classesFor(date);
+        plan[iso(date)] = {
+            attend: action === "attend" ? total : 0,
+            bunk: action === "bunk" ? total : 0,
+            total: total
+        };
+    }
+
+    function dayAction(item) {
+        if (item.attend > 0 && item.bunk > 0) return "mixed";
+        return item.bunk > 0 ? "bunk" : "attend";
+    }
+
     function isPast(date) {
         return date < today;
     }
@@ -227,10 +241,7 @@
                         if (shouldClear) {
                             delete plan[key];
                         } else {
-                            plan[key] = {
-                                action: mode,
-                                classes: classesFor(date)
-                            };
+                            setDayAction(date, mode);
                         }
                     });
 
@@ -273,7 +284,7 @@
                     cell.dataset.tooltip = event.label;
                     cell.setAttribute("aria-label", day + " " + event.label);
                 }
-                if (selected) cell.classList.add(selected.action);
+                if (selected) cell.classList.add(dayAction(selected));
 
                 const number = document.createElement("strong");
                 number.textContent = day;
@@ -286,7 +297,9 @@
 
                     if (selected) {
                         const state = document.createElement("small");
-                        state.textContent = selected.action === "attend" ? "ATTEND" : "SKIP";
+                        state.textContent = selected.attend > 0 && selected.bunk > 0
+                            ? "MIXED"
+                            : (selected.bunk > 0 ? "SKIP" : "ATTEND");
                         cell.appendChild(state);
                     }
                 } else if (!teachingDays.has(key)) {
@@ -302,14 +315,13 @@
                         if (dragChanged) return;
 
                         if (plan[key]) {
-                            if (plan[key].action === mode) {
-                                delete plan[key];
-                            } else {
-                                plan[key].action = mode;
-                                plan[key].classes = classesFor(current);
-                            }
+                            const isFullAction = mode === "attend"
+                                ? plan[key].attend === classesFor(current)
+                                : plan[key].bunk === classesFor(current);
+                            if (isFullAction) delete plan[key];
+                            else setDayAction(current, mode);
                         } else {
-                            plan[key] = { action: mode, classes: classesFor(current) };
+                            setDayAction(current, mode);
                         }
                         renderCalendar();
                         renderPlan();
@@ -348,14 +360,17 @@
 
         const existing = plan[key];
         const action = dragAction || mode;
-        const classes = classesFor(current);
+        const isFullAction = existing && (
+            action === "attend"
+                ? existing.attend === classesFor(current)
+                : existing.bunk === classesFor(current)
+        );
 
-        if (!existing || existing.action !== action || existing.classes !== classes) {
-            plan[key] = { action: action, classes: classes };
+        if (!isFullAction) {
+            setDayAction(current, action);
             dragChanged = true;
-
-            cell.classList.remove("attend", "bunk");
-            cell.classList.add(action);
+            cell.classList.remove("attend", "bunk", "mixed");
+            cell.classList.add(dayAction(plan[key]));
 
             let state = cell.querySelector("small");
             if (!state) {
