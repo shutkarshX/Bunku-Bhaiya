@@ -11,6 +11,7 @@ from portal import (
     get_today_attendance,
     get_today_attendance_details,
     get_previous_teaching_day,
+    get_attendance_for_date,
     PortalUnavailableError,
     PortalLoginError,
     clear_portal_session,
@@ -310,7 +311,7 @@ def subjects_page():
             page="subjects",
         )
 
-    return render_dashboard(attendance_data, page="subjects")
+    return render_dashboard(attendance_data, page="subjects", now_date=date.today().isoformat())
 
 
 @app.route("/media/event/<club_slug>/<event_index>")
@@ -483,6 +484,25 @@ def get_attendance_page():
 
     return render_dashboard(attendance_data)
 
+
+
+@app.route("/attendance-by-date")
+def attendance_by_date():
+    """Return date-specific attendance without changing planner state."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+    if not token:
+        return jsonify({"error": "Attendance session is not available."}), 404
+    selected_date = request.args.get("date", "").strip()
+    if not selected_date:
+        return jsonify({"error": "Choose a date."}), 400
+    try:
+        return jsonify(get_attendance_for_date(token, selected_date))
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    except PortalUnavailableError as error:
+        print("\nAttendance-by-date load failed\n", error)
+        return jsonify({"error": str(error)}), 503
 
 
 @app.route("/today-attendance")
