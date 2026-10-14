@@ -48,6 +48,11 @@ def clear_portal_session(details_token):
     _PROFILE_PHOTO_CACHE.pop(details_token, None)
     _TODAY_ATTENDANCE_CACHE.pop(details_token, None)
     _SCHEDULE_CACHE.pop(details_token, None)
+    # Date-specific journey cache entries use (token, ISO date) keys.
+    for cache in (_TODAY_ATTENDANCE_CACHE, _SCHEDULE_CACHE):
+        for key in list(cache):
+            if isinstance(key, tuple) and key and key[0] == details_token:
+                cache.pop(key, None)
 
 
 def get_portal_profile(details_token):
@@ -179,10 +184,16 @@ def load_subject_details(details_token):
 
 
 
-def get_today_attendance_details(details_token):
-    """Return today's class records and the shared planning counts."""
-    if details_token in _TODAY_ATTENDANCE_CACHE:
-        return _TODAY_ATTENDANCE_CACHE[details_token]
+def get_today_attendance_details(details_token, target_date=None):
+    """Return attendance and timetable data for a selected date.
+
+    With no target_date this is today's data, preserving the existing planner API.
+    Passing a historical date is for display only and does not update planner state.
+    """
+    target_date = target_date or date.today()
+    cache_key = (details_token, target_date.isoformat())
+    if cache_key in _TODAY_ATTENDANCE_CACHE:
+        return _TODAY_ATTENDANCE_CACHE[cache_key]
 
     subject_details = load_subject_details(details_token)
     portal_session = _get_portal_session(details_token) or {}
@@ -194,9 +205,9 @@ def get_today_attendance_details(details_token):
         subject_id = subject.get("subjectId") or subject.get("subjectID") or subject.get("subject_id")
         if subject_name and subject_id:
             attendance_subject_ids[str(subject_name).strip()] = _normalize_subject_id(subject_id)
-    today = date.today()
-    today_classes = []
-    today_logged = 0
+
+    day_classes = []
+    day_logged = 0
     present = 0
     absent = 0
 
@@ -205,7 +216,7 @@ def get_today_attendance_details(details_token):
         for record in detail.get("records", []):
             if not isinstance(record, dict):
                 continue
-            if _parse_portal_date(record.get("Date")) != today:
+            if _parse_portal_date(record.get("Date")) != target_date:
                 continue
 
             try:
@@ -213,7 +224,7 @@ def get_today_attendance_details(details_token):
             except (TypeError, ValueError):
                 count = 1
             count = max(1, count)
-            today_logged += count
+            day_logged += count
 
             raw_status = str(record.get("presenty") or "").strip()
             normalized_status = raw_status.lower()
@@ -226,7 +237,7 @@ def get_today_attendance_details(details_token):
             else:
                 status = "unknown"
 
-            today_classes.append({
+            day_classes.append({
                 "subject_id": attendance_subject_ids.get(str(subject_name).strip(), ""),
                 "subject": subject_name,
                 "time": " - ".join(
@@ -235,31 +246,49 @@ def get_today_attendance_details(details_token):
                         str(record.get("etime") or "").strip(),
                     )
                     if value
-                ),                "session": str(record.get("sessionNo") or "").strip(),
+                ),
+                "session": str(record.get("sessionNo") or "").strip(),
                 "status": status,
                 "status_label": raw_status or "Not marked",
                 "classes": count,
             })
 
-    today_classes.sort(key=lambda item: (item["time"], item["subject"]))
-
-    if is_teaching_day(today.isoformat()):
-        remaining_today = max(0, 8 - today_logged)
+    day_classes.sort(key=lambda item: (item["time"], item["subject"]))
+    is_today = target_date == date.today()
+    if is_today and is_teaching_day(target_date.isoformat()):
+        remaining = max(0, 8 - day_logged)
     else:
-        remaining_today = 0
-        print("Today is not a teaching day; remaining classes: 0")
+        remaining = 0
 
     result = {
-        "date": today.isoformat(),
+        "date": target_date.isoformat(),
+        "is_today": is_today,
+        "date_label": "Today" if is_today else target_date.strftime("%A, %d %B %Y"),
         "present": present,
         "absent": absent,
-        "logged": today_logged,
-        "remaining": remaining_today,
-        "classes": today_classes,
-        "schedule": load_today_schedule(details_token),
+        "logged": day_logged,
+        "remaining": remaining,
+        "classes": day_classes,
+        "schedule": load_today_schedule(details_token, target_date),
     }
-    _TODAY_ATTENDANCE_CACHE[details_token] = result
+    _TODAY_ATTENDANCE_CACHE[cache_key] = result
     return result
+
+
+def get_previous_teaching_day(details_token):
+    """Return the latest teaching-day journey before today."""
+    today = date.today()
+    from academic_calendar import TEACHING_DAYS
+
+    previous_dates = [
+        date.fromisoformat(value)
+        for value in TEACHING_DAYS
+        if date.fromisoformat(value) < today
+    ]
+    if not previous_dates:
+        raise PortalUnavailableError("No previous teaching day is available in the academic calendar.")
+    previous_date = max(previous_dates)
+    return get_today_attendance_details(details_token, previous_date)
 
 
 
@@ -275,16 +304,19 @@ def _get_attendance_subject_name(subject):
             or subject.get("name"))
 
 
-def load_today_schedule(details_token):
-    """Load today's NIET timetable and resolve IDs to attendance names."""
+def load_today_schedule(details_token, target_date=None):
+    """Load NIET's timetable for a selected date and resolve subject IDs."""
     if not details_token:
-        raise PortalUnavailableError("Today's schedule is not available for this session.")
-    if details_token in _SCHEDULE_CACHE:
-        return _SCHEDULE_CACHE[details_token]
+        raise PortalUnavailableError("The schedule is not available for this session.")
+    target_date = target_date or date.today()
+    cache_key = (details_token, target_date.isoformat())
+    if cache_key in _SCHEDULE_CACHE:
+        return _SCHEDULE_CACHE[cache_key]
+
     portal_session = _get_portal_session(details_token)
     if not portal_session:
         raise PortalUnavailableError("The saved portal session is no longer available. Please log in again.")
-    today = date.today()
+
     with sync_playwright() as p:
         browser = None
         try:
@@ -292,16 +324,17 @@ def load_today_schedule(details_token):
             context = browser.new_context(storage_state=portal_session["storage_state"])
             response = context.request.get(
                 "https://nietcloud.niet.co.in/stu_getTodaysScheduleForStudentLoggedIn.json",
-                params={"date": today.strftime("%b %d,%Y")}, timeout=15000,
+                params={"date": target_date.strftime("%b %d,%Y")}, timeout=15000,
             )
             if not response.ok:
-                raise RuntimeError(f"HTTP {response.status} while retrieving today's schedule")
+                raise RuntimeError(f"HTTP {response.status} while retrieving timetable for {target_date.isoformat()}")
             payload = response.json()
             timetable = []
             if isinstance(payload, list):
                 for group in payload:
                     if isinstance(group, dict) and isinstance(group.get("timetable"), list):
                         timetable.extend(x for x in group["timetable"] if isinstance(x, dict))
+
             subject_names = {}
             for subject in portal_session.get("attendance_subjects") or []:
                 if not isinstance(subject, dict):
@@ -310,6 +343,7 @@ def load_today_schedule(details_token):
                 subject_name = _get_attendance_subject_name(subject)
                 if subject_id and subject_name:
                     subject_names[_normalize_subject_id(subject_id)] = subject_name
+
             schedule = []
             for item in timetable:
                 subject_id = _normalize_subject_id(item.get("subjectId"))
@@ -322,6 +356,7 @@ def load_today_schedule(details_token):
                     "end_time": item.get("endTimeHHMMA") or item.get("endTimeHM") or "",
                     "type": item.get("lecDesc") or "",
                 })
+
             def schedule_sort_key(item):
                 value = str(item.get("start_time") or "")
                 for fmt in ("%I:%M %p", "%H:%M:%S"):
@@ -330,20 +365,23 @@ def load_today_schedule(details_token):
                     except ValueError:
                         pass
                 return datetime.max
+
             schedule.sort(key=schedule_sort_key)
-            _SCHEDULE_CACHE[details_token] = schedule
+            _SCHEDULE_CACHE[cache_key] = schedule
             return schedule
         except PortalUnavailableError:
             raise
         except Exception as e:
-            print("Could not load today's NIET schedule:", e)
-            raise PortalUnavailableError("The portal did not return today's timetable.")
+            print(f"Could not load NIET schedule for {target_date.isoformat()}:", e)
+            raise PortalUnavailableError("The portal did not return the timetable for the selected date.")
         finally:
             if browser is not None:
                 try:
                     browser.close()
                 except Exception as e:
                     print("Browser cleanup warning:", e)
+
+
 def get_today_attendance(details_token):
     """Return today's counts for the existing planner flow."""
     details = get_today_attendance_details(details_token)
