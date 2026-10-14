@@ -5493,3 +5493,126 @@ tbody tr {
         width: 100%;
     }
 }
+
+
+/* =========================================
+   ATTENDANCE BY DATE
+   ========================================= */
+.date-attendance-card {
+    margin-bottom: 22px;
+}
+
+.date-attendance-controls {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.date-attendance-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--bm-muted);
+    font-size: .85rem;
+    font-weight: 650;
+}
+
+.date-attendance-controls input {
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid var(--bm-line);
+    border-radius: 10px;
+    background: var(--bm-surface);
+    color: var(--bm-ink);
+    font: inherit;
+}
+
+.date-attendance-controls button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.date-attendance-message,
+.date-attendance-selected,
+.date-attendance-footnote {
+    color: var(--bm-muted);
+    font-size: .85rem;
+    margin-top: 12px;
+}
+
+.date-attendance-selected {
+    color: var(--bm-ink);
+    font-weight: 750;
+    font-size: 1rem;
+}
+
+.date-attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 18px;
+}
+
+.date-attendance-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--bm-line);
+    border-radius: 12px;
+    background: var(--bm-surface-soft);
+}
+
+.date-attendance-stat span {
+    color: var(--bm-muted);
+    font-size: .78rem;
+}
+
+.date-attendance-stat strong {
+    color: var(--bm-ink);
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.date-attendance-stat.present strong { color: #15803d; }
+.date-attendance-stat.absent strong { color: #b91c1c; }
+
+.date-attendance-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--bm-surface-soft);
+    color: var(--bm-ink);
+    font-size: .78rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.date-attendance-status.present { color: #166534; background: #dcfce7; }
+.date-attendance-status.absent { color: #991b1b; background: #fee2e2; }
+.date-attendance-status.unmarked,
+.date-attendance-status.mixed { color: #92400e; background: #fef3c7; }
+.date-attendance-status.no_record { color: #4b5563; background: #f3f4f6; }
+
+.date-attendance-table-wrap {
+    margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+    .date-attendance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .date-attendance-controls {
+        align-items: stretch;
+    }
+
+    .date-attendance-controls label,
+    .date-attendance-controls input,
+    .date-attendance-controls button {
+        width: 100%;
+    }
+}
