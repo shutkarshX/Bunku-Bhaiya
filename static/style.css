@@ -2995,10 +2995,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     white-space: nowrap;
 }
 
-/* Author button styles must never override the HTML hidden attribute. */
-.today-attendance-card button[hidden] {
-    display: none !important;
-}
+
 
 .today-attendance-result { margin-top: 18px; }
 
