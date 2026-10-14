@@ -949,6 +949,11 @@ async function loadAttendanceJourney(url, isPrevious) {
         activeButton.textContent = originalText;
     } finally {
         window.clearTimeout(timeoutId);
+        // Always clear the transient loading label, including after success.
+        // The success branch may hide this button and expose the journey toggle.
+        if (activeButton.textContent === "Loading...") {
+            activeButton.textContent = originalText;
+        }
         activeButton.disabled = false;
         previousButton.disabled = false;
     }
