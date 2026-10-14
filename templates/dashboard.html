@@ -582,7 +582,7 @@
         <p>Choose a date to see what the portal recorded for every subject. This view does not change your overall attendance or What-If plans.</p>
         <div class="date-attendance-controls">
             <label for="attendance-history-date">Select date</label>
-            <input id="attendance-history-date" type="date" max="{{ now_date }}" value="{{ now_date }}">
+            <input id="attendance-history-date" type="date" max="{{ today_date }}" value="{{ today_date }}">
             <button type="button" class="attendance-button" id="load-attendance-date" onclick="loadAttendanceByDate()">Load date</button>
         </div>
         <p class="date-attendance-message" id="attendance-date-message" role="status" aria-live="polite">Select a date and load its attendance.</p>
@@ -1123,7 +1123,7 @@ async function loadAttendanceByDate() {
             const status = subject.status || "no_record";
             return "<tr><td>" + escapeTodayAttendanceText(subject.subject) +
                 "</td><td>" + escapeTodayAttendanceText(subject.code || "-") +
-                '<td><span class="date-attendance-status ' + status + '">' +
+                '</td><td><span class="date-attendance-status ' + status + '">' +
                 escapeTodayAttendanceText(statusLabels[status] || "Unknown") +
                 "</span></td><td>" + escapeTodayAttendanceText(subject.present || 0) +
                 "</td><td>" + escapeTodayAttendanceText(subject.absent || 0) +
