@@ -6208,4 +6208,132 @@ tbody tr {
     }
 }
 
+/* =========================================
+   STATUS BADGES & INDICATORS
+   ========================================= */
+.badge-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.badge-pill-present {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.badge-pill-absent {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.badge-pill-unmarked {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+}
+
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.stat-card-header span:first-child {
+    margin-bottom: 0;
+}
+
+.safe-indicator {
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.safe-indicator.safe {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.safe-indicator.warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+/* =========================================
+   MOBILE BOTTOM NAVIGATION BAR
+   ========================================= */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding-bottom: 74px; /* Space so bottom nav doesn't overlap content */
+    }
+
+    .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+        padding: 0 4px;
+    }
+
+    .mobile-nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: #6b7280;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 8px;
+        transition: color 0.15s ease;
+        flex: 1;
+    }
+
+    .mobile-nav-link svg {
+        transition: transform 0.15s ease;
+    }
+
+    .mobile-nav-link:active svg {
+        transform: scale(0.92);
+    }
+
+    .mobile-nav-link.active {
+        color: #2563eb;
+    }
+
+    .mobile-nav-link.active svg {
+        stroke: #2563eb;
+    }
+}
+
+
 

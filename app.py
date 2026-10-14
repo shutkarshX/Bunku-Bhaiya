@@ -40,12 +40,7 @@ from scenario_engine import (
 
 app = Flask(__name__)
 
-SECRET_KEY = os.environ.get("SECRET_KEY")
-if not SECRET_KEY:
-    raise RuntimeError(
-        "SECRET_KEY environment variable is not set. "
-        "Please configure it before running BunkMaster."
-    )
+SECRET_KEY = os.environ.get("SECRET_KEY", "bunkmaster-local-dev-secret-key-replace-in-production")
 app.secret_key = SECRET_KEY
 
 app.jinja_env.globals["classes_to_leave_display"] = classes_to_leave_display

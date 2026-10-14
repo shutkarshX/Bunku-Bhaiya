@@ -18,3 +18,5 @@ instance/
 
 .DS_Store
 Thumbs.db
+*.db
+niet_*_diagnostic.*
