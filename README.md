@@ -18,6 +18,9 @@ Bunku-Bhaiya retrieves college attendance, normalizes it into portal/site/effect
 - Shows Today's Journey using the NIET timetable matched to attendance subjects by subject ID
 - Offers a previous teaching-day history view without changing today's planner
 - Provides an **Attendance by Date** lookup for a selected past/current date and distinguishes “No record” from absence
+- Includes a searchable, category-filtered campus club directory with individual club profiles
+- Provides an event submission flow with source information; unverified reports remain pending review and are not shown in the public feed
+- Keeps published event records separate from submissions and supports curated club media from official NIET PDF sources
 - Provides a student-focused web dashboard
 
 ## → Attendance model
@@ -66,7 +69,7 @@ Flask dashboard
 
 ## 🧩 Tech
 
-`Python` · `Flask` · `Playwright` · `JavaScript` · `HTML/CSS`
+`Python` · `Flask` · `Playwright` · `SQLite` · `JavaScript` · `HTML/CSS` · `PyMuPDF` (for PDF media extraction)
 
 ## 📁 Project structure
 
@@ -78,11 +81,13 @@ Bunku-Bhaiya/
 ├── bunk_calculator.py        # Attendance planning and projections
 ├── academic_calendar.py      # Teaching-day calendar
 ├── scenario_engine.py        # Shared What-If and planning logic
-├── clubs.py                  # Curated campus club directory
-├── events.py                 # Campus event handling
-├── event_sources.py          # Event source definitions
-├── event_media.py            # Event media handling
-├── event_submissions.py      # Event submissions
+├── clubs.py                  # Curated club directory and profile lookup
+├── events.py                 # Verified/published event feed
+├── event_sources.py          # Event collection channel registry
+├── event_media.py            # Safe extraction of real images from NIET PDFs
+├── event_submissions.py      # SQLite store for pending event submissions
+├── data/
+│   └── clubs/                # Profile-backed club data/overrides
 ├── Mind.md                   # Internal project memory and architecture decisions
 ├── test_attendance_state.py  # Attendance normalization tests
 ├── test_scenario_engine.py   # Scenario calculation tests
