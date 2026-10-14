@@ -5618,3 +5618,235 @@ tbody tr {
         width: 100%;
     }
 }
+
+
+/* =========================================
+   TEIN — TODAY'S JOURNEY UI POLISH
+   Visual-only: leave attendance requests and button state logic unchanged.
+   ========================================= */
+.today-attendance-card {
+    padding: clamp(18px, 3vw, 28px);
+}
+
+.today-attendance-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.today-attendance-heading > div:first-child {
+    min-width: 0;
+}
+
+.today-attendance-heading h2 {
+    margin-bottom: 7px;
+}
+
+#today-attendance-summary {
+    max-width: 620px;
+    margin-bottom: 0;
+}
+
+.today-attendance-actions {
+    flex: 0 0 auto;
+    justify-content: flex-end;
+}
+
+.today-attendance-actions .today-attendance-button {
+    min-height: 40px;
+    font-size: 12px;
+}
+
+.today-attendance-previous {
+    border-color: var(--bm-line);
+    color: var(--bm-muted);
+}
+
+.today-attendance-result {
+    padding-top: 18px;
+    border-top: 1px solid var(--bm-line);
+}
+
+.today-attendance-stats {
+    gap: 9px;
+    padding: 12px 14px;
+    border-color: var(--bm-line);
+    border-radius: 12px;
+    background: var(--bm-surface-soft);
+}
+
+.today-attendance-stats strong {
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.today-attendance-details-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 15px;
+    padding: 8px 0;
+    color: var(--bm-ink);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.today-attendance-details-toggle:hover {
+    color: var(--bm-muted);
+}
+
+.today-attendance-details {
+    margin-top: 10px;
+    border-color: var(--bm-line);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.today-attendance-timeline-item {
+    grid-template-columns: minmax(112px, 145px) 12px minmax(0, 1fr);
+    gap: 13px;
+    padding: 15px 17px;
+    border-bottom-color: #f0f1f3;
+    transition: background .15s ease;
+}
+
+.today-attendance-timeline-item:hover {
+    background: #fafbfc;
+}
+
+.today-attendance-timeline-item:last-child {
+    border-bottom: 0;
+}
+
+.today-attendance-time {
+    color: var(--bm-muted);
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.today-attendance-line {
+    background: var(--bm-line);
+}
+
+.today-attendance-line::before {
+    border-color: #c7cbd1;
+}
+
+.today-attendance-class {
+    gap: 6px 12px;
+}
+
+.today-attendance-class strong {
+    color: var(--bm-ink);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.45;
+    white-space: normal;
+}
+
+.today-attendance-class small {
+    display: none;
+}
+
+/* A single compact badge communicates each class state without duplicate labels. */
+.today-attendance-class .today-attendance-status {
+    justify-self: end;
+    padding: 5px 9px;
+    border: 1px solid var(--bm-line);
+    border-radius: 999px;
+    background: #f8f9fb;
+    color: var(--bm-muted);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.today-attendance-class .today-attendance-status.present {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.today-attendance-class .today-attendance-status.absent {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.today-attendance-class .today-attendance-status.unknown {
+    border-color: #e5e7eb;
+    background: #f8fafc;
+    color: #6b7280;
+}
+
+.today-attendance-error {
+    padding: 11px 13px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b42318;
+}
+
+.today-attendance-actions button:disabled {
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 760px) {
+    .today-attendance-heading {
+        gap: 15px;
+    }
+
+    .today-attendance-actions {
+        justify-content: stretch;
+    }
+
+    .today-attendance-timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+        padding: 14px;
+    }
+
+    .today-attendance-line {
+        display: none;
+    }
+
+    .today-attendance-time {
+        font-size: 10px;
+    }
+
+    .today-attendance-class {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .today-attendance-class strong {
+        grid-column: 1;
+    }
+
+    .today-attendance-class .today-attendance-status {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 420px) {
+    .today-attendance-class {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .today-attendance-class .today-attendance-status {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+    }
+
+    .today-attendance-stats {
+        gap: 6px;
+        padding: 11px;
+    }
+}
