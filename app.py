@@ -311,7 +311,7 @@ def subjects_page():
             page="subjects",
         )
 
-    return render_dashboard(attendance_data, page="subjects", now_date=date.today().isoformat())
+    return render_dashboard(attendance_data, page="subjects")
 
 
 @app.route("/media/event/<club_slug>/<event_index>")
