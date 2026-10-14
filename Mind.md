@@ -216,28 +216,36 @@ Maximum safe leave is the largest missed-class count that still produces attenda
 
 User-selected leave is a choice, not automatically maximum safe leave.
 
-## 13. Today's Attendance
+## 13. Today's Journey and Attendance History
 
-Today's Attendance uses classes actually recorded by the portal.
+The dashboard's **Today's Journey** is an on-demand view opened with **Check Today's Classes**. It calls `GET /today-attendance` and combines portal timetable data with subject-wise attendance records.
 
-Known data may include:
-- subject
-- time
-- session
-- present/absent/unknown
-- consecutive lecture count
+Data rules:
+- The timetable endpoint is `stu_getTodaysScheduleForStudentLoggedIn.json`, requested for the selected date.
+- Match timetable subjects to attendance subjects by normalized subject ID first; use timetable-provided labels only as a fallback.
+- Sort classes by actual start time, converting AM/PM strings to numeric minutes.
+- A class can be Present, Absent, Unknown, or Upcoming depending on portal records and schedule time/state.
+- Show the timetable's real scheduled classes and remaining count; never fabricate a subject or time to fill a visual gap.
+- A previous teaching-day view is available via `GET /today-attendance?date=previous`. It is a historical display only and must not alter today's planner state.
+- If timetable retrieval fails, attendance history may still be shown. If neither source provides classes, explain that no classes were returned.
 
-Because there is no timetable source, do not invent future subject names or future timings.
+The route response is derived/cached in `portal.py`; browser UI code renders it and must not calculate a second version of attendance.
 
-The UI shows recorded classes chronologically plus a remaining class count/tail.
+### Attendance by Date
 
-Timeline meaning:
-- blue tube = present
-- red tube = absent
-- neutral = unknown
-- dashed tail = remaining classes
+The Subject Attendance page has a separate **Attendance by Date** tool:
+- UI sends `GET /attendance-by-date?date=YYYY-MM-DD`.
+- The selected date must be a valid date no later than today.
+- The result summarizes present, absent, and unmarked records for that date and lists subjects.
+- A subject with no matching record is labelled **No record**; do not treat missing data as Absent.
+- This historical lookup is display-only and must not change planner/What-If state.
+- The endpoint returns a client error for invalid/future dates and a portal error when retrieval fails.
 
-Time sorting must convert AM/PM strings to numeric minutes. Never rely on plain string ordering.
+### Known issue to investigate
+
+As of 2026-10-15, the user reports that clicking **Check Today's Classes** can leave the button showing **Loading...**. The current browser code disables the button while awaiting `/today-attendance` and has no client-side timeout. The route can perform Playwright/NIET work. This is unresolved: diagnose the request/portal path, then ensure the UI recovers with a clear error/timeout rather than remaining disabled indefinitely. Do not mark fixed until verified.
+
+Do not conflate the Today Journey request with the separate Attendance by Date loader.
 
 ## 14. Portal architecture
 
@@ -431,7 +439,9 @@ Logout + cleanup: /logout
 
 Authenticated profile photo: /profile-photo
 
-Today's attendance JSON: /today-attendance
+Today's journey JSON: /today-attendance (supports date=previous for previous teaching day)
+
+Date-specific attendance JSON: /attendance-by-date?date=YYYY-MM-DD
 
 Unified What-If: /what-if
 
@@ -557,6 +567,15 @@ TEST:
 RESULT:
 
 The goal of this file is not to document every line of code. It exists to preserve why the system works the way it does, so future UI/backend work does not accidentally undo a deliberate decision.
+
+DATE: 2026-10-15
+CHANGE: Added an on-demand Today’s Journey using NIET’s timetable endpoint, a previous-teaching-day historical view, and an Attendance by Date lookup on Subject Attendance.
+FILES: portal.py, app.py, templates/dashboard.html, static/style.css.
+WHY: Let the student inspect actual scheduled classes and date-specific attendance without polluting the current planner with historical data.
+WHAT WE DELIBERATELY DID NOT DO: Do not invent timetable subjects/times; do not classify a missing subject record as absent; do not let historical date lookup mutate What-If/planner state; do not duplicate attendance calculations in JavaScript.
+TEST: Changes were pushed to version-D, but runtime/browser verification has not yet been confirmed.
+RESULT: Feature code is present. Open issue: Check Today’s Classes may remain on “Loading…” if the /today-attendance request stalls; timeout/recovery and verification remain pending.
+
 
 ## 36. Engineering decision layer
 
