@@ -15,6 +15,9 @@ Bunku-Bhaiya retrieves college attendance, normalizes it into portal/site/effect
 - Calculates safe leave at the 75% attendance threshold
 - Handles sessional checkpoint calculations
 - Preserves portal subject-wise attendance details for the dashboard
+- Shows Today's Journey using the NIET timetable matched to attendance subjects by subject ID
+- Offers a previous teaching-day history view without changing today's planner
+- Looks up attendance for a selected past/current date and distinguishes “No record” from absence
 - Provides a student-focused web dashboard
 
 ## → Attendance model
@@ -70,7 +73,7 @@ Flask dashboard
 ```text
 Bunku-Bhaiya/
 ├── app.py                    # Flask routes and session flow
-├── portal.py                 # NIET portal retrieval
+├── portal.py                 # NIET portal retrieval, timetable and date-specific attendance
 ├── attendance_state.py       # P/A/U attendance normalization
 ├── bunk_calculator.py        # Attendance planning and projections
 ├── academic_calendar.py      # Teaching-day calendar
