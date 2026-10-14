@@ -5226,13 +5226,13 @@ body {
     max-width: 1120px;
 }
 
-/* Header: quiet brand, clear account action */
+/* Header: deep premium slate gradient */
 .dashboard-header {
     position: relative;
-    background: rgba(255,255,255,.92);
-    border: 1px solid rgba(229,231,235,.9);
-    box-shadow: 0 4px 20px rgba(15,23,42,.025);
-    backdrop-filter: blur(10px);
+    background: linear-gradient(135deg, #090d16 0%, #111827 50%, #1e293b 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+    color: #ffffff;
 }
 
 .dashboard-header > div:first-child {
@@ -5245,13 +5245,16 @@ body {
     margin: 0;
     font-weight: 850;
     letter-spacing: -.055em;
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .dashboard-header p {
     margin: 0;
-    color: var(--bm-faint);
-    font-weight: 650;
-    letter-spacing: .01em;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: .02em;
 }
 
 /* Main navigation becomes a compact control, not a second header */

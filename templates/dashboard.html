@@ -222,7 +222,7 @@
                     <input
                         type="text"
                         id="manual-username"
-                        placeholder="e.g. 2301330100xxx"
+                        placeholder="e.g. 02xxcdsdxxx"
                         autocomplete="username"
                         required
                         oninput="updateManualEmailPreview()"
@@ -1628,13 +1628,18 @@ function updateManualUsername() {
     const domain =
         domainInput ? domainInput.textContent.trim() : "";
 
-    if (!value || !domain) {
+    if (!value) {
         hidden.value = "";
         return;
     }
 
-    hidden.value =
-        value + (domain.startsWith("@") ? domain : "@" + domain);
+    if (value.includes("@")) {
+        hidden.value = value;
+    } else if (domain) {
+        hidden.value = value + (domain.startsWith("@") ? domain : "@" + domain);
+    } else {
+        hidden.value = value;
+    }
 }
 
 
