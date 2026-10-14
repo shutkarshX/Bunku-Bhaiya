@@ -27,22 +27,26 @@
 
             <div class="what-if-field">
                 <label for="scenario_attended">Attend</label>
-                <div class="what-if-input">
+                <div class="what-if-input stepper-input-wrap">
+                    <button type="button" class="stepper-btn" onclick="stepScenarioAttend(-1)" aria-label="Decrease attended classes">−</button>
                     <input type="number" id="scenario_attended" name="attended"
                            min="0" max="{{ today_total }}"
                            value="{{ today_scenario.attended if today_scenario else 0 }}"
                            inputmode="numeric" required>
+                    <button type="button" class="stepper-btn" onclick="stepScenarioAttend(1)" aria-label="Increase attended classes">+</button>
                     <span>classes</span>
                 </div>
             </div>
 
             <div class="what-if-field">
                 <label for="scenario_leave">Skip</label>
-                <div class="what-if-input">
+                <div class="what-if-input stepper-input-wrap">
+                    <button type="button" class="stepper-btn" onclick="stepScenarioSkip(-1)" aria-label="Decrease skipped classes">−</button>
                     <input type="number" id="scenario_leave" name="leave"
                            min="0" max="{{ today_total }}"
                            value="{{ today_scenario.leave if today_scenario else 0 }}"
                            inputmode="numeric" required>
+                    <button type="button" class="stepper-btn" onclick="stepScenarioSkip(1)" aria-label="Increase skipped classes">+</button>
                     <span>classes</span>
                 </div>
             </div>
@@ -62,23 +66,48 @@
             if (!attendInput || !skipInput || !Number.isFinite(total)) return;
 
             function clamp(value) {
-                return Math.min(total, Math.max(0, Number.isFinite(value) ? value : 0));
+                if (isNaN(value)) return 0;
+                return Math.min(total, Math.max(0, value));
             }
 
             function syncFromAttend() {
+                if (attendInput.value === "") return;
                 const attend = clamp(parseInt(attendInput.value, 10));
                 attendInput.value = attend;
                 skipInput.value = total - attend;
             }
 
             function syncFromSkip() {
+                if (skipInput.value === "") return;
                 const skip = clamp(parseInt(skipInput.value, 10));
                 skipInput.value = skip;
                 attendInput.value = total - skip;
             }
 
+            window.stepScenarioAttend = function(delta) {
+                const current = parseInt(attendInput.value || "0", 10) || 0;
+                attendInput.value = clamp(current + delta);
+                syncFromAttend();
+            };
+
+            window.stepScenarioSkip = function(delta) {
+                const current = parseInt(skipInput.value || "0", 10) || 0;
+                skipInput.value = clamp(current + delta);
+                syncFromSkip();
+            };
+
             attendInput.addEventListener("input", syncFromAttend);
             skipInput.addEventListener("input", syncFromSkip);
+
+            attendInput.addEventListener("blur", function() {
+                if (attendInput.value === "") attendInput.value = 0;
+                syncFromAttend();
+            });
+
+            skipInput.addEventListener("blur", function() {
+                if (skipInput.value === "") skipInput.value = 0;
+                syncFromSkip();
+            });
         })();
         </script>
 

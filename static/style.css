@@ -6661,4 +6661,80 @@ tbody tr {
 }
 
 
+/* =========================================
+   NUMBER INPUT STEPPERS & INTERACTION UX
+   ========================================= */
+
+.stepper-input-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 4px 8px;
+    transition: all 0.2s ease;
+}
+
+.stepper-input-wrap:focus-within {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.stepper-input-wrap input[type="number"] {
+    width: 64px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    padding: 6px 2px;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.stepper-input-wrap input[type="number"]::-webkit-outer-spin-button,
+.stepper-input-wrap input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.stepper-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+}
+
+.stepper-btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.stepper-btn:active {
+    background: #e2e8f0;
+    transform: scale(0.94);
+}
+
+.stepper-input-wrap span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+    padding-right: 4px;
+}
+
+
 

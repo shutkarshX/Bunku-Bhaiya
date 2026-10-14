@@ -1450,46 +1450,35 @@ function updateProjection(form) {
    ========================================= */
 
 function updateLeavePreview(form) {
-
-    const values =
-        getLeaveValues(form);
-
-    let total =
-        values.total;
-
-    const maximum =
-        parseInt(
-            form.dataset.maximumClasses || "0",
-            10
-        ) || 0;
+    const values = getLeaveValues(form);
+    let total = values.total;
+    const maximum = parseInt(form.dataset.maximumClasses || "0", 10) || 0;
 
     if (maximum >= 0) {
-        total = Math.min(
-            total,
-            maximum
-        );
+        total = Math.min(total, maximum);
+    }
+
+    updateProjection(form);
+}
+
+function normalizeFormInputs(form) {
+    const values = getLeaveValues(form);
+    let total = values.total;
+    const maximum = parseInt(form.dataset.maximumClasses || "0", 10) || 0;
+
+    if (maximum >= 0) {
+        total = Math.min(total, maximum);
     }
 
     /*
-     * Normalize the inputs themselves.
-     *
-     * Example:
-     * 1 day + 10 classes
-     * becomes
-     * 2 days + 2 classes
+     * Normalize the inputs themselves on blur or submit.
+     * Example: 1 day + 10 classes becomes 2 days + 2 classes
      */
+    const normalizedDays = Math.floor(total / 8);
+    const normalizedClasses = total % 8;
 
-    const normalizedDays =
-        Math.floor(total / 8);
-
-    const normalizedClasses =
-        total % 8;
-
-    values.daysInput.value =
-        normalizedDays;
-
-    values.classesInput.value =
-        normalizedClasses;
+    if (values.daysInput) values.daysInput.value = normalizedDays;
+    if (values.classesInput) values.classesInput.value = normalizedClasses;
 
     updateProjection(form);
 }
@@ -1500,9 +1489,7 @@ function updateLeavePreview(form) {
    ========================================= */
 
 function normalizeLeaveInputs(form) {
-
-    updateLeavePreview(form);
-
+    normalizeFormInputs(form);
     return true;
 }
 
@@ -1527,9 +1514,14 @@ document
             input.addEventListener(
                 "input",
                 function() {
-
                     updateLeavePreview(form);
+                }
+            );
 
+            input.addEventListener(
+                "blur",
+                function() {
+                    normalizeFormInputs(form);
                 }
             );
 
