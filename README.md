@@ -91,13 +91,21 @@ Bunku-Bhaiya/
 ├── Mind.md                   # Internal project memory and architecture decisions
 ├── test_attendance_state.py  # Attendance normalization tests
 ├── test_scenario_engine.py   # Scenario calculation tests
-├── test_portal.py            # Portal diagnostic/tests
+├── test_portal.py            # Manual portal diagnostic script
 ├── .gitignore
 ├── static/
-│   └── style.css
+│   ├── style.css
+│   └── assets/
+│       └── events/           # Cached official-PDF media extraction
 └── templates/
     ├── dashboard.html
-    └── _subject_attendance_details.html
+    ├── what_if.html
+    ├── scenario_extra.html   # Date-range planning UI
+    ├── _subject_attendance_details.html
+    ├── clubs.html
+    ├── club_detail.html
+    ├── events.html
+    └── event_submit.html
 ```
 
 ## ⚙️ Configuration
