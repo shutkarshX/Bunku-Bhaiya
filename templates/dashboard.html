@@ -516,10 +516,16 @@
                 <h2>Today's Journey</h2>
                 <p id="today-attendance-summary">Check which classes were marked present or absent.</p>
             </div>
-            <button type="button" class="attendance-button today-attendance-button"
-                    id="today-attendance-load" onclick="loadTodayAttendance()">
-                Check Today's Classes
-            </button>
+            <div class="today-attendance-actions">
+                <button type="button" class="attendance-button today-attendance-button"
+                        id="today-attendance-load" onclick="loadTodayAttendance()">
+                    Check Today's Classes
+                </button>
+                <button type="button" class="today-attendance-button today-attendance-previous"
+                        id="today-attendance-previous" onclick="loadPreviousTeachingDay()">
+                    View Previous Teaching Day
+                </button>
+            </div>
         </div>
 
         <div id="today-attendance-result" class="today-attendance-result" hidden>
@@ -842,43 +848,70 @@ document.addEventListener("click", function(event) {
 let todayAttendanceData = null;
 
 async function loadTodayAttendance() {
-    const button = document.getElementById("today-attendance-load");
+    return loadAttendanceJourney("/today-attendance", false);
+}
+
+async function loadPreviousTeachingDay() {
+    return loadAttendanceJourney("/today-attendance?date=previous", true);
+}
+
+async function loadAttendanceJourney(url, isPrevious) {
+    const todayButton = document.getElementById("today-attendance-load");
+    const previousButton = document.getElementById("today-attendance-previous");
     const result = document.getElementById("today-attendance-result");
     const summary = document.getElementById("today-attendance-summary");
     const error = document.getElementById("today-attendance-error");
-    if (!button || !result || !summary || !error) return;
+    if (!todayButton || !previousButton || !result || !summary || !error) return;
 
-    button.disabled = true;
-    button.textContent = "Checking...";
+    const activeButton = isPrevious ? previousButton : todayButton;
+    const originalText = activeButton.textContent;
+    activeButton.disabled = true;
+    activeButton.textContent = "Loading...";
     error.hidden = true;
 
     try {
-        const response = await fetch("/today-attendance", {
+        const response = await fetch(url, {
             headers: {"Accept": "application/json"},
             cache: "no-store"
         });
         const data = await response.json();
         if (!response.ok) {
-            throw new Error(data.error || "Today's attendance could not be loaded.");
+            throw new Error(data.error || "Attendance history could not be loaded.");
         }
 
         todayAttendanceData = data;
         document.getElementById("today-present-count").textContent = data.present + " Present";
         document.getElementById("today-absent-count").textContent = data.absent + " Absent";
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
-        summary.textContent = "Your scheduled classes, matched to attendance by subject ID.";
+        summary.textContent = data.is_today
+            ? "Today's timetable, matched to attendance by subject ID."
+            : "Previous teaching day · " + data.date_label + ". Historical view only; today's planner is unchanged.";
 
         renderTodayAttendanceDetails();
         result.hidden = false;
-        button.hidden = true;
+
+        todayButton.disabled = false;
+        previousButton.disabled = false;
+        if (data.is_today) {
+            todayButton.hidden = true;
+            previousButton.hidden = false;
+            previousButton.textContent = "View Previous Teaching Day";
+        } else {
+            todayButton.hidden = false;
+            todayButton.textContent = "Back to Today";
+            previousButton.hidden = true;
+        }
 
         const detailsToggle = document.getElementById("today-attendance-details-toggle");
-        if (detailsToggle) detailsToggle.hidden = !(data.schedule || []).length;
+        if (detailsToggle) {
+            detailsToggle.hidden = !((data.schedule || []).length || (data.classes || []).length);
+            detailsToggle.textContent = "View " + (data.is_today ? "today's" : "previous day's") + " journey";
+        }
     } catch (loadError) {
         error.textContent = loadError.message;
         error.hidden = false;
-        button.disabled = false;
-        button.textContent = "Check Today's Classes";
+        activeButton.disabled = false;
+        activeButton.textContent = originalText;
     }
 }
 
