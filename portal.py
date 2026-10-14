@@ -412,6 +412,107 @@ def _parse_portal_date(value):
     return None
 
 
+def get_attendance_for_date(details_token, target_date):
+    """Summarize all subjects' recorded attendance for one selected date."""
+    if isinstance(target_date, str):
+        try:
+            target_date = date.fromisoformat(target_date)
+        except ValueError as error:
+            raise ValueError("Date must use YYYY-MM-DD format.") from error
+    if target_date > date.today():
+        raise ValueError("Choose today or an earlier date.")
+
+    subject_details = load_subject_details(details_token)
+    portal_session = _get_portal_session(details_token) or {}
+    detail_by_name = {
+        str(detail.get("subject_name") or "").strip().casefold(): detail
+        for detail in subject_details
+    }
+    subjects = []
+    summary = {"present": 0, "absent": 0, "unmarked": 0, "no_record_subjects": 0, "classes": 0}
+
+    def summarize_records(records):
+        present = absent = unmarked = classes = 0
+        for record in records:
+            try:
+                count = max(1, int(record.get("noOfConsicativeLectur") or 1))
+            except (TypeError, ValueError):
+                count = 1
+            classes += count
+            raw_status = str(record.get("presenty") or "").strip().lower()
+            if raw_status in {"p", "present"} or "present" in raw_status:
+                present += count
+            elif raw_status in {"a", "absent"} or "absent" in raw_status:
+                absent += count
+            else:
+                unmarked += count
+        if not records:
+            status = "no_record"
+        elif sum(bool(value) for value in (present, absent, unmarked)) > 1:
+            status = "mixed"
+        elif present:
+            status = "present"
+        elif absent:
+            status = "absent"
+        else:
+            status = "unmarked"
+        return present, absent, unmarked, classes, status
+
+    for subject in portal_session.get("attendance_subjects") or []:
+        if not isinstance(subject, dict):
+            continue
+        name = _get_attendance_subject_name(subject) or "Unknown subject"
+        detail = detail_by_name.get(str(name).strip().casefold())
+        matching_records = [
+            record for record in (detail.get("records") or [])
+            if isinstance(record, dict) and _parse_portal_date(record.get("Date")) == target_date
+        ] if detail else []
+        present, absent, unmarked, classes, status = summarize_records(matching_records)
+        if not matching_records:
+            summary["no_record_subjects"] += 1
+        summary["present"] += present
+        summary["absent"] += absent
+        summary["unmarked"] += unmarked
+        summary["classes"] += classes
+        subjects.append({
+            "subject": name,
+            "code": subject.get("subjectCode") or subject.get("courseCode") or "-",
+            "faculty": subject.get("facultyName") or "-",
+            "status": status,
+            "present": present,
+            "absent": absent,
+            "unmarked": unmarked,
+            "classes": classes,
+        })
+
+    # Preserve dated records if the portal's subject labels differ between APIs.
+    known_names = {item["subject"].strip().casefold() for item in subjects}
+    for detail in subject_details:
+        name = str(detail.get("subject_name") or "Unknown subject").strip()
+        if name.casefold() in known_names:
+            continue
+        matching_records = [
+            record for record in (detail.get("records") or [])
+            if isinstance(record, dict) and _parse_portal_date(record.get("Date")) == target_date
+        ]
+        if not matching_records:
+            continue
+        present, absent, unmarked, classes, status = summarize_records(matching_records)
+        subjects.append({"subject": name, "code": "-", "faculty": "-", "status": status,
+                         "present": present, "absent": absent, "unmarked": unmarked, "classes": classes})
+        summary["present"] += present
+        summary["absent"] += absent
+        summary["unmarked"] += unmarked
+        summary["classes"] += classes
+
+    return {
+        "date": target_date.isoformat(),
+        "date_label": "Today" if target_date == date.today() else target_date.strftime("%A, %d %B %Y"),
+        "summary": summary,
+        "subjects": subjects,
+    }
+
+
 def _fetch_subject_details(page, course_data):
     """Fetch and normalize each subject's raw attendance response once."""
     subject_ids = []
