@@ -454,16 +454,70 @@
                 renderCalendar();
             }
 
+            function stepAttend(delta) {
+                let val = Math.max(0, Math.min(item.total, (parseInt(attendInput.value || "0", 10) || 0) + delta));
+                attendInput.value = val;
+                updateSplit(attendInput);
+            }
+
+            function stepSkip(delta) {
+                let val = Math.max(0, Math.min(item.total, (parseInt(skipInput.value || "0", 10) || 0) + delta));
+                skipInput.value = val;
+                updateSplit(skipInput);
+            }
+
             [attendInput, skipInput].forEach(function (input) {
                 input.addEventListener("click", function (event) { event.stopPropagation(); });
             });
-            attendInput.addEventListener("change", function () { updateSplit(attendInput); });
-            skipInput.addEventListener("change", function () { updateSplit(skipInput); });
+            attendInput.addEventListener("input", function () {
+                if (attendInput.value !== "") updateSplit(attendInput);
+            });
+            skipInput.addEventListener("input", function () {
+                if (skipInput.value !== "") updateSplit(skipInput);
+            });
+            attendInput.addEventListener("blur", function () {
+                if (attendInput.value === "") updateSplit(attendInput);
+            });
+            skipInput.addEventListener("blur", function () {
+                if (skipInput.value === "") updateSplit(skipInput);
+            });
+
+            const attendStepper = document.createElement("div");
+            attendStepper.className = "stepper-input-wrap plan-stepper";
+            const attendMinus = document.createElement("button");
+            attendMinus.type = "button";
+            attendMinus.className = "stepper-btn";
+            attendMinus.textContent = "−";
+            attendMinus.setAttribute("aria-label", "Decrease attended classes");
+            attendMinus.addEventListener("click", function(e) { e.stopPropagation(); stepAttend(-1); });
+            const attendPlus = document.createElement("button");
+            attendPlus.type = "button";
+            attendPlus.className = "stepper-btn";
+            attendPlus.textContent = "+";
+            attendPlus.setAttribute("aria-label", "Increase attended classes");
+            attendPlus.addEventListener("click", function(e) { e.stopPropagation(); stepAttend(1); });
+            attendStepper.append(attendMinus, attendInput, attendPlus);
+
+            const skipStepper = document.createElement("div");
+            skipStepper.className = "stepper-input-wrap plan-stepper";
+            const skipMinus = document.createElement("button");
+            skipMinus.type = "button";
+            skipMinus.className = "stepper-btn";
+            skipMinus.textContent = "−";
+            skipMinus.setAttribute("aria-label", "Decrease skipped classes");
+            skipMinus.addEventListener("click", function(e) { e.stopPropagation(); stepSkip(-1); });
+            const skipPlus = document.createElement("button");
+            skipPlus.type = "button";
+            skipPlus.className = "stepper-btn";
+            skipPlus.textContent = "+";
+            skipPlus.setAttribute("aria-label", "Increase skipped classes");
+            skipPlus.addEventListener("click", function(e) { e.stopPropagation(); stepSkip(1); });
+            skipStepper.append(skipMinus, skipInput, skipPlus);
 
             const total = document.createElement("small");
             total.className = "plan-split-total";
             total.textContent = "of " + item.total + " classes";
-            split.append(attendLabel, attendInput, skipLabel, skipInput, total);
+            split.append(attendLabel, attendStepper, skipLabel, skipStepper, total);
 
             const remove = document.createElement("button");
             remove.type = "button";
