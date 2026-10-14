@@ -599,7 +599,7 @@ CHANGE: Audited the current version-D implementation and recorded the mixed Atte
 FILES: templates/scenario_extra.html, scenario_engine.py, app.py, clubs.py, events.py, event_sources.py, event_submissions.py, event_media.py, templates/clubs.html, templates/club_detail.html, templates/events.html, templates/event_submit.html, static/style.css.
 WHY: These implementation details were present in the branch but were not sufficiently represented in the project memory/change log. The distinction between curated/published information and unverified submissions is a core product rule.
 WHAT WE DELIBERATELY DID NOT DO: Do not invent campus events; do not automatically claim access to private messaging channels; do not publish pending submissions; do not allow arbitrary external URLs into the PDF image extractor.
-TEST: Source files and route implementations were reviewed through the version-D branch. No local Flask/browser test was run in this environment.
+TEST: Source files and route implementations were reviewed through the version-D branch; the changed browser loader passed a JavaScript syntax parse. No local Flask/browser test was run in this environment.
 RESULT: Project memory now reflects the current branch inventory. Today's Journey has a 30-second client-side timeout/recovery path and 10-second browser-startup limits for its two portal retrieval steps; live portal behavior still needs local verification.
 
 
