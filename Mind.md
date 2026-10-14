@@ -765,3 +765,9 @@ Clubs are TEIN's first campus module beyond attendance.
 - `/media/event/<club_slug>/<event_index>` is the app's media-serving route.
 
 Longer term, the club/event content should be movable behind a database-backed content layer without forcing a rewrite of the presentation layer. Keep verified event records, raw submissions, and club profiles as separate concepts.
+
+### Today's Journey loading-label recovery (15 October 2026)
+
+- The user confirmed `/today-attendance` returns HTTP 200 and renders today's timetable; the remaining concern is the transient button text `Loading...` being left on a button after the request completes.
+- In `templates/dashboard.html`, `loadAttendanceJourney()` now clears `Loading...` in its `finally` block if the active button still has that label, restoring its original text. This runs after both successful and failed requests and preserves success-branch button visibility/labels.
+- This is deliberately a minimal change: no new CSS rules, no changes to the API, and no changes to timetable rendering. Verify locally with Ctrl+F5 and test both today's journey and previous teaching day.
