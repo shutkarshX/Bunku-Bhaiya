@@ -936,8 +936,20 @@ async function loadAttendanceJourney(url, isPrevious) {
     } catch (loadError) {
         error.textContent = loadError.message;
         error.hidden = false;
-        activeButton.disabled = false;
         activeButton.textContent = originalText;
+    } finally {
+        // Always clear the transient loading state, even if rendering fails.
+        todayButton.disabled = false;
+        previousButton.disabled = false;
+
+        if (todayButton.textContent.trim() === "Loading...") {
+            todayButton.textContent = todayAttendanceData && todayAttendanceData.is_today === false
+                ? "Back to Today"
+                : "Check Today's Classes";
+        }
+        if (previousButton.textContent.trim() === "Loading...") {
+            previousButton.textContent = "View Previous Teaching Day";
+        }
     }
 }
 
