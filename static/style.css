@@ -6001,3 +6001,92 @@ tbody tr {
         padding: 10px 12px;
     }
 }
+
+/* =========================================
+   MODERN DASHBOARD & STAT CARDS POLISH
+   ========================================= */
+.stat-card {
+    position: relative;
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    border-color: #d1d5db;
+}
+
+.stat-card.overall {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    color: #ffffff;
+    border: 1px solid #374151;
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.2);
+}
+
+.stat-card.overall strong {
+    color: #60a5fa;
+}
+
+.stat-card strong {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.stat-card.overall small {
+    color: #9ca3af;
+}
+
+/* =========================================
+   SUBJECT ATTENDANCE TABLE POLISH
+   ========================================= */
+.table-container {
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.subject-attendance-row {
+    transition: background-color 0.15s ease;
+}
+
+.subject-attendance-row:hover {
+    background-color: #f8fafc;
+}
+
+.subject-attendance-row td {
+    font-size: 14px;
+    color: #374151;
+}
+
+.subject-attendance-row td:first-child {
+    font-weight: 600;
+    color: #111827;
+}
+
+@media (max-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+
