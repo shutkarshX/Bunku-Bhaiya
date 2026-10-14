@@ -608,6 +608,13 @@ def get_attendance(username, password):
 
             try:
                 page = browser.new_page()
+                # Speed optimization: block heavy images, media, and fonts from slowing down login navigation
+                def _block_unneeded_resources(route):
+                    if route.request.resource_type in {"image", "media", "font"}:
+                        route.abort()
+                    else:
+                        route.continue_()
+                page.route("**/*", _block_unneeded_resources)
             except Exception as e:
                 print("Could not create browser page:", e)
                 raise PortalUnavailableError("Unable to create a browser session.")

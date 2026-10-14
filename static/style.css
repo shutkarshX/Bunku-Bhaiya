@@ -5850,3 +5850,154 @@ tbody tr {
         padding: 11px;
     }
 }
+
+/* =========================================
+   MODERN AUTH & LOGIN CARD
+   ========================================= */
+.login-auth-form {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 440px;
+    width: 100%;
+}
+
+.login-fields-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.login-field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    letter-spacing: -0.1px;
+}
+
+.email-field-shell {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.email-field-shell:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.email-field-shell input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 12px 14px;
+    font-size: 15px;
+    background: transparent;
+}
+
+#manual-email-domain {
+    display: none;
+    flex: 0 0 auto;
+    padding-right: 14px;
+    color: #6b7280;
+    font-weight: 500;
+    font-size: 14px;
+    user-select: none;
+}
+
+.login-submit-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.12);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-submit-btn:hover {
+    background: #1f2937;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(17, 24, 39, 0.18);
+}
+
+.login-submit-btn:active {
+    transform: translateY(0);
+}
+
+.login-error-msg {
+    margin: 8px 0 0;
+    padding: 10px 14px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =========================================
+   PAGE NAVIGATION
+   ========================================= */
+.page-nav {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 24px;
+    flex-wrap: wrap;
+}
+
+.page-nav a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.15s ease;
+}
+
+.page-nav a:hover {
+    border-color: #9ca3af;
+    color: #111827;
+    background: #f9fafb;
+}
+
+.page-nav a.active {
+    background: #111827;
+    color: #ffffff;
+    border-color: #111827;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.15);
+}
+
+@media (max-width: 600px) {
+    .page-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .page-nav a {
+        text-align: center;
+        padding: 10px 12px;
+    }
+}

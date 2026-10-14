@@ -19,71 +19,7 @@
 
 <div class="container">
 
-<style>
-    .page-nav {
-        display: flex;
-        gap: 10px;
-        margin: 0 0 24px;
-        flex-wrap: wrap;
-    }
 
-    .page-nav a {
-        display: inline-block;
-        padding: 10px 16px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-        border: 1px solid #d1d5db;
-        color: inherit;
-        background: transparent;
-    }
-
-    .page-nav a.active {
-        background: #111827;
-        color: #fff;
-        border-color: #111827;
-    }
-
-    .page-nav-refresh {
-        display: inline-block;
-        padding: 10px 16px;
-        border-radius: 10px;
-        font: inherit;
-        font-weight: 600;
-        border: 1px solid #d1d5db;
-        color: inherit;
-        background: transparent;
-        cursor: pointer;
-    }
-
-    .page-nav-refresh:hover,
-    .page-nav-logout:hover {
-        border-color: #9ca3af;
-    }
-
-    .page-nav-logout {
-        display: inline-block;
-        padding: 10px 16px;
-        border-radius: 10px;
-        font: inherit;
-        font-weight: 600;
-        border: 1px solid #d1d5db;
-        color: #6b7280;
-        background: transparent;
-        cursor: pointer;
-    }
-
-    @media (max-width: 500px) {
-        .page-nav {
-            display: grid;
-            grid-template-columns: 1fr;
-        }
-
-        .page-nav a {
-            text-align: center;
-        }
-    }
-</style>
 
 
     <!-- ================================= -->
@@ -168,6 +104,10 @@
 
         <a href="/clubs" class="{% if page == 'clubs' %}active{% endif %}">
             Clubs
+        </a>
+
+        <a href="/events" class="{% if page == 'events' %}active{% endif %}">
+            Events
         </a>
 
     </nav>
@@ -265,30 +205,22 @@
         <form
             action="/get-attendance"
             method="POST"
+            class="login-auth-form"
             onsubmit="return handleLoginSubmit(event)">
 
-            <div id="manual-login-fields">
-
-                <div class="email-input-row" style="display:flex !important; align-items:center !important; width:100% !important; gap:0 !important;">
-
-                    <div class="email-field-shell" style="display:flex !important; align-items:center !important; width:100% !important; min-width:0 !important; box-sizing:border-box !important; border:1px solid #d1d5db !important; border-radius:10px !important; background:#fff !important; overflow:hidden !important;">
-                        <input
-                            type="text"
-                            id="manual-username"
-                            placeholder="College ERP"
-                            autocomplete="username"
-                            required
-                            oninput="updateManualEmailPreview()"
-                            style="display:block !important; flex:1 1 auto !important; width:1px !important; min-width:0 !important; border:0 !important; outline:0 !important; box-shadow:none !important; border-radius:0 !important; background:transparent !important;"
-                        >
-                        <span
-                            id="manual-email-domain"
-                            style="display:none !important; flex:0 0 auto !important; padding-right:12px !important; color:#6b7280 !important; white-space:nowrap !important;"
-                        >@niet.co.in</span>
-                    </div>
-
+            <div id="manual-login-fields" class="login-fields-wrapper">
+                <label class="login-field-label">College ERP ID / Username</label>
+                <div class="email-field-shell">
+                    <input
+                        type="text"
+                        id="manual-username"
+                        placeholder="e.g. 2301330100xxx"
+                        autocomplete="username"
+                        required
+                        oninput="updateManualEmailPreview()"
+                    >
+                    <span id="manual-email-domain">@niet.co.in</span>
                 </div>
-
             </div>
 
             <input
@@ -297,20 +229,25 @@
                 id="manual-username-input"
             >
 
-            <input
-                type="password"
-                name="password"
-                placeholder="College password"
-                required            >            <button
+            <div class="login-fields-wrapper">
+                <label class="login-field-label">Portal Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter college ERP password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button
                 type="submit"
-                class="attendance-button"
+                class="attendance-button login-submit-btn"
                 id="get-attendance-button">
-
-                Get Attendance
-
+                Sign in & Retrieve Attendance
             </button>
 
-            <p id="login-error" style="display:none; margin-top:12px; color:#b42318; font-weight:600;"></p>
+            <p id="login-error" class="login-error-msg" style="display:none;"></p>
 
         </form>
 
@@ -323,61 +260,101 @@
 
     <style>
         .loading-screen {
-  display: none;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 18px;
-  text-align: center;
-  padding: 30px 40px;
-  min-height: 380px;
-  width: 100%;
-  box-sizing: border-box;
-
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            text-align: center;
+            padding: 48px 24px;
+            min-height: 340px;
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            animation: fadeIn 0.3s ease;
         }
 
-        .loading-screen video {
-  display: block;
-  width: 427px;
-  height: 320px;
-  max-width: 100%;
-  max-height: 320px;
-  margin: 0 auto;
-  border-radius: 0;
-  object-fit: cover;
+        .modern-loader-container {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
+        .modern-spinner-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3.5px solid #e5e7eb;
+            border-top-color: #2563eb;
+            border-right-color: #3b82f6;
+            animation: modernSpin 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+        }
+
+        .modern-spinner-core {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            animation: pulseGlow 2s ease-in-out infinite;
         }
 
         .loading-copy {
             width: 100%;
-            min-width: 0;
+            max-width: 360px;
         }
 
         .loading-copy h2 {
-            margin: 0 0 8px;
-            font-size: 24px;
+            margin: 0 0 6px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
         }
 
         .loading-copy p {
-            margin: 0;
+            margin: 0 0 18px;
             color: #6b7280;
-            font-size: 16px;
+            font-size: 14px;
+            min-height: 20px;
         }
 
-        @media (max-width: 800px) {
-            .loading-screen {
-                flex-direction: column;
-                gap: 20px;
-                padding: 24px;
-                text-align: center;
-            }
+        .loading-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
 
-            .loading-screen video {
-                flex-basis: auto;
-                width: 100%;
-                height: auto;
-                max-height: 320px;
-            }
+        .loading-progress-fill {
+            height: 100%;
+            width: 15%;
+            background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa);
+            border-radius: 999px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modernSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.8; transform: scale(0.96); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 
@@ -385,26 +362,21 @@
         id="loading-screen"
         class="loading-screen">
 
-        <video
-            id="loading-video"
-            loop
-            playsinline>
-
-            <source
-                src="{{ url_for(
-                    'static',
-                    filename='loading.mp4'
-                ) }}"
-                type="video/mp4">
-
-        </video>
+        <div class="modern-loader-container">
+            <div class="modern-spinner-ring"></div>
+            <div class="modern-spinner-core">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+            </div>
+        </div>
 
         <div class="loading-copy">
-            <h2>Getting your attendance...</h2>
-
-            <p>
-                TEIN is checking the college portal.
-            </p>
+            <h2 id="loading-stage-title">Connecting to NIET Portal...</h2>
+            <p id="loading-stage-desc">Securing connection and initializing session</p>
+            <div class="loading-progress-bar">
+                <div class="loading-progress-fill" id="loading-progress-fill"></div>
+            </div>
         </div>
 
     </div>
@@ -1590,13 +1562,9 @@ function updateManualEmailPreview() {
     const domain = document.getElementById("manual-email-domain");
 
     if (!manualUsername || !domain) return;
-
-    domain.style.setProperty(
-        "display",
-        manualUsername.value.trim() ? "inline-block" : "none",
-        "important"
-    );
-
+    const val = manualUsername.value.trim();
+    // Only show domain suffix if user hasn't already typed an @ domain
+    domain.style.display = (val && !val.includes("@")) ? "inline-block" : "none";
     updateManualUsername();
 }
 
@@ -1632,20 +1600,9 @@ function updateManualUsername() {
 }
 
 
-/* =========================================
-   LOADING
-   ========================================= */
-
 function showLoading() {
-
-    const loginSection =
-        document.getElementById("login-section");
-
-    const loadingScreen =
-        document.getElementById("loading-screen");
-
-    const video =
-        document.getElementById("loading-video");
+    const loginSection = document.getElementById("login-section");
+    const loadingScreen = document.getElementById("loading-screen");
 
     if (loginSection) {
         loginSection.style.display = "none";
@@ -1655,9 +1612,28 @@ function showLoading() {
         loadingScreen.style.display = "flex";
     }
 
-    if (video) {
-        video.play().catch(function() {});
-    }
+    const title = document.getElementById("loading-stage-title");
+    const desc = document.getElementById("loading-stage-desc");
+    const fill = document.getElementById("loading-progress-fill");
+
+    const stages = [
+        { progress: "25%", title: "Connecting to NIET...", desc: "Opening secure portal session" },
+        { progress: "55%", title: "Verifying Credentials...", desc: "Authenticating with college ERP" },
+        { progress: "80%", title: "Retrieving Attendance...", desc: "Reading subject batches and logs" },
+        { progress: "95%", title: "Calculating Analytics...", desc: "Almost there, preparing your dashboard" }
+    ];
+
+    let currentStage = 0;
+    const interval = setInterval(function() {
+        currentStage++;
+        if (currentStage < stages.length) {
+            if (title) title.textContent = stages[currentStage].title;
+            if (desc) desc.textContent = stages[currentStage].desc;
+            if (fill) fill.style.width = stages[currentStage].progress;
+        } else {
+            clearInterval(interval);
+        }
+    }, 1800);
 }
 
 
