@@ -576,6 +576,32 @@
     </div>
 
 
+    <div class="summary date-attendance-card" id="attendance-by-date">
+        <span class="what-if-kicker">DAILY HISTORY</span>
+        <h2>Attendance by Date</h2>
+        <p>Choose a date to see what the portal recorded for every subject. This view does not change your overall attendance or What-If plans.</p>
+        <div class="date-attendance-controls">
+            <label for="attendance-history-date">Select date</label>
+            <input id="attendance-history-date" type="date" max="{{ now_date }}" value="{{ now_date }}">
+            <button type="button" class="attendance-button" id="load-attendance-date" onclick="loadAttendanceByDate()">Load date</button>
+        </div>
+        <p class="date-attendance-message" id="attendance-date-message" role="status" aria-live="polite">Select a date and load its attendance.</p>
+        <div id="attendance-date-results" hidden>
+            <p class="date-attendance-selected" id="attendance-date-heading"></p>
+            <div class="date-attendance-summary" id="attendance-date-summary"></div>
+            <div class="table-container date-attendance-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Subject</th><th>Code</th><th>Status</th><th>Present</th><th>Absent</th><th>Unmarked</th><th>Classes</th></tr>
+                    </thead>
+                    <tbody id="attendance-date-rows"></tbody>
+                </table>
+            </div>
+            <p class="date-attendance-footnote">“No record” means the portal returned no attendance entry for that subject on the selected date. It is not treated as an absence.</p>
+        </div>
+    </div>
+
+
     <div class="table-container">
 
         <table>
@@ -1043,6 +1069,76 @@ function showEventDetails() {
     const details = document.getElementById("event-details");
     if (details) {
         details.style.display = "block";
+    }
+}
+
+
+/* =========================================
+   ATTENDANCE BY DATE
+   ========================================= */
+
+async function loadAttendanceByDate() {
+    const input = document.getElementById("attendance-history-date");
+    const button = document.getElementById("load-attendance-date");
+    const message = document.getElementById("attendance-date-message");
+    const results = document.getElementById("attendance-date-results");
+    const selectedHeading = document.getElementById("attendance-date-heading");
+    const summary = document.getElementById("attendance-date-summary");
+    const rows = document.getElementById("attendance-date-rows");
+    if (!input || !button || !message || !results || !summary || !rows) return;
+
+    if (!input.value) {
+        message.textContent = "Choose a date first.";
+        results.hidden = true;
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Loading attendance for " + input.value + "…";
+    results.hidden = true;
+    try {
+        const response = await fetch("/attendance-by-date?date=" + encodeURIComponent(input.value), {
+            headers: {"Accept": "application/json"},
+            credentials: "same-origin"
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load attendance for this date.");
+
+        selectedHeading.textContent = "Attendance recorded on " + data.date_label;
+        const totals = data.summary || {};
+        const cards = [
+            ["Present classes", totals.present || 0, "present"],
+            ["Absent classes", totals.absent || 0, "absent"],
+            ["Unmarked classes", totals.unmarked || 0, "unmarked"],
+            ["Subjects with no record", totals.no_record_subjects || 0, "no-record"]
+        ];
+        summary.innerHTML = cards.map(function(card) {
+            return '<div class="date-attendance-stat ' + card[2] + '"><span>' +
+                escapeTodayAttendanceText(card[0]) + '</span><strong>' +
+                escapeTodayAttendanceText(card[1]) + '</strong></div>';
+        }).join("");
+
+        const statusLabels = {present: "Present", absent: "Absent", unmarked: "Unmarked", no_record: "No record", mixed: "Mixed"};
+        rows.innerHTML = (data.subjects || []).map(function(subject) {
+            const status = subject.status || "no_record";
+            return "<tr><td>" + escapeTodayAttendanceText(subject.subject) +
+                "</td><td>" + escapeTodayAttendanceText(subject.code || "-") +
+                '<td><span class="date-attendance-status ' + status + '">' +
+                escapeTodayAttendanceText(statusLabels[status] || "Unknown") +
+                "</span></td><td>" + escapeTodayAttendanceText(subject.present || 0) +
+                "</td><td>" + escapeTodayAttendanceText(subject.absent || 0) +
+                "</td><td>" + escapeTodayAttendanceText(subject.unmarked || 0) +
+                "</td><td>" + escapeTodayAttendanceText(subject.classes || 0) + "</td></tr>";
+        }).join("");
+        if (!(data.subjects || []).length) {
+            rows.innerHTML = '<tr><td colspan="7">No subjects were returned by the portal.</td></tr>';
+        }
+        results.hidden = false;
+        message.textContent = "Attendance loaded. Subjects with no record are not counted as absent.";
+    } catch (error) {
+        message.textContent = error.message || "Could not load attendance for this date.";
+    } finally {
+        button.disabled = false;
     }
 }
 
