@@ -10,12 +10,9 @@
 
     <div class="date-planner" id="date-planner">
         <div class="date-planner-toolbar">
-            <div>
-                <span class="date-planner-label">Choose what you want to do</span>
-                <div class="date-planner-modes" role="group" aria-label="Planning mode">
-                    <button type="button" class="date-plan-mode active" data-mode="attend">✓ Attend</button>
-                    <button type="button" class="date-plan-mode" data-mode="bunk">× Skip</button>
-                </div>
+            <div class="date-planner-modes" role="group" aria-label="Planning mode">
+                <button type="button" class="date-plan-mode active" data-mode="attend">✓ Attend</button>
+                <button type="button" class="date-plan-mode" data-mode="bunk">× Skip</button>
             </div>
             <div class="date-planner-month">
                 <button type="button" class="calendar-nav" id="calendar-prev" aria-label="Previous month">‹</button>
@@ -30,15 +27,9 @@
         </div>
         <div class="calendar-grid" id="calendar-grid"></div>
 
-        <div class="date-planner-help">
-            <span>Tap a teaching day to apply the selected action.</span>
-            <span>Tap it again to clear it.</span>
-        </div>
-
         <div class="selected-plan" id="selected-plan">
             <div class="selected-plan-header">
                 <div>
-                    <span class="date-planner-label">Your plan</span>
                     <strong id="selected-plan-count">No days selected</strong>
                 </div>
                 <button type="button" class="clear-plan" id="clear-plan">Clear all</button>

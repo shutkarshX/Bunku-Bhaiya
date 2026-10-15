@@ -4,9 +4,7 @@
     {% if not scenario %}
 
     <div class="summary unified-planner-intro">
-        <span class="what-if-kicker">WHAT-IF</span>
         <h2>Plan your attendance</h2>
-        <p>Choose what you want to check.</p>
     </div>
 
     <div class="what-if-unified-planner" id="unified-planner">
@@ -18,25 +16,21 @@
                 <button type="button" class="unified-choice active" data-plan-action="attend"
                         onclick="selectUnifiedAction('attend')">
                     <strong>Attend</strong>
-                    <small>See your attendance if you attend.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="skip"
                         onclick="selectUnifiedAction('skip')">
                     <strong>Skip</strong>
-                    <small>See what happens if you skip.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="target"
                         onclick="selectUnifiedAction('target')">
                     <strong>Reach a target</strong>
-                    <small>Find the classes needed to reach a percentage.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="safe-leaves"
                         onclick="selectUnifiedAction('safe-leaves')">
                     <strong>Safe leaves</strong>
-                    <small>Find how many classes you can skip.</small>
                 </button>
             </div>
         </div>
@@ -48,19 +42,16 @@
                 <button type="button" class="unified-choice active" data-plan-horizon="today"
                         onclick="selectUnifiedHorizon('today')">
                     <strong>Today</strong>
-                    <small>Today's remaining classes.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-horizon="sessional"
                         onclick="selectUnifiedHorizon('sessional')">
                     <strong>Sessional</strong>
-                    <small>Through the sessional checkpoints.</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-horizon="until-date"
                         onclick="selectUnifiedHorizon('until-date')">
                     <strong>Choose a date</strong>
-                    <small>Plan up to a specific date.</small>
                 </button>
             </div>
         </div>

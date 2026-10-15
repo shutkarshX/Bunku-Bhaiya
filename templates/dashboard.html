@@ -403,13 +403,7 @@
     <!-- CURRENT ATTENDANCE -->
 
     <div class="summary">
-
-        <span class="what-if-kicker">YOUR ATTENDANCE</span>
-        <h2>Where you stand</h2>
-
-        <p>
-            A quick view of your current attendance. Effective attendance is used by TEIN for planning.
-        </p>
+        <h2>Your Attendance</h2>
 
         {% if phase_1 %}
 
@@ -447,10 +441,6 @@
             </div>
 
         </div>
-
-        <p class="attendance-note">
-            <small>Effective attendance treats unmarked/freeze classes as present for planning.</small>
-        </p>
 
         {% else %}
 
@@ -501,9 +491,7 @@
     <div class="summary today-attendance-card" id="today-attendance-card">
         <div class="today-attendance-heading">
             <div>
-                <span class="what-if-kicker">TODAY</span>
                 <h2>Today's Journey</h2>
-                <p id="today-attendance-summary">Check which classes were marked present or absent.</p>
             </div>
             <div class="today-attendance-actions">
                 <button type="button" class="attendance-button today-attendance-button"
