@@ -278,11 +278,10 @@
             min-height: 340px;
             width: 100%;
             box-sizing: border-box;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            border-radius: 18px;
-            border: 1px solid rgba(229, 231, 235, 0.8);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(231, 226, 217, 0.9);
+            box-shadow: 0 4px 24px rgba(120, 113, 108, 0.08);
             animation: fadeIn 0.3s ease;
         }
 
@@ -300,9 +299,9 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            border: 3.5px solid #e5e7eb;
-            border-top-color: #2563eb;
-            border-right-color: #3b82f6;
+            border: 3.5px solid #fef3c7;
+            border-top-color: #f59e0b;
+            border-right-color: #d97706;
             animation: modernSpin 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
         }
 
@@ -310,7 +309,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #2563eb;
+            color: #d97706;
             animation: pulseGlow 2s ease-in-out infinite;
         }
 
@@ -321,14 +320,15 @@
 
         .loading-copy h2 {
             margin: 0 0 6px;
-            font-size: 20px;
-            font-weight: 700;
-            color: #111827;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1c1917;
         }
 
         .loading-copy p {
             margin: 0 0 18px;
-            color: #6b7280;
+            color: #78716c;
             font-size: 14px;
             min-height: 20px;
         }
@@ -336,7 +336,7 @@
         .loading-progress-bar {
             width: 100%;
             height: 6px;
-            background: #e5e7eb;
+            background: #fef3c7;
             border-radius: 999px;
             overflow: hidden;
             position: relative;
@@ -345,7 +345,7 @@
         .loading-progress-fill {
             height: 100%;
             width: 15%;
-            background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa);
+            background: linear-gradient(90deg, #f59e0b, #d97706, #b45309);
             border-radius: 999px;
             transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
