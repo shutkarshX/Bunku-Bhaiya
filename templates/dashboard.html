@@ -1030,7 +1030,7 @@ async function loadAttendanceJourney(url, isPrevious) {
     const result = document.getElementById("today-attendance-result");
     const summary = document.getElementById("today-attendance-summary");
     const error = document.getElementById("today-attendance-error");
-    if (!todayButton || !previousButton || !result || !summary || !error) return;
+    if (!todayButton || !previousButton || !result || !error) return;
 
     const activeButton = isPrevious ? previousButton : todayButton;
     const originalText = activeButton.textContent;
@@ -1052,9 +1052,11 @@ async function loadAttendanceJourney(url, isPrevious) {
         document.getElementById("today-present-count").textContent = data.present + " Present";
         document.getElementById("today-absent-count").textContent = data.absent + " Absent";
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
-        summary.textContent = data.is_today
-            ? "Today's timetable, matched to attendance by subject ID."
-            : "Previous teaching day · " + data.date_label + ". Historical view only; today's planner is unchanged.";
+        if (summary) {
+            summary.textContent = data.is_today
+                ? "Today's timetable, matched to attendance by subject ID."
+                : "Previous teaching day · " + data.date_label + ". Historical view only; today's planner is unchanged.";
+        }
 
         renderTodayAttendanceDetails();
         result.hidden = false;
