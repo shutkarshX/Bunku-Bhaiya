@@ -6429,7 +6429,8 @@ tbody tr {
     letter-spacing: -0.01em;
 }
 
-.email-field-shell {
+.email-field-shell,
+.password-field-shell {
     display: flex;
     align-items: center;
     width: 100%;
@@ -6442,12 +6443,14 @@ tbody tr {
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.email-field-shell:focus-within {
+.email-field-shell:focus-within,
+.password-field-shell:focus-within {
     border-color: #f59e0b;
     box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
 }
 
-.email-field-shell input {
+.email-field-shell input,
+.password-field-shell input {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
@@ -6460,8 +6463,39 @@ tbody tr {
     background: transparent;
 }
 
-.email-field-shell input::placeholder {
+.email-field-shell input::placeholder,
+.password-field-shell input::placeholder {
     color: #a8a29e;
+}
+
+.password-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    margin-right: 4px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #78716c;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #1c1917;
+    background-color: #faf8f5;
+}
+
+.password-toggle-btn:active {
+    transform: scale(0.94);
+}
+
+.password-toggle-btn svg {
+    display: block;
+    pointer-events: none;
 }
 
 #manual-email-domain {
