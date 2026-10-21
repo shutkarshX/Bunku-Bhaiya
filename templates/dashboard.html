@@ -646,16 +646,15 @@
     <div class="summary today-attendance-card" id="today-attendance-card">
         <div class="today-attendance-heading">
             <div>
-                <h2>Today's Journey</h2>
+                <h2>Daily Journey</h2>
+                <span class="journey-date-badge" id="journey-date-badge">Select a day</span>
             </div>
-            <div class="today-attendance-actions">
-                <button type="button" class="attendance-button today-attendance-button"
-                        id="today-attendance-load" onclick="loadTodayAttendance()">
-                    Check Today's Classes
+            <div class="journey-segmented-nav" role="tablist">
+                <button type="button" class="journey-tab active" id="tab-journey-today" onclick="loadTodayAttendance()">
+                    Today
                 </button>
-                <button type="button" class="today-attendance-button today-attendance-previous"
-                        id="today-attendance-previous" onclick="loadPreviousTeachingDay()">
-                    View Previous Teaching Day
+                <button type="button" class="journey-tab" id="tab-journey-previous" onclick="loadPreviousTeachingDay()">
+                    Previous Day
                 </button>
             </div>
         </div>
@@ -671,11 +670,11 @@
 
             <button type="button" class="today-attendance-details-toggle"
                     id="today-attendance-details-toggle"
-                    onclick="toggleTodayAttendanceDetails()" hidden>
-                View today's journey
+                    onclick="toggleTodayAttendanceDetails()">
+                View journey details
             </button>
 
-            <div id="today-attendance-details" class="today-attendance-details" hidden></div>
+            <div id="today-attendance-details" class="today-attendance-details"></div>
         </div>
 
         <p id="today-attendance-error" class="today-attendance-error" hidden></p>
@@ -1025,17 +1024,21 @@ async function loadPreviousTeachingDay() {
 }
 
 async function loadAttendanceJourney(url, isPrevious) {
-    const todayButton = document.getElementById("today-attendance-load");
-    const previousButton = document.getElementById("today-attendance-previous");
+    const todayTab = document.getElementById("tab-journey-today");
+    const prevTab = document.getElementById("tab-journey-previous");
     const result = document.getElementById("today-attendance-result");
-    const summary = document.getElementById("today-attendance-summary");
     const error = document.getElementById("today-attendance-error");
-    if (!todayButton || !previousButton || !result || !error) return;
+    const dateBadge = document.getElementById("journey-date-badge");
+    if (!result || !error) return;
 
-    const activeButton = isPrevious ? previousButton : todayButton;
-    const originalText = activeButton.textContent;
-    activeButton.disabled = true;
-    activeButton.textContent = "Loading...";
+    if (todayTab && prevTab) {
+        todayTab.classList.toggle("active", !isPrevious);
+        prevTab.classList.toggle("active", isPrevious);
+    }
+
+    if (dateBadge) {
+        dateBadge.textContent = "Loading...";
+    }
     error.hidden = true;
 
     try {
@@ -1045,55 +1048,34 @@ async function loadAttendanceJourney(url, isPrevious) {
         });
         const data = await response.json();
         if (!response.ok) {
-            throw new Error(data.error || "Attendance history could not be loaded.");
+            throw new Error(data.error || "Attendance journey could not be loaded.");
         }
 
         todayAttendanceData = data;
         document.getElementById("today-present-count").textContent = data.present + " Present";
         document.getElementById("today-absent-count").textContent = data.absent + " Absent";
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
-        if (summary) {
-            summary.textContent = data.is_today
-                ? "Today's timetable, matched to attendance by subject ID."
-                : "Previous teaching day · " + data.date_label + ". Historical view only; today's planner is unchanged.";
+
+        if (dateBadge) {
+            dateBadge.textContent = data.date_label || (data.is_today ? "Today" : "Previous Day");
         }
 
         renderTodayAttendanceDetails();
         result.hidden = false;
 
-        todayButton.disabled = false;
-        previousButton.disabled = false;
-        if (data.is_today) {
-            todayButton.hidden = true;
-            previousButton.hidden = false;
-            previousButton.textContent = "View Previous Teaching Day";
-        } else {
-            todayButton.hidden = false;
-            todayButton.textContent = "Back to Today";
-            previousButton.hidden = true;
-        }
-
         const detailsToggle = document.getElementById("today-attendance-details-toggle");
         if (detailsToggle) {
-            detailsToggle.hidden = !((data.schedule || []).length || (data.classes || []).length);
-            detailsToggle.textContent = "View " + (data.is_today ? "today's" : "previous day's") + " journey";
+            const hasClasses = (data.schedule || []).length || (data.classes || []).length;
+            detailsToggle.hidden = !hasClasses;
+            const detailsEl = document.getElementById("today-attendance-details");
+            const isDetailsOpen = detailsEl && !detailsEl.hidden;
+            detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
         }
     } catch (loadError) {
         error.textContent = loadError.message;
         error.hidden = false;
-        activeButton.textContent = originalText;
-    } finally {
-        // Always clear the transient loading state, even if rendering fails.
-        todayButton.disabled = false;
-        previousButton.disabled = false;
-
-        if (todayButton.textContent.trim() === "Loading...") {
-            todayButton.textContent = todayAttendanceData && todayAttendanceData.is_today === false
-                ? "Back to Today"
-                : "Check Today's Classes";
-        }
-        if (previousButton.textContent.trim() === "Loading...") {
-            previousButton.textContent = "View Previous Teaching Day";
+        if (dateBadge) {
+            dateBadge.textContent = "Error loading";
         }
     }
 }

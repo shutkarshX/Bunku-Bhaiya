@@ -284,19 +284,40 @@ def get_today_attendance_details(details_token, target_date=None):
 
 
 def get_previous_teaching_day(details_token):
-    """Return the latest teaching-day journey before today."""
+    """Return the latest teaching-day journey before today with recorded attendance."""
     today = date.today()
     from academic_calendar import TEACHING_DAYS
 
-    previous_dates = [
+    # Check the latest teaching dates before today
+    calendar_dates = sorted([
         date.fromisoformat(value)
         for value in TEACHING_DAYS
         if date.fromisoformat(value) < today
-    ]
-    if not previous_dates:
-        raise PortalUnavailableError("No previous teaching day is available in the academic calendar.")
-    previous_date = max(previous_dates)
-    return get_today_attendance_details(details_token, previous_date)
+    ], reverse=True)
+
+    # First, let's look across subject records to find the most recent date classes were actually held
+    recorded_dates = set()
+    try:
+        subject_details = load_subject_details(details_token)
+        for detail in subject_details:
+            for rec in detail.get("records") or []:
+                if isinstance(rec, dict):
+                    d = _parse_portal_date(rec.get("Date"))
+                    if d and d < today:
+                        recorded_dates.add(d)
+    except Exception:
+        pass
+
+    target_date = None
+    if recorded_dates:
+        # Latest date that actually has attendance marks logged in the portal
+        target_date = max(recorded_dates)
+    elif calendar_dates:
+        target_date = calendar_dates[0]
+    else:
+        raise PortalUnavailableError("No previous teaching day is available.")
+
+    return get_today_attendance_details(details_token, target_date)
 
 
 

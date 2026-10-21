@@ -6317,24 +6317,46 @@ tbody tr {
     margin-bottom: 7px;
 }
 
-#today-attendance-summary {
-    max-width: 620px;
-    margin-bottom: 0;
-}
-
-.today-attendance-actions {
-    flex: 0 0 auto;
-    justify-content: flex-end;
-}
-
-.today-attendance-actions .today-attendance-button {
-    min-height: 40px;
+.journey-date-badge {
+    display: inline-block;
+    margin-top: 4px;
     font-size: 12px;
+    font-weight: 600;
+    color: var(--bm-muted);
 }
 
-.today-attendance-previous {
-    border-color: var(--bm-line);
-    color: var(--bm-muted);
+.journey-segmented-nav {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    background: #f5f5f4;
+    border: 1px solid rgba(231, 226, 217, 0.9);
+    border-radius: 12px;
+    gap: 3px;
+    height: fit-content;
+}
+
+.journey-tab {
+    padding: 7px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #78716c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.journey-tab:hover {
+    color: #1c1917;
+}
+
+.journey-tab.active {
+    background: #ffffff;
+    color: #1c1917;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 .today-attendance-result {
