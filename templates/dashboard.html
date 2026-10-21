@@ -286,53 +286,178 @@
     <!-- LOADING -->
     <!-- ================================= -->
 
+    <!-- ================================= -->
+    <!-- INTERACTIVE 3D MAGNETIC PASS LOADING SCREEN -->
+    <!-- ================================= -->
+
     <style>
         .loading-screen {
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 24px;
+            gap: 22px;
             text-align: center;
-            padding: 48px 24px;
-            min-height: 340px;
+            padding: 36px 20px 42px;
+            min-height: 420px;
             width: 100%;
             box-sizing: border-box;
             background: #ffffff;
-            border-radius: 20px;
+            border-radius: 22px;
             border: 1px solid rgba(231, 226, 217, 0.9);
-            box-shadow: 0 4px 24px rgba(120, 113, 108, 0.08);
-            animation: fadeIn 0.3s ease;
+            box-shadow: 0 8px 32px rgba(120, 113, 108, 0.08);
+            perspective: 1000px;
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .modern-loader-container {
-            position: relative;
-            width: 84px;
-            height: 84px;
+        /* 3D Card Stage */
+        .magnetic-card-viewport {
+            width: 100%;
+            max-width: 350px;
+            height: 200px;
+            perspective: 900px;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .modern-spinner-ring {
-            position: absolute;
+        .magnetic-card-viewport:active {
+            cursor: grabbing;
+        }
+
+        .magnetic-card {
+            position: relative;
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            border: 3.5px solid #fef3c7;
-            border-top-color: #f59e0b;
-            border-right-color: #d97706;
-            animation: modernSpin 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1c1917 0%, #292524 60%, #44403c 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow:
+                0 18px 36px -10px rgba(28, 25, 23, 0.35),
+                0 0 0 1px rgba(245, 158, 11, 0.2);
+            padding: 22px 24px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform-style: preserve-3d;
+            transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 0.2s ease;
+            overflow: hidden;
         }
 
-        .modern-spinner-core {
+        /* Holographic Dynamic Specular Sheen */
+        .magnetic-card-glare {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                circle at var(--glare-x, 50%) var(--glare-y, 50%),
+                rgba(254, 243, 199, 0.32) 0%,
+                rgba(245, 158, 11, 0.1) 35%,
+                transparent 70%
+            );
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            transition: opacity 0.2s ease;
+            opacity: 0.85;
+        }
+
+        .magnetic-card-chip {
+            width: 36px;
+            height: 26px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #fef3c7 0%, #d97706 100%);
+            border: 1px solid rgba(245, 158, 11, 0.6);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 3px;
+            gap: 2px;
+            opacity: 0.9;
+        }
+
+        .magnetic-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateZ(24px);
+        }
+
+        .magnetic-card-brand {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.02em;
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: #d97706;
-            animation: pulseGlow 2s ease-in-out infinite;
+            gap: 6px;
         }
 
+        .magnetic-card-body {
+            transform: translateZ(30px);
+            text-align: left;
+        }
+
+        .magnetic-card-id-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #a8a29e;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 3px;
+        }
+
+        .magnetic-card-id {
+            font-family: 'Plus Jakarta Sans', monospace;
+            font-size: 16px;
+            font-weight: 750;
+            color: #fef3c7;
+            letter-spacing: 0.05em;
+        }
+
+        .magnetic-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            transform: translateZ(20px);
+        }
+
+        .magnetic-card-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: 11px;
+            font-weight: 650;
+            color: #fef3c7;
+        }
+
+        .magnetic-card-pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulseDot 1.5s ease-in-out infinite;
+        }
+
+        .magnetic-card-hint {
+            font-size: 11px;
+            font-weight: 500;
+            color: #a8a29e;
+        }
+
+        /* Loading stage info */
         .loading-copy {
             width: 100%;
             max-width: 360px;
@@ -344,12 +469,13 @@
             font-size: 22px;
             font-weight: 600;
             color: #1c1917;
+            letter-spacing: -0.015em;
         }
 
         .loading-copy p {
-            margin: 0 0 18px;
+            margin: 0 0 16px;
             color: #78716c;
-            font-size: 14px;
+            font-size: 13.5px;
             min-height: 20px;
         }
 
@@ -364,38 +490,47 @@
 
         .loading-progress-fill {
             height: 100%;
-            width: 15%;
-            background: linear-gradient(90deg, #f59e0b, #d97706, #b45309);
+            width: 25%;
+            background: linear-gradient(90deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
             border-radius: 999px;
-            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        @keyframes modernSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.8; transform: scale(0.96); }
-            50% { opacity: 1; transform: scale(1.04); }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.7; }
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
 
-    <div
-        id="loading-screen"
-        class="loading-screen">
+    <div id="loading-screen" class="loading-screen">
 
-        <div class="modern-loader-container">
-            <div class="modern-spinner-ring"></div>
-            <div class="modern-spinner-core">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-                </svg>
+        <!-- 3D Magnetic Card -->
+        <div class="magnetic-card-viewport" id="magnetic-card-viewport">
+            <div class="magnetic-card" id="magnetic-card">
+                <div class="magnetic-card-glare" id="magnetic-card-glare"></div>
+
+                <div class="magnetic-card-header">
+                    <span class="magnetic-card-brand">TEIN · NIET</span>
+                    <div class="magnetic-card-chip"></div>
+                </div>
+
+                <div class="magnetic-card-body">
+                    <div class="magnetic-card-id-label">STUDENT ERP SESSION</div>
+                    <div class="magnetic-card-id" id="magnetic-card-user-id">02XXCDSDXXX</div>
+                </div>
+
+                <div class="magnetic-card-footer">
+                    <div class="magnetic-card-status-pill">
+                        <span class="magnetic-card-pulse-dot"></span>
+                        <span id="magnetic-card-status-text">Connecting...</span>
+                    </div>
+                    <span class="magnetic-card-hint">Touch & tilt</span>
+                </div>
             </div>
         </div>
 
@@ -1669,6 +1804,97 @@ function togglePasswordVisibility() {
     btn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
     btn.setAttribute("title", isPassword ? "Hide password" : "Show password");
 }
+function initMagneticCard() {
+    const viewport = document.getElementById("magnetic-card-viewport");
+    const card = document.getElementById("magnetic-card");
+    const glare = document.getElementById("magnetic-card-glare");
+    const idEl = document.getElementById("magnetic-card-user-id");
+
+    if (!viewport || !card) return;
+
+    // Populate actual entered username
+    const manualInput = document.getElementById("manual-username");
+    if (manualInput && manualInput.value.trim() && idEl) {
+        const raw = manualInput.value.trim();
+        idEl.textContent = raw.includes("@") ? raw.split("@")[0].toUpperCase() : raw.toUpperCase();
+    }
+
+    let isHovered = false;
+    let currentX = 0;
+    let currentY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let rafId = null;
+
+    function updateCardPhysics() {
+        // Smooth lerp interpolation for silky organic feel
+        currentX += (targetX - currentX) * 0.15;
+        currentY += (targetY - currentY) * 0.15;
+
+        card.style.transform = `rotateX(${currentX}deg) rotateY(${currentY}deg)`;
+
+        // Calculate specular glare position
+        if (glare) {
+            const glareX = 50 + (currentY / 20) * 45;
+            const glareY = 50 - (currentX / 20) * 45;
+            card.style.setProperty("--glare-x", `${glareX}%`);
+            card.style.setProperty("--glare-y", `${glareY}%`);
+        }
+
+        if (isHovered || Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+            rafId = requestAnimationFrame(updateCardPhysics);
+        } else {
+            rafId = null;
+        }
+    }
+
+    function onPointerMove(e) {
+        isHovered = true;
+        const rect = viewport.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        // Max tilt range +- 18 degrees
+        targetX = ((y - centerY) / centerY) * -18;
+        targetY = ((x - centerX) / centerX) * 18;
+
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateCardPhysics);
+        }
+    }
+
+    function onPointerLeave() {
+        isHovered = false;
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateCardPhysics);
+        }
+    }
+
+    viewport.addEventListener("mousemove", onPointerMove);
+    viewport.addEventListener("mouseleave", onPointerLeave);
+    viewport.addEventListener("touchmove", onPointerMove, { passive: true });
+    viewport.addEventListener("touchend", onPointerLeave);
+
+    // Subtle gentle ambient float animation when idle
+    let floatAngle = 0;
+    setInterval(function() {
+        if (!isHovered && !rafId) {
+            floatAngle += 0.035;
+            targetX = Math.sin(floatAngle) * 4;
+            targetY = Math.cos(floatAngle * 0.8) * 5;
+            rafId = requestAnimationFrame(updateCardPhysics);
+        }
+    }, 40);
+}
+
 function showLoading() {
     const loginSection = document.getElementById("login-section");
     const loadingScreen = document.getElementById("loading-screen");
@@ -1679,17 +1905,19 @@ function showLoading() {
 
     if (loadingScreen) {
         loadingScreen.style.display = "flex";
+        initMagneticCard();
     }
 
     const title = document.getElementById("loading-stage-title");
     const desc = document.getElementById("loading-stage-desc");
     const fill = document.getElementById("loading-progress-fill");
+    const cardStatus = document.getElementById("magnetic-card-status-text");
 
     const stages = [
-        { progress: "25%", title: "Connecting to NIET...", desc: "Opening secure portal session" },
-        { progress: "55%", title: "Verifying Credentials...", desc: "Authenticating with college ERP" },
-        { progress: "80%", title: "Retrieving Attendance...", desc: "Reading subject batches and logs" },
-        { progress: "95%", title: "Calculating Analytics...", desc: "Almost there, preparing your dashboard" }
+        { progress: "25%", title: "Connecting to NIET...", desc: "Opening secure portal session", status: "Handshake..." },
+        { progress: "55%", title: "Verifying Credentials...", desc: "Authenticating with college ERP", status: "Verifying..." },
+        { progress: "80%", title: "Retrieving Attendance...", desc: "Reading subject batches and logs", status: "Reading data..." },
+        { progress: "95%", title: "Calculating Analytics...", desc: "Almost there, preparing your dashboard", status: "Preparing..." }
     ];
 
     let currentStage = 0;
@@ -1699,6 +1927,7 @@ function showLoading() {
             if (title) title.textContent = stages[currentStage].title;
             if (desc) desc.textContent = stages[currentStage].desc;
             if (fill) fill.style.width = stages[currentStage].progress;
+            if (cardStatus) cardStatus.textContent = stages[currentStage].status;
         } else {
             clearInterval(interval);
         }
