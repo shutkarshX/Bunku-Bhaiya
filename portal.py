@@ -608,6 +608,41 @@ def get_attendance(username, password):
 
             try:
                 page = browser.new_page()
+                # Capture only technical browser failures while diagnosing NIET's
+                # blank post-login shell. Strip query strings to avoid logging
+                # session tokens or personal data embedded in request URLs.
+                page.on(
+                    "console",
+                    lambda message: print(
+                        "[NIET browser console]", message.type,
+                        message.text[:500]
+                    ) if message.type == "error" else None,
+                )
+                page.on(
+                    "pageerror",
+                    lambda error: print("[NIET page error]", str(error)[:500]),
+                )
+                page.on(
+                    "requestfailed",
+                    lambda request: print(
+                        "[NIET request failed]", request.method,
+                        request.url.split("?", 1)[0],
+                        request.failure,
+                    ) if any(
+                        marker in request.resource_type
+                        for marker in ("document", "script", "xhr", "fetch", "image")
+                    ) else None,
+                )
+                page.on(
+                    "response",
+                    lambda response: print(
+                        "[NIET HTTP error]", response.status,
+                        response.request.resource_type,
+                        response.url.split("?", 1)[0],
+                    ) if response.status >= 400 and response.request.resource_type in {
+                        "document", "script", "xhr", "fetch", "image"
+                    } else None,
+                )
                 # Speed optimization: block heavy images, media, and fonts from slowing down login navigation
                 def _block_unneeded_resources(route):
                     if route.request.resource_type in {"image", "media", "font"}:
