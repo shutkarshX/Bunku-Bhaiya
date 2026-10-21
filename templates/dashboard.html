@@ -1111,54 +1111,82 @@ function renderTodayAttendanceDetails() {
         return String(value || "").replace(/\s+/g, " ").trim().toUpperCase();
     }
 
-    function findMarkedClass(item) {
-        const subjectId = String(item.subject_id || "").trim();
-        const subject = String(item.subject || "").trim();
-        const start = normalizeTime(item.start_time);
-        const end = normalizeTime(item.end_time);
-        return markedClasses.find(function(marked) {
-            const markedSubjectId = String(marked.subject_id || "").trim();
-            const markedSubject = String(marked.subject || "").trim();
-            const markedTime = normalizeTime(marked.time);
-            const sameSubject = subjectId && markedSubjectId
-                ? subjectId === markedSubjectId
-                : markedSubject === subject;
-            return sameSubject && (!start || !end || markedTime.includes(start) || markedTime.includes(end));
-        });
-    }
+    let rows = [];
 
-    let rows;
-    if (schedule.length) {
+    // The actual marked classes for this date are the ground truth for attendance
+    if (markedClasses.length) {
+        // If timetable schedule exists for this date, map each marked record to its matching scheduled slot if possible
+        const usedScheduleIndices = new Set();
+
+        rows = markedClasses.map(function(marked) {
+            const markedSubjectId = String(marked.subject_id || "").trim();
+            const markedSubject = String(marked.subject || "").trim().toLowerCase();
+            const markedTime = normalizeTime(marked.time);
+
+            // Attempt to find a matching slot in the day's schedule
+            let matchTime = marked.time;
+            for (let i = 0; i < schedule.length; i++) {
+                if (usedScheduleIndices.has(i)) continue;
+                const slot = schedule[i];
+                const slotSubjectId = String(slot.subject_id || "").trim();
+                const slotSubject = String(slot.subject || slot.code || "").trim().toLowerCase();
+                const slotStart = normalizeTime(slot.start_time);
+                const slotEnd = normalizeTime(slot.end_time);
+
+                const idMatches = markedSubjectId && slotSubjectId && markedSubjectId === slotSubjectId;
+                const nameMatches = markedSubject && slotSubject && (
+                    markedSubject.includes(slotSubject) || slotSubject.includes(markedSubject)
+                );
+                const timeMatches = !markedTime || (slotStart && markedTime.includes(slotStart)) || (slotEnd && markedTime.includes(slotEnd));
+
+                if ((idMatches || nameMatches) && timeMatches) {
+                    usedScheduleIndices.add(i);
+                    if (slot.start_time && slot.end_time) {
+                        matchTime = slot.start_time + " - " + slot.end_time;
+                    }
+                    break;
+                }
+            }
+
+            const timeParts = String(matchTime || "").split(" - ");
+            return {
+                time: matchTime || "Time not available",
+                subject: marked.subject || "Unknown subject",
+                statusClass: marked.status === "present" ? "present" : marked.status === "absent" ? "absent" : "unknown",
+                statusLabel: marked.status === "present" ? "Present" : marked.status === "absent" ? "Absent" : (marked.status_label || "Not marked"),
+                sortKey: timeMinutes(timeParts[0])
+            };
+        });
+
+        // If today, also show any remaining upcoming classes from the timetable that haven't happened yet
+        if (isToday && schedule.length) {
+            schedule.forEach(function(slot, index) {
+                if (!usedScheduleIndices.has(index)) {
+                    const time = slot.start_time && slot.end_time
+                        ? slot.start_time + " - " + slot.end_time
+                        : slot.start_time || slot.end_time || "Time not available";
+                    rows.push({
+                        time: time,
+                        subject: slot.subject || slot.code || "Upcoming class",
+                        statusClass: "unknown",
+                        statusLabel: "Upcoming",
+                        sortKey: timeMinutes(slot.start_time)
+                    });
+                }
+            });
+        }
+    } else if (schedule.length) {
+        // No attendance records marked yet (e.g. earlier today before attendance is posted)
         rows = schedule.map(function(item) {
-            const marked = findMarkedClass(item);
-            const statusClass = marked
-                ? (marked.status === "present" ? "present" : marked.status === "absent" ? "absent" : "unknown")
-                : "unknown";
-            const statusLabel = marked
-                ? (marked.status === "present" ? "Present" : marked.status === "absent" ? "Absent" : (marked.status_label || "Not marked"))
-                : (isToday ? "Upcoming" : "Not marked");
             const time = item.start_time && item.end_time
                 ? item.start_time + " - " + item.end_time
                 : item.start_time || item.end_time || "Time not available";
             return {
                 time: time,
                 subject: item.subject || item.code || "Unknown subject",
-                statusClass: statusClass,
-                statusLabel: statusLabel,
+                statusClass: "unknown",
+                statusLabel: isToday ? "Upcoming" : "Not marked",
                 sortKey: timeMinutes(item.start_time)
-            };
-        });
-    } else {
-        // If the timetable endpoint returned nothing, still show the date's
-        // actual attendance records instead of treating the journey as empty.
-        rows = markedClasses.map(function(item) {
-            const timeParts = String(item.time || "").split(" - ");
-            return {
-                time: item.time || "Time not available",
-                subject: item.subject || "Unknown subject",
-                statusClass: item.status === "present" ? "present" : item.status === "absent" ? "absent" : "unknown",
-                statusLabel: item.status === "present" ? "Present" : item.status === "absent" ? "Absent" : (item.status_label || "Not marked"),
-                sortKey: timeMinutes(timeParts[0])
             };
         });
     }
