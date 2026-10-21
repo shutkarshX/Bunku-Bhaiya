@@ -1057,7 +1057,7 @@ async function loadAttendanceJourney(url, isPrevious) {
         document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
 
         if (dateBadge) {
-            dateBadge.textContent = data.date_label || (data.is_today ? "Today" : "Previous Day");
+            dateBadge.textContent = data.date_label || data.date_display || (data.is_today ? "Today" : "Previous Day");
         }
 
         renderTodayAttendanceDetails();
@@ -1087,7 +1087,7 @@ function renderTodayAttendanceDetails() {
     const markedClasses = todayAttendanceData.classes || [];
     const schedule = todayAttendanceData.schedule || [];
     const isToday = todayAttendanceData.is_today !== false;
-    const dateLabel = todayAttendanceData.date_label || (isToday ? "Today" : "previous teaching day");
+    const dateLabel = todayAttendanceData.date_display || todayAttendanceData.date_label || (isToday ? "Today" : "previous teaching day");
 
     if (!schedule.length && !markedClasses.length) {
         details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for "
@@ -1158,7 +1158,7 @@ function renderTodayAttendanceDetails() {
             };
         });
 
-        // If today, also show any remaining upcoming classes from the timetable that haven't happened yet
+        // Only for TODAY do we show un-held classes that are scheduled for later today
         if (isToday && schedule.length) {
             schedule.forEach(function(slot, index) {
                 if (!usedScheduleIndices.has(index)) {

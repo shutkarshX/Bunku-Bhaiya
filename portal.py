@@ -268,10 +268,12 @@ def get_today_attendance_details(details_token, target_date=None):
         print(f"Timetable unavailable for {target_date.isoformat()}; using attendance records only:", error)
         schedule = []
 
+    formatted_date = target_date.strftime("%A, %d %B %Y")
     result = {
         "date": target_date.isoformat(),
         "is_today": is_today,
-        "date_label": "Today" if is_today else target_date.strftime("%A, %d %B %Y"),
+        "date_label": f"Today · {target_date.strftime('%d %B %Y')}" if is_today else formatted_date,
+        "date_display": formatted_date,
         "present": present,
         "absent": absent,
         "logged": day_logged,
