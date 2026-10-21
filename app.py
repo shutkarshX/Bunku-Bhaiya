@@ -265,6 +265,7 @@ def render_dashboard(
         classes_per_day=TEACHING_CLASSES_PER_DAY,
         semester_end_date=max(date.fromisoformat(value) for value in TEACHING_DAYS).isoformat(),
         teaching_days_json=json.dumps(sorted(TEACHING_DAYS)),
+        custom_teaching_days_json=json.dumps(session.get("custom_teaching_days") or []),
         calendar_events_json=json.dumps(CALENDAR_EVENTS),
         target_capacity=get_target_capacity(attendance, get_pending_event()),
         tracker_checkpoints=build_checkpoint_tracker_data(
@@ -745,10 +746,23 @@ def until_date_scenario():
     except (TypeError, ValueError):
         plan = {}
 
+    custom_teaching_days = None
+    custom_days_raw = request.form.get("custom_teaching_days")
+    if custom_days_raw:
+        try:
+            custom_teaching_days = json.loads(custom_days_raw)
+            if isinstance(custom_teaching_days, list):
+                session["custom_teaching_days"] = custom_teaching_days
+        except (TypeError, ValueError):
+            pass
+    elif "custom_teaching_days" in session:
+        custom_teaching_days = session.get("custom_teaching_days")
+
     result = calculate_date_selection_scenario(
         attendance_data,
         get_pending_event(),
         plan,
+        custom_teaching_days=custom_teaching_days,
     )
     session["until_date_scenario"] = result
     session.modified = True

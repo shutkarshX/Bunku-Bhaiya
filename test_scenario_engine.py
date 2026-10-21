@@ -187,6 +187,29 @@ class DateSelectionScenarioTests(ScenarioDateTests):
         result = calculate_date_selection_scenario(attendance(8), None, plan)
         self.assertFalse(result["valid"])
 
+    def test_custom_teaching_days_allow_planning_on_custom_date(self):
+        # 2026-09-19 is normally a Saturday (non-teaching)
+        plan = {"2026-09-19": {"attend": 8, "bunk": 0}}
+        result = calculate_date_selection_scenario(
+            attendance(8),
+            None,
+            plan,
+            custom_teaching_days=["2026-09-19"],
+        )
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["attended"], 8)
+
+    def test_custom_teaching_days_rejects_date_removed_by_user(self):
+        # 2026-09-21 is normally a Monday (teaching day), but omitted from custom_teaching_days
+        plan = {"2026-09-21": {"action": "attend"}}
+        result = calculate_date_selection_scenario(
+            attendance(8),
+            None,
+            plan,
+            custom_teaching_days=["2026-09-22"],
+        )
+        self.assertFalse(result["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()

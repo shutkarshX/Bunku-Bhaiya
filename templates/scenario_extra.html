@@ -13,11 +13,23 @@
             <div class="date-planner-modes" role="group" aria-label="Planning mode">
                 <button type="button" class="date-plan-mode active" data-mode="attend">✓ Attend</button>
                 <button type="button" class="date-plan-mode" data-mode="bunk">× Skip</button>
+                <button type="button" class="date-plan-mode edit-schedule-toggle" id="edit-schedule-toggle" title="Toggle class days or holidays for your schedule">✎ Edit Schedule</button>
             </div>
             <div class="date-planner-month">
                 <button type="button" class="calendar-nav" id="calendar-prev" aria-label="Previous month">‹</button>
                 <strong id="calendar-month-label"></strong>
                 <button type="button" class="calendar-nav" id="calendar-next" aria-label="Next month">›</button>
+            </div>
+        </div>
+
+        <div class="calendar-edit-banner" id="calendar-edit-banner" style="display: none;">
+            <div class="calendar-edit-text">
+                <strong>Schedule Edit Mode</strong>
+                <span>Tap any day to toggle between Class Day and Off / Holiday.</span>
+            </div>
+            <div class="calendar-edit-actions">
+                <span class="calendar-edit-count" id="calendar-edit-count">0 days customized</span>
+                <button type="button" class="calendar-reset-btn" id="calendar-reset-btn">Reset to Official</button>
             </div>
         </div>
 
@@ -45,6 +57,7 @@
 
         <form action="/scenario/until-date" method="POST" class="what-if-form" id="date-plan-form">
             <input type="hidden" name="plan" id="date-plan-input" value="{}">
+            <input type="hidden" name="custom_teaching_days" id="custom-teaching-days-input" value="[]">
             <button class="attendance-button" type="submit">Calculate Projection</button>
         </form>
     </div>
@@ -89,9 +102,66 @@
     const semesterEnd = new Date("{{ semester_end_date }}T00:00:00");
     const todayClasses = {{ today_remaining_classes }};
     const classesPerDay = {{ classes_per_day }};
-    const teachingDays = new Set({{ teaching_days_json | safe }});
+    const officialTeachingDays = new Set({{ teaching_days_json | safe }});
+    const sessionCustomDays = {{ (custom_teaching_days_json | safe) if custom_teaching_days_json is defined else '[]' }};
     const calendarEvents = {{ calendar_events_json | safe }};
     const initialPlan = {{ (until_date_scenario.selected_dates if until_date_scenario and until_date_scenario.valid else []) | tojson }};
+
+    // Load custom schedule overrides from localStorage (keyed by student if available)
+    const STORAGE_KEY = "bunku_custom_teaching_days";
+    let teachingDays;
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                teachingDays = new Set(parsed);
+            }
+        }
+    } catch (e) {}
+
+    // Fallback to session if present and local storage wasn't populated
+    if (!teachingDays) {
+        if (sessionCustomDays && sessionCustomDays.length > 0) {
+            teachingDays = new Set(sessionCustomDays);
+        } else {
+            teachingDays = new Set(officialTeachingDays);
+        }
+    }
+
+    // Keep localStorage in sync
+    function persistTeachingDays() {
+        try {
+            const arr = Array.from(teachingDays);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+            const input = document.getElementById("custom-teaching-days-input");
+            if (input) input.value = JSON.stringify(arr);
+        } catch (e) {}
+    }
+    persistTeachingDays();
+
+    function getCustomCount() {
+        let diff = 0;
+        teachingDays.forEach(function (d) {
+            if (!officialTeachingDays.has(d)) diff++;
+        });
+        officialTeachingDays.forEach(function (d) {
+            if (!teachingDays.has(d)) diff++;
+        });
+        return diff;
+    }
+
+    function updateEditBanner() {
+        const countSpan = document.getElementById("calendar-edit-count");
+        const diff = getCustomCount();
+        if (countSpan) {
+            countSpan.textContent = diff === 0
+                ? "Official NIET schedule"
+                : diff + (diff === 1 ? " customized day" : " customized days");
+        }
+    }
+
+    let isEditScheduleMode = false;
 
     const plan = {};
     initialPlan.forEach(function (item) {
@@ -150,6 +220,10 @@
 
     function isSelectable(date) {
         return !isPast(date) && date <= semesterEnd && teachingDays.has(iso(date));
+    }
+
+    function isEditable(date) {
+        return !isPast(date) && date <= semesterEnd;
     }
 
     function renderCalendar() {
@@ -261,45 +335,90 @@
                 cell.className = "calendar-day";
                 cell.dataset.date = key;
 
+                const isTeaching = teachingDays.has(key);
+                const isCustom = (isTeaching && !officialTeachingDays.has(key)) || (!isTeaching && officialTeachingDays.has(key));
                 const selectable = isSelectable(current);
+                const editable = isEditable(current);
                 const selected = plan[key];
                 const event = calendarEvents[key];
 
-                if (!selectable) {
-                    cell.classList.add("disabled");
-                    cell.disabled = true;
+                if (isEditScheduleMode) {
+                    if (!editable) {
+                        cell.classList.add("disabled");
+                        cell.disabled = true;
+                    } else {
+                        cell.classList.add("schedule-editable");
+                        if (isTeaching) cell.classList.add("schedule-teaching");
+                        else cell.classList.add("schedule-holiday");
+                    }
+                } else {
+                    if (!selectable) {
+                        cell.classList.add("disabled");
+                        cell.disabled = true;
+                    }
                 }
+
+                if (isCustom) cell.classList.add("custom-day-modified");
                 if (key === "{{ today_date }}") cell.classList.add("today");
                 if (event) {
                     cell.classList.add("calendar-event-" + event.type);
                     cell.dataset.tooltip = event.label;
                     cell.setAttribute("aria-label", day + " " + event.label);
                 }
-                if (selected) cell.classList.add(dayAction(selected));
+                if (!isEditScheduleMode && selected) cell.classList.add(dayAction(selected));
 
                 const number = document.createElement("strong");
                 number.textContent = day;
                 cell.appendChild(number);
 
-                if (selectable) {
-                    const meta = document.createElement("span");
-                    meta.textContent = classesFor(current) + " classes";
-                    cell.appendChild(meta);
+                if (isEditScheduleMode) {
+                    const statusSpan = document.createElement("span");
+                    statusSpan.textContent = isTeaching ? (classesFor(current) + " classes") : "Holiday / Off";
+                    statusSpan.className = isTeaching ? "status-teaching" : "status-holiday";
+                    cell.appendChild(statusSpan);
 
-                    if (selected) {
-                        const state = document.createElement("small");
-                        state.textContent = selected.attend > 0 && selected.bunk > 0
-                            ? "MIXED"
-                            : (selected.bunk > 0 ? "SKIP" : "ATTEND");
-                        cell.appendChild(state);
+                    if (isCustom) {
+                        const customTag = document.createElement("small");
+                        customTag.className = "custom-tag";
+                        customTag.textContent = "CUSTOM";
+                        cell.appendChild(customTag);
                     }
-                } else if (!teachingDays.has(key)) {
-                    const meta = document.createElement("span");
-                    meta.textContent = "No classes";
-                    cell.appendChild(meta);
+                } else {
+                    if (selectable) {
+                        const meta = document.createElement("span");
+                        meta.textContent = classesFor(current) + " classes";
+                        cell.appendChild(meta);
+
+                        if (selected) {
+                            const state = document.createElement("small");
+                            state.textContent = selected.attend > 0 && selected.bunk > 0
+                                ? "MIXED"
+                                : (selected.bunk > 0 ? "SKIP" : "ATTEND");
+                            cell.appendChild(state);
+                        }
+                    } else if (!isTeaching) {
+                        const meta = document.createElement("span");
+                        meta.textContent = "No classes";
+                        cell.appendChild(meta);
+                    }
                 }
 
-                if (selectable) {
+                if (isEditScheduleMode) {
+                    if (editable) {
+                        cell.addEventListener("click", function () {
+                            if (teachingDays.has(key)) {
+                                teachingDays.delete(key);
+                                if (plan[key]) delete plan[key];
+                            } else {
+                                teachingDays.add(key);
+                            }
+                            persistTeachingDays();
+                            updateEditBanner();
+                            renderCalendar();
+                            renderPlan();
+                        });
+                    }
+                } else if (selectable) {
                     cell.addEventListener("click", function () {
                         // A drag already painted this date; don't toggle it again on
                         // the synthetic click fired after a touch/mouse release.
@@ -558,14 +677,45 @@
     window.addEventListener("pointercancel", stopDragging);
     window.addEventListener("blur", stopDragging);
 
-    document.querySelectorAll(".date-plan-mode").forEach(function (button) {
+    document.querySelectorAll(".date-plan-mode:not(.edit-schedule-toggle)").forEach(function (button) {
         button.addEventListener("click", function () {
             mode = button.dataset.mode;
-            document.querySelectorAll(".date-plan-mode").forEach(function (item) {
+            document.querySelectorAll(".date-plan-mode:not(.edit-schedule-toggle)").forEach(function (item) {
                 item.classList.toggle("active", item === button);
             });
         });
     });
+
+    const editToggleBtn = document.getElementById("edit-schedule-toggle");
+    const editBanner = document.getElementById("calendar-edit-banner");
+
+    if (editToggleBtn) {
+        editToggleBtn.addEventListener("click", function () {
+            isEditScheduleMode = !isEditScheduleMode;
+            editToggleBtn.classList.toggle("active", isEditScheduleMode);
+            editToggleBtn.textContent = isEditScheduleMode ? "✓ Done Editing" : "✎ Edit Schedule";
+            if (editBanner) {
+                editBanner.style.display = isEditScheduleMode ? "flex" : "none";
+                updateEditBanner();
+            }
+            renderCalendar();
+        });
+    }
+
+    const resetBtn = document.getElementById("calendar-reset-btn");
+    if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+            teachingDays = new Set(officialTeachingDays);
+            // Remove plan items for dates that are no longer teaching days
+            Object.keys(plan).forEach(function (k) {
+                if (!teachingDays.has(k)) delete plan[k];
+            });
+            persistTeachingDays();
+            updateEditBanner();
+            renderCalendar();
+            renderPlan();
+        });
+    }
 
     document.getElementById("calendar-prev").addEventListener("click", function () {
         visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
@@ -584,9 +734,11 @@
     });
 
     document.getElementById("date-plan-form").addEventListener("submit", function () {
+        persistTeachingDays();
         renderPlan();
     });
 
+    updateEditBanner();
     renderCalendar();
     renderPlan();
 })();

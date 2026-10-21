@@ -209,6 +209,7 @@ def calculate_date_selection_scenario(
     attendance_data,
     pending_event=None,
     plan=None,
+    custom_teaching_days=None,
 ):
     """Project attendance for selected dates, splitting each day's available classes.
 
@@ -219,6 +220,13 @@ def calculate_date_selection_scenario(
     """
     starting = get_effective_starting_state(attendance_data, pending_event)
     plan = plan if isinstance(plan, dict) else {}
+
+    custom_set = set(custom_teaching_days) if custom_teaching_days is not None else None
+
+    def day_is_teaching(iso_str):
+        if custom_set is not None:
+            return iso_str in custom_set
+        return is_teaching_day(iso_str)
 
     today = date.today()
     selected = []
@@ -231,7 +239,7 @@ def calculate_date_selection_scenario(
             invalid_dates.append(str(date_key))
             continue
 
-        if selected_date < today or not is_teaching_day(selected_date.isoformat()):
+        if selected_date < today or not day_is_teaching(selected_date.isoformat()):
             invalid_dates.append(str(date_key))
             continue
 
