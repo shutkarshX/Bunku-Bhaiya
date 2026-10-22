@@ -9399,6 +9399,251 @@ header p,
 #today-absent-count { color: #fb7185 !important; }
 #today-remaining-count { color: #f472b6 !important; }
 
+/* ==========================================================================
+   COMPREHENSIVE DARK TABLE & SUBJECT ATTENDANCE HARMONIZATION
+   Eliminates all remaining stark white table/card backgrounds
+   ========================================================================== */
+
+.table-container,
+.subject-overview-table-wrap,
+.date-attendance-table-wrap {
+    background: rgba(16, 18, 24, 0.88) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    overflow: hidden !important;
+}
+
+table,
+.subject-overview-table {
+    background: transparent !important;
+    color: #f8fafc !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+}
+
+thead th,
+.subject-overview-table th {
+    background: #0d0f14 !important;
+    color: #94a3b8 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 14px 16px !important;
+}
+
+tbody tr,
+.subject-overview-table tr {
+    background: transparent !important;
+    transition: background-color 0.15s ease !important;
+}
+
+tbody tr td,
+.subject-overview-table td {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 14px 16px !important;
+}
+
+tbody tr:last-child td,
+.subject-overview-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+tbody tr:hover td,
+.subject-overview-table tr:hover td,
+.subject-attendance-row:hover td {
+    background: rgba(244, 114, 182, 0.06) !important;
+}
+
+/* Subject Cell Typography & Codes */
+.subject-name-cell strong {
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.subject-code-tag {
+    background: #111318 !important;
+    color: #94a3b8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 6px !important;
+    font-family: monospace !important;
+    padding: 3px 8px !important;
+}
+
+/* Attendance Numbers */
+.count-present {
+    color: #34d399 !important;
+    font-weight: 700 !important;
+}
+
+.count-absent {
+    color: #fb7185 !important;
+    font-weight: 700 !important;
+}
+
+.count-total {
+    color: #94a3b8 !important;
+    font-weight: 600 !important;
+}
+
+.subject-pct-wrap strong {
+    color: #ffffff !important;
+}
+
+.subject-mini-meter {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 9999px !important;
+}
+
+/* Pill Badges in Dark Glass */
+.badge-pill,
+.stat-margin-pill,
+.margin-badge {
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+    font-size: 11.5px !important;
+}
+
+.margin-badge.safe,
+.stat-margin-pill.safe,
+.badge-pill-present {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(52, 211, 153, 0.3) !important;
+}
+
+.margin-badge.danger,
+.stat-margin-pill.danger,
+.badge-pill-absent {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(248, 113, 113, 0.3) !important;
+}
+
+.margin-badge:not(.safe):not(.danger),
+.badge-pill-unmarked {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #94a3b8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Subject Detail Panel / Slide-out / Modal */
+.subject-detail-panel,
+.profile-menu-panel {
+    background: rgba(14, 16, 22, 0.95) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
+    color: #f8fafc !important;
+}
+
+.subject-detail-header h3,
+.subject-detail-header h2 {
+    color: #ffffff !important;
+}
+
+.subject-detail-close-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #94a3b8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.subject-detail-close-btn:hover {
+    background: rgba(244, 114, 182, 0.2) !important;
+    color: #f472b6 !important;
+    border-color: #f472b6 !important;
+}
+
+/* Date Attendance Card & Controls */
+.date-attendance-card {
+    background: rgba(16, 18, 24, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.date-attendance-controls label {
+    color: #94a3b8 !important;
+}
+
+.date-attendance-message {
+    color: #64748b !important;
+}
+
+.date-attendance-selected {
+    color: #ffffff !important;
+}
+
+.date-attendance-summary {
+    background: #111318 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #94a3b8 !important;
+}
+
+/* Subject Health Summary Header Badges */
+.subject-summary-pill {
+    border-radius: 9999px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 4px 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.subject-summary-pill.total {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.subject-summary-pill.safe {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(52, 211, 153, 0.3) !important;
+}
+
+.subject-summary-pill.danger {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(248, 113, 113, 0.3) !important;
+}
+
+/* Daily Journey Toggle Button Segment */
+.journey-segmented-nav,
+.daily-journey-toggle {
+    background: #111318 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+}
+
+.journey-segmented-nav button,
+.daily-journey-toggle button {
+    background: transparent !important;
+    color: #94a3b8 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+.journey-segmented-nav button.active,
+.daily-journey-toggle button.active {
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.2) 0%, rgba(251, 146, 60, 0.2) 100%) !important;
+    color: #f472b6 !important;
+    border: 1px solid rgba(244, 114, 182, 0.3) !important;
+}
+
+
+
 
 
 
