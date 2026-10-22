@@ -8438,59 +8438,66 @@ tbody tr {
     --golden-ratio: 1.6180339887;
     --space-unit: 8px;
 
-    /* Cinematic Film Split-Toning Tokens */
-    --color-grade-shadow: #141210;
-    --color-grade-midtone: #44403c;
+    /* Obsidian Titanium Luxury Palette */
+    --color-grade-shadow: #090807;
+    --color-grade-surface: #171513;
+    --color-grade-surface-elevated: #201d19;
+    --color-grade-border: rgba(245, 158, 11, 0.18);
+    --color-grade-border-subtle: rgba(255, 255, 255, 0.08);
+    --color-grade-midtone: #a8a29e;
     --color-grade-highlight: #fef3c7;
-    --color-grade-ambient: #fbf8f2;
-    --color-grade-amber-glow: rgba(245, 158, 11, 0.16);
+    --color-grade-ambient: #0f0e0c;
+    --color-grade-amber-glow: rgba(245, 158, 11, 0.22);
 
     /* Natural Golden Ratio Spacing Curves */
     --phi-card-radius: calc(14px * 1.618 / 1.3); /* ~17.4px */
     --phi-card-padding: 24px; 
     --phi-card-gap: 16px;
 
-    /* Harmonic Multi-Tier Shadow Curves (Deep Tactile Elevation) */
+    /* Harmonic Multi-Tier Shadow Curves for Obsidian Surfaces */
     --elevation-subtle:
-        0 1px 3px -1px rgba(28, 25, 23, 0.06),
-        0 3px 8px -1px rgba(28, 25, 23, 0.04);
+        0 1px 3px -1px rgba(0, 0, 0, 0.5),
+        0 3px 8px -1px rgba(0, 0, 0, 0.4);
     --elevation-card:
-        0 2px 4px -2px rgba(28, 25, 23, 0.04),
-        0 8px 24px -4px rgba(28, 25, 23, 0.06),
-        0 20px 48px -12px rgba(217, 119, 6, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        0 4px 12px -2px rgba(0, 0, 0, 0.5),
+        0 12px 32px -4px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
     --elevation-elevated:
-        0 6px 12px -3px rgba(28, 25, 23, 0.06),
-        0 16px 36px -6px rgba(28, 25, 23, 0.09),
-        0 32px 64px -12px rgba(245, 158, 11, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+        0 8px 24px -3px rgba(0, 0, 0, 0.6),
+        0 20px 48px -6px rgba(0, 0, 0, 0.7),
+        0 0 28px rgba(245, 158, 11, 0.18),
+        0 0 0 1px rgba(245, 158, 11, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-/* Atmospheric Radiant Mesh Backdrop: Golden Ratio Fibonacci Light Centers */
+/* Deep Obsidian Cosmos Backdrop with Golden Ratio Radiant Nebulae */
 body {
-    background-color: #f8f5ee;
+    background-color: #0c0b0a !important;
+    color: #ede8df !important;
     background-image:
-        radial-gradient(circle at 10% -10%, rgba(251, 191, 36, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 90% 15%, rgba(245, 158, 11, 0.20) 0%, transparent 42%),
-        radial-gradient(circle at 50% 60%, rgba(254, 243, 199, 0.40) 0%, transparent 55%),
-        radial-gradient(circle at 15% 95%, rgba(217, 119, 6, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse 100% 100% at 50% 50%, rgba(255, 255, 255, 0.7) 0%, transparent 100%);
+        radial-gradient(circle at 10% -10%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 90% 12%, rgba(217, 119, 6, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 60%),
+        radial-gradient(circle at 20% 95%, rgba(180, 83, 9, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, #12100e 0%, #0c0b0a 100%) !important;
     background-attachment: fixed;
     background-repeat: no-repeat;
     background-size: cover;
 }
 
-/* Card Surfaces with Tactile Frosted Glass & Dynamic Golden Angle Borders */
+/* Card Surfaces with Dark Frosted Glass & Obsidian Titanium Finishes */
 .summary,
 .what-if-card,
 .stat-card,
 .bunk-card {
-    background: rgba(255, 255, 255, 0.92) !important;
-    backdrop-filter: blur(16px) saturate(170%);
-    -webkit-backdrop-filter: blur(16px) saturate(170%);
-    border: 1px solid rgba(226, 218, 203, 0.9) !important;
+    background: rgba(23, 21, 19, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: var(--phi-card-radius);
     box-shadow: var(--elevation-card) !important;
+    color: #ede8df !important;
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.22s ease !important;
@@ -8501,15 +8508,15 @@ body {
 .what-if-card:hover,
 .bunk-card:hover {
     box-shadow: var(--elevation-elevated) !important;
-    border-color: rgba(245, 158, 11, 0.4) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
 }
 
-/* Hero Header with Golden Angle Flow */
+/* Hero Header with Frosted Obsidian Titanium Flow */
 .dashboard-header {
-    background: linear-gradient(var(--golden-angle), rgba(255, 255, 255, 0.96) 0%, rgba(255, 251, 235, 0.92) 55%, rgba(254, 243, 199, 0.88) 100%) !important;
-    border: 1px solid rgba(245, 158, 11, 0.28) !important;
-    box-shadow: 0 12px 36px -10px rgba(180, 130, 80, 0.14),
-                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    background: linear-gradient(var(--golden-angle), rgba(28, 25, 23, 0.94) 0%, rgba(23, 21, 19, 0.90) 60%, rgba(35, 27, 18, 0.88) 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
 /* Stat Cards Golden Ratio Tuning */
@@ -8982,8 +8989,8 @@ textarea:focus {
 }
 
 /* ==========================================================================
-   SUPREME LUXURY DESIGN ARCHITECTURE (REDDIT & TRENDING UI 2026)
-   - Infinite Subtle Architectural Graph Canvas (Paper Grid)
+   SUPREME LUXURY DESIGN ARCHITECTURE (OBSIDIAN TITANIUM EDITION)
+   - Infinite Architectural Obsidian Graph Canvas
    - Luminous Border Beams & Radiant Golden Angle Sheens
    - Volumetric Claymorphic Form Controls, Inputs & Steppers
    - Metallic Amber-Titanium Text Masking
@@ -8991,18 +8998,18 @@ textarea:focus {
    - Scrollytelling Kinetic Float Curves
    ========================================================================== */
 
-/* 1. Subtle Infinite Architectural Canvas (Grid Overlay) */
+/* 1. Subtle Infinite Architectural Canvas (Grid Overlay on Dark Space) */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.45;
-    background-size: 26px 26px;
+    opacity: 0.35;
+    background-size: 28px 28px;
     background-image:
-        linear-gradient(to right, rgba(217, 119, 6, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(217, 119, 6, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(245, 158, 11, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.08) 1px, transparent 1px);
     mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 40%, transparent 95%);
     -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 40%, transparent 95%);
 }
@@ -9014,50 +9021,49 @@ body::before {
 
 /* 2. Glassmorphic Navigation with Volumetric Pill Lighting */
 .page-nav {
-    background: rgba(255, 255, 255, 0.78) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid rgba(226, 218, 203, 0.85) !important;
-    box-shadow: 0 4px 20px -2px rgba(120, 113, 108, 0.06),
-                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    background: rgba(23, 21, 19, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
 }
 
 .page-nav a {
     position: relative;
     border: 1px solid transparent !important;
     background: transparent !important;
-    color: #78716c !important;
+    color: #a8a29e !important;
     font-weight: 650 !important;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .page-nav a:hover {
-    color: #1c1917 !important;
-    background: rgba(254, 243, 199, 0.5) !important;
-    border-color: rgba(245, 158, 11, 0.25) !important;
+    color: #fef3c7 !important;
+    background: rgba(245, 158, 11, 0.12) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
     transform: translateY(-1.5px) !important;
 }
 
 .page-nav a.active {
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
-    color: #78350f !important;
-    border: 1px solid rgba(217, 119, 6, 0.45) !important;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(217, 119, 6, 0.35) 100%) !important;
+    color: #fef3c7 !important;
+    border: 1px solid rgba(245, 158, 11, 0.6) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.95),
-        inset -1px -1.5px 2px rgba(217, 119, 6, 0.1),
-        0 4px 14px -2px rgba(245, 158, 11, 0.28) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 4px 16px -2px rgba(245, 158, 11, 0.3) !important;
     transform: translateY(-1px);
 }
 
 /* 3. Deep Stat Cards (Titanium Numerals + 3D Magnetic Micro-Bevels) */
 .stat-card {
     border-radius: calc(14px * 1.618 / 1.3) !important;
-    background: linear-gradient(145deg, #ffffff 0%, #faf8f5 100%) !important;
-    border: 1px solid rgba(231, 226, 217, 0.95) !important;
+    background: linear-gradient(145deg, #1c1917 0%, #171513 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow:
-        0 2px 4px rgba(28, 25, 23, 0.03),
-        0 8px 24px -4px rgba(180, 130, 80, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        0 12px 32px -4px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.2s ease !important;
@@ -9066,42 +9072,52 @@ body::before {
 .stat-card:hover {
     transform: translateY(-4px) scale(1.01) !important;
     box-shadow:
-        0 14px 34px -8px rgba(180, 130, 80, 0.16),
-        0 0 0 1px rgba(245, 158, 11, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+        0 16px 40px -8px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(245, 158, 11, 0.15),
+        0 0 0 1px rgba(245, 158, 11, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
 .stat-card.overall {
-    background: linear-gradient(var(--golden-angle), #fffdf7 0%, #fffbeb 45%, #fef3c7 100%) !important;
-    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+    background: linear-gradient(var(--golden-angle), #241c14 0%, #1e1710 45%, #18120c 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
     box-shadow:
-        0 4px 12px -2px rgba(245, 158, 11, 0.12),
-        0 16px 36px -8px rgba(217, 119, 6, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+        0 6px 18px -2px rgba(0, 0, 0, 0.6),
+        0 20px 40px -8px rgba(0, 0, 0, 0.8),
+        0 0 24px rgba(245, 158, 11, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
 .stat-card strong {
     font-size: 38px !important;
     font-weight: 750 !important;
-    background: linear-gradient(135deg, #1c1917 0%, #44403c 60%, #78350f 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.04));
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #f59e0b 100%);
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
 .stat-card.overall strong {
-    background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fef3c7 45%, #f59e0b 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
-    font-size: 42px !important;
+    font-size: 44px !important;
+}
+
+.stat-card span {
+    color: #a8a29e !important;
+}
+
+.stat-card small {
+    color: #78716c !important;
 }
 
 /* 4. Luminous Border Beam on What-If Unified Planner & Hero Cards */
 .unified-choice {
     position: relative;
-    background: rgba(255, 255, 255, 0.9) !important;
-    border: 1px solid rgba(231, 226, 217, 0.95) !important;
-    box-shadow: 0 2px 8px rgba(28, 25, 23, 0.03), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    background: rgba(28, 25, 23, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     border-radius: 16px !important;
     overflow: hidden;
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -9112,22 +9128,26 @@ body::before {
 .unified-choice:hover {
     transform: translateY(-2px) scale(1.008) !important;
     border-color: rgba(245, 158, 11, 0.5) !important;
-    box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 0 16px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
 .unified-choice.active {
-    background: linear-gradient(var(--golden-angle), #fffdfa 0%, #fffbeb 60%, #fef3c7 100%) !important;
-    border-color: rgba(217, 119, 6, 0.6) !important;
+    background: linear-gradient(var(--golden-angle), #261f18 0%, #201a14 60%, #1a1510 100%) !important;
+    border-color: rgba(245, 158, 11, 0.7) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-        0 6px 20px -3px rgba(245, 158, 11, 0.22) !important;
+        0 0 24px rgba(245, 158, 11, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
 }
 
 .unified-choice.active strong {
-    color: #78350f !important;
+    color: #fef3c7 !important;
 }
 
-/* 5. Deep Claymorphic Input & Form Radiance */
+.unified-choice small {
+    color: #a8a29e !important;
+}
+
+/* 5. Deep Obsidian Claymorphic Form Controls & Inputs */
 input[type="text"],
 input[type="password"],
 input[type="number"],
@@ -9136,37 +9156,37 @@ input[type="search"],
 select,
 textarea {
     border-radius: 12px !important;
-    border: 1.5px solid rgba(226, 218, 203, 0.9) !important;
-    background: #ffffff !important;
-    box-shadow: inset 0 2px 4px rgba(28, 25, 23, 0.04),
-                0 1px 2px rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: #171513 !important;
+    color: #ede8df !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
     transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #d97706 !important;
-    background: #fffdf9 !important;
+    border-color: #f59e0b !important;
+    background: #1c1917 !important;
     box-shadow:
-        0 0 0 4px rgba(245, 158, 11, 0.20),
-        inset 0 1px 2px rgba(28, 25, 23, 0.04) !important;
+        0 0 0 4px rgba(245, 158, 11, 0.25),
+        inset 0 1px 2px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* 6. High-Precision Subject Attendance Table & Fluid Row Motion */
+/* 6. High-Precision Subject Attendance Table (Obsidian Dark Glass) */
 .table-container {
-    background: rgba(255, 255, 255, 0.92) !important;
-    backdrop-filter: blur(14px) !important;
-    border: 1px solid rgba(226, 218, 203, 0.9) !important;
-    box-shadow: var(--elevation-card) !important;
+    background: rgba(23, 21, 19, 0.9) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
     border-radius: 18px !important;
     overflow: hidden;
 }
 
 .subject-overview-table thead th {
-    background: #faf8f5 !important;
-    border-bottom: 1.5px solid rgba(226, 218, 203, 0.9) !important;
-    color: #78716c !important;
+    background: #1c1917 !important;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.08) !important;
+    color: #a8a29e !important;
     font-size: 11px !important;
     font-weight: 750 !important;
     letter-spacing: 0.07em !important;
@@ -9174,18 +9194,19 @@ textarea:focus {
     padding: 14px 18px !important;
 }
 
-.subject-attendance-row {
-    transition: background-color 0.15s ease, transform 0.15s ease !important;
+.subject-attendance-row td {
+    color: #ede8df !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 
 .subject-attendance-row:hover td {
-    background-color: rgba(254, 243, 199, 0.38) !important;
+    background-color: rgba(245, 158, 11, 0.10) !important;
 }
 
 .subject-code-tag {
-    background: #f5f5f4 !important;
-    color: #44403c !important;
-    border: 1px solid #e7e5e4 !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #fef3c7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
     padding: 3px 8px !important;
     border-radius: 7px !important;
     font-size: 11px !important;
@@ -9193,7 +9214,7 @@ textarea:focus {
     font-weight: 650 !important;
 }
 
-/* 7. Claymorphism Badges & Status Indicators */
+/* 7. Claymorphism Badges & Status Indicators (Luminous in Dark) */
 .margin-badge,
 .safe-indicator,
 .subject-summary-pill {
@@ -9207,36 +9228,36 @@ textarea:focus {
 .margin-badge.safe,
 .safe-indicator.safe,
 .subject-summary-pill.safe {
-    background: #ecfdf5 !important;
-    color: #065f46 !important;
-    border: 1px solid #6ee7b7 !important;
+    background: rgba(6, 78, 59, 0.4) !important;
+    color: #6ee7b7 !important;
+    border: 1px solid rgba(16, 185, 129, 0.4) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-        inset -1px -1.5px 2px rgba(6, 95, 70, 0.12),
-        0 2px 6px rgba(16, 185, 129, 0.14) !important;
+        0 0 12px rgba(16, 185, 129, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
 }
 
 .margin-badge.danger,
 .safe-indicator.warning,
 .subject-summary-pill.danger {
-    background: #fef2f2 !important;
-    color: #991b1b !important;
-    border: 1px solid #fca5a5 !important;
+    background: rgba(127, 29, 29, 0.4) !important;
+    color: #fca5a5 !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-        inset -1px -1.5px 2px rgba(153, 27, 27, 0.12),
-        0 2px 6px rgba(239, 68, 68, 0.14) !important;
+        0 0 12px rgba(239, 68, 68, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
 }
 
-/* 8. Supreme Tactile Action Buttons (Kinetic Springs) */
+/* 8. Supreme Golden Action Buttons */
 .attendance-button,
 button[type="submit"]:not(.profile-menu-action),
 .events-submit-button {
-    background: linear-gradient(var(--golden-angle), #1c1917 0%, #292524 60%, #44403c 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: linear-gradient(var(--golden-angle), #d97706 0%, #b45309 60%, #92400e 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 4px 14px -2px rgba(28, 25, 23, 0.35) !important;
+        0 0 20px rgba(245, 158, 11, 0.35),
+        0 4px 14px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
     border-radius: 12px !important;
     transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -9247,15 +9268,35 @@ button[type="submit"]:not(.profile-menu-action):hover,
 .events-submit-button:hover {
     transform: translateY(-2px) scale(1.01) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 8px 24px -4px rgba(217, 119, 6, 0.4) !important;
+        0 0 28px rgba(245, 158, 11, 0.55),
+        0 8px 24px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
 }
 
 .attendance-button:active,
 button[type="submit"]:not(.profile-menu-action):active,
 .events-submit-button:active {
     transform: translateY(1px) scale(0.985) !important;
-    box-shadow: 0 2px 6px rgba(28, 25, 23, 0.3) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Mobile Bottom Navigation in Dark Mode */
+.mobile-bottom-nav {
+    background: rgba(18, 16, 14, 0.94) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.6) !important;
+}
+
+.mobile-nav-link {
+    color: #a8a29e !important;
+}
+
+.mobile-nav-link.active {
+    color: #f59e0b !important;
+}
+
+.mobile-nav-link.active svg {
+    stroke: #f59e0b !important;
 }
 
 
