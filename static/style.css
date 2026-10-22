@@ -8451,33 +8451,45 @@ body {
     background-attachment: fixed !important;
 }
 
-/* 2. Soft Cream Card Surfaces - Balanced, Eye-Pleasing Contrast */
+/* 2. Soft Cream Card Surfaces - Balanced, Eye-Pleasing Contrast (No Stark White Voids) */
 .summary,
 .what-if-card,
-.stat-card,
-.bunk-card,
-.club-card,
-.event-card,
 .today-attendance-card,
 .what-if-unified-planner,
 .what-if-scenario-box,
+.bunk-card,
+.club-card,
+.event-card,
 .table-container,
 .subject-overview-table-wrap,
 .date-attendance-card {
-    background: #ffffff !important;
+    background: linear-gradient(180deg, #fffdfa 0%, #fff9f3 50%, #fff5eb 100%) !important;
     border: 1.5px solid #fed7aa !important; /* Soft warm peach border */
     border-radius: 18px !important;
-    box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.08),
-                0 1px 3px rgba(244, 63, 94, 0.05) !important;
+    padding: 22px 24px !important;
+    margin-bottom: 18px !important;
+    box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.07),
+                0 1px 3px rgba(244, 63, 94, 0.04) !important;
     color: #292524 !important;
+}
+
+/* Distinct Stat Card Tiles - Pops cleanly against warm card canvas */
+.stat-card {
+    background: #ffffff !important;
+    border: 1.5px solid #fed7aa !important;
+    border-radius: 15px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 3px 12px rgba(234, 88, 12, 0.06) !important;
+    transition: all 0.16s ease !important;
 }
 
 .summary:hover,
 .what-if-card:hover,
 .club-card:hover,
-.event-card:hover {
+.event-card:hover,
+.stat-card:hover {
     border-color: #fb923c !important;
-    box-shadow: 0 8px 28px rgba(249, 115, 22, 0.16) !important;
+    box-shadow: 0 6px 22px rgba(249, 115, 22, 0.15) !important;
 }
 
 .summary h2,
@@ -9060,4 +9072,214 @@ textarea:focus,
 .mobile-nav-link:hover svg {
     stroke: #ea580c !important;
 }
+
+/* 13. Daily Journey High-Contrast Present vs Absent & Stats Pills */
+.today-attendance-stats {
+    background: #fff8f2 !important;
+    border: 1.5px solid #fed7aa !important;
+    border-radius: 14px !important;
+    padding: 10px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 14px !important;
+}
+
+.today-attendance-stats span {
+    display: none !important;
+}
+
+#today-present-count {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+    border: 1.5px solid #86efac !important;
+    border-radius: 9999px !important;
+    padding: 5px 14px !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.15) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+#today-absent-count {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1.5px solid #fca5a5 !important;
+    border-radius: 9999px !important;
+    padding: 5px 14px !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.15) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+#today-remaining-count {
+    background: #fff7ed !important;
+    color: #ea580c !important;
+    border: 1.5px solid #fed7aa !important;
+    border-radius: 9999px !important;
+    padding: 5px 14px !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.12) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.today-attendance-details-toggle {
+    background: #ffffff !important;
+    border: 1.5px solid #fed7aa !important;
+    border-radius: 10px !important;
+    padding: 8px 16px !important;
+    color: #ea580c !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.06) !important;
+}
+
+.today-attendance-details-toggle:hover {
+    background: linear-gradient(135deg, #f43f5e 0%, #f97316 100%) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25) !important;
+}
+
+/* Timeline Rows: Distinct Present vs Absent Cards */
+.today-attendance-timeline-item {
+    display: grid !important;
+    grid-template-columns: minmax(110px, 140px) 10px minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding: 14px 18px !important;
+    border-radius: 14px !important;
+    margin-bottom: 9px !important;
+    align-items: center !important;
+    transition: all 0.16s ease !important;
+}
+
+.today-attendance-tube {
+    width: 10px !important;
+    min-height: 48px !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.today-attendance-tube-fill {
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+}
+
+/* PRESENT: Distinct Vibrant Emerald Green */
+.today-attendance-timeline-item.present {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%) !important;
+    border: 1.5px solid #86efac !important;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.10) !important;
+}
+
+.today-attendance-timeline-item.present .today-attendance-tube {
+    background: #bbf7d0 !important;
+}
+
+.today-attendance-timeline-item.present .today-attendance-tube-fill {
+    background: #10b981 !important;
+}
+
+.today-attendance-timeline-item.present .today-attendance-time {
+    color: #047857 !important;
+    font-weight: 750 !important;
+}
+
+.today-attendance-timeline-item.present strong {
+    color: #064e3b !important;
+    font-weight: 750 !important;
+}
+
+.today-attendance-timeline-item.present small {
+    color: #059669 !important;
+    font-weight: 600 !important;
+}
+
+.today-attendance-timeline-item.present .today-attendance-status,
+.today-attendance-status.present {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+    border: 1.5px solid #4ade80 !important;
+    font-weight: 800 !important;
+    font-size: 11.5px !important;
+    padding: 5px 14px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 1px 4px rgba(16, 185, 129, 0.25) !important;
+}
+
+/* ABSENT: Distinct Vivid Crimson Red */
+.today-attendance-timeline-item.absent {
+    background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%) !important;
+    border: 1.5px solid #fca5a5 !important;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.10) !important;
+}
+
+.today-attendance-timeline-item.absent .today-attendance-tube {
+    background: #fecaca !important;
+}
+
+.today-attendance-timeline-item.absent .today-attendance-tube-fill {
+    background: #dc2626 !important;
+}
+
+.today-attendance-timeline-item.absent .today-attendance-time {
+    color: #b91c1c !important;
+    font-weight: 750 !important;
+}
+
+.today-attendance-timeline-item.absent strong {
+    color: #7f1d1d !important;
+    font-weight: 750 !important;
+}
+
+.today-attendance-timeline-item.absent small {
+    color: #dc2626 !important;
+    font-weight: 600 !important;
+}
+
+.today-attendance-timeline-item.absent .today-attendance-status,
+.today-attendance-status.absent {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1.5px solid #f87171 !important;
+    font-weight: 800 !important;
+    font-size: 11.5px !important;
+    padding: 5px 14px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 1px 4px rgba(220, 38, 38, 0.25) !important;
+}
+
+/* UNKNOWN / UPCOMING: Warm Sunset Amber */
+.today-attendance-timeline-item.unknown {
+    background: #fffdfa !important;
+    border: 1.5px solid #fed7aa !important;
+}
+
+.today-attendance-timeline-item.unknown .today-attendance-tube {
+    background: #ffedd5 !important;
+}
+
+.today-attendance-timeline-item.unknown .today-attendance-tube-fill {
+    background: #f97316 !important;
+}
+
+.today-attendance-timeline-item.unknown .today-attendance-status,
+.today-attendance-status.unknown {
+    background: #fff7ed !important;
+    color: #ea580c !important;
+    border: 1.5px solid #fed7aa !important;
+    padding: 5px 14px !important;
+    border-radius: 9999px !important;
+}
+
 

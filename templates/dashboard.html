@@ -1100,9 +1100,12 @@ async function loadAttendanceJourney(url, isPrevious) {
         }
 
         todayAttendanceData = data;
-        document.getElementById("today-present-count").textContent = data.present + " Present";
-        document.getElementById("today-absent-count").textContent = data.absent + " Absent";
-        document.getElementById("today-remaining-count").textContent = data.remaining + " Remaining";
+        const pres = data.present != null ? data.present : (data.present_count != null ? data.present_count : 0);
+        const abs = data.absent != null ? data.absent : (data.absent_count != null ? data.absent_count : 0);
+        const rem = data.remaining != null ? data.remaining : (data.remaining_count != null ? data.remaining_count : 0);
+        document.getElementById("today-present-count").textContent = pres + " Present";
+        document.getElementById("today-absent-count").textContent = abs + " Absent";
+        document.getElementById("today-remaining-count").textContent = rem + " Remaining";
 
         if (dateBadge) {
             dateBadge.textContent = data.date_label || data.date_display || (data.is_today ? "Today" : "Previous Day");
@@ -1254,7 +1257,7 @@ function renderTodayAttendanceDetails() {
             + "<div class=\"today-attendance-class\">"
             + "<strong>" + escapeTodayAttendanceText(item.subject) + "</strong>"
             + "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
-            + "<span class=\"today-attendance-status\">"
+            + "<span class=\"today-attendance-status " + item.statusClass + "\">"
             + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "·")
             + " " + escapeTodayAttendanceText(item.statusLabel)
             + "</span></div></div>";
