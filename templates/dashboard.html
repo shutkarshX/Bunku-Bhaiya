@@ -738,9 +738,9 @@
     </div>
 
 
-    <div class="table-container">
+    <div class="table-container subject-overview-table-wrap">
 
-        <table>
+        <table class="subject-overview-table">
 
             <thead>
 
@@ -751,7 +751,8 @@
                     <th>Present</th>
                     <th>Absent</th>
                     <th>Total</th>
-                    <th>Attendance</th>
+                    <th>Percentage</th>
+                    <th>Status / Margin</th>
                     <th>Faculty</th>
 
                 </tr>
@@ -761,65 +762,58 @@
             <tbody>
 
             {% for subject in attendance.subjects %}
-                <tr                    class="subject-attendance-row"
-                    data-subject-index="{{ loop.index0 }}"                    onclick="showSubjectAttendance({{ loop.index0 }})"
+                {% set attended = subject.get("attendedLecture", 0)|int %}
+                {% set absent = subject.get("absentLecture", 0)|int %}
+                {% set total = attended + absent %}
+                {% set pct = subject.get("percentageOfLec", 0)|float %}
+                <tr class="subject-attendance-row"
+                    data-subject-index="{{ loop.index0 }}"
+                    onclick="showSubjectAttendance({{ loop.index0 }})"
                     style="cursor:pointer;"
                 >
 
-                    <td>
-                        {{ subject.get(
-                            "subjectName",
-                            "Unknown"
-                        ) }}
+                    <td class="subject-name-cell">
+                        <strong>{{ subject.get("subjectName", "Unknown") }}</strong>
                     </td>
 
                     <td>
-                        {{ subject.get(
-                            "subjectCode",
-                            "-"
-                        ) }}
+                        <span class="subject-code-tag">{{ subject.get("subjectCode", "-") }}</span>
+                    </td>
+
+                    <td class="count-present">{{ attended }}</td>
+
+                    <td class="count-absent">{{ absent }}</td>
+
+                    <td class="count-total">{{ total }}</td>
+
+                    <td>
+                        <div class="subject-pct-wrap">
+                            <strong>{{ "%.1f"|format(pct) }}%</strong>
+                            <div class="subject-mini-meter">
+                                <div class="subject-mini-meter-fill {% if pct >= 75 %}safe{% elif pct >= 70 %}warning{% else %}danger{% endif %}"
+                                     style="width: {{ [pct, 100]|min }}%;"></div>
+                            </div>
+                        </div>
                     </td>
 
                     <td>
-                        {{ subject.get(
-                            "attendedLecture",
-                            0
-                        ) }}
+                        {% if total == 0 %}
+                            <span class="margin-badge neutral">No classes</span>
+                        {% elif pct >= 75 %}
+                            {% set margin = ((attended - 0.75 * total) / 0.75)|int %}
+                            <span class="margin-badge safe" title="Can safely skip {{ margin }} classes while staying >= 75%">
+                                ✓ Safe · {{ margin }} can skip
+                            </span>
+                        {% else %}
+                            {% set needed = ((0.75 * total - attended) / 0.25)|round(0, 'ceil')|int %}
+                            <span class="margin-badge danger" title="Need to attend {{ needed }} consecutive classes to reach 75%">
+                                ✕ Low · Need +{{ needed }}
+                            </span>
+                        {% endif %}
                     </td>
 
-                    <td>
-                        {{ subject.get(
-                            "absentLecture",
-                            0
-                        ) }}
-                    </td>
-
-                    <td>
-                        {{
-                            subject.get(
-                                "attendedLecture",
-                                0
-                            )
-                            +
-                            subject.get(
-                                "absentLecture",
-                                0
-                            )
-                        }}
-                    </td>
-
-                    <td>
-                        {{ subject.get(
-                            "percentageOfLec",
-                            0
-                        ) }}%
-                    </td>
-
-                    <td>
-                        {{ subject.get(
-                            "facultyName",
-                            "-"
-                        ) }}
+                    <td class="faculty-cell">
+                        {{ subject.get("facultyName", "-") }}
                     </td>
 
                 </tr>
@@ -848,9 +842,15 @@
         >
 
             <div class="summary subject-detail-header" style="margin-bottom:16px;">
-
-                <h2>Attendance Details of {{ detail.subject_name }}</h2>
-
+                <div class="subject-detail-heading-row">
+                    <div>
+                        <span class="what-if-kicker">LECTURE LOGS</span>
+                        <h2>{{ detail.subject_name }}</h2>
+                    </div>
+                    <button type="button" class="subject-detail-close-btn" onclick="closeSubjectDetails()">
+                        ✕ Close log
+                    </button>
+                </div>
             </div>
 
             {% if detail.records %}
@@ -1359,6 +1359,17 @@ function showSubjectAttendance(index) {
         behavior: "smooth",
         block: "start"
     });
+}
+
+function closeSubjectDetails() {
+    const container = document.getElementById("subject-attendance-details");
+    if (container) {
+        container.style.display = "none";
+        const table = document.querySelector(".subject-overview-table-wrap");
+        if (table) {
+            table.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+    }
 }
 
 
