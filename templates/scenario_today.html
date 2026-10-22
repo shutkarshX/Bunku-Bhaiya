@@ -1,29 +1,24 @@
-<div class="summary what-if-card">
+<div class="what-if-card today-scenario-shell">
 
-    <div class="what-if-start">
-        <span>Current attendance</span>
-        <strong>{{ today_scenario_start.attended }} / {{ today_scenario_start.total }}</strong>
-        <small>{{ today_scenario_start.percentage }}%</small>
+    <div class="today-context-header">
+        <div class="today-stat-pill">
+            <span class="today-stat-label">Starting</span>
+            <strong class="today-stat-val">{{ today_scenario_start.percentage }}%</strong>
+            <span class="today-stat-sub">{{ today_scenario_start.attended }}/{{ today_scenario_start.total }}</span>
+        </div>
+        <div class="today-remaining-pill">
+            <span class="today-remaining-num">{{ today_scenario_start.today_remaining }}</span>
+            <span class="today-remaining-text">remaining today</span>
+        </div>
     </div>
-
-    <div class="what-if-remaining">
-        <span>Classes remaining today</span>
-        <strong>{{ today_scenario_start.today_remaining }}</strong>
-    </div>
-
-    {% if today_scenario_start.event_classes > 0 %}
-    <p class="what-if-note">
-        {{ today_scenario_start.event_classes }} event class(es) already included.
-    </p>
-    {% endif %}
 
     {% if today_scenario_start.today_remaining > 0 %}
 
-    <form action="/scenario/today" method="POST" class="what-if-form">
+    <form action="/scenario/today" method="POST" class="what-if-form today-stepper-form">
         <input type="hidden" name="return_to" value="/what-if/today">
 
         {% set today_total = today_scenario_start.today_remaining %}
-        <div class="what-if-options">
+        <div class="what-if-options today-split-options">
 
             <div class="what-if-field">
                 <label for="scenario_attended">Attend</label>
@@ -52,10 +47,6 @@
             </div>
 
         </div>
-
-        <p class="what-if-note today-split-note">
-            Attend + Skip = {{ today_total }} classes.
-        </p>
 
         <script>
         (function () {
@@ -118,54 +109,44 @@
         </div>
         {% endif %}
 
-        <button type="submit" class="attendance-button">See result</button>
+        <button type="submit" class="attendance-button">Calculate Impact</button>
     </form>
 
     {% else %}
 
     <div class="what-if-empty">
         <strong>No classes left today.</strong>
-        <span>There is nothing left to plan.</span>
+        <span>All classes completed or marked.</span>
     </div>
 
     {% endif %}
 
     {% if today_scenario and today_scenario.valid %}
 
-    <div class="what-if-result">
-
-        <div class="what-if-result-header">
-            <span>PLAN</span>
-            <strong>Attend {{ today_scenario.attended }} · Skip {{ today_scenario.leave }}</strong>
-        </div>
-
-        <div class="what-if-projection">
-            <div>
-                <span>Now</span>
-                <strong>{{ today_scenario.starting.percentage }}%</strong>
-                <small>{{ today_scenario.starting.attended }} / {{ today_scenario.starting.total }}</small>
+    <div class="what-if-result date-plan-result-flow">
+        <div class="date-plan-result-hero">
+            <div class="date-plan-flow-col">
+                <span class="date-plan-flow-label">Now</span>
+                <strong class="date-plan-flow-val">{{ today_scenario.starting.percentage }}%</strong>
+                <span class="date-plan-flow-meta">{{ today_scenario.starting.attended }}/{{ today_scenario.starting.total }}</span>
             </div>
 
-            <div class="what-if-arrow">→</div>
+            <div class="date-plan-flow-arrow">→</div>
 
-            <div>
-                <span>After today</span>
-                <strong>{{ today_scenario.projected_percentage }}%</strong>
-                <small>{{ today_scenario.projected_attended }} / {{ today_scenario.projected_total }}</small>
+            <div class="date-plan-flow-col projected">
+                <span class="date-plan-flow-label">After today</span>
+                <strong class="date-plan-flow-val">{{ today_scenario.projected_percentage }}%</strong>
+                <span class="date-plan-flow-meta">{{ today_scenario.projected_attended }}/{{ today_scenario.projected_total }}</span>
             </div>
         </div>
 
-        <p class="what-if-verdict">
-            Your projected attendance after this plan is
-            <strong>{{ today_scenario.projected_percentage }}%</strong>.
-        </p>
-
-        {% if today_scenario.remaining_after_plan > 0 %}
-        <p class="what-if-note">
-            {{ today_scenario.remaining_after_plan }} class(es) remain unplanned today.
-        </p>
-        {% endif %}
-
+        <div class="date-plan-summary-pills">
+            <span class="date-plan-pill attend">Attend {{ today_scenario.attended }}</span>
+            <span class="date-plan-pill bunk">Skip {{ today_scenario.leave }}</span>
+            {% if today_scenario.remaining_after_plan > 0 %}
+            <span class="date-plan-pill total">{{ today_scenario.remaining_after_plan }} unplanned</span>
+            {% endif %}
+        </div>
     </div>
 
     {% endif %}
