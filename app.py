@@ -536,6 +536,13 @@ def profile_photo():
     response.headers["Vary"] = "Cookie"
     return response
 
+
+@app.route("/sw.js")
+def service_worker():
+    """Return an empty JS response for browsers probing for a service worker."""
+    return Response("", mimetype="application/javascript")
+
+
 @app.route("/logout", methods=["POST"])
 def logout():
     """End the current BunkMaster login and discard saved portal state."""

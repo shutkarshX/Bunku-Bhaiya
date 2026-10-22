@@ -631,48 +631,30 @@ def get_attendance(username, password):
 
             try:
                 page = browser.new_page()
-                # Capture only technical browser failures while diagnosing NIET's
-                # blank post-login shell. Strip query strings to avoid logging
-                # session tokens or personal data embedded in request URLs.
-                page.on(
-                    "console",
-                    lambda message: print(
-                        "[NIET browser console]", message.type,
-                        message.text[:500]
-                    ) if message.type == "error" else None,
-                )
-                page.on(
-                    "pageerror",
-                    lambda error: print("[NIET page error]", str(error)[:500]),
-                )
+                # Speed optimization: block heavy images, media, fonts, and external trackers
+                def _block_unneeded_resources(route):
+                    url = route.request.url.lower()
+                    if (
+                        route.request.resource_type in {"image", "media", "font"}
+                        or "google-analytics" in url
+                        or "doubleclick" in url
+                        or "playstore" in url
+                    ):
+                        route.abort()
+                    else:
+                        route.continue_()
+                page.route("**/*", _block_unneeded_resources)
+
+                # Capture only genuine non-aborted browser failures
                 page.on(
                     "requestfailed",
                     lambda request: print(
                         "[NIET request failed]", request.method,
                         request.url.split("?", 1)[0],
                         request.failure,
-                    ) if any(
-                        marker in request.resource_type
-                        for marker in ("document", "script", "xhr", "fetch", "image")
-                    ) else None,
+                    ) if request.failure != "net::ERR_ABORTED" and request.failure != "net::ERR_FAILED"
+                    and request.resource_type in ("document", "script", "xhr", "fetch") else None,
                 )
-                page.on(
-                    "response",
-                    lambda response: print(
-                        "[NIET HTTP error]", response.status,
-                        response.request.resource_type,
-                        response.url.split("?", 1)[0],
-                    ) if response.status >= 400 and response.request.resource_type in {
-                        "document", "script", "xhr", "fetch", "image"
-                    } else None,
-                )
-                # Speed optimization: block heavy images, media, and fonts from slowing down login navigation
-                def _block_unneeded_resources(route):
-                    if route.request.resource_type in {"image", "media", "font"}:
-                        route.abort()
-                    else:
-                        route.continue_()
-                page.route("**/*", _block_unneeded_resources)
             except Exception as e:
                 print("Could not create browser page:", e)
                 raise PortalUnavailableError("Unable to create a browser session.")
