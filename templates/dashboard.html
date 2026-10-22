@@ -485,6 +485,7 @@
             border-radius: 999px;
             overflow: hidden;
             position: relative;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
         }
 
         .loading-progress-fill {
@@ -492,7 +493,27 @@
             width: 25%;
             background: linear-gradient(90deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
             border-radius: 999px;
+            position: relative;
+            overflow: hidden;
             transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Continuous Kinetic Shimmer: Never freezes or looks stuck */
+        .loading-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+            animation: progressStreamPulse 1.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes progressStreamPulse {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
         }
 
         @keyframes pulseDot {
@@ -1978,6 +1999,7 @@ function showLoading() {
     ];
 
     let currentStage = 0;
+    let asymptoticPct = 95;
     const interval = setInterval(function() {
         currentStage++;
         if (currentStage < stages.length) {
@@ -1986,9 +2008,14 @@ function showLoading() {
             if (fill) fill.style.width = stages[currentStage].progress;
             if (cardStatus) cardStatus.textContent = stages[currentStage].status;
         } else {
-            clearInterval(interval);
+            // Keep crawling asymptotically (95% -> 96% -> 97% -> 98% -> 99%) so it never halts or looks stuck
+            if (asymptoticPct < 99) {
+                asymptoticPct += 0.8;
+                if (fill) fill.style.width = asymptoticPct + "%";
+            }
+            if (cardStatus) cardStatus.textContent = "Finalizing session...";
         }
-    }, 1800);
+    }, 1400);
 }
 
 
