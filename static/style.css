@@ -8424,11 +8424,12 @@ tbody tr {
 }
 
 /* ==========================================================================
-   MATHEMATICAL DESIGN SYSTEM & COLOR HARMONICS (COOL TITANIUM SLATE EDITION)
+   PRECISION DARK DESIGN SYSTEM (LINEAR & RAYCAST ARCHITECTURE)
    1. Dynamic Golden Ratio Aspect Ratios (1 : 1.618)
-   2. Modern High-Tech Studio Color Grading: Pure Cool Zinc/Slate Canvas
-   3. Contrast-Mastered Accents: Indigo/Sapphire & Vibrant Emerald
-   4. Optical Micro-Elevation Curves (Power-Law Shadow Falloff)
+   2. Precision Dark Nocturnal Palette (Deep Woodsmoke #08090a, Elevated Cards #151516)
+   3. Hairline 1px Luminous Borders (rgba(255, 255, 255, 0.08))
+   4. Electric Indigo & Raycast Cyan/Violet Micro-Glows
+   5. Dynamic Micro-Elevation Curves (No Harsh Shadows, High Contrast Legibility)
    ========================================================================== */
 
 :root {
@@ -8442,85 +8443,108 @@ tbody tr {
     --space-xl: 34px;
     --space-xxl: 55px;
 
-    /* Cool Titanium Studio Palette (Zero Muddy Brown / Zero Sepia) */
-    --ui-canvas: #f8fafc;
-    --ui-surface: #ffffff;
-    --ui-surface-subtle: #f1f5f9;
-    --ui-border: #e2e8f0;
-    --ui-border-strong: #cbd5e1;
-    --ui-text-primary: #0f172a;
-    --ui-text-secondary: #475569;
-    --ui-text-muted: #94a3b8;
-    
-    /* Modern Kinetic Accent Spectrum */
-    --ui-accent: #2563eb;
-    --ui-accent-hover: #1d4ed8;
-    --ui-accent-soft: rgba(37, 99, 235, 0.08);
+    /* Precision Dark System Palette */
+    --ui-canvas: #08090a;
+    --ui-surface: #121316;
+    --ui-surface-elevated: #18191d;
+    --ui-surface-hover: #1f2026;
+    --ui-border: rgba(255, 255, 255, 0.08);
+    --ui-border-hover: rgba(255, 255, 255, 0.16);
+    --ui-border-active: rgba(94, 106, 210, 0.5);
+
+    /* Text Hierarchy */
+    --ui-text-primary: #f7f8f8;
+    --ui-text-secondary: #8a8f98;
+    --ui-text-muted: #575960;
+
+    /* Kinetic Brand Accents */
+    --ui-accent: #5e6ad2;
+    --ui-accent-hover: #707be4;
+    --ui-accent-soft: rgba(94, 106, 210, 0.14);
     --ui-safe: #10b981;
-    --ui-safe-soft: #ecfdf5;
-    --ui-safe-text: #047857;
-    --ui-danger: #ef4444;
-    --ui-danger-soft: #fef2f2;
-    --ui-danger-text: #b91c1c;
+    --ui-safe-soft: rgba(16, 185, 129, 0.12);
+    --ui-safe-text: #34d399;
+    --ui-danger: #f43f5e;
+    --ui-danger-soft: rgba(244, 63, 94, 0.12);
+    --ui-danger-text: #fb7185;
 
     /* Natural Golden Ratio Spacing Curves */
     --phi-card-radius: 16px;
     --phi-card-padding: 24px; 
     --phi-card-gap: 16px;
 
-    /* Clean Studio Shadow Falloff */
+    /* Precision Hairline Shadows & Glows */
     --elevation-subtle:
-        0 1px 2px -1px rgba(15, 23, 42, 0.06),
-        0 2px 4px -1px rgba(15, 23, 42, 0.04);
+        0 1px 2px rgba(0, 0, 0, 0.6),
+        0 0 0 1px var(--ui-border);
     --elevation-card:
-        0 1px 3px 0 rgba(15, 23, 42, 0.04),
-        0 4px 16px -2px rgba(15, 23, 42, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+        0 4px 20px -2px rgba(0, 0, 0, 0.7),
+        0 0 0 1px var(--ui-border),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
     --elevation-elevated:
-        0 8px 24px -4px rgba(15, 23, 42, 0.08),
-        0 16px 40px -8px rgba(37, 99, 235, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+        0 12px 32px -4px rgba(0, 0, 0, 0.8),
+        0 0 0 1px var(--ui-border-hover),
+        0 0 24px rgba(94, 106, 210, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
-/* Crisp Clean Slate Background with Kinetic Mesh Depth */
+/* Atmospheric Precision Dark Canvas with Ambient Top Glow */
 body {
-    background-color: #f8fafc !important;
-    color: #0f172a !important;
+    background-color: #08090a !important;
+    color: #f7f8f8 !important;
     background-image:
-        radial-gradient(ellipse 70% 50% at 85% -10%, rgba(37, 99, 235, 0.06), transparent 70%),
-        radial-gradient(ellipse 60% 40% at 15% 200px, rgba(16, 185, 129, 0.04), transparent 60%),
-        radial-gradient(circle 800px at 50% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 100%) !important;
+        radial-gradient(ellipse 80% 40% at 50% -15%, rgba(94, 106, 210, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 85% 25%, rgba(56, 189, 248, 0.06), transparent 50%),
+        linear-gradient(to bottom, #08090a 0%, #0c0d0f 100%) !important;
     background-attachment: fixed;
 }
 
-/* Card Surfaces with Clean Modern Frosted Glass */
+/* Card Surfaces in Precision Dark Frosted Glass */
 .summary,
 .what-if-card,
 .stat-card,
 .bunk-card {
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
+    background: rgba(18, 19, 22, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: var(--phi-card-radius) !important;
     box-shadow: var(--elevation-card) !important;
+    color: #f7f8f8 !important;
     transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.18s ease !important;
 }
 
-/* Clean Elevation on Hover */
+.summary h2,
+.summary h3,
+.bunk-card h3 {
+    color: #ffffff !important;
+}
+
+.summary p,
+.bunk-card p {
+    color: #8a8f98 !important;
+}
+
+/* Hover Elevation */
 .summary:hover,
 .what-if-card:hover,
 .bunk-card:hover {
     box-shadow: var(--elevation-elevated) !important;
-    border-color: #cbd5e1 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
 }
 
-/* Header: Modern Studio Glass */
+/* Sticky Header: Dark Glassmorphic Bar */
 .dashboard-header {
-    background: rgba(255, 255, 255, 0.92) !important;
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05),
-                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    background: rgba(14, 15, 18, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.dashboard-header p {
+    color: #8a8f98 !important;
 }
 
 /* Stat Cards Golden Ratio Tuning */
@@ -8543,24 +8567,40 @@ body {
     justify-content: space-between;
 }
 
+.stat-card span {
+    color: #8a8f98 !important;
+}
+
+.stat-card strong {
+    color: #ffffff !important;
+    font-size: 34px !important;
+}
+
+.stat-card small {
+    color: #575960 !important;
+}
+
 .stat-card.overall {
-    background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 60%, #e0effe 100%) !important;
-    border: 1px solid rgba(37, 99, 235, 0.25) !important;
+    background: linear-gradient(135deg, rgba(24, 25, 32, 0.95) 0%, rgba(18, 19, 24, 0.95) 100%) !important;
+    border: 1px solid rgba(94, 106, 210, 0.35) !important;
     box-shadow:
-        0 2px 6px -2px rgba(37, 99, 235, 0.08),
-        0 8px 24px -4px rgba(37, 99, 235, 0.10) !important;
+        0 4px 20px -2px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(94, 106, 210, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 .stat-card.overall span {
-    color: #2563eb !important;
+    color: #818cf8 !important;
 }
 
 .stat-card.overall strong {
-    color: #1e40af !important;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 50%, #818cf8 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
 }
 
 .stat-card.overall small {
-    color: #3b82f6 !important;
+    color: #a5b4fc !important;
 }
 
 /* Refined Optical Numerals with Golden Proportion Tracking */
@@ -8598,7 +8638,7 @@ body {
 
 /* 1. Global Typographic Scale & Optical Lettering */
 h1, h2, h3, h4 {
-    color: #1c1917;
+    color: #f7f8f8;
     letter-spacing: -0.025em;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
@@ -8608,53 +8648,58 @@ h2 {
     font-size: 26px;
     font-weight: 600;
     line-height: 1.25;
+    color: #ffffff;
 }
 
 h3 {
     font-size: 17px;
     font-weight: 700;
     line-height: 1.35;
+    color: #ffffff;
 }
 
 p, span, small, label {
     -webkit-font-smoothing: antialiased;
 }
 
-/* 2. Universal Tactical Buttons (Golden Spring Kinematics) */
+/* 2. Precision Dark Tactical Buttons (Linear Indigo Spring) */
 .attendance-button,
 button[type="submit"]:not(.profile-menu-action),
 .events-submit-button {
     font-family: inherit;
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: 0.015em;
-    border-radius: var(--space-md);
-    background: linear-gradient(var(--golden-angle), #1c1917 0%, #292524 65%, #44403c 100%) !important;
-    color: #fffdfa !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 2px 4px -1px rgba(28, 25, 23, 0.15),
-                0 4px 12px -2px rgba(28, 25, 23, 0.20) !important;
+    border-radius: 10px;
+    background: #5e6ad2 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4),
+                0 0 16px rgba(94, 106, 210, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.16s ease !important;
+                background-color 0.16s ease !important;
     cursor: pointer;
 }
 
 .attendance-button:hover,
 button[type="submit"]:not(.profile-menu-action):hover,
 .events-submit-button:hover {
-    transform: translateY(-1.618px) scale(1.008);
-    box-shadow: 0 4px 12px -2px rgba(28, 25, 23, 0.25),
-                0 8px 24px -4px rgba(245, 158, 11, 0.25) !important;
+    background: #6875e5 !important;
+    transform: translateY(-1.5px) scale(1.008);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5),
+                0 0 24px rgba(94, 106, 210, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }
 
 .attendance-button:active,
 button[type="submit"]:not(.profile-menu-action):active,
 .events-submit-button:active {
-    transform: translateY(0.618px) scale(0.992);
-    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.2) !important;
+    transform: translateY(0.5px) scale(0.992);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* 3. Input Micro-Geometry & Golden Amber Focus Rings */
+/* 3. Dark Input Micro-Geometry & Indigo Focus Rings */
 input[type="text"],
 input[type="password"],
 input[type="number"],
@@ -8662,55 +8707,81 @@ input[type="date"],
 input[type="search"],
 select,
 textarea {
-    border-radius: 11px;
-    border: 1px solid rgba(231, 226, 217, 0.95);
-    background: #ffffff;
-    color: #1c1917;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: #141518;
+    color: #f7f8f8;
     font-family: inherit;
     font-size: 14px;
-    padding: 10px 14px;
+    padding: 11px 14px;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-    box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.02);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    background-color: #fffdfa;
-    border-color: #f59e0b;
-    box-shadow: 0 0 0 3.618px rgba(245, 158, 11, 0.18),
-                inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    background-color: #18191d;
+    border-color: #5e6ad2;
+    box-shadow: 0 0 0 3px rgba(94, 106, 210, 0.25),
+                inset 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-/* 4. Page Nav Pill Symmetry */
+/* 4. Page Nav Pill Symmetry (Dark Precision Segmented Control) */
+.page-nav {
+    background: rgba(18, 19, 22, 0.8) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 14px !important;
+    padding: 6px !important;
+    gap: 6px !important;
+}
+
 .page-nav a {
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #8a8f98 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .page-nav a:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.05) !important;
     transform: translateY(-1px);
 }
 
-/* 5. Mobile Bottom Bar Golden Proportion Polish */
+.page-nav a.active {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 5. Mobile Bottom Bar Precision Dark */
 .mobile-bottom-nav {
-    background: rgba(255, 253, 249, 0.92) !important;
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border-top: 1px solid rgba(231, 226, 217, 0.85);
-    box-shadow: 0 -4px 20px rgba(28, 25, 23, 0.04);
+    background: rgba(10, 11, 13, 0.92) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.7);
 }
 
 .mobile-nav-link {
+    color: #71767f !important;
     transition: transform 0.15s ease, color 0.15s ease;
 }
 
+.mobile-nav-link:hover,
 .mobile-nav-link.active {
-    color: #92400e;
+    color: #5e6ad2 !important;
 }
 
 .mobile-nav-link.active svg {
-    stroke: #b45309;
+    stroke: #5e6ad2 !important;
     stroke-width: 2.25;
 }
 
@@ -8718,8 +8789,8 @@ textarea:focus {
 .club-card,
 .event-card {
     border-radius: var(--phi-card-radius);
-    border: 1px solid rgba(231, 226, 217, 0.9);
-    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(18, 19, 22, 0.85) !important;
     box-shadow: var(--elevation-card);
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -8730,7 +8801,7 @@ textarea:focus {
 .event-card:hover {
     transform: translateY(-2.618px);
     box-shadow: var(--elevation-elevated);
-    border-color: rgba(214, 207, 196, 0.95);
+    border-color: rgba(255, 255, 255, 0.16) !important;
 }
 
 /* 7. Kicker Eyebrows Golden Tracking */
@@ -8743,7 +8814,7 @@ textarea:focus {
     font-weight: 750;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #8c7e72;
+    color: #5e6ad2 !important;
     display: inline-block;
 }
 
@@ -8761,31 +8832,31 @@ textarea:focus {
     position: sticky;
     top: 14px;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.90) !important;
+    background: rgba(14, 15, 18, 0.85) !important;
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06),
-                0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
 }
 
 /* 2. Text Masking & Shimmer */
 .dashboard-header h1 {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #818cf8 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     display: inline-block;
-    filter: drop-shadow(0 1px 1px rgba(37, 99, 235, 0.12));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 .target-hero-number strong,
 .safe-leaves-hero-number strong {
-    background: linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #3b82f6 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 60%, #818cf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-/* 3. Claymorphism: Soft-Volumetric Tactile Pills & Badges */
+/* 3. Claymorphism: Soft-Volumetric Tactile Pills & Badges in Dark Mode */
 .stat-margin-pill,
 .margin-badge,
 .target-stat-pill,
@@ -8793,43 +8864,43 @@ textarea:focus {
 .today-remaining-pill {
     position: relative;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.85),
-        inset -1px -1.5px 2px rgba(0, 0, 0, 0.04),
-        0 2px 6px rgba(0, 0, 0, 0.04) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
 .stat-margin-pill.safe,
 .margin-badge.safe {
-    background: #ecfdf5 !important;
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-        inset -1px -1.5px 2px rgba(4, 120, 87, 0.12),
-        0 3px 8px rgba(4, 120, 87, 0.08) !important;
+        0 0 14px rgba(16, 185, 129, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
 }
 
 .stat-margin-pill.danger,
 .margin-badge.danger {
-    background: #fef2f2 !important;
+    background: rgba(244, 63, 94, 0.16) !important;
+    color: #fb7185 !important;
+    border: 1px solid rgba(244, 63, 94, 0.35) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-        inset -1px -1.5px 2px rgba(185, 28, 28, 0.12),
-        0 3px 8px rgba(185, 28, 28, 0.08) !important;
+        0 0 14px rgba(244, 63, 94, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
 }
 
-/* 4. Glassmorphism Card Panels & Self-Drawing Light Borders */
+/* 4. Glassmorphism Card Panels & Precision Dark Borders */
 .summary,
 .what-if-card,
 .today-attendance-card,
 .bunk-card {
     position: relative;
-    background: rgba(255, 255, 255, 0.94) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid #e2e8f0 !important;
+    background: rgba(18, 19, 22, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow:
-        0 1px 3px rgba(15, 23, 42, 0.03),
-        0 8px 24px -4px rgba(15, 23, 42, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+        0 4px 20px -2px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 
 /* 5. Fluid Kinematic Microinteractions (3D Magnetic Perspective) */
@@ -8915,35 +8986,36 @@ textarea:focus {
     }
 }
 
-/* Subject Filter Buttons with Claymorphic Tactility */
+/* Subject Filter Buttons with Dark Precision Tactility */
 .subject-filter-button {
     border-radius: 9999px !important;
-    border: 1px solid #e2e8f0 !important;
-    background: #ffffff !important;
-    color: #475569 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(25, 26, 30, 0.9) !important;
+    color: #8a8f98 !important;
     font-size: 13px !important;
-    font-weight: 650 !important;
+    font-weight: 600 !important;
     padding: 7px 16px !important;
-    box-shadow: inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-                0 2px 6px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 2px 6px rgba(0, 0, 0, 0.4) !important;
     transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .subject-filter-button:hover {
     transform: translateY(-1px);
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    background: rgba(35, 36, 42, 0.95) !important;
 }
 
 .subject-filter-button.active {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    background: #5e6ad2 !important;
     color: #ffffff !important;
-    border-color: #0f172a !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18) !important;
+    border-color: #5e6ad2 !important;
+    box-shadow: 0 0 16px rgba(94, 106, 210, 0.4) !important;
 }
 
 .subject-filter-button.active span {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.25);
     color: #ffffff;
     padding: 2px 7px;
     border-radius: 999px;
@@ -8953,13 +9025,22 @@ textarea:focus {
 /* Profile Menu Floating Glass Droplet */
 .profile-menu-panel {
     border-radius: 18px !important;
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(20, 21, 26, 0.95) !important;
     backdrop-filter: blur(24px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.12),
-                0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+    color: #f7f8f8 !important;
     animation: menuDrop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.profile-menu-identity strong {
+    color: #ffffff !important;
+}
+
+.profile-menu-identity span {
+    color: #8a8f98 !important;
 }
 
 @keyframes menuDrop {
@@ -8973,35 +9054,124 @@ textarea:focus {
     }
 }
 
-/* Stepper Input Buttons Kinetic Springs */
+/* Stepper Input Buttons Precision Springs */
 .stepper-btn {
     width: 38px;
     height: 38px;
     border-radius: 10px !important;
-    background: #faf7f2 !important;
-    border: 1px solid rgba(231, 226, 217, 0.9) !important;
-    color: #44403c !important;
+    background: #18191d !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    color: #f7f8f8 !important;
     font-size: 16px !important;
     font-weight: 700 !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.8),
-                0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 1px 3px rgba(0, 0, 0, 0.4) !important;
     transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease !important;
 }
 
 .stepper-btn:hover {
-    background: #ffffff !important;
-    border-color: #f59e0b !important;
-    color: #92400e !important;
+    background: #23252a !important;
+    border-color: #5e6ad2 !important;
+    color: #ffffff !important;
     transform: translateY(-1px);
 }
 
 .stepper-btn:active {
     transform: translateY(1px) scale(0.96);
-    background: #f3ede4 !important;
+    background: #121316 !important;
 }
+
+/* Universal Dark Data Display Overrides */
+.table-container {
+    background: rgba(18, 19, 22, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: var(--elevation-card) !important;
+}
+
+table th {
+    background: #141518 !important;
+    color: #8a8f98 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+table td {
+    color: #f7f8f8 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.subject-attendance-row:hover td {
+    background-color: rgba(94, 106, 210, 0.08) !important;
+}
+
+.subject-code-tag {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #818cf8 !important;
+    border: 1px solid rgba(94, 106, 210, 0.25) !important;
+}
+
+.subject-health-summary-pills .subject-summary-pill.total {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f7f8f8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.subject-health-summary-pills .subject-summary-pill.safe {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+.subject-health-summary-pills .subject-summary-pill.danger {
+    background: rgba(244, 63, 94, 0.16) !important;
+    color: #fb7185 !important;
+    border: 1px solid rgba(244, 63, 94, 0.35) !important;
+}
+
+.unified-choice {
+    background: rgba(20, 21, 26, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #f7f8f8 !important;
+}
+
+.unified-choice strong {
+    color: #ffffff !important;
+}
+
+.unified-choice small {
+    color: #8a8f98 !important;
+}
+
+.unified-choice:hover {
+    background: rgba(28, 30, 36, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.unified-choice.active {
+    background: rgba(94, 106, 210, 0.16) !important;
+    border-color: #5e6ad2 !important;
+    box-shadow: 0 0 16px rgba(94, 106, 210, 0.25) !important;
+}
+
+.unified-choice.active strong {
+    color: #818cf8 !important;
+}
+
+.today-attendance-card {
+    background: rgba(18, 19, 22, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.today-attendance-stats {
+    background: #141518 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#today-present-count { color: #34d399 !important; }
+#today-absent-count { color: #fb7185 !important; }
+#today-remaining-count { color: #818cf8 !important; }
 
 
