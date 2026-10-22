@@ -8712,3 +8712,152 @@ textarea:focus {
     color: #8c7e72;
     display: inline-block;
 }
+
+/* ==========================================================================
+   TRENDING PREMIUM DESIGN SYSTEM:
+   - Sticky Frosted Glassmorphism Header
+   - Subtle Text Masking (Metallic Gold & Obsidian Sheen)
+   - Claymorphism Tactile Soft-Volumetric Pills & Badges
+   - Dynamic 3D Cursor Tilt Microinteractions
+   - Scrollytelling Reveal & Fluid Kinematic Curves
+   ========================================================================== */
+
+/* 1. Sticky Glassmorphism Header */
+.dashboard-header {
+    position: sticky;
+    top: 14px;
+    z-index: 40;
+    background: rgba(255, 253, 249, 0.88) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(231, 226, 217, 0.75) !important;
+    box-shadow: 0 10px 30px -10px rgba(120, 113, 108, 0.08),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset !important;
+}
+
+/* 2. Text Masking & Shimmer */
+.dashboard-header h1 {
+    background: linear-gradient(135deg, #1c1917 0%, #44403c 45%, #92400e 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    display: inline-block;
+    filter: drop-shadow(0 1px 1px rgba(245, 158, 11, 0.12));
+}
+
+.target-hero-number strong,
+.safe-leaves-hero-number strong {
+    background: linear-gradient(135deg, #78350f 0%, #92400e 55%, #b45309 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 3. Claymorphism: Soft-Volumetric Tactile Pills & Badges */
+.stat-margin-pill,
+.margin-badge,
+.target-stat-pill,
+.today-stat-pill,
+.today-remaining-pill {
+    position: relative;
+    box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.85),
+        inset -1px -1.5px 2px rgba(0, 0, 0, 0.04),
+        0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+.stat-margin-pill.safe,
+.margin-badge.safe {
+    background: #ecfdf5 !important;
+    box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
+        inset -1px -1.5px 2px rgba(4, 120, 87, 0.12),
+        0 3px 8px rgba(4, 120, 87, 0.08) !important;
+}
+
+.stat-margin-pill.danger,
+.margin-badge.danger {
+    background: #fef2f2 !important;
+    box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
+        inset -1px -1.5px 2px rgba(185, 28, 28, 0.12),
+        0 3px 8px rgba(185, 28, 28, 0.08) !important;
+}
+
+/* 4. Glassmorphism Card Panels & Self-Drawing Light Borders */
+.summary,
+.what-if-card,
+.today-attendance-card,
+.bunk-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(231, 226, 217, 0.85) !important;
+    box-shadow:
+        0 1px 2px rgba(28, 25, 23, 0.02),
+        0 8px 24px -4px rgba(28, 25, 23, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 5. Fluid Kinematic Microinteractions (3D Magnetic Perspective) */
+.stat-card {
+    transform-style: preserve-3d;
+    perspective: 800px;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px) rotateX(1deg) rotateY(-1deg);
+    box-shadow:
+        0 12px 28px -6px rgba(28, 25, 23, 0.07),
+        0 0 0 1px rgba(245, 158, 11, 0.22) inset !important;
+}
+
+.stat-card.overall:hover {
+    box-shadow:
+        0 14px 32px -6px rgba(245, 158, 11, 0.18),
+        0 0 0 1px rgba(245, 158, 11, 0.35) inset !important;
+}
+
+/* 6. Self-Drawing Fluid Progress & Meters */
+.subject-mini-meter-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.subject-mini-meter-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: lightSweep 2.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes lightSweep {
+    0% { transform: translateX(-100%); }
+    60%, 100% { transform: translateX(100%); }
+}
+
+/* 7. Scrollytelling Subtle Fade & Entrance */
+@media (prefers-reduced-motion: no-preference) {
+    .summary,
+    .what-if-card,
+    .stat-card,
+    .today-attendance-card {
+        animation: cardFloatIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardFloatIn {
+        from {
+            opacity: 0.85;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
