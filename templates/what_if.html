@@ -180,9 +180,8 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">TODAY</span>
-            <h2>Today</h2>
-            <p>Plan the classes you will attend or skip today.</p>
+            <span class="what-if-kicker">IMMEDIATE</span>
+            <h2>Today's Lectures</h2>
         </div>
 
         {% if not planner_loaded %}
@@ -206,9 +205,8 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">SESSIONAL</span>
+            <span class="what-if-kicker">CHECKPOINT</span>
             <h2>Sessional Checkpoints</h2>
-            <p>Plan your attendance through the sessional checkpoints.</p>
         </div>
 
         {% if not planner_loaded %}
@@ -248,7 +246,7 @@
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
             <span class="what-if-kicker">
-                {% if scenario == "until-date" %}SCENARIO 3{% elif scenario == "target" %}SCENARIO 4{% else %}SCENARIO 5{% endif %}
+                {% if scenario == "until-date" %}CALENDAR{% elif scenario == "target" %}GOAL{% else %}MARGIN{% endif %}
             </span>
             <h2>
                 {% if scenario == "until-date" %}
@@ -259,15 +257,6 @@
                 Safe Leaves
                 {% endif %}
             </h2>
-            <p>
-                {% if scenario == "until-date" %}
-                Plan attendance up to a date.
-                {% elif scenario == "target" %}
-                Find the classes needed to reach your target.
-                {% else %}
-                Find how many classes you can safely skip.
-                {% endif %}
-            </p>
         </div>
 
         {% if not planner_loaded %}

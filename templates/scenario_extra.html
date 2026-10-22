@@ -70,25 +70,25 @@
     {% endif %}
 
     {% if until_date_scenario and until_date_scenario.valid %}
-    <div class="what-if-result">
-        <div class="what-if-projection">
-            <div>
-                <span>Starting point</span>
-                <strong>{{ until_date_scenario.starting.percentage }}%</strong>
-                <small>{{ until_date_scenario.starting.attended }} / {{ until_date_scenario.starting.total }}</small>
+    <div class="what-if-result date-plan-result-flow">
+        <div class="date-plan-result-hero">
+            <div class="date-plan-flow-col">
+                <span class="date-plan-flow-label">Current</span>
+                <strong class="date-plan-flow-val">{{ until_date_scenario.starting.percentage }}%</strong>
+                <span class="date-plan-flow-meta">{{ until_date_scenario.starting.attended }}/{{ until_date_scenario.starting.total }}</span>
             </div>
-            <div class="what-if-arrow">→</div>
-            <div>
-                <span>After your selected days</span>
-                <strong>{{ until_date_scenario.projected_percentage }}%</strong>
-                <small>{{ until_date_scenario.projected_attended }} / {{ until_date_scenario.projected_total }}</small>
+            <div class="date-plan-flow-arrow">→</div>
+            <div class="date-plan-flow-col projected">
+                <span class="date-plan-flow-label">Projected</span>
+                <strong class="date-plan-flow-val">{{ until_date_scenario.projected_percentage }}%</strong>
+                <span class="date-plan-flow-meta">{{ until_date_scenario.projected_attended }}/{{ until_date_scenario.projected_total }}</span>
             </div>
         </div>
-        <p class="what-if-verdict">
-            <strong>{{ until_date_scenario.attended_days }}</strong> attend day(s) ·
-            <strong>{{ until_date_scenario.bunk_days }}</strong> skip day(s) ·
-            <strong>{{ until_date_scenario.planned_classes }}</strong> planned class(es).
-        </p>
+        <div class="date-plan-summary-pills">
+            <span class="date-plan-pill attend">{{ until_date_scenario.attended_days }} attend day{% if until_date_scenario.attended_days != 1 %}s{% endif %}</span>
+            <span class="date-plan-pill bunk">{{ until_date_scenario.bunk_days }} skip day{% if until_date_scenario.bunk_days != 1 %}s{% endif %}</span>
+            <span class="date-plan-pill total">{{ until_date_scenario.planned_classes }} classes planned</span>
+        </div>
     </div>
     {% endif %}
 </div>
