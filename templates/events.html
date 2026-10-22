@@ -55,10 +55,9 @@
     {% else %}
     <section class="events-empty">
         <div class="events-empty-icon">✦</div>
-        <span class="clubs-kicker">WAITING FOR THE FIRST VERIFIED EVENT</span>
-        <h3>Nothing published yet.</h3>
-        <p>When an event is found through Instagram, WhatsApp, Telegram, posters, clubs, departments or students, TEIN can collect it here after verification.</p>
-        <a class="events-empty-action" href="{{ url_for('submit_event_page') }}">Be the first to submit one →</a>
+        <span class="clubs-kicker">FEED</span>
+        <h3>No verified events yet.</h3>
+        <a class="events-empty-action" href="{{ url_for('submit_event_page') }}">Submit an event →</a>
     </section>
     {% endif %}
 </div>
