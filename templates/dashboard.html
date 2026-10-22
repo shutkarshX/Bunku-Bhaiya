@@ -692,9 +692,32 @@
     <!-- SUBJECT ATTENDANCE -->
     <!-- ================================= -->
 
-    <div class="summary">
-        <span class="what-if-kicker">ACADEMICS</span>
-        <h2>Subject Attendance</h2>
+    <div class="summary subject-attendance-header-card">
+        <div class="subject-header-main">
+            <div>
+                <span class="what-if-kicker">ACADEMICS</span>
+                <h2>Subject Attendance</h2>
+            </div>
+            {% if attendance.subjects %}
+            {% set total_subs = attendance.subjects|length %}
+            {% set safe_count = namespace(val=0) %}
+            {% set danger_count = namespace(val=0) %}
+            {% for s in attendance.subjects %}
+                {% if s.get("percentageOfLec", 0)|float >= 75 %}
+                    {% set safe_count.val = safe_count.val + 1 %}
+                {% else %}
+                    {% set danger_count.val = danger_count.val + 1 %}
+                {% endif %}
+            {% endfor %}
+            <div class="subject-health-summary-pills">
+                <span class="subject-summary-pill total">{{ total_subs }} subjects</span>
+                <span class="subject-summary-pill safe">{{ safe_count.val }} safe (&ge;75%)</span>
+                {% if danger_count.val > 0 %}
+                <span class="subject-summary-pill danger">{{ danger_count.val }} need recovery</span>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
     </div>
 
 
