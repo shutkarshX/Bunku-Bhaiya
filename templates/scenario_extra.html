@@ -745,11 +745,13 @@
 </script>
 
 {% elif scenario == "target" %}
-<div class="what-if-card">
-    <div class="target-capacity-card">
-        <span>Maximum reachable attendance</span>
-        <strong>{{ target_capacity.maximum_percentage }}%</strong>
-        <small>if you attend all {{ target_capacity.available_classes }} remaining classes through the academic calendar</small>
+<div class="what-if-card target-scenario-shell">
+    <div class="target-stat-banner">
+        <div class="target-stat-pill">
+            <span class="target-stat-label">Max ceiling</span>
+            <strong class="target-stat-val">{{ target_capacity.maximum_percentage }}%</strong>
+            <span class="target-stat-sub">{{ target_capacity.available_classes }} classes remaining</span>
+        </div>
     </div>
 
     {% if target_scenario and not target_scenario.valid %}
@@ -769,61 +771,50 @@
                        required>
                 <span>%</span>
             </div>
-            <small class="what-if-field-note">Enter a target from 1% to {{ target_capacity.maximum_percentage }}%.</small>
         </div>
-        <button class="attendance-button" type="submit">Find Classes Needed</button>
+        <button class="attendance-button" type="submit">Calculate Target</button>
     </form>
 
     {% if target_scenario and target_scenario.valid %}
-    <div class="what-if-result">
-        <div class="target-summary-grid">
-            <div class="target-summary-box">
-                <span>Current effective</span>
-                <strong>{{ target_scenario.starting.percentage }}%</strong>
-            </div>
-            <div class="target-summary-box">
-                <span>Maximum possible</span>
-                <strong>{{ target_scenario.maximum_percentage }}%</strong>
-                <small>by attending all {{ target_scenario.available_classes }} remaining classes</small>
-            </div>
-        </div>
-
+    <div class="what-if-result target-result-flow">
         {% if target_scenario.status == "already_reached" %}
-        <p class="what-if-verdict"><strong>Target already reached.</strong> You are currently at {{ target_scenario.starting.percentage }}%.</p>
-        {% else %}
-        <div class="what-if-big-number">
-            <strong>{{ target_scenario.days_needed }}</strong>
-            <span>day{% if target_scenario.days_needed != 1 %}s{% endif %} to attend consecutively</span>
+        <div class="target-banner-achieved">
+            <span class="target-tag-success">Goal Met</span>
+            <div class="target-achieved-text">Currently at <strong>{{ target_scenario.starting.percentage }}%</strong> · Above target <strong>{{ target_scenario.target_attendance }}%</strong></div>
         </div>
-
-        <p class="what-if-verdict">
-            Attend <strong>{{ target_scenario.days_needed }} day{% if target_scenario.days_needed != 1 %}s{% endif %}</strong>
-            ({{ target_scenario.classes_needed }} classes total) to reach
-            <strong>{{ target_scenario.target_attendance }}%</strong>.
-        </p>
+        {% else %}
+        <div class="target-hero-card">
+            <div class="target-hero-meta">
+                <span class="target-hero-kicker">Required consecutive streak</span>
+                <div class="target-hero-number">
+                    <strong>{{ target_scenario.days_needed }}</strong>
+                    <span class="target-hero-unit">teaching day{% if target_scenario.days_needed != 1 %}s{% endif %}</span>
+                </div>
+                <div class="target-hero-sub">{{ target_scenario.classes_needed }} classes needed to hit <strong>{{ target_scenario.target_attendance }}%</strong></div>
+            </div>
+            <div class="target-hero-status">
+                <span class="target-metric-badge">Starts at {{ target_scenario.starting.percentage }}%</span>
+            </div>
+        </div>
 
         {% if target_scenario.grouped_plan %}
         <div class="target-day-plan">
             <div class="target-day-plan-header">
-                <div>
-                    <span>Come on these days</span>
-                    <small>{{ target_scenario.days_needed }} teaching day{% if target_scenario.days_needed != 1 %}s{% endif %} · {{ target_scenario.classes_needed }} classes</small>
-                </div>
+                <span class="target-plan-title">Attendance Schedule</span>
+                <span class="target-plan-total">{{ target_scenario.days_needed }} day{% if target_scenario.days_needed != 1 %}s{% endif %} · {{ target_scenario.classes_needed }} classes</span>
             </div>
 
-            {% for group in target_scenario.grouped_plan %}
-            <div class="target-day-row target-plan-{{ group.type }}">
-                <div>
-                    <span>{{ group.date_display }}</span>
-                    <small>
-                        {{ group.days }} teaching day{% if group.days != 1 %}s{% endif %}
-                        · {{ group.classes }} classes
-                        · {{ group.label }}
-                    </small>
+            <div class="target-day-list">
+                {% for group in target_scenario.grouped_plan %}
+                <div class="target-day-row target-plan-{{ group.type }}">
+                    <div class="target-day-info">
+                        <strong class="target-day-date">{{ group.date_display }}</strong>
+                        <span class="target-day-meta">{{ group.days }} day{% if group.days != 1 %}s{% endif %} · {{ group.classes }} classes</span>
+                    </div>
+                    <span class="target-attend-badge">Attend</span>
                 </div>
-                <strong>Attend</strong>
+                {% endfor %}
             </div>
-            {% endfor %}
         </div>
         {% endif %}
         {% endif %}
@@ -866,10 +857,10 @@
 </script>
 
 {% elif scenario == "safe-leaves" %}
-<div class="what-if-card">
+<div class="what-if-card safe-leaves-shell">
     <form action="/scenario/safe-leaves" method="POST" class="what-if-form">
         <div class="what-if-field">
-            <label for="safe_target_attendance">Minimum attendance</label>
+            <label for="safe_target_attendance">Minimum attendance threshold</label>
             <div class="what-if-input">
                 <input type="number" id="safe_target_attendance" name="target_attendance"
                        min="1" max="99" value="{{ safe_leaves_scenario.target_attendance if safe_leaves_scenario else 75 }}" required>
@@ -880,15 +871,28 @@
     </form>
 
     {% if safe_leaves_scenario and safe_leaves_scenario.valid %}
-    <div class="what-if-result">
-        <div class="safe-leave-box">
-            <span>Maximum Safe Leave</span>
-            <strong>{{ safe_leaves_scenario.maximum_leave }}</strong>
-            <p>{{ safe_leaves_scenario.maximum_leave_days }} day(s) + {{ safe_leaves_scenario.maximum_leave_remaining_classes }} class(es), through {{ safe_leaves_scenario.semester_end_display }}.</p>
-        </div>
-        <p class="what-if-verdict">If you use every safe leave and attend all other available classes, projected attendance is <strong>{{ safe_leaves_scenario.projected_percentage }}%</strong>.</p>
+    <div class="what-if-result safe-leaves-result-flow">
         {% if safe_leaves_scenario.starting.percentage < safe_leaves_scenario.target_attendance %}
-        <p class="what-if-note">You are currently below the selected minimum, so no additional safe leave is available until attendance recovers.</p>
+        <div class="safe-leaves-deficit-banner">
+            <span class="safe-leaves-deficit-tag">Below Threshold</span>
+            <div class="safe-leaves-deficit-text">Currently at <strong>{{ safe_leaves_scenario.starting.percentage }}%</strong>. Needs recovery before taking safe leave.</div>
+        </div>
+        {% else %}
+        <div class="safe-leaves-hero-card">
+            <div class="safe-leaves-hero-meta">
+                <span class="safe-leaves-hero-kicker">Available Bunk Allowance</span>
+                <div class="safe-leaves-hero-number">
+                    <strong>{{ safe_leaves_scenario.maximum_leave }}</strong>
+                    <span class="safe-leaves-hero-unit">total classes</span>
+                </div>
+                <div class="safe-leaves-hero-sub">
+                    Equivalent to <strong>{{ safe_leaves_scenario.maximum_leave_days }} day(s)</strong> + <strong>{{ safe_leaves_scenario.maximum_leave_remaining_classes }} class(es)</strong> through {{ safe_leaves_scenario.semester_end_display }}.
+                </div>
+            </div>
+            <div class="safe-leaves-hero-status">
+                <span class="safe-leaves-projected-badge">Projected: {{ safe_leaves_scenario.projected_percentage }}%</span>
+            </div>
+        </div>
         {% endif %}
     </div>
     {% endif %}
