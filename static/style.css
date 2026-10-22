@@ -8448,7 +8448,7 @@ tbody tr {
     --color-grade-surface: #141215;
     --color-grade-surface-elevated: #1b171c;
     --color-grade-border: rgba(255, 255, 255, 0.08);
-    --color-grade-border-hover: rgba(244, 114, 182, 0.35);
+    --color-grade-border-hover: rgba(255, 143, 163, 0.35);
     --color-grade-midtone: #a8a29e;
     --color-grade-highlight: #fafaf9;
     --color-grade-ambient: #0a090b;
@@ -8469,7 +8469,7 @@ tbody tr {
     --elevation-elevated:
         0 12px 32px -4px rgba(0, 0, 0, 0.9),
         0 0 0 1px var(--color-grade-border-hover),
-        0 0 24px rgba(244, 114, 182, 0.15),
+        0 0 24px rgba(255, 143, 163, 0.15),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
@@ -8478,9 +8478,9 @@ body {
     background-color: #0a090b !important;
     color: #fafaf9 !important;
     background-image:
-        radial-gradient(circle at 50% -20%, rgba(244, 114, 182, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 50% -20%, rgba(255, 143, 163, 0.12) 0%, transparent 55%),
         radial-gradient(circle at 85% 20%, rgba(251, 146, 60, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(244, 114, 182, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 15% 75%, rgba(255, 143, 163, 0.05) 0%, transparent 50%),
         linear-gradient(to bottom, #0a090b 0%, #100e11 100%) !important;
     background-attachment: fixed;
 }
@@ -8520,7 +8520,7 @@ body {
 .club-card:hover,
 .event-card:hover {
     box-shadow: var(--elevation-elevated) !important;
-    border-color: rgba(244, 114, 182, 0.35) !important;
+    border-color: rgba(255, 143, 163, 0.35) !important;
 }
 
 /* Hero Header with Frosted Glass & Hairline Edge */
@@ -8537,7 +8537,7 @@ body {
     background: linear-gradient(135deg, #ffffff 0%, #fbcfe8 45%, #fb923c 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 2px 8px rgba(244, 114, 182, 0.25)) !important;
+    filter: drop-shadow(0 2px 8px rgba(255, 143, 163, 0.25)) !important;
 }
 
 .dashboard-header p {
@@ -8587,7 +8587,7 @@ body {
 }
 
 .stat-card.overall span {
-    background: linear-gradient(135deg, #f472b6 0%, #fb923c 100%) !important;
+    background: linear-gradient(135deg, #ff8fa3 0%, #fb923c 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
 }
@@ -8669,11 +8669,11 @@ button[type="submit"]:not(.profile-menu-action),
     font-weight: 600;
     letter-spacing: 0.015em;
     border-radius: 10px;
-    background: linear-gradient(135deg, #f472b6 0%, #fb923c 100%) !important;
+    background: linear-gradient(135deg, #ff8fa3 0%, #fb923c 100%) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(244, 114, 182, 0.4) !important;
+    border: 1px solid rgba(255, 143, 163, 0.4) !important;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5),
-                0 0 20px rgba(244, 114, 182, 0.35),
+                0 0 20px rgba(255, 143, 163, 0.35),
                 inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
@@ -8722,8 +8722,8 @@ select:focus,
 textarea:focus {
     outline: none;
     background-color: #151821;
-    border-color: #f472b6;
-    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25),
+    border-color: #ff8fa3;
+    box-shadow: 0 0 0 3px rgba(255, 143, 163, 0.25),
                 inset 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
@@ -8753,10 +8753,10 @@ textarea:focus {
 }
 
 .page-nav a.active {
-    background: linear-gradient(135deg, rgba(244, 114, 182, 0.16) 0%, rgba(251, 146, 60, 0.16) 100%) !important;
-    color: #f472b6 !important;
-    border: 1px solid rgba(244, 114, 182, 0.4) !important;
-    box-shadow: 0 0 16px rgba(244, 114, 182, 0.25),
+    background: linear-gradient(135deg, rgba(255, 143, 163, 0.16) 0%, rgba(251, 146, 60, 0.16) 100%) !important;
+    color: #ff8fa3 !important;
+    border: 1px solid rgba(255, 143, 163, 0.4) !important;
+    box-shadow: 0 0 16px rgba(255, 143, 163, 0.25),
                 inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
@@ -8776,11 +8776,11 @@ textarea:focus {
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
-    color: #f472b6 !important;
+    color: #ff8fa3 !important;
 }
 
 .mobile-nav-link.active svg {
-    stroke: #f472b6 !important;
+    stroke: #ff8fa3 !important;
     stroke-width: 2.25;
 }
 
@@ -8800,7 +8800,7 @@ textarea:focus {
 .event-card:hover {
     transform: translateY(-2.618px);
     box-shadow: var(--elevation-elevated);
-    border-color: rgba(244, 114, 182, 0.35) !important;
+    border-color: rgba(255, 143, 163, 0.35) !important;
 }
 
 /* 7. Kicker Eyebrows Tracking */
@@ -8813,7 +8813,7 @@ textarea:focus {
     font-weight: 750;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    background: linear-gradient(135deg, #f472b6 0%, #fb923c 100%);
+    background: linear-gradient(135deg, #ff8fa3 0%, #fb923c 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
@@ -8847,12 +8847,12 @@ textarea:focus {
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     display: inline-block;
-    filter: drop-shadow(0 2px 8px rgba(244, 114, 182, 0.25)) !important;
+    filter: drop-shadow(0 2px 8px rgba(255, 143, 163, 0.25)) !important;
 }
 
 .target-hero-number strong,
 .safe-leaves-hero-number strong {
-    background: linear-gradient(135deg, #f472b6 0%, #fb7185 40%, #fb923c 100%) !important;
+    background: linear-gradient(135deg, #ff8fa3 0%, #fb7185 40%, #fb923c 100%) !important;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -8917,7 +8917,7 @@ textarea:focus {
     transform: translateY(-3px) rotateX(1deg) rotateY(-1deg);
     box-shadow:
         0 12px 32px -4px rgba(0, 0, 0, 0.9),
-        0 0 0 1px rgba(244, 114, 182, 0.35) inset !important;
+        0 0 0 1px rgba(255, 143, 163, 0.35) inset !important;
 }
 
 .stat-card.overall:hover {
@@ -9128,14 +9128,14 @@ header p,
 .club-filter:hover {
     background: rgba(35, 26, 36, 0.95) !important;
     color: #ffffff !important;
-    border-color: rgba(244, 114, 182, 0.4) !important;
+    border-color: rgba(255, 143, 163, 0.4) !important;
 }
 
 .club-filter.active {
-    background: linear-gradient(135deg, rgba(244, 114, 182, 0.2) 0%, rgba(251, 146, 60, 0.2) 100%) !important;
-    color: #f472b6 !important;
-    border-color: #f472b6 !important;
-    box-shadow: 0 0 16px rgba(244, 114, 182, 0.3) !important;
+    background: linear-gradient(135deg, rgba(255, 143, 163, 0.2) 0%, rgba(251, 146, 60, 0.2) 100%) !important;
+    color: #ff8fa3 !important;
+    border-color: #ff8fa3 !important;
+    box-shadow: 0 0 16px rgba(255, 143, 163, 0.3) !important;
 }
 
 .club-card {
@@ -9150,7 +9150,7 @@ header p,
 
 .club-card-fallback span {
     background: #1e1720 !important;
-    color: #f472b6 !important;
+    color: #ff8fa3 !important;
 }
 
 .club-card-profile-image,
@@ -9168,7 +9168,7 @@ header p,
 .club-card:hover .club-card-arrow {
     color: #ffffff !important;
     background: #ea580c !important;
-    border-color: #f472b6 !important;
+    border-color: #ff8fa3 !important;
 }
 
 .club-card h3 {
@@ -9180,7 +9180,7 @@ header p,
 }
 
 .club-card-category {
-    color: #f472b6 !important;
+    color: #ff8fa3 !important;
 }
 
 /* Events Page Overrides */
@@ -9206,8 +9206,8 @@ header p,
 
 .events-empty-icon {
     background: linear-gradient(135deg, #1a131c 0%, #261b24 100%) !important;
-    color: #f472b6 !important;
-    border: 1px solid rgba(244, 114, 182, 0.3) !important;
+    color: #ff8fa3 !important;
+    border: 1px solid rgba(255, 143, 163, 0.3) !important;
 }
 
 .events-empty h3 {
@@ -9219,9 +9219,9 @@ header p,
 }
 
 .events-empty-action {
-    background: linear-gradient(135deg, #f472b6 0%, #fb923c 100%) !important;
+    background: linear-gradient(135deg, #ff8fa3 0%, #fb923c 100%) !important;
     color: #ffffff !important;
-    box-shadow: 0 0 20px rgba(244, 114, 182, 0.35) !important;
+    box-shadow: 0 0 20px rgba(255, 143, 163, 0.35) !important;
 }
 
 .events-empty-action:hover {
@@ -9269,7 +9269,7 @@ header p,
 }
 
 .password-toggle-btn:hover {
-    color: #f472b6 !important;
+    color: #ff8fa3 !important;
 }
 
 /* What-If Planner Full Midnight Cyan Glass Harmonization */
@@ -9285,7 +9285,7 @@ header p,
 }
 
 .what-if-unified-planner .what-if-kicker {
-    background: linear-gradient(135deg, #f472b6 0%, #fb923c 100%);
+    background: linear-gradient(135deg, #ff8fa3 0%, #fb923c 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -9343,20 +9343,20 @@ header p,
 
 .unified-choice:hover {
     background: #1b171c !important;
-    border-color: rgba(244, 114, 182, 0.35) !important;
+    border-color: rgba(255, 143, 163, 0.35) !important;
     transform: translateY(-2px) !important;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6) !important;
 }
 
 .unified-choice.active {
-    background: linear-gradient(145deg, rgba(244, 114, 182, 0.18) 0%, rgba(251, 146, 60, 0.18) 100%) !important;
-    border: 1px solid #f472b6 !important;
-    box-shadow: 0 0 20px rgba(244, 114, 182, 0.25), 0 0 10px rgba(251, 146, 60, 0.2),
+    background: linear-gradient(145deg, rgba(255, 143, 163, 0.18) 0%, rgba(251, 146, 60, 0.18) 100%) !important;
+    border: 1px solid #ff8fa3 !important;
+    box-shadow: 0 0 20px rgba(255, 143, 163, 0.25), 0 0 10px rgba(251, 146, 60, 0.2),
                 inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
 .unified-choice.active strong {
-    color: #f472b6 !important;
+    color: #ff8fa3 !important;
 }
 
 .unified-choice.active small {
@@ -9364,15 +9364,15 @@ header p,
 }
 
 .unified-choice.active .choice-indicator {
-    border-color: #f472b6 !important;
-    background: linear-gradient(135deg, #f472b6, #fb923c) !important;
+    border-color: #ff8fa3 !important;
+    background: linear-gradient(135deg, #ff8fa3, #fb923c) !important;
     box-shadow: inset 0 0 0 2.5px #151216 !important;
 }
 
 .unified-choice.active .choice-tag {
-    background: linear-gradient(135deg, rgba(244, 114, 182, 0.2) 0%, rgba(251, 146, 60, 0.2) 100%) !important;
+    background: linear-gradient(135deg, rgba(255, 143, 163, 0.2) 0%, rgba(251, 146, 60, 0.2) 100%) !important;
     color: #fb923c !important;
-    border-color: rgba(244, 114, 182, 0.4) !important;
+    border-color: rgba(255, 143, 163, 0.4) !important;
 }
 
 .unified-planner-footer {
@@ -9399,7 +9399,7 @@ header p,
 
 #today-present-count { color: #34d399 !important; }
 #today-absent-count { color: #fb7185 !important; }
-#today-remaining-count { color: #f472b6 !important; }
+#today-remaining-count { color: #ff8fa3 !important; }
 
 /* ==========================================================================
    COMPREHENSIVE DARK TABLE & SUBJECT ATTENDANCE HARMONIZATION
@@ -9462,7 +9462,7 @@ tbody tr:last-child td,
 tbody tr:hover td,
 .subject-overview-table tr:hover td,
 .subject-attendance-row:hover td {
-    background: rgba(244, 114, 182, 0.06) !important;
+    background: rgba(255, 143, 163, 0.06) !important;
 }
 
 /* Subject Cell Typography & Codes */
@@ -9561,9 +9561,9 @@ tbody tr:hover td,
 }
 
 .subject-detail-close-btn:hover {
-    background: rgba(244, 114, 182, 0.2) !important;
-    color: #f472b6 !important;
-    border-color: #f472b6 !important;
+    background: rgba(255, 143, 163, 0.2) !important;
+    color: #ff8fa3 !important;
+    border-color: #ff8fa3 !important;
 }
 
 /* Date Attendance Card & Controls */
@@ -9639,9 +9639,9 @@ tbody tr:hover td,
 
 .journey-segmented-nav button.active,
 .daily-journey-toggle button.active {
-    background: linear-gradient(135deg, rgba(244, 114, 182, 0.2) 0%, rgba(251, 146, 60, 0.2) 100%) !important;
-    color: #f472b6 !important;
-    border: 1px solid rgba(244, 114, 182, 0.3) !important;
+    background: linear-gradient(135deg, rgba(255, 143, 163, 0.2) 0%, rgba(251, 146, 60, 0.2) 100%) !important;
+    color: #ff8fa3 !important;
+    border: 1px solid rgba(255, 143, 163, 0.3) !important;
 }
 
 /* Safe indicator badge inside stat card */
