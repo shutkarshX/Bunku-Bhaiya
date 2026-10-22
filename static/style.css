@@ -8433,72 +8433,115 @@ tbody tr {
    ========================================================================== */
 
 :root {
-    /* Golden Angle Directional Radiance */
+    /* Golden Ratio & Fibonacci Constants */
+    --phi: 1.618;
     --golden-angle: 137.508deg;
+    --space-xs: 5px;
+    --space-sm: 8px;
+    --space-md: 13px;
+    --space-lg: 21px;
+    --space-xl: 34px;
+    --space-xxl: 55px;
 
-    /* Cinematic Film Split-Toning Tokens */
-    --color-grade-shadow: #1c1917;
-    --color-grade-midtone: #57534e;
-    --color-grade-highlight: #fef3c7;
-    --color-grade-ambient: #fdfbf7;
-    --color-grade-amber-glow: rgba(245, 158, 11, 0.08);
+    /* Cinematic Midnight Cyan & Deep Slate Palette */
+    --color-grade-shadow: #040507;
+    --color-grade-surface: #101217;
+    --color-grade-surface-elevated: #161922;
+    --color-grade-border: rgba(255, 255, 255, 0.08);
+    --color-grade-border-hover: rgba(56, 189, 248, 0.35);
+    --color-grade-midtone: #94a3b8;
+    --color-grade-highlight: #f8fafc;
+    --color-grade-ambient: #08090d;
 
     /* Natural Golden Ratio Spacing Curves */
-    --phi-card-radius: calc(13px * 1.618 / 1.3); /* ~16px */
-    --phi-card-padding: calc(21px); 
-    --phi-card-gap: calc(13px);
+    --phi-card-radius: 18px;
+    --phi-card-padding: 24px; 
+    --phi-card-gap: 16px;
 
-    /* Harmonic Shadow Falloff Curves (Optical Depth) */
+    /* Precision Shadow Falloff & Edge Halation */
     --elevation-subtle:
-        0 1px 2px -1px rgba(28, 25, 23, 0.04),
-        0 2px 6px -1px rgba(28, 25, 23, 0.03);
+        0 1px 2px rgba(0, 0, 0, 0.6),
+        0 0 0 1px var(--color-grade-border);
     --elevation-card:
-        0 2px 4px -2px rgba(28, 25, 23, 0.03),
-        0 6px 18px -4px rgba(28, 25, 23, 0.04),
-        0 16px 36px -12px rgba(180, 130, 80, 0.05);
+        0 4px 20px -2px rgba(0, 0, 0, 0.8),
+        0 0 0 1px var(--color-grade-border),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
     --elevation-elevated:
-        0 4px 8px -3px rgba(28, 25, 23, 0.04),
-        0 12px 28px -6px rgba(28, 25, 23, 0.06),
-        0 24px 48px -12px rgba(245, 158, 11, 0.09);
+        0 12px 32px -4px rgba(0, 0, 0, 0.9),
+        0 0 0 1px var(--color-grade-border-hover),
+        0 0 24px rgba(56, 189, 248, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-/* Atmospheric Morning Sun Backdrop with Golden Angle Scattering */
+/* Atmospheric Midnight Backdrop with Subtle Cyan & Indigo Radial Halos */
 body {
-    background-color: #fdfbf7;
+    background-color: #08090d !important;
+    color: #f8fafc !important;
     background-image:
-        radial-gradient(ellipse 68% 42% at 86% -10%, rgba(254, 243, 199, 0.55), transparent 70%),
-        radial-gradient(ellipse 52% 38% at 14% 180px, rgba(254, 215, 170, 0.20), transparent 60%),
-        radial-gradient(circle 800px at 50% 50%, rgba(255, 255, 255, 0.6) 0%, transparent 100%);
+        radial-gradient(circle at 50% -20%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 90% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 10% 70%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+        linear-gradient(to bottom, #08090d 0%, #0c0e14 100%) !important;
     background-attachment: fixed;
 }
 
-/* Card Surfaces with Film Grain / Subtle Specular Light */
+/* Card Surfaces in Frosted Deep Glass */
 .summary,
 .what-if-card,
 .stat-card,
-.bunk-card {
-    background: #ffffff;
-    border: 1px solid rgba(231, 226, 217, 0.9);
-    border-radius: var(--phi-card-radius);
-    box-shadow: var(--elevation-card);
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.18s ease;
+.bunk-card,
+.club-card,
+.event-card,
+.today-attendance-card {
+    background: rgba(16, 18, 23, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: var(--phi-card-radius) !important;
+    box-shadow: var(--elevation-card) !important;
+    color: #f8fafc !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease !important;
 }
 
-/* Golden Angle Directional Shimmer on Hover */
+.summary h2, .summary h3, .bunk-card h3, .club-card h3, .event-card h3 {
+    color: #ffffff !important;
+}
+
+.summary p, .bunk-card p, .club-card p, .event-card p {
+    color: #94a3b8 !important;
+}
+
+/* Hover Elevation */
 .summary:hover,
 .what-if-card:hover,
-.bunk-card:hover {
-    box-shadow: var(--elevation-elevated);
-    border-color: rgba(220, 212, 198, 0.95);
+.bunk-card:hover,
+.club-card:hover,
+.event-card:hover {
+    box-shadow: var(--elevation-elevated) !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
 }
 
-/* Hero Header with Golden Angle Flow */
+/* Hero Header with Frosted Glass & Hairline Edge */
 .dashboard-header {
-    background: linear-gradient(var(--golden-angle), #ffffff 0%, #fffdfa 42%, #fef3c7 100%) !important;
-    border: 1px solid rgba(231, 226, 217, 0.85) !important;
-    box-shadow: var(--elevation-card) !important;
+    background: rgba(13, 15, 20, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.dashboard-header h1 {
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #38bdf8 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25)) !important;
+}
+
+.dashboard-header p {
+    color: #94a3b8 !important;
 }
 
 /* Stat Cards Golden Ratio Tuning */
@@ -8521,12 +8564,40 @@ body {
     justify-content: space-between;
 }
 
+.stat-card span {
+    color: #94a3b8 !important;
+}
+
+.stat-card strong {
+    color: #ffffff !important;
+    font-size: 36px !important;
+}
+
+.stat-card small {
+    color: #64748b !important;
+}
+
 .stat-card.overall {
-    background: linear-gradient(var(--golden-angle), #fffdf7 0%, #fffbeb 50%, #fef3c7 100%);
-    border: 1px solid rgba(245, 158, 11, 0.32);
+    background: linear-gradient(135deg, rgba(19, 24, 34, 0.95) 0%, rgba(14, 18, 26, 0.95) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
     box-shadow:
-        0 2px 6px -2px rgba(245, 158, 11, 0.08),
-        0 8px 24px -4px rgba(245, 158, 11, 0.12);
+        0 4px 20px -2px rgba(0, 0, 0, 0.8),
+        0 0 24px rgba(56, 189, 248, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.stat-card.overall span {
+    color: #38bdf8 !important;
+}
+
+.stat-card.overall strong {
+    background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 50%, #38bdf8 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.stat-card.overall small {
+    color: #7dd3fc !important;
 }
 
 /* Refined Optical Numerals with Golden Proportion Tracking */
@@ -8564,7 +8635,7 @@ body {
 
 /* 1. Global Typographic Scale & Optical Lettering */
 h1, h2, h3, h4 {
-    color: #1c1917;
+    color: #f8fafc;
     letter-spacing: -0.025em;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
@@ -8574,53 +8645,58 @@ h2 {
     font-size: 26px;
     font-weight: 600;
     line-height: 1.25;
+    color: #ffffff;
 }
 
 h3 {
     font-size: 17px;
     font-weight: 700;
     line-height: 1.35;
+    color: #ffffff;
 }
 
 p, span, small, label {
     -webkit-font-smoothing: antialiased;
 }
 
-/* 2. Universal Tactical Buttons (Golden Spring Kinematics) */
+/* 2. Precision Dark Tactical Buttons (Midnight Cyan & Cobalt) */
 .attendance-button,
 button[type="submit"]:not(.profile-menu-action),
 .events-submit-button {
     font-family: inherit;
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: 0.015em;
-    border-radius: var(--space-md);
-    background: linear-gradient(var(--golden-angle), #1c1917 0%, #292524 65%, #44403c 100%) !important;
-    color: #fffdfa !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 2px 4px -1px rgba(28, 25, 23, 0.15),
-                0 4px 12px -2px rgba(28, 25, 23, 0.20) !important;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(56, 189, 248, 0.4) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(56, 189, 248, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.16s ease !important;
+                background-color 0.16s ease !important;
     cursor: pointer;
 }
 
 .attendance-button:hover,
 button[type="submit"]:not(.profile-menu-action):hover,
 .events-submit-button:hover {
-    transform: translateY(-1.618px) scale(1.008);
-    box-shadow: 0 4px 12px -2px rgba(28, 25, 23, 0.25),
-                0 8px 24px -4px rgba(245, 158, 11, 0.25) !important;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+    transform: translateY(-1.5px) scale(1.008);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6),
+                0 0 28px rgba(56, 189, 248, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }
 
 .attendance-button:active,
 button[type="submit"]:not(.profile-menu-action):active,
 .events-submit-button:active {
-    transform: translateY(0.618px) scale(0.992);
-    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.2) !important;
+    transform: translateY(0.5px) scale(0.992);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* 3. Input Micro-Geometry & Golden Amber Focus Rings */
+/* 3. Dark Input Micro-Geometry & Cyan Glow Focus */
 input[type="text"],
 input[type="password"],
 input[type="number"],
@@ -8628,55 +8704,81 @@ input[type="date"],
 input[type="search"],
 select,
 textarea {
-    border-radius: 11px;
-    border: 1px solid rgba(231, 226, 217, 0.95);
-    background: #ffffff;
-    color: #1c1917;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: #111318;
+    color: #f8fafc;
     font-family: inherit;
     font-size: 14px;
-    padding: 10px 14px;
+    padding: 11px 14px;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-    box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.02);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    background-color: #fffdfa;
-    border-color: #f59e0b;
-    box-shadow: 0 0 0 3.618px rgba(245, 158, 11, 0.18),
-                inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    background-color: #151821;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25),
+                inset 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-/* 4. Page Nav Pill Symmetry */
+/* 4. Page Nav Pill Symmetry (Dark Precision Segmented Control) */
+.page-nav {
+    background: rgba(16, 18, 23, 0.8) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 14px !important;
+    padding: 6px !important;
+    gap: 6px !important;
+}
+
 .page-nav a {
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #94a3b8 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .page-nav a:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.06) !important;
     transform: translateY(-1px);
 }
 
-/* 5. Mobile Bottom Bar Golden Proportion Polish */
+.page-nav a.active {
+    background: rgba(56, 189, 248, 0.14) !important;
+    color: #38bdf8 !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 5. Mobile Bottom Bar Precision Dark */
 .mobile-bottom-nav {
-    background: rgba(255, 253, 249, 0.92) !important;
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border-top: 1px solid rgba(231, 226, 217, 0.85);
-    box-shadow: 0 -4px 20px rgba(28, 25, 23, 0.04);
+    background: rgba(10, 11, 15, 0.94) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.8);
 }
 
 .mobile-nav-link {
+    color: #64748b !important;
     transition: transform 0.15s ease, color 0.15s ease;
 }
 
+.mobile-nav-link:hover,
 .mobile-nav-link.active {
-    color: #92400e;
+    color: #38bdf8 !important;
 }
 
 .mobile-nav-link.active svg {
-    stroke: #b45309;
+    stroke: #38bdf8 !important;
     stroke-width: 2.25;
 }
 
@@ -8684,8 +8786,8 @@ textarea:focus {
 .club-card,
 .event-card {
     border-radius: var(--phi-card-radius);
-    border: 1px solid rgba(231, 226, 217, 0.9);
-    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(16, 18, 23, 0.85) !important;
     box-shadow: var(--elevation-card);
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -8696,10 +8798,10 @@ textarea:focus {
 .event-card:hover {
     transform: translateY(-2.618px);
     box-shadow: var(--elevation-elevated);
-    border-color: rgba(214, 207, 196, 0.95);
+    border-color: rgba(56, 189, 248, 0.35) !important;
 }
 
-/* 7. Kicker Eyebrows Golden Tracking */
+/* 7. Kicker Eyebrows Tracking */
 .what-if-kicker,
 .clubs-kicker,
 .club-section-kicker,
@@ -8709,7 +8811,7 @@ textarea:focus {
     font-weight: 750;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #8c7e72;
+    color: #38bdf8 !important;
     display: inline-block;
 }
 
@@ -8727,26 +8829,26 @@ textarea:focus {
     position: sticky;
     top: 14px;
     z-index: 40;
-    background: rgba(255, 253, 249, 0.88) !important;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(231, 226, 217, 0.75) !important;
-    box-shadow: 0 10px 30px -10px rgba(120, 113, 108, 0.08),
-                0 0 0 1px rgba(255, 255, 255, 0.6) inset !important;
+    background: rgba(14, 16, 22, 0.90) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 255, 255, 0.04) inset !important;
 }
 
 /* 2. Text Masking & Shimmer */
 .dashboard-header h1 {
-    background: linear-gradient(135deg, #1c1917 0%, #44403c 45%, #92400e 100%) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #38bdf8 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     display: inline-block;
-    filter: drop-shadow(0 1px 1px rgba(245, 158, 11, 0.12));
+    filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25)) !important;
 }
 
 .target-hero-number strong,
 .safe-leaves-hero-number strong {
-    background: linear-gradient(135deg, #78350f 0%, #92400e 55%, #b45309 100%);
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%) !important;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -8759,27 +8861,31 @@ textarea:focus {
 .today-remaining-pill {
     position: relative;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.85),
-        inset -1px -1.5px 2px rgba(0, 0, 0, 0.04),
-        0 2px 6px rgba(0, 0, 0, 0.04) !important;
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.12),
+        inset -1px -1.5px 2px rgba(0, 0, 0, 0.6),
+        0 2px 6px rgba(0, 0, 0, 0.4) !important;
 }
 
 .stat-margin-pill.safe,
 .margin-badge.safe {
-    background: #ecfdf5 !important;
+    background: rgba(16, 185, 129, 0.18) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(52, 211, 153, 0.35) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-        inset -1px -1.5px 2px rgba(4, 120, 87, 0.12),
-        0 3px 8px rgba(4, 120, 87, 0.08) !important;
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.15),
+        inset -1px -1.5px 2px rgba(5, 150, 105, 0.3),
+        0 3px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
 .stat-margin-pill.danger,
 .margin-badge.danger {
-    background: #fef2f2 !important;
+    background: rgba(239, 68, 68, 0.18) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(248, 113, 113, 0.35) !important;
     box-shadow:
-        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
-        inset -1px -1.5px 2px rgba(185, 28, 28, 0.12),
-        0 3px 8px rgba(185, 28, 28, 0.08) !important;
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.15),
+        inset -1px -1.5px 2px rgba(185, 28, 28, 0.3),
+        0 3px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
 /* 4. Glassmorphism Card Panels & Self-Drawing Light Borders */
@@ -8788,14 +8894,13 @@ textarea:focus {
 .today-attendance-card,
 .bunk-card {
     position: relative;
-    background: rgba(255, 255, 255, 0.88) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(231, 226, 217, 0.85) !important;
+    background: rgba(16, 18, 24, 0.88) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow:
-        0 1px 2px rgba(28, 25, 23, 0.02),
-        0 8px 24px -4px rgba(28, 25, 23, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+        0 4px 20px -2px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 }
 
 /* 5. Fluid Kinematic Microinteractions (3D Magnetic Perspective) */
@@ -8807,8 +8912,8 @@ textarea:focus {
 .stat-card:hover {
     transform: translateY(-3px) rotateX(1deg) rotateY(-1deg);
     box-shadow:
-        0 12px 28px -6px rgba(28, 25, 23, 0.07),
-        0 0 0 1px rgba(245, 158, 11, 0.22) inset !important;
+        0 12px 32px -4px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(56, 189, 248, 0.35) inset !important;
 }
 
 .stat-card.overall:hover {
@@ -8967,7 +9072,245 @@ textarea:focus {
 
 .stepper-btn:active {
     transform: translateY(1px) scale(0.96);
-    background: #f3ede4 !important;
+    background: #151821 !important;
 }
+
+/* ==========================================================================
+   MIDNIGHT CYAN & SLATE COMPLETE SYSTEM HARMONIZATION
+   Overrides old light mode rules across all views
+   ========================================================================== */
+
+/* Universal Dark Canvas & Headers */
+header,
+.dashboard-header,
+.clubs-hero,
+.events-hero,
+.event-form-intro {
+    background: rgba(14, 16, 22, 0.90) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8) !important;
+    color: #f8fafc !important;
+}
+
+header h1,
+.dashboard-header h1,
+.clubs-hero h2,
+.events-hero h2 {
+    color: #ffffff !important;
+}
+
+header p,
+.dashboard-header p,
+.clubs-hero p,
+.events-hero p {
+    color: #94a3b8 !important;
+}
+
+/* Clubs Page Overrides */
+.club-search input {
+    background: #111318 !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    color: #f8fafc !important;
+}
+
+.club-filter {
+    background: rgba(22, 25, 34, 0.9) !important;
+    color: #94a3b8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.club-filter:hover {
+    background: rgba(30, 35, 48, 0.95) !important;
+    color: #ffffff !important;
+    border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+.club-filter.active {
+    background: rgba(56, 189, 248, 0.18) !important;
+    color: #38bdf8 !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.25) !important;
+}
+
+.club-card {
+    background: rgba(16, 18, 24, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.club-card-top,
+.club-card-media {
+    background: linear-gradient(135deg, #13161f 0%, #1e2433 100%) !important;
+}
+
+.club-card-fallback span {
+    background: #1b202c !important;
+    color: #38bdf8 !important;
+}
+
+.club-card-profile-image,
+.club-card-profile-wrap .club-card-fallback {
+    border: 3px solid #101217 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+}
+
+.club-card-arrow {
+    background: rgba(16, 18, 24, 0.8) !important;
+    color: #94a3b8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.club-card:hover .club-card-arrow {
+    color: #ffffff !important;
+    background: #0284c7 !important;
+    border-color: #38bdf8 !important;
+}
+
+.club-card h3 {
+    color: #ffffff !important;
+}
+
+.club-card p {
+    color: #94a3b8 !important;
+}
+
+.club-card-category {
+    color: #38bdf8 !important;
+}
+
+/* Events Page Overrides */
+.events-trust div {
+    background: rgba(16, 18, 24, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.events-trust strong {
+    color: #ffffff !important;
+}
+
+.events-trust span {
+    color: #94a3b8 !important;
+}
+
+.events-empty {
+    background: rgba(16, 18, 24, 0.88) !important;
+    border: 1px dashed rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.events-empty-icon {
+    background: linear-gradient(135deg, #151b29 0%, #1e283d 100%) !important;
+    color: #38bdf8 !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+}
+
+.events-empty h3 {
+    color: #ffffff !important;
+}
+
+.events-empty p {
+    color: #94a3b8 !important;
+}
+
+.events-empty-action {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3) !important;
+}
+
+.events-empty-action:hover {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.45) !important;
+}
+
+/* Login Auth Form Overrides */
+.login-auth-form {
+    max-width: 440px;
+}
+
+.login-field-label {
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.email-field-shell,
+.password-field-shell {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.email-field-shell span#manual-email-domain {
+    position: absolute;
+    right: 14px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.password-toggle-btn {
+    background: transparent !important;
+    border: none !important;
+    color: #94a3b8 !important;
+    cursor: pointer;
+    position: absolute;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+.password-toggle-btn:hover {
+    color: #38bdf8 !important;
+}
+
+/* What-If Cards & Status in Midnight Mode */
+.unified-choice {
+    background: rgba(18, 20, 28, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #f8fafc !important;
+}
+
+.unified-choice strong {
+    color: #ffffff !important;
+}
+
+.unified-choice small {
+    color: #94a3b8 !important;
+}
+
+.unified-choice:hover {
+    background: rgba(24, 28, 38, 0.95) !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+.unified-choice.active {
+    background: rgba(56, 189, 248, 0.14) !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25) !important;
+}
+
+.unified-choice.active strong {
+    color: #38bdf8 !important;
+}
+
+.today-attendance-card {
+    background: rgba(16, 18, 24, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.today-attendance-stats {
+    background: #111318 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#today-present-count { color: #34d399 !important; }
+#today-absent-count { color: #fb7185 !important; }
+#today-remaining-count { color: #38bdf8 !important; }
+
 
 
