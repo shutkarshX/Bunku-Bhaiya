@@ -81,7 +81,7 @@
 
                 <div class="profile-menu-divider"></div>
 
-                <form action="/logout" method="POST">
+                <form action="/logout" method="POST" onsubmit="try { localStorage.removeItem('bunku_custom_teaching_days'); } catch(e){}">
                     <button
                         type="submit"
                         class="profile-menu-action logout"

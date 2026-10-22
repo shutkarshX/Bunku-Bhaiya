@@ -107,8 +107,9 @@
     const calendarEvents = {{ calendar_events_json | safe }};
     const initialPlan = {{ (until_date_scenario.selected_dates if until_date_scenario and until_date_scenario.valid else []) | tojson }};
 
-    // Load custom schedule overrides from localStorage (keyed by student if available)
-    const STORAGE_KEY = "bunku_custom_teaching_days";
+    // Load custom schedule overrides from localStorage, strictly scoped by student username
+    const currentStudentUser = ("{{ profile.username if profile and profile.username else '' }}").trim().toLowerCase();
+    const STORAGE_KEY = currentStudentUser ? ("bunku_custom_days_" + currentStudentUser) : "bunku_custom_teaching_days";
     let teachingDays;
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
@@ -129,11 +130,15 @@
         }
     }
 
-    // Keep localStorage in sync
+    // Keep localStorage and form input in sync
     function persistTeachingDays() {
         try {
             const arr = Array.from(teachingDays);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+            // Also clean up any old un-scoped global key if present so it doesn't leak
+            if (currentStudentUser && localStorage.getItem("bunku_custom_teaching_days")) {
+                localStorage.removeItem("bunku_custom_teaching_days");
+            }
             const input = document.getElementById("custom-teaching-days-input");
             if (input) input.value = JSON.stringify(arr);
         } catch (e) {}
