@@ -1537,7 +1537,7 @@ body {
 
 .what-if-scenario-button:hover {
     transform: translateY(-2px);
-    border-color: #cbd5e1;
+    border-color: #d6d3d1;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
 }
 
@@ -2526,7 +2526,7 @@ body:has(.sessional-tracker) .bunk-card > .summary {
     margin: 16px 0;
     padding: 14px 16px;
     border-radius: 11px;
-    background: #f8fafc;
+    background: #fafaf9;
 }
 
 body:has(.sessional-tracker) .bunk-card > .summary h3 {
@@ -2695,7 +2695,7 @@ body:has(.sessional-tracker) .bunk-card:not(.carried-forward) > p:nth-of-type(2)
 body:has(.sessional-tracker) .bunk-card > .summary {
     border: 0;
     border-left: 3px solid #d1d5db;
-    background: #f8fafc;
+    background: #fafaf9;
     padding: 12px 14px;
 }
 
@@ -3276,7 +3276,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     padding: 13px 15px;
     border: 1px solid #e5e7eb;
     border-radius: 11px;
-    background: #f8fafc;
+    background: #fafaf9;
 }
 
 .today-attendance-stats strong {
@@ -3568,9 +3568,9 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     height: 100%;
     min-height: 72px;
     justify-self: center;
-    border: 1px dashed #cbd5e1;
+    border: 1px dashed #d6d3d1;
     border-radius: 999px;
-    background: #f8fafc;
+    background: #fafaf9;
 }
 
 .today-attendance-remaining > div:last-child {
@@ -3678,7 +3678,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 
 .unified-choice.active {
     border-color: #111827;
-    background: #f8fafc;
+    background: #fafaf9;
     box-shadow: inset 0 0 0 1px #111827;
 }
 
@@ -3793,7 +3793,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease;
 }
 .club-card:hover {
-    border-color: #cbd5e1; box-shadow: 0 8px 20px rgba(17,24,39,.07);
+    border-color: #d6d3d1; box-shadow: 0 8px 20px rgba(17,24,39,.07);
     transform: translateY(-1px);
 }
 .club-card-mark {
@@ -3921,7 +3921,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 .events-hero p {
     max-width: 620px;
     margin: 0;
-    color: #64748b;
+    color: #78716c;
     font-size: 15px;
 }
 .events-submit-button,
@@ -3973,7 +3973,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 }
 .events-trust span {
     font-size: 13px;
-    color: #64748b;
+    color: #78716c;
 }
 .events-list {
     display: grid;
@@ -3993,7 +3993,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 }
 .event-card:hover {
     transform: translateY(-2px);
-    border-color: #cbd5e1;
+    border-color: #d6d3d1;
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.06);
 }
 .event-date {
@@ -4029,7 +4029,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 }
 .event-main p {
     margin: 0 0 10px;
-    color: #64748b;
+    color: #78716c;
     font-size: 14px;
     line-height: 1.45;
 }
@@ -4038,7 +4038,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     gap: 14px;
     flex-wrap: wrap;
     font-size: 13px;
-    color: #64748b;
+    color: #78716c;
     font-weight: 500;
 }
 .event-source a {
@@ -4060,7 +4060,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     padding: 56px 28px;
     text-align: center;
     background: #ffffff;
-    border: 1.5px dashed #cbd5e1;
+    border: 1.5px dashed #d6d3d1;
     border-radius: 20px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
 }
@@ -4087,7 +4087,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 .event-success p {
     max-width: 620px;
     margin: 0.5rem auto 1.5rem;
-    color: #64748b;
+    color: #78716c;
     font-size: 14.5px;
 }
 .event-success strong {
@@ -4117,7 +4117,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     align-items: center;
     gap: 6px;
     margin-bottom: 1.5rem;
-    color: #64748b;
+    color: #78716c;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
@@ -4168,7 +4168,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 }
 .event-form-section p {
     margin: 0.2rem 0 0;
-    color: #64748b;
+    color: #78716c;
     font-size: 13.5px;
 }
 .event-form-grid {
@@ -4192,7 +4192,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
 .event-field select {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #d6d3d1;
     border-radius: 12px;
     padding: 12px 14px;
     background: #ffffff;
@@ -4221,7 +4221,7 @@ body:has(.sessional-tracker) .carried-forward > p:not(.carry-message) {
     padding: 1.25rem 0;
     border-top: 1px solid #e2e8f0;
     font-size: 13.5px;
-    color: #64748b;
+    color: #78716c;
 }
 .event-form-footer button {
     display: inline-flex;
@@ -6574,7 +6574,7 @@ tbody tr {
 
 .today-attendance-class .today-attendance-status.unknown {
     border-color: #e5e7eb;
-    background: #f8fafc;
+    background: #fafaf9;
     color: #6b7280;
 }
 
@@ -8444,14 +8444,14 @@ tbody tr {
     --space-xxl: 55px;
 
     /* Cinematic Midnight Cyan & Deep Slate Palette */
-    --color-grade-shadow: #040507;
-    --color-grade-surface: #101217;
-    --color-grade-surface-elevated: #161922;
+    --color-grade-shadow: #050405;
+    --color-grade-surface: #141215;
+    --color-grade-surface-elevated: #1b171c;
     --color-grade-border: rgba(255, 255, 255, 0.08);
     --color-grade-border-hover: rgba(244, 114, 182, 0.35);
-    --color-grade-midtone: #94a3b8;
-    --color-grade-highlight: #f8fafc;
-    --color-grade-ambient: #08090d;
+    --color-grade-midtone: #a8a29e;
+    --color-grade-highlight: #fafaf9;
+    --color-grade-ambient: #0a090b;
 
     /* Natural Golden Ratio Spacing Curves */
     --phi-card-radius: 18px;
@@ -8475,13 +8475,13 @@ tbody tr {
 
 /* Atmospheric Midnight Backdrop with Subtle Cyan & Indigo Radial Halos */
 body {
-    background-color: #08090d !important;
-    color: #f8fafc !important;
+    background-color: #0a090b !important;
+    color: #fafaf9 !important;
     background-image:
-        radial-gradient(circle at 50% -20%, rgba(244, 114, 182, 0.14) 0%, transparent 55%),
-        radial-gradient(circle at 85% 20%, rgba(251, 146, 60, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(244, 114, 182, 0.06) 0%, transparent 50%),
-        linear-gradient(to bottom, #08090d 0%, #0c0e14 100%) !important;
+        radial-gradient(circle at 50% -20%, rgba(244, 114, 182, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(251, 146, 60, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(244, 114, 182, 0.05) 0%, transparent 50%),
+        linear-gradient(to bottom, #0a090b 0%, #100e11 100%) !important;
     background-attachment: fixed;
 }
 
@@ -8493,13 +8493,13 @@ body {
 .club-card,
 .event-card,
 .today-attendance-card {
-    background: rgba(16, 18, 23, 0.85) !important;
+    background: rgba(20, 18, 22, 0.85) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: var(--phi-card-radius) !important;
     box-shadow: var(--elevation-card) !important;
-    color: #f8fafc !important;
+    color: #fafaf9 !important;
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.2s ease !important;
@@ -8510,7 +8510,7 @@ body {
 }
 
 .summary p, .bunk-card p, .club-card p, .event-card p {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 /* Hover Elevation */
@@ -8525,7 +8525,7 @@ body {
 
 /* Hero Header with Frosted Glass & Hairline Edge */
 .dashboard-header {
-    background: rgba(13, 15, 20, 0.85) !important;
+    background: rgba(18, 15, 20, 0.85) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.09) !important;
@@ -8541,7 +8541,7 @@ body {
 }
 
 .dashboard-header p {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 /* Stat Cards Golden Ratio Tuning */
@@ -8565,7 +8565,7 @@ body {
 }
 
 .stat-card span {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .stat-card strong {
@@ -8574,7 +8574,7 @@ body {
 }
 
 .stat-card small {
-    color: #64748b !important;
+    color: #78716c !important;
 }
 
 .stat-card.overall {
@@ -8635,7 +8635,7 @@ body {
 
 /* 1. Global Typographic Scale & Optical Lettering */
 h1, h2, h3, h4 {
-    color: #f8fafc;
+    color: #fafaf9;
     letter-spacing: -0.025em;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
@@ -8706,8 +8706,8 @@ select,
 textarea {
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.10);
-    background: #111318;
-    color: #f8fafc;
+    background: #151216;
+    color: #fafaf9;
     font-family: inherit;
     font-size: 14px;
     padding: 11px 14px;
@@ -8727,7 +8727,7 @@ textarea:focus {
 
 /* 4. Page Nav Pill Symmetry (Dark Precision Segmented Control) */
 .page-nav {
-    background: rgba(16, 18, 23, 0.8) !important;
+    background: rgba(20, 18, 22, 0.8) !important;
     backdrop-filter: blur(16px) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 14px !important;
@@ -8736,7 +8736,7 @@ textarea:focus {
 }
 
 .page-nav a {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     background: transparent !important;
     border: 1px solid transparent !important;
     border-radius: 9px !important;
@@ -8760,7 +8760,7 @@ textarea:focus {
 
 /* 5. Mobile Bottom Bar Precision Dark */
 .mobile-bottom-nav {
-    background: rgba(10, 11, 15, 0.94) !important;
+    background: rgba(12, 10, 14, 0.94) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -8768,7 +8768,7 @@ textarea:focus {
 }
 
 .mobile-nav-link {
-    color: #64748b !important;
+    color: #78716c !important;
     transition: transform 0.15s ease, color 0.15s ease;
 }
 
@@ -8787,7 +8787,7 @@ textarea:focus {
 .event-card {
     border-radius: var(--phi-card-radius);
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    background: rgba(16, 18, 23, 0.85) !important;
+    background: rgba(20, 18, 22, 0.85) !important;
     box-shadow: var(--elevation-card);
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -8831,7 +8831,7 @@ textarea:focus {
     position: sticky;
     top: 14px;
     z-index: 40;
-    background: rgba(14, 16, 22, 0.90) !important;
+    background: rgba(18, 15, 20, 0.90) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -8896,7 +8896,7 @@ textarea:focus {
 .today-attendance-card,
 .bunk-card {
     position: relative;
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -9088,12 +9088,12 @@ header,
 .clubs-hero,
 .events-hero,
 .event-form-intro {
-    background: rgba(14, 16, 22, 0.90) !important;
+    background: rgba(18, 15, 20, 0.90) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8) !important;
-    color: #f8fafc !important;
+    color: #fafaf9 !important;
 }
 
 header h1,
@@ -9107,24 +9107,24 @@ header p,
 .dashboard-header p,
 .clubs-hero p,
 .events-hero p {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 /* Clubs Page Overrides */
 .club-search input {
-    background: #111318 !important;
+    background: #151216 !important;
     border: 1px solid rgba(255, 255, 255, 0.10) !important;
-    color: #f8fafc !important;
+    color: #fafaf9 !important;
 }
 
 .club-filter {
-    background: rgba(22, 25, 34, 0.9) !important;
-    color: #94a3b8 !important;
+    background: rgba(25, 20, 26, 0.9) !important;
+    color: #a8a29e !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .club-filter:hover {
-    background: rgba(30, 35, 48, 0.95) !important;
+    background: rgba(35, 26, 36, 0.95) !important;
     color: #ffffff !important;
     border-color: rgba(244, 114, 182, 0.4) !important;
 }
@@ -9137,29 +9137,29 @@ header p,
 }
 
 .club-card {
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .club-card-top,
 .club-card-media {
-    background: linear-gradient(135deg, #13161f 0%, #1e2433 100%) !important;
+    background: linear-gradient(135deg, #18141a 0%, #231b22 100%) !important;
 }
 
 .club-card-fallback span {
-    background: #1b202c !important;
+    background: #1e1720 !important;
     color: #f472b6 !important;
 }
 
 .club-card-profile-image,
 .club-card-profile-wrap .club-card-fallback {
-    border: 3px solid #101217 !important;
+    border: 3px solid #141215 !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
 }
 
 .club-card-arrow {
-    background: rgba(16, 18, 24, 0.8) !important;
-    color: #94a3b8 !important;
+    background: rgba(20, 18, 22, 0.8) !important;
+    color: #a8a29e !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -9174,7 +9174,7 @@ header p,
 }
 
 .club-card p {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .club-card-category {
@@ -9183,7 +9183,7 @@ header p,
 
 /* Events Page Overrides */
 .events-trust div {
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7) !important;
 }
@@ -9193,17 +9193,17 @@ header p,
 }
 
 .events-trust span {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .events-empty {
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     border: 1px dashed rgba(255, 255, 255, 0.14) !important;
     box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7) !important;
 }
 
 .events-empty-icon {
-    background: linear-gradient(135deg, #151b29 0%, #1e283d 100%) !important;
+    background: linear-gradient(135deg, #1a131c 0%, #261b24 100%) !important;
     color: #f472b6 !important;
     border: 1px solid rgba(244, 114, 182, 0.3) !important;
 }
@@ -9213,7 +9213,7 @@ header p,
 }
 
 .events-empty p {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .events-empty-action {
@@ -9233,7 +9233,7 @@ header p,
 }
 
 .login-field-label {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     font-size: 13px !important;
     font-weight: 600 !important;
 }
@@ -9248,7 +9248,7 @@ header p,
 .email-field-shell span#manual-email-domain {
     position: absolute;
     right: 14px;
-    color: #64748b;
+    color: #78716c;
     font-size: 13px;
     font-weight: 500;
     pointer-events: none;
@@ -9257,7 +9257,7 @@ header p,
 .password-toggle-btn {
     background: transparent !important;
     border: none !important;
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     cursor: pointer;
     position: absolute;
     right: 12px;
@@ -9273,13 +9273,13 @@ header p,
 /* What-If Planner Full Midnight Cyan Glass Harmonization */
 .what-if-unified-planner,
 .what-if-scenario-box {
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8),
                 inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-    color: #f8fafc !important;
+    color: #fafaf9 !important;
 }
 
 .what-if-unified-planner .what-if-kicker {
@@ -9289,7 +9289,7 @@ header p,
 }
 
 .step-subtitle {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .choice-top {
@@ -9305,7 +9305,7 @@ header p,
     height: 14px;
     border-radius: 50%;
     border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
-    background: #111318 !important;
+    background: #151216 !important;
     display: inline-block;
     transition: all 0.18s ease;
 }
@@ -9315,7 +9315,7 @@ header p,
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid rgba(255, 255, 255, 0.06) !important;
     padding: 2px 7px;
@@ -9324,9 +9324,9 @@ header p,
 }
 
 .unified-choice {
-    background: #111318 !important;
+    background: #151216 !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    color: #f8fafc !important;
+    color: #fafaf9 !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
     transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -9336,11 +9336,11 @@ header p,
 }
 
 .unified-choice small {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .unified-choice:hover {
-    background: #161922 !important;
+    background: #1b171c !important;
     border-color: rgba(244, 114, 182, 0.35) !important;
     transform: translateY(-2px) !important;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6) !important;
@@ -9364,7 +9364,7 @@ header p,
 .unified-choice.active .choice-indicator {
     border-color: #f472b6 !important;
     background: linear-gradient(135deg, #f472b6, #fb923c) !important;
-    box-shadow: inset 0 0 0 2.5px #111318 !important;
+    box-shadow: inset 0 0 0 2.5px #151216 !important;
 }
 
 .unified-choice.active .choice-tag {
@@ -9382,16 +9382,16 @@ header p,
 }
 
 .unified-planner-footer > div > small {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .today-attendance-card {
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .today-attendance-stats {
-    background: #111318 !important;
+    background: #151216 !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
@@ -9407,7 +9407,7 @@ header p,
 .table-container,
 .subject-overview-table-wrap,
 .date-attendance-table-wrap {
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -9420,7 +9420,7 @@ header p,
 table,
 .subject-overview-table {
     background: transparent !important;
-    color: #f8fafc !important;
+    color: #fafaf9 !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
     width: 100% !important;
@@ -9428,8 +9428,8 @@ table,
 
 thead th,
 .subject-overview-table th {
-    background: #0d0f14 !important;
-    color: #94a3b8 !important;
+    background: #110f13 !important;
+    color: #a8a29e !important;
     font-size: 11.5px !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
@@ -9447,7 +9447,7 @@ tbody tr,
 tbody tr td,
 .subject-overview-table td {
     background: transparent !important;
-    color: #cbd5e1 !important;
+    color: #d6d3d1 !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
     padding: 14px 16px !important;
 }
@@ -9471,8 +9471,8 @@ tbody tr:hover td,
 }
 
 .subject-code-tag {
-    background: #111318 !important;
-    color: #94a3b8 !important;
+    background: #151216 !important;
+    color: #a8a29e !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 6px !important;
     font-family: monospace !important;
@@ -9491,7 +9491,7 @@ tbody tr:hover td,
 }
 
 .count-total {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     font-weight: 600 !important;
 }
 
@@ -9532,19 +9532,19 @@ tbody tr:hover td,
 .margin-badge:not(.safe):not(.danger),
 .badge-pill-unmarked {
     background: rgba(255, 255, 255, 0.06) !important;
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 /* Subject Detail Panel / Slide-out / Modal */
 .subject-detail-panel,
 .profile-menu-panel {
-    background: rgba(14, 16, 22, 0.95) !important;
+    background: rgba(18, 15, 20, 0.95) !important;
     backdrop-filter: blur(24px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.10) !important;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
-    color: #f8fafc !important;
+    color: #fafaf9 !important;
 }
 
 .subject-detail-header h3,
@@ -9554,7 +9554,7 @@ tbody tr:hover td,
 
 .subject-detail-close-btn {
     background: rgba(255, 255, 255, 0.06) !important;
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
@@ -9566,16 +9566,16 @@ tbody tr:hover td,
 
 /* Date Attendance Card & Controls */
 .date-attendance-card {
-    background: rgba(16, 18, 24, 0.88) !important;
+    background: rgba(20, 18, 22, 0.88) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .date-attendance-controls label {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 .date-attendance-message {
-    color: #64748b !important;
+    color: #78716c !important;
 }
 
 .date-attendance-selected {
@@ -9583,9 +9583,9 @@ tbody tr:hover td,
 }
 
 .date-attendance-summary {
-    background: #111318 !important;
+    background: #151216 !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 /* Subject Health Summary Header Badges */
@@ -9601,7 +9601,7 @@ tbody tr:hover td,
 
 .subject-summary-pill.total {
     background: rgba(255, 255, 255, 0.06) !important;
-    color: #cbd5e1 !important;
+    color: #d6d3d1 !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
@@ -9620,7 +9620,7 @@ tbody tr:hover td,
 /* Daily Journey Toggle Button Segment */
 .journey-segmented-nav,
 .daily-journey-toggle {
-    background: #111318 !important;
+    background: #151216 !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 12px !important;
     padding: 4px !important;
@@ -9629,7 +9629,7 @@ tbody tr:hover td,
 .journey-segmented-nav button,
 .daily-journey-toggle button {
     background: transparent !important;
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
     border: none !important;
     border-radius: 8px !important;
     font-weight: 600 !important;
