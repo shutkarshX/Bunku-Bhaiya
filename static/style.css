@@ -8433,72 +8433,83 @@ tbody tr {
    ========================================================================== */
 
 :root {
-    /* Golden Angle Directional Radiance */
+    /* Golden Angle Directional Radiance & Fibonacci Constants */
     --golden-angle: 137.508deg;
+    --golden-ratio: 1.6180339887;
+    --space-unit: 8px;
 
     /* Cinematic Film Split-Toning Tokens */
-    --color-grade-shadow: #1c1917;
-    --color-grade-midtone: #57534e;
+    --color-grade-shadow: #141210;
+    --color-grade-midtone: #44403c;
     --color-grade-highlight: #fef3c7;
-    --color-grade-ambient: #fdfbf7;
-    --color-grade-amber-glow: rgba(245, 158, 11, 0.08);
+    --color-grade-ambient: #fbf8f2;
+    --color-grade-amber-glow: rgba(245, 158, 11, 0.16);
 
     /* Natural Golden Ratio Spacing Curves */
-    --phi-card-radius: calc(13px * 1.618 / 1.3); /* ~16px */
-    --phi-card-padding: calc(21px); 
-    --phi-card-gap: calc(13px);
+    --phi-card-radius: calc(14px * 1.618 / 1.3); /* ~17.4px */
+    --phi-card-padding: 24px; 
+    --phi-card-gap: 16px;
 
-    /* Harmonic Shadow Falloff Curves (Optical Depth) */
+    /* Harmonic Multi-Tier Shadow Curves (Deep Tactile Elevation) */
     --elevation-subtle:
-        0 1px 2px -1px rgba(28, 25, 23, 0.04),
-        0 2px 6px -1px rgba(28, 25, 23, 0.03);
+        0 1px 3px -1px rgba(28, 25, 23, 0.06),
+        0 3px 8px -1px rgba(28, 25, 23, 0.04);
     --elevation-card:
-        0 2px 4px -2px rgba(28, 25, 23, 0.03),
-        0 6px 18px -4px rgba(28, 25, 23, 0.04),
-        0 16px 36px -12px rgba(180, 130, 80, 0.05);
+        0 2px 4px -2px rgba(28, 25, 23, 0.04),
+        0 8px 24px -4px rgba(28, 25, 23, 0.06),
+        0 20px 48px -12px rgba(217, 119, 6, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     --elevation-elevated:
-        0 4px 8px -3px rgba(28, 25, 23, 0.04),
-        0 12px 28px -6px rgba(28, 25, 23, 0.06),
-        0 24px 48px -12px rgba(245, 158, 11, 0.09);
+        0 6px 12px -3px rgba(28, 25, 23, 0.06),
+        0 16px 36px -6px rgba(28, 25, 23, 0.09),
+        0 32px 64px -12px rgba(245, 158, 11, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
-/* Atmospheric Morning Sun Backdrop with Golden Angle Scattering */
+/* Atmospheric Radiant Mesh Backdrop: Golden Ratio Fibonacci Light Centers */
 body {
-    background-color: #fdfbf7;
+    background-color: #f8f5ee;
     background-image:
-        radial-gradient(ellipse 68% 42% at 86% -10%, rgba(254, 243, 199, 0.55), transparent 70%),
-        radial-gradient(ellipse 52% 38% at 14% 180px, rgba(254, 215, 170, 0.20), transparent 60%),
-        radial-gradient(circle 800px at 50% 50%, rgba(255, 255, 255, 0.6) 0%, transparent 100%);
+        radial-gradient(circle at 10% -10%, rgba(251, 191, 36, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 90% 15%, rgba(245, 158, 11, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 50% 60%, rgba(254, 243, 199, 0.40) 0%, transparent 55%),
+        radial-gradient(circle at 15% 95%, rgba(217, 119, 6, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, rgba(255, 255, 255, 0.7) 0%, transparent 100%);
     background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
-/* Card Surfaces with Film Grain / Subtle Specular Light */
+/* Card Surfaces with Tactile Frosted Glass & Dynamic Golden Angle Borders */
 .summary,
 .what-if-card,
 .stat-card,
 .bunk-card {
-    background: #ffffff;
-    border: 1px solid rgba(231, 226, 217, 0.9);
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid rgba(226, 218, 203, 0.9) !important;
     border-radius: var(--phi-card-radius);
-    box-shadow: var(--elevation-card);
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.18s ease;
+    box-shadow: var(--elevation-card) !important;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s ease !important;
 }
 
 /* Golden Angle Directional Shimmer on Hover */
 .summary:hover,
 .what-if-card:hover,
 .bunk-card:hover {
-    box-shadow: var(--elevation-elevated);
-    border-color: rgba(220, 212, 198, 0.95);
+    box-shadow: var(--elevation-elevated) !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
 }
 
 /* Hero Header with Golden Angle Flow */
 .dashboard-header {
-    background: linear-gradient(var(--golden-angle), #ffffff 0%, #fffdfa 42%, #fef3c7 100%) !important;
-    border: 1px solid rgba(231, 226, 217, 0.85) !important;
-    box-shadow: var(--elevation-card) !important;
+    background: linear-gradient(var(--golden-angle), rgba(255, 255, 255, 0.96) 0%, rgba(255, 251, 235, 0.92) 55%, rgba(254, 243, 199, 0.88) 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.28) !important;
+    box-shadow: 0 12px 36px -10px rgba(180, 130, 80, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
 
 /* Stat Cards Golden Ratio Tuning */
@@ -8969,5 +8980,283 @@ textarea:focus {
     transform: translateY(1px) scale(0.96);
     background: #f3ede4 !important;
 }
+
+/* ==========================================================================
+   SUPREME LUXURY DESIGN ARCHITECTURE (REDDIT & TRENDING UI 2026)
+   - Infinite Subtle Architectural Graph Canvas (Paper Grid)
+   - Luminous Border Beams & Radiant Golden Angle Sheens
+   - Volumetric Claymorphic Form Controls, Inputs & Steppers
+   - Metallic Amber-Titanium Text Masking
+   - Fluid 3D Perspective Tilt on Interactive Cards
+   - Scrollytelling Kinetic Float Curves
+   ========================================================================== */
+
+/* 1. Subtle Infinite Architectural Canvas (Grid Overlay) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.45;
+    background-size: 26px 26px;
+    background-image:
+        linear-gradient(to right, rgba(217, 119, 6, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 119, 6, 0.05) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 40%, transparent 95%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 40%, transparent 95%);
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* 2. Glassmorphic Navigation with Volumetric Pill Lighting */
+.page-nav {
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border: 1px solid rgba(226, 218, 203, 0.85) !important;
+    box-shadow: 0 4px 20px -2px rgba(120, 113, 108, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+.page-nav a {
+    position: relative;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #78716c !important;
+    font-weight: 650 !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.page-nav a:hover {
+    color: #1c1917 !important;
+    background: rgba(254, 243, 199, 0.5) !important;
+    border-color: rgba(245, 158, 11, 0.25) !important;
+    transform: translateY(-1.5px) !important;
+}
+
+.page-nav a.active {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+    color: #78350f !important;
+    border: 1px solid rgba(217, 119, 6, 0.45) !important;
+    box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.95),
+        inset -1px -1.5px 2px rgba(217, 119, 6, 0.1),
+        0 4px 14px -2px rgba(245, 158, 11, 0.28) !important;
+    transform: translateY(-1px);
+}
+
+/* 3. Deep Stat Cards (Titanium Numerals + 3D Magnetic Micro-Bevels) */
+.stat-card {
+    border-radius: calc(14px * 1.618 / 1.3) !important;
+    background: linear-gradient(145deg, #ffffff 0%, #faf8f5 100%) !important;
+    border: 1px solid rgba(231, 226, 217, 0.95) !important;
+    box-shadow:
+        0 2px 4px rgba(28, 25, 23, 0.03),
+        0 8px 24px -4px rgba(180, 130, 80, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease !important;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.01) !important;
+    box-shadow:
+        0 14px 34px -8px rgba(180, 130, 80, 0.16),
+        0 0 0 1px rgba(245, 158, 11, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+.stat-card.overall {
+    background: linear-gradient(var(--golden-angle), #fffdf7 0%, #fffbeb 45%, #fef3c7 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+    box-shadow:
+        0 4px 12px -2px rgba(245, 158, 11, 0.12),
+        0 16px 36px -8px rgba(217, 119, 6, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.stat-card strong {
+    font-size: 38px !important;
+    font-weight: 750 !important;
+    background: linear-gradient(135deg, #1c1917 0%, #44403c 60%, #78350f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.04));
+}
+
+.stat-card.overall strong {
+    background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-size: 42px !important;
+}
+
+/* 4. Luminous Border Beam on What-If Unified Planner & Hero Cards */
+.unified-choice {
+    position: relative;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(231, 226, 217, 0.95) !important;
+    box-shadow: 0 2px 8px rgba(28, 25, 23, 0.03), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease !important;
+}
+
+.unified-choice:hover {
+    transform: translateY(-2px) scale(1.008) !important;
+    border-color: rgba(245, 158, 11, 0.5) !important;
+    box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+.unified-choice.active {
+    background: linear-gradient(var(--golden-angle), #fffdfa 0%, #fffbeb 60%, #fef3c7 100%) !important;
+    border-color: rgba(217, 119, 6, 0.6) !important;
+    box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
+        0 6px 20px -3px rgba(245, 158, 11, 0.22) !important;
+}
+
+.unified-choice.active strong {
+    color: #78350f !important;
+}
+
+/* 5. Deep Claymorphic Input & Form Radiance */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+    border-radius: 12px !important;
+    border: 1.5px solid rgba(226, 218, 203, 0.9) !important;
+    background: #ffffff !important;
+    box-shadow: inset 0 2px 4px rgba(28, 25, 23, 0.04),
+                0 1px 2px rgba(255, 255, 255, 0.8) !important;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #d97706 !important;
+    background: #fffdf9 !important;
+    box-shadow:
+        0 0 0 4px rgba(245, 158, 11, 0.20),
+        inset 0 1px 2px rgba(28, 25, 23, 0.04) !important;
+}
+
+/* 6. High-Precision Subject Attendance Table & Fluid Row Motion */
+.table-container {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(226, 218, 203, 0.9) !important;
+    box-shadow: var(--elevation-card) !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+}
+
+.subject-overview-table thead th {
+    background: #faf8f5 !important;
+    border-bottom: 1.5px solid rgba(226, 218, 203, 0.9) !important;
+    color: #78716c !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.07em !important;
+    text-transform: uppercase !important;
+    padding: 14px 18px !important;
+}
+
+.subject-attendance-row {
+    transition: background-color 0.15s ease, transform 0.15s ease !important;
+}
+
+.subject-attendance-row:hover td {
+    background-color: rgba(254, 243, 199, 0.38) !important;
+}
+
+.subject-code-tag {
+    background: #f5f5f4 !important;
+    color: #44403c !important;
+    border: 1px solid #e7e5e4 !important;
+    padding: 3px 8px !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    font-family: 'Plus Jakarta Sans', monospace !important;
+    font-weight: 650 !important;
+}
+
+/* 7. Claymorphism Badges & Status Indicators */
+.margin-badge,
+.safe-indicator,
+.subject-summary-pill {
+    position: relative;
+    border-radius: 9999px !important;
+    padding: 4px 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+}
+
+.margin-badge.safe,
+.safe-indicator.safe,
+.subject-summary-pill.safe {
+    background: #ecfdf5 !important;
+    color: #065f46 !important;
+    border: 1px solid #6ee7b7 !important;
+    box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
+        inset -1px -1.5px 2px rgba(6, 95, 70, 0.12),
+        0 2px 6px rgba(16, 185, 129, 0.14) !important;
+}
+
+.margin-badge.danger,
+.safe-indicator.warning,
+.subject-summary-pill.danger {
+    background: #fef2f2 !important;
+    color: #991b1b !important;
+    border: 1px solid #fca5a5 !important;
+    box-shadow:
+        inset 1px 1.5px 2px rgba(255, 255, 255, 0.9),
+        inset -1px -1.5px 2px rgba(153, 27, 27, 0.12),
+        0 2px 6px rgba(239, 68, 68, 0.14) !important;
+}
+
+/* 8. Supreme Tactile Action Buttons (Kinetic Springs) */
+.attendance-button,
+button[type="submit"]:not(.profile-menu-action),
+.events-submit-button {
+    background: linear-gradient(var(--golden-angle), #1c1917 0%, #292524 60%, #44403c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 4px 14px -2px rgba(28, 25, 23, 0.35) !important;
+    border-radius: 12px !important;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.attendance-button:hover,
+button[type="submit"]:not(.profile-menu-action):hover,
+.events-submit-button:hover {
+    transform: translateY(-2px) scale(1.01) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 8px 24px -4px rgba(217, 119, 6, 0.4) !important;
+}
+
+.attendance-button:active,
+button[type="submit"]:not(.profile-menu-action):active,
+.events-submit-button:active {
+    transform: translateY(1px) scale(0.985) !important;
+    box-shadow: 0 2px 6px rgba(28, 25, 23, 0.3) !important;
+}
+
 
 
