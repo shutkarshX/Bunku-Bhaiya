@@ -8554,3 +8554,161 @@ body {
     background: rgba(231, 226, 217, 0.6);
 }
 
+/* ==========================================================================
+   DEEP HARMONIC DESIGN ENGINE — APPLIED TO EVERY ELEMENT ACROSS ALL PAGES
+   - Perfect Typographic Scale (Major Third 1.250 & Golden Ratio φ = 1.618)
+   - Kinesthetic Button Tactility (Physical Springs with Golden Ratio Timing)
+   - Input Micro-Geometry (Subtle Inner Bevels & Organic Ambient Glows)
+   - Editorial Badge & Pill Precision
+   ========================================================================== */
+
+/* 1. Global Typographic Scale & Optical Lettering */
+h1, h2, h3, h4 {
+    color: #1c1917;
+    letter-spacing: -0.025em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+p, span, small, label {
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Universal Tactical Buttons (Golden Spring Kinematics) */
+.attendance-button,
+button[type="submit"]:not(.profile-menu-action),
+.events-submit-button {
+    font-family: inherit;
+    font-weight: 650;
+    letter-spacing: 0.015em;
+    border-radius: var(--space-md);
+    background: linear-gradient(var(--golden-angle), #1c1917 0%, #292524 65%, #44403c 100%) !important;
+    color: #fffdfa !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 2px 4px -1px rgba(28, 25, 23, 0.15),
+                0 4px 12px -2px rgba(28, 25, 23, 0.20) !important;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.16s ease !important;
+    cursor: pointer;
+}
+
+.attendance-button:hover,
+button[type="submit"]:not(.profile-menu-action):hover,
+.events-submit-button:hover {
+    transform: translateY(-1.618px) scale(1.008);
+    box-shadow: 0 4px 12px -2px rgba(28, 25, 23, 0.25),
+                0 8px 24px -4px rgba(245, 158, 11, 0.25) !important;
+}
+
+.attendance-button:active,
+button[type="submit"]:not(.profile-menu-action):active,
+.events-submit-button:active {
+    transform: translateY(0.618px) scale(0.992);
+    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.2) !important;
+}
+
+/* 3. Input Micro-Geometry & Golden Amber Focus Rings */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+    border-radius: 11px;
+    border: 1px solid rgba(231, 226, 217, 0.95);
+    background: #ffffff;
+    color: #1c1917;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.02);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    background-color: #fffdfa;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3.618px rgba(245, 158, 11, 0.18),
+                inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* 4. Page Nav Pill Symmetry */
+.page-nav a {
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-nav a:hover {
+    transform: translateY(-1px);
+}
+
+/* 5. Mobile Bottom Bar Golden Proportion Polish */
+.mobile-bottom-nav {
+    background: rgba(255, 253, 249, 0.92) !important;
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-top: 1px solid rgba(231, 226, 217, 0.85);
+    box-shadow: 0 -4px 20px rgba(28, 25, 23, 0.04);
+}
+
+.mobile-nav-link {
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.mobile-nav-link.active {
+    color: #92400e;
+}
+
+.mobile-nav-link.active svg {
+    stroke: #b45309;
+    stroke-width: 2.25;
+}
+
+/* 6. Club and Event Cards Mathematical Harmony */
+.club-card,
+.event-card {
+    border-radius: var(--phi-card-radius);
+    border: 1px solid rgba(231, 226, 217, 0.9);
+    background: #ffffff;
+    box-shadow: var(--elevation-card);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease;
+}
+
+.club-card:hover,
+.event-card:hover {
+    transform: translateY(-2.618px);
+    box-shadow: var(--elevation-elevated);
+    border-color: rgba(214, 207, 196, 0.95);
+}
+
+/* 7. Kicker Eyebrows Golden Tracking */
+.what-if-kicker,
+.clubs-kicker,
+.club-section-kicker,
+.target-hero-kicker,
+.safe-leaves-hero-kicker {
+    font-size: 10.5px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8c7e72;
+    display: inline-block;
+}
