@@ -159,6 +159,79 @@ form button {
     transform: translateY(0);
 }
 
+/* =========================================
+   UNIVERSAL PROGRESS BEAM & TACTILE FEEDBACK
+   ========================================= */
+
+.top-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #d97706, #b45309);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.7), 0 0 4px rgba(217, 119, 6, 0.5);
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0;
+    transition: width 0.35s cubic-bezier(0.1, 0.5, 0.1, 1), opacity 0.2s ease;
+}
+
+.top-progress-bar.active {
+    opacity: 1;
+    width: 78%;
+}
+
+.top-progress-bar.done {
+    width: 100%;
+    opacity: 0;
+    transition: width 0.2s ease, opacity 0.3s ease 0.15s;
+}
+
+.attendance-button.is-calculating {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.88;
+    background: #1f2937;
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.3);
+}
+
+.inline-spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #f59e0b;
+    animation: spinnerRotate 0.6s linear infinite;
+}
+
+@keyframes spinnerRotate {
+    to { transform: rotate(360deg); }
+}
+
+/* Soft editorial shimmer on result cards during calculation */
+.calculating-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.calculating-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.08), transparent);
+    animation: cardShimmer 1.2s infinite;
+    pointer-events: none;
+}
+
+@keyframes cardShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
 
 /* =========================================
    ATTENDANCE SUMMARY

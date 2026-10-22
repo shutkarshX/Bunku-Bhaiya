@@ -21,6 +21,9 @@
 
 <body>
 
+<!-- Universal Tactile Feedback Progress Beam -->
+<div id="app-top-progress" class="top-progress-bar"></div>
+
 <div class="container">
 
 
@@ -1040,6 +1043,7 @@ async function loadAttendanceJourney(url, isPrevious) {
         dateBadge.textContent = "Loading...";
     }
     error.hidden = true;
+    triggerUniversalLoading(null);
 
     try {
         const response = await fetch(url, {
@@ -1076,6 +1080,12 @@ async function loadAttendanceJourney(url, isPrevious) {
         error.hidden = false;
         if (dateBadge) {
             dateBadge.textContent = "Error loading";
+        }
+    } finally {
+        const beam = document.getElementById("app-top-progress");
+        if (beam) {
+            beam.classList.add("done");
+            setTimeout(function() { beam.classList.remove("active", "done"); }, 400);
         }
     }
 }
@@ -1947,6 +1957,44 @@ function showLoading() {
     }, 1800);
 }
 
+
+/* =========================================
+   UNIVERSAL TACTILE FEEDBACK & PROGRESS BEAM
+   ========================================= */
+
+function triggerUniversalLoading(button, customText) {
+    const beam = document.getElementById("app-top-progress");
+    if (beam) {
+        beam.classList.remove("active", "done");
+        void beam.offsetWidth; // Force CSS reflow
+        beam.classList.add("active");
+    }
+
+    if (button && !button.disabled) {
+        button.classList.add("is-calculating");
+        button.dataset.originalHtml = button.innerHTML;
+        const text = customText || (button.textContent.toLowerCase().includes("calculat") ? "Calculating..." : "Working...");
+        button.innerHTML = '<span class="inline-spinner" aria-hidden="true"></span> ' + text;
+    }
+}
+
+// Hook all calculator forms across the dashboard
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("form").forEach(function(form) {
+        if (form.id === "login-form" || form.getAttribute("action") === "/get-attendance") return;
+
+        form.addEventListener("submit", function() {
+            const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+            triggerUniversalLoading(submitBtn);
+
+            // Give subtle soft shimmer to target results cards
+            const parentCard = form.closest(".what-if-card, .summary");
+            if (parentCard) {
+                parentCard.classList.add("calculating-shimmer");
+            }
+        });
+    });
+});
 
 </script>
 
