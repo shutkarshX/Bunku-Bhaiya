@@ -28,15 +28,14 @@
     {% else %}
     <section class="summary event-form-intro">
         <a class="event-back" href="/events">← Events</a>
-        <span class="clubs-kicker">TEIN · EVENT COLLECTION</span>
-        <h2>Tell us what's happening.</h2>
-        <p>Have an event from Instagram, WhatsApp, a poster, a club or a department? Put the details here. We'll verify it before publishing.</p>
+        <span class="clubs-kicker">SUBMISSION</span>
+        <h2>Submit an Event</h2>
     </section>
 
     {% if error %}<div class="event-form-error">{{ error }}</div>{% endif %}
 
     <form class="event-form" method="post">
-        <div class="event-form-section"><span>01</span><div><h3>Event basics</h3><p>The information students need first.</p></div></div>
+        <div class="event-form-section"><span>01</span><div><h3>Event details</h3></div></div>
         <div class="event-form-grid">
             <label class="event-field event-field-wide">Event title<input name="title" required placeholder="e.g. Hackathon 2026" value="{{ form.get('title', '') }}"></label>
             <label class="event-field">Club / organiser<input name="club" placeholder="e.g. GDSC" value="{{ form.get('club', '') }}"></label>
@@ -47,7 +46,7 @@
             <label class="event-field event-field-wide">Registration link<input type="url" name="registration_link" placeholder="https://..." value="{{ form.get('registration_link', '') }}"></label>
         </div>
 
-        <div class="event-form-section"><span>02</span><div><h3>Where did it come from?</h3><p>Source information helps TEIN verify the event.</p></div></div>
+        <div class="event-form-section"><span>02</span><div><h3>Source & verification</h3></div></div>
         <div class="event-form-grid">
             <label class="event-field event-field-wide">Source<select name="source_type" required>
                 <option value="">Choose a source</option><option value="instagram">Instagram</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="poster">Poster / PDF</option><option value="word_of_mouth">Word of mouth</option><option value="club_submission">Club submission</option><option value="student_submission">Student submission</option><option value="department_submission">Department submission</option>
