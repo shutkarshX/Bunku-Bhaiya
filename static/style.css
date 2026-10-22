@@ -8280,3 +8280,29 @@ tbody tr {
     border-color: #d7cebe;
     color: #292524;
 }
+
+/* Overview Stat Cards Editorial Typography */
+.stat-card strong {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.stat-card.overall strong {
+    font-size: 36px;
+}
+
+.stat-card span {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8c7e72;
+}
+
+.stat-card.overall span {
+    color: #92400e;
+}
+
