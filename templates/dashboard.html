@@ -636,10 +636,6 @@
             </div>
 
         </div>
-
-        <p class="attendance-note">
-            <small>Detailed history and today's classes load when you open the Attendance Planner.</small>
-        </p>
         {% endif %}
 
     </div>
@@ -701,21 +697,14 @@
     <!-- ================================= -->
 
     <div class="summary">
-
         <span class="what-if-kicker">ACADEMICS</span>
-                <h2>Subject attendance</h2>
-
-        <p>
-            Tap a subject to open its attendance history and filter present or absent classes.
-        </p>
-
+        <h2>Subject Attendance</h2>
     </div>
 
 
     <div class="summary date-attendance-card" id="attendance-by-date">
-        <span class="what-if-kicker">DAILY HISTORY</span>
+        <span class="what-if-kicker">DAILY ARCHIVE</span>
         <h2>Attendance by Date</h2>
-        <p>Choose a date to see what the portal recorded for every subject. This view does not change your overall attendance or What-If plans.</p>
         <div class="date-attendance-controls">
             <label for="attendance-history-date">Select date</label>
             <input id="attendance-history-date" type="date" max="{{ today_date }}" value="{{ today_date }}">
