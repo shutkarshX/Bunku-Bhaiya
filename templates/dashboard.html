@@ -588,10 +588,18 @@
                     {% endif %}
                 </div>
                 <strong>{{ phase_1.effective_percentage }}%</strong>
-                <small>
-                    {{ phase_1.effective_attended }} /
-                    {{ phase_1.effective_total }}
-                </small>
+                <div class="stat-card-footer-row">
+                    <small>{{ phase_1.effective_attended }} / {{ phase_1.effective_total }} classes</small>
+                    {% if phase_1.effective_total > 0 %}
+                        {% if phase_1.effective_percentage >= 75 %}
+                            {% set eff_margin = ((phase_1.effective_attended - 0.75 * phase_1.effective_total) / 0.75)|int %}
+                            <span class="stat-margin-pill safe" title="Classes you can skip while remaining above 75%">{{ eff_margin }} can skip</span>
+                        {% else %}
+                            {% set eff_needed = ((0.75 * phase_1.effective_total - phase_1.effective_attended) / 0.25)|round(0, 'ceil')|int %}
+                            <span class="stat-margin-pill danger" title="Classes needed consecutively to reach 75%">Need +{{ eff_needed }}</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
             </div>
 
         </div>
@@ -625,10 +633,18 @@
                     {% endif %}
                 </div>
                 <strong>{{ current_state.effective.percentage }}%</strong>
-                <small>
-                    {{ current_state.effective.present }} /
-                    {{ current_state.effective.total }}
-                </small>
+                <div class="stat-card-footer-row">
+                    <small>{{ current_state.effective.present }} / {{ current_state.effective.total }} classes</small>
+                    {% if current_state.effective.total > 0 %}
+                        {% if current_state.effective.percentage >= 75 %}
+                            {% set eff_margin = ((current_state.effective.present - 0.75 * current_state.effective.total) / 0.75)|int %}
+                            <span class="stat-margin-pill safe" title="Classes you can skip while remaining above 75%">{{ eff_margin }} can skip</span>
+                        {% else %}
+                            {% set eff_needed = ((0.75 * current_state.effective.total - current_state.effective.present) / 0.25)|round(0, 'ceil')|int %}
+                            <span class="stat-margin-pill danger" title="Classes needed consecutively to reach 75%">Need +{{ eff_needed }}</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
             </div>
 
         </div>
