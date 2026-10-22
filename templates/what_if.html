@@ -10,48 +10,89 @@
     <div class="what-if-unified-planner" id="unified-planner">
 
         <div class="unified-planner-step">
-            <span class="what-if-kicker">1 · PLAN</span>
+            <div class="step-label-row">
+                <span class="what-if-kicker">1 · PLAN</span>
+                <span class="step-subtitle">What would you like to calculate?</span>
+            </div>
 
             <div class="unified-choice-grid" role="group" aria-label="What are you planning?">
                 <button type="button" class="unified-choice active" data-plan-action="attend"
                         onclick="selectUnifiedAction('attend')">
+                    <div class="choice-top">
+                        <span class="choice-indicator"></span>
+                        <span class="choice-tag">Gain</span>
+                    </div>
                     <strong>Attend</strong>
+                    <small>Simulate classes you attend</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="skip"
                         onclick="selectUnifiedAction('skip')">
+                    <div class="choice-top">
+                        <span class="choice-indicator"></span>
+                        <span class="choice-tag">Impact</span>
+                    </div>
                     <strong>Skip</strong>
+                    <small>Simulate missed or bunked classes</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="target"
                         onclick="selectUnifiedAction('target')">
+                    <div class="choice-top">
+                        <span class="choice-indicator"></span>
+                        <span class="choice-tag">Goal</span>
+                    </div>
                     <strong>Reach a target</strong>
+                    <small>Classes needed to hit 75% or 80%</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-action="safe-leaves"
                         onclick="selectUnifiedAction('safe-leaves')">
+                    <div class="choice-top">
+                        <span class="choice-indicator"></span>
+                        <span class="choice-tag">Margin</span>
+                    </div>
                     <strong>Safe leaves</strong>
+                    <small>Maximum classes you can skip safely</small>
                 </button>
             </div>
         </div>
 
         <div class="unified-planner-step" id="unified-horizon-step">
-            <span class="what-if-kicker">2 · UNTIL</span>
+            <div class="step-label-row">
+                <span class="what-if-kicker">2 · UNTIL</span>
+                <span class="step-subtitle">Choose your time horizon</span>
+            </div>
 
             <div class="unified-choice-grid unified-horizon-grid" role="group" aria-label="Planning horizon">
                 <button type="button" class="unified-choice active" data-plan-horizon="today"
                         onclick="selectUnifiedHorizon('today')">
+                    <div class="choice-top">
+                        <span class="choice-indicator"></span>
+                        <span class="choice-tag">Immediate</span>
+                    </div>
                     <strong>Today</strong>
+                    <small>Plan today's remaining lectures</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-horizon="sessional"
                         onclick="selectUnifiedHorizon('sessional')">
+                    <div class="choice-top">
+                        <span class="choice-indicator"></span>
+                        <span class="choice-tag">Checkpoint</span>
+                    </div>
                     <strong>Sessional</strong>
+                    <small>Pre-exam attendance margin</small>
                 </button>
 
                 <button type="button" class="unified-choice" data-plan-horizon="until-date"
                         onclick="selectUnifiedHorizon('until-date')">
+                    <div class="choice-top">
+                        <span class="choice-indicator"></span>
+                        <span class="choice-tag">Calendar</span>
+                    </div>
                     <strong>Choose a date</strong>
+                    <small>Interactive daily calendar planner</small>
                 </button>
             </div>
         </div>
