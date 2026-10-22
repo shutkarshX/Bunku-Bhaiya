@@ -8475,7 +8475,7 @@ body::before {
     z-index: 1;
 }
 
-/* 2. Soft Cream Card Surfaces - Balanced, Eye-Pleasing Contrast (No Stark White Voids) */
+/* 2. Soft Peach & Rose Tinted Card Surfaces - Warm, Rich, Highly Readable */
 .summary,
 .what-if-card,
 .today-attendance-card,
@@ -8488,16 +8488,16 @@ body::before {
 .subject-overview-table-wrap,
 .date-attendance-card {
     position: relative;
-    background: linear-gradient(180deg, #fffdfa 0%, #fff9f3 50%, #fff5eb 100%) !important;
+    background: linear-gradient(165deg, #fffcf9 0%, #fff6ee 45%, #ffede0 100%) !important;
     backdrop-filter: blur(16px) saturate(160%);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border: 1.5px solid #fed7aa !important; /* Soft warm peach border */
+    border: 1.5px solid #fdba74 !important; /* Richer warm peach-amber border */
     border-radius: 18px !important;
     padding: 22px 24px !important;
     margin-bottom: 18px !important;
     box-shadow:
-        0 1px 2px rgba(28, 25, 23, 0.02),
-        0 8px 24px -4px rgba(234, 88, 12, 0.07),
+        0 1px 3px rgba(28, 25, 23, 0.03),
+        0 8px 26px -4px rgba(234, 88, 12, 0.09),
         inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
     color: #292524 !important;
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
@@ -8505,15 +8505,15 @@ body::before {
                 border-color 0.22s ease !important;
 }
 
-/* Distinct Stat Card Tiles - Pops cleanly against warm card canvas with 3D Tilt */
+/* Distinct Stat Card Tiles - Warm Tinted Tiles (No Stark Plain White) */
 .stat-card {
-    background: #ffffff !important;
-    border: 1.5px solid #fed7aa !important;
+    background: linear-gradient(155deg, #ffffff 0%, #fffbf7 60%, #fff2e8 100%) !important;
+    border: 1.5px solid #fdba74 !important;
     border-radius: 15px !important;
     padding: 18px 20px !important;
     box-shadow:
         0 2px 4px rgba(28, 25, 23, 0.03),
-        0 6px 18px -4px rgba(234, 88, 12, 0.06),
+        0 6px 18px -4px rgba(234, 88, 12, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 1) !important;
     transform-style: preserve-3d;
     perspective: 800px;
@@ -8527,15 +8527,15 @@ body::before {
 .club-card:hover,
 .event-card:hover {
     border-color: #fb923c !important;
-    box-shadow: 0 10px 30px -4px rgba(249, 115, 22, 0.16),
+    box-shadow: 0 10px 30px -4px rgba(249, 115, 22, 0.18),
                 inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
 
 .stat-card:hover {
     transform: translateY(-3px) scale(1.01);
-    border-color: #fb923c !important;
+    border-color: #f97316 !important;
     box-shadow:
-        0 12px 28px -6px rgba(249, 115, 22, 0.16),
+        0 12px 28px -6px rgba(249, 115, 22, 0.20),
         0 0 0 1px rgba(249, 115, 22, 0.25) inset,
         inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
@@ -8621,11 +8621,18 @@ header p {
     transform: translateY(-1px);
 }
 
-/* 5. Stat Cards with Deep Rich Sunset Orange */
+/* 5. Stat Cards with Deep Rich Sunset Orange & Warm Glow */
 .stat-card.overall {
-    background: linear-gradient(145deg, #ffffff 0%, #fff7ed 100%) !important;
+    background: linear-gradient(150deg, #fffcf9 0%, #fff4ec 50%, #ffeedd 100%) !important;
     border: 1.5px solid #fb923c !important;
     box-shadow: 0 6px 24px -2px rgba(249, 115, 22, 0.16) !important;
+}
+
+.stat-card span {
+    color: #c2410c !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.01em !important;
 }
 
 .stat-card.overall span {
@@ -8633,6 +8640,10 @@ header p {
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     font-weight: 750 !important;
+}
+
+.stat-card strong {
+    color: #1c1917 !important;
 }
 
 .stat-card.overall strong {
@@ -8699,11 +8710,11 @@ header p {
 }
 
 .unified-choice {
-    background: #ffffff !important;
-    border: 1.5px solid #e7e0d8 !important;
+    background: linear-gradient(155deg, #ffffff 0%, #fffaf5 50%, #fff3ea 100%) !important;
+    border: 1.5px solid #fdba74 !important;
     color: #1c1917 !important;
     border-radius: 14px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.05) !important;
     transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -8716,14 +8727,14 @@ header p {
 }
 
 .unified-choice:hover {
-    background: #fffaf7 !important;
-    border-color: #fb923c !important;
+    background: linear-gradient(155deg, #ffffff 0%, #fff7ee 50%, #ffeedb 100%) !important;
+    border-color: #f97316 !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.14) !important;
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.16) !important;
 }
 
 .unified-choice.active {
-    background: linear-gradient(145deg, #fff5f2 0%, #fff7ed 100%) !important;
+    background: linear-gradient(145deg, #fff5f2 0%, #fff1e6 50%, #ffe9d6 100%) !important;
     border: 2px solid #f97316 !important; /* Bold warm orange border */
     box-shadow: 0 6px 24px rgba(249, 115, 22, 0.22),
                 0 0 10px rgba(244, 63, 94, 0.15) !important;
@@ -8742,7 +8753,7 @@ header p {
 }
 
 .choice-indicator {
-    border: 1.5px solid #d6d3d1 !important;
+    border: 1.5px solid #fdba74 !important;
     background: #ffffff !important;
 }
 
@@ -8753,9 +8764,10 @@ header p {
 }
 
 .choice-tag {
-    color: #78716c !important;
-    background: #f5f2ed !important;
-    border: 1px solid #e7e0d8 !important;
+    color: #ea580c !important;
+    background: #fff7ed !important;
+    border: 1px solid #fed7aa !important;
+    font-weight: 700 !important;
 }
 
 .unified-choice.active .choice-tag {
@@ -8887,9 +8899,9 @@ tbody tr:hover td,
 /* 9. Clubs & Events in Warm Orange & Sunset Accents */
 .club-card,
 .event-card {
-    background: #ffffff !important;
-    border: 1.5px solid #fed7aa !important;
-    box-shadow: 0 4px 18px rgba(234, 88, 12, 0.06) !important;
+    background: linear-gradient(155deg, #ffffff 0%, #fffbf7 60%, #fff4ec 100%) !important;
+    border: 1.5px solid #fdba74 !important;
+    box-shadow: 0 4px 18px rgba(234, 88, 12, 0.07) !important;
 }
 
 .club-card:hover,
