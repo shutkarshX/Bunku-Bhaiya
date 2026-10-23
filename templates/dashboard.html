@@ -577,8 +577,39 @@
 
     <!-- CURRENT ATTENDANCE -->
 
+    <!-- Dynamic Baran Animated Sunset Campus Hero Banner -->
+    <div class="campus-sunset-banner">
+        <div class="campus-sunset-media">
+            <img src="/static/characters/campus_sunset.jpg" alt="Sunset Campus" class="campus-sunset-bg">
+            <div class="campus-sunset-overlay"></div>
+            <div class="campus-sunset-particles" aria-hidden="true">
+                <span class="petal petal-1">🌸</span>
+                <span class="petal petal-2">✨</span>
+                <span class="petal petal-3">🍃</span>
+                <span class="petal petal-4">🌸</span>
+                <span class="petal petal-5">✨</span>
+            </div>
+        </div>
+        <div class="campus-sunset-content">
+            <div class="campus-sunset-text">
+                <span class="campus-sunset-kicker">NIET CAMPUS · GOLDEN HOUR</span>
+                <h1 class="campus-sunset-title">Hey! Ready to navigate attendance?</h1>
+                <p class="campus-sunset-sub">Plan smart, stay above 75%, and enjoy college life with zero stress.</p>
+            </div>
+            <div class="campus-sunset-character-wrap">
+                <img src="/static/characters/hero_bhaiya.jpg" alt="Bunku Bhaiya Character" class="campus-mascot-sticker character-bhaiya">
+            </div>
+        </div>
+    </div>
+
     <div class="summary">
-        <h2>Your Attendance</h2>
+        <div class="summary-header-row">
+            <h2>Your Attendance</h2>
+            <div class="attendance-status-badge">
+                <span class="status-badge-dot"></span>
+                <span>Active Semester Status</span>
+            </div>
+        </div>
 
         {% if phase_1 %}
 
@@ -1251,11 +1282,20 @@ function renderTodayAttendanceDetails() {
     rows.sort(function(a, b) { return a.sortKey - b.sortKey; });
 
     details.innerHTML = rows.map(function(item) {
+        const mascotImg = item.statusClass === "present"
+            ? "<img src=\"/static/characters/mascot_present.jpg\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
+            : item.statusClass === "absent"
+            ? "<img src=\"/static/characters/mascot_absent.jpg\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
+            : "<span class=\"timeline-upcoming-dot\">⏳</span>";
+
         return "<div class=\"today-attendance-timeline-item " + item.statusClass + "\">"
             + "<div class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</div>"
             + "<div class=\"today-attendance-tube\"><div class=\"today-attendance-tube-fill\"></div></div>"
             + "<div class=\"today-attendance-class\">"
+            + "<div class=\"today-class-title-row\">"
+            + mascotImg
             + "<strong>" + escapeTodayAttendanceText(item.subject) + "</strong>"
+            + "</div>"
             + "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
             + "<span class=\"today-attendance-status " + item.statusClass + "\">"
             + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "·")
