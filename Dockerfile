@@ -1,42 +1,18 @@
-FROM python:3.11-slim
-
-# Install system dependencies required by Playwright Chromium
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl \
-    libglib2.0-0 \
-    libnss3 \
-    libnspr4 \
-    libatk1.0-0 \
-    libatk-bridge2.0-0 \
-    libcups2 \
-    libdrm2 \
-    libdbus-1-3 \
-    libxkbcommon0 \
-    libgdk-pixbuf2.0-0 \
-    libpango-1.0-0 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxfixes3 \
-    libxrandr2 \
-    libgbm1 \
-    libpangoft2-1.0-0 \
-    libasound2 \
-    && rm -rf /var/lib/apt/lists/*
+# Use official Microsoft Playwright image with all dependencies pre-installed
+FROM mcr.microsoft.com/playwright/python:v1.45.0-jammy
 
 WORKDIR /app
 
-# Copy dependency definition and install
+# Copy dependency definitions and install
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Playwright browser binaries
+# Install Chromium browser binary
 RUN playwright install chromium
-RUN playwright install-deps chromium
 
 # Copy application source code
 COPY . .
 
-# Environment defaults
 ENV PYTHONUNBUFFERED=1
 ENV PORT=5000
 
