@@ -86,7 +86,7 @@ def get_profile_photo_response(details_token):
     with sync_playwright() as p:
         browser = None
         try:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
             context = browser.new_context(
                 storage_state=portal_session["storage_state"]
             )
@@ -156,7 +156,7 @@ def load_subject_details(details_token):
     with sync_playwright() as p:
         browser = None
         try:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
             context = browser.new_context(
                 storage_state=portal_session["storage_state"]
             )
@@ -351,7 +351,7 @@ def load_today_schedule(details_token, target_date=None):
     with sync_playwright() as p:
         browser = None
         try:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
             context = browser.new_context(storage_state=portal_session["storage_state"])
             response = context.request.get(
                 "https://nietcloud.niet.co.in/stu_getTodaysScheduleForStudentLoggedIn.json",
@@ -624,7 +624,7 @@ def get_attendance(username, password):
 
         try:
             try:
-                browser = p.chromium.launch(headless=True)
+                browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
             except Exception as e:
                 print("Could not launch Chromium:", e)
                 raise PortalUnavailableError("Unable to start the browser.")
