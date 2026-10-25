@@ -630,7 +630,7 @@ def get_attendance(username, password):
                 raise PortalUnavailableError("Unable to start the browser.")
 
             try:
-                page = browser.new_page(viewport={"width": 1280, "height": 800})
+                page = browser.new_page()
                 # Speed optimization: block heavy images, media, fonts, and external trackers
                 def _block_unneeded_resources(route):
                     url = route.request.url.lower()
@@ -853,7 +853,7 @@ def get_attendance(username, password):
             # Open Courses. This also triggers the course-list request.
             try:
                 courses = page.locator('a[pid="24732"]')
-                courses.wait_for(state="visible", timeout=8000)
+                courses.wait_for(state="visible", timeout=10000)
                 courses.click()
             except Exception as e:
                 print("Courses could not be opened:", e)
@@ -861,26 +861,40 @@ def get_attendance(username, password):
                     "The NIET portal did not respond correctly while opening courses."
                 )
 
-            # Open Attendance. NIET's JUNO Campus ERP tabs can be a button, a, or li element.
-            # We trigger the tab click immediately without blocking on full networkidle.
+            # Open Attendance. NIET has served the attendance control in
+            # more than one shape over time. Prefer the known tab selector,
+            # then fall back to a visible Attendance link/button on the
+            # current courses page instead of assuming one fixed DOM.
             try:
                 attendance_button = page.locator(
-                    'button[data-tab="attendanceTab"], [data-tab="attendanceTab"], button:has-text("Attendance"), a:has-text("Attendance")'
+                    'button[data-tab="attendanceTab"]'
                 ).first
 
-                if attendance_button.count() > 0:
-                    attendance_button.click(force=True, timeout=3000)
-                    print("Attendance tab clicked directly.")
-                else:
-                    # Instant JS trigger
-                    page.evaluate("""() => {
-                        const all = Array.from(document.querySelectorAll('a, button, li, span, div, [role="tab"]'));
-                        const btn = all.find(e => (e.innerText || e.textContent || '').trim().toLowerCase() === 'attendance');
-                        if (btn) btn.click();
-                    }""")
-                    print("Attendance tab triggered via evaluate.")
+                try:
+                    attendance_button.wait_for(state="visible", timeout=5000)
+                except Exception:
+                    attendance_button = page.locator(
+                        'a, button'
+                    ).filter(has_text=__import__("re").compile(r"attendance", __import__("re").IGNORECASE)).first
+                    attendance_button.wait_for(state="visible", timeout=10000)
+
+                print(
+                    "Opening NIET attendance control:",
+                    attendance_button.inner_text().strip()
+                )
+                attendance_button.click()
             except Exception as e:
-                print("Attendance tab click attempted fallback:", e)
+                print("Attendance section could not be opened:", e)
+                try:
+                    print(
+                        "Attendance-like controls on current page:",
+                        page.locator('a, button').all_inner_texts()
+                    )
+                except Exception:
+                    pass
+                raise PortalUnavailableError(
+                    "The NIET attendance page could not be opened."
+                )
 
             # Wait for both existing API responses.
             deadline = time.perf_counter() + 10
@@ -888,33 +902,7 @@ def get_attendance(username, password):
                 (not attendance_data or not course_data)
                 and time.perf_counter() < deadline
             ):
-                page.wait_for_timeout(40)
-
-            # If attendance_data wasn't received via tab click, fetch it directly via in-page fetch!
-            if not attendance_data:
-                print("Attendance data not captured via click; fetching in-page via fetch API...")
-                try:
-                    data = page.evaluate("""async () => {
-                        try {
-                            const res = await fetch('/stu_getStudentBatchCourseAttendanceList.json', {
-                                credentials: 'same-origin',
-                                headers: {
-                                    'Accept': 'application/json, text/javascript, */*; q=0.01',
-                                    'X-Requested-With': 'XMLHttpRequest'
-                                }
-                            });
-                            if (res.ok) {
-                                return await res.json();
-                            }
-                        } catch(e) {}
-                        return null;
-                    }""")
-                    if isinstance(data, list) and data:
-                        attendance_data.clear()
-                        attendance_data.extend(data)
-                        print("Captured", len(attendance_data), "subjects via in-page fetch fallback!")
-                except Exception as direct_req_err:
-                    print("In-page fetch fallback failed:", direct_req_err)
+                page.wait_for_timeout(50)
 
             if not attendance_data:
                 raise PortalUnavailableError(
