@@ -20,6 +20,10 @@ body {
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
 }
 
 .container {
@@ -104,8 +108,9 @@ form input {
     padding: 13px 14px;
     border: 1px solid #d1d5db;
     border-radius: 9px;
-    font-size: 15px;
+    font-size: 16px; /* 16px prevents iOS Safari from zooming in on input focus */
     background: white;
+    -webkit-appearance: none;
     transition:
         border-color 0.15s ease,
         box-shadow 0.15s ease;
@@ -9109,6 +9114,7 @@ textarea,
     border: 1.5px solid #fed7aa !important;
     background: #ffffff !important;
     color: #1c1917 !important;
+    font-size: 16px !important; /* Prevents iOS Safari from auto-zooming on focus */
     transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 

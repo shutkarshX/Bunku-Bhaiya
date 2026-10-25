@@ -853,7 +853,7 @@ def get_attendance(username, password):
             # Open Courses. This also triggers the course-list request.
             try:
                 courses = page.locator('a[pid="24732"]')
-                courses.wait_for(state="visible", timeout=10000)
+                courses.wait_for(state="visible", timeout=8000)
                 courses.click()
             except Exception as e:
                 print("Courses could not be opened:", e)
@@ -861,48 +861,36 @@ def get_attendance(username, password):
                     "The NIET portal did not respond correctly while opening courses."
                 )
 
-            # Wait for Courses content and tab list to load
-            page.wait_for_load_state("networkidle")
-
             # Open Attendance. NIET's JUNO Campus ERP tabs can be a button, a, or li element.
-            # We search specifically within the courses view/tab container.
+            # We trigger the tab click immediately without blocking on full networkidle.
             try:
                 attendance_button = page.locator(
                     'button[data-tab="attendanceTab"], [data-tab="attendanceTab"], button:has-text("Attendance"), a:has-text("Attendance")'
                 ).first
 
-                attendance_button.wait_for(state="attached", timeout=8000)
-                print("Found attendance control. Scrolling and clicking...")
-                attendance_button.scroll_into_view_if_needed()
-                attendance_button.click(force=True, timeout=5000)
-                print("Attendance tab clicked successfully.")
-            except Exception as e:
-                print("Attendance section click encountered error:", e)
-                # Fallback to direct JavaScript click on any element with text 'Attendance'
-                try:
-                    js_clicked = page.evaluate("""() => {
+                if attendance_button.count() > 0:
+                    attendance_button.click(force=True, timeout=3000)
+                    print("Attendance tab clicked directly.")
+                else:
+                    # Instant JS trigger
+                    page.evaluate("""() => {
                         const all = Array.from(document.querySelectorAll('a, button, li, span, div, [role="tab"]'));
                         const btn = all.find(e => (e.innerText || e.textContent || '').trim().toLowerCase() === 'attendance');
-                        if (btn) {
-                            btn.scrollIntoView();
-                            btn.click();
-                            return true;
-                        }
-                        return false;
+                        if (btn) btn.click();
                     }""")
-                    print("JS fallback click result:", js_clicked)
-                except Exception as eval_err:
-                    print("JS fallback click failed:", eval_err)
+                    print("Attendance tab triggered via evaluate.")
+            except Exception as e:
+                print("Attendance tab click attempted fallback:", e)
 
             # Wait for both existing API responses.
-            deadline = time.perf_counter() + 12
+            deadline = time.perf_counter() + 10
             while (
                 (not attendance_data or not course_data)
                 and time.perf_counter() < deadline
             ):
-                page.wait_for_timeout(50)
+                page.wait_for_timeout(40)
 
-            # If attendance_data wasn't received via tab click, fetch it directly via page.evaluate fetch!
+            # If attendance_data wasn't received via tab click, fetch it directly via in-page fetch!
             if not attendance_data:
                 print("Attendance data not captured via click; fetching in-page via fetch API...")
                 try:
