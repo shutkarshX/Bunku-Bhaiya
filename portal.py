@@ -862,27 +862,52 @@ def get_attendance(username, password):
                 )
 
             # Open Attendance. NIET has served the attendance control in
-            # more than one shape over time. Prefer the known tab selector,
-            # then fall back to a visible Attendance link/button on the
-            # current courses page instead of assuming one fixed DOM.
+            # more than one shape over time. We try multiple robust approaches:
+            # 1. data-tab="attendanceTab"
+            # 2. Exact/case-insensitive text match across interactive elements
+            # 3. Direct JavaScript click on element matching 'Attendance'
             try:
-                attendance_button = page.locator(
-                    'button[data-tab="attendanceTab"]'
-                ).first
+                clicked = False
+                selectors = [
+                    'button[data-tab="attendanceTab"]',
+                    'a[data-tab="attendanceTab"]',
+                    '[data-tab="attendanceTab"]',
+                    'a:has-text("Attendance")',
+                    'button:has-text("Attendance")',
+                    '[role="tab"]:has-text("Attendance")',
+                ]
+                for sel in selectors:
+                    loc = page.locator(sel).first
+                    try:
+                        if loc.count() > 0 and loc.is_visible():
+                            loc.click(timeout=3000)
+                            clicked = True
+                            print(f"Opened attendance section via visible selector: {sel}")
+                            break
+                    except Exception:
+                        continue
 
-                try:
-                    attendance_button.wait_for(state="visible", timeout=5000)
-                except Exception:
+                if not clicked:
+                    print("Attempting JS click on Attendance element...")
+                    clicked = page.evaluate("""() => {
+                        const elements = Array.from(document.querySelectorAll('a, button, li, span, div, [role="tab"]'));
+                        const target = elements.find(el => el.textContent && el.textContent.trim().toLowerCase() === 'attendance');
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'auto', block: 'center' });
+                            target.click();
+                            return true;
+                        }
+                        return false;
+                    }""")
+                    if clicked:
+                        print("Successfully triggered Attendance click via JavaScript evaluation.")
+
+                if not clicked:
                     attendance_button = page.locator(
-                        'a, button'
-                    ).filter(has_text=__import__("re").compile(r"attendance", __import__("re").IGNORECASE)).first
-                    attendance_button.wait_for(state="visible", timeout=10000)
-
-                print(
-                    "Opening NIET attendance control:",
-                    attendance_button.inner_text().strip()
-                )
-                attendance_button.click()
+                        'a, button, [role="tab"]'
+                    ).filter(has_text=__import__("re").compile(r"^attendance", __import__("re").IGNORECASE)).first
+                    attendance_button.click(force=True, timeout=5000)
+                    print("Triggered Attendance click via forced locator click.")
             except Exception as e:
                 print("Attendance section could not be opened:", e)
                 try:
