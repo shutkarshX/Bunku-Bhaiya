@@ -560,22 +560,28 @@ def _fetch_subject_details(page, course_data):
 
     for index, encrypted_id in enumerate(subject_ids, start=1):
         try:
-            response = page.request.get(
-                "https://nietcloud.niet.co.in/"
-                "stu_getSubjectWiseStudentAttendance.json",
-                params={"encoSubjectwiseStudentId": encrypted_id},
-                timeout=15000,
-            )
-
-            if not response.ok:
-                raise RuntimeError(
-                    f"HTTP {response.status} while retrieving subject attendance"
+            try:
+                response = page.request.get(
+                    "https://nietcloud.niet.co.in/"
+                    "stu_getSubjectWiseStudentAttendance.json",
+                    params={"encoSubjectwiseStudentId": encrypted_id},
+                    timeout=20000,
                 )
 
-            records = response.json()
+                if not response.ok:
+                    print(f"Warning: HTTP {response.status} for subject {index}, retrying...")
+                    page.wait_for_timeout(500)
+                    response = page.request.get(
+                        "https://nietcloud.niet.co.in/"
+                        "stu_getSubjectWiseStudentAttendance.json",
+                        params={"encoSubjectwiseStudentId": encrypted_id},
+                        timeout=20000,
+                    )
 
-            if not isinstance(records, list):
-                raise ValueError("Subject attendance response was not a list")
+                records = response.json() if response.ok else []
+
+                if not isinstance(records, list):
+                    records = []
 
             subject_name = f"Subject {index}"
             for course in course_data:
