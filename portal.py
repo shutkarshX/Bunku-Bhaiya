@@ -863,7 +863,7 @@ def get_attendance(username, password):
 
             # Open Attendance. NIET has served the attendance control in
             # more than one shape over time. Prefer the known tab selector,
-            # then fall back to a visible Attendance link/button on the
+            # then fall back to an Attendance link/button on the
             # current courses page instead of assuming one fixed DOM.
             try:
                 attendance_button = page.locator(
@@ -871,18 +871,15 @@ def get_attendance(username, password):
                 ).first
 
                 try:
-                    attendance_button.wait_for(state="visible", timeout=5000)
+                    attendance_button.wait_for(state="attached", timeout=5000)
+                    attendance_button.click(force=True)
                 except Exception:
                     attendance_button = page.locator(
                         'a, button'
-                    ).filter(has_text=__import__("re").compile(r"attendance", __import__("re").IGNORECASE)).first
-                    attendance_button.wait_for(state="visible", timeout=10000)
+                    ).filter(has_text=__import__("re").compile(r"^attendance", __import__("re").IGNORECASE)).first
+                    attendance_button.click(force=True, timeout=8000)
 
-                print(
-                    "Opening NIET attendance control:",
-                    attendance_button.inner_text().strip()
-                )
-                attendance_button.click()
+                print("Opening NIET attendance control succeeded.")
             except Exception as e:
                 print("Attendance section could not be opened:", e)
                 try:
