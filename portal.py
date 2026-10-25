@@ -861,98 +861,72 @@ def get_attendance(username, password):
                     "The NIET portal did not respond correctly while opening courses."
                 )
 
-            # Wait a brief moment for the tab strip to attach to DOM
-            page.wait_for_timeout(500)
+            # Wait for Courses content and tab list to load
+            page.wait_for_load_state("networkidle")
 
-            # Open Attendance. NIET has served the attendance control in
-            # more than one shape over time. We try multiple robust approaches:
-            # 1. Direct JavaScript click on element matching 'Attendance'
-            # 2. Known selectors
-            # 3. page.request API fallback if UI click doesn't trigger
+            # Open Attendance. NIET's JUNO Campus ERP tabs can be a button, a, or li element.
+            # We search specifically within the courses view/tab container.
             try:
-                clicked = False
+                attendance_button = page.locator(
+                    'button[data-tab="attendanceTab"], [data-tab="attendanceTab"], button:has-text("Attendance"), a:has-text("Attendance")'
+                ).first
 
-                # Approach 1: Try JavaScript direct trigger (handles hidden/styled/scrolled tabs instantly)
+                attendance_button.wait_for(state="attached", timeout=8000)
+                print("Found attendance control. Scrolling and clicking...")
+                attendance_button.scroll_into_view_if_needed()
+                attendance_button.click(force=True, timeout=5000)
+                print("Attendance tab clicked successfully.")
+            except Exception as e:
+                print("Attendance section click encountered error:", e)
+                # Fallback to direct JavaScript click on any element with text 'Attendance'
                 try:
-                    clicked = page.evaluate("""() => {
-                        // Look for elements with text Attendance or id/data-tab
-                        const candidates = Array.from(document.querySelectorAll('*'));
-                        for (const el of candidates) {
-                            const txt = (el.textContent || '').trim().toLowerCase();
-                            const dataTab = el.getAttribute('data-tab') || '';
-                            const id = el.id || '';
-                            if (dataTab === 'attendanceTab' || id === 'attendanceTab' || txt === 'attendance') {
-                                if (['a', 'button', 'li', 'span', 'div'].includes(el.tagName.toLowerCase())) {
-                                    el.scrollIntoView({ behavior: 'auto', block: 'center' });
-                                    el.click();
-                                    return true;
-                                }
-                            }
+                    js_clicked = page.evaluate("""() => {
+                        const all = Array.from(document.querySelectorAll('a, button, li, span, div, [role="tab"]'));
+                        const btn = all.find(e => (e.innerText || e.textContent || '').trim().toLowerCase() === 'attendance');
+                        if (btn) {
+                            btn.scrollIntoView();
+                            btn.click();
+                            return true;
                         }
                         return false;
                     }""")
-                    if clicked:
-                        print("Successfully triggered Attendance click via JavaScript evaluation.")
-                except Exception as js_err:
-                    print("JS evaluation attempt:", js_err)
-
-                # Approach 2: Selectors if JS click didn't execute
-                if not clicked:
-                    selectors = [
-                        'button[data-tab="attendanceTab"]',
-                        'a[data-tab="attendanceTab"]',
-                        '[data-tab="attendanceTab"]',
-                        'text="Attendance"',
-                        'button:has-text("Attendance")',
-                        'a:has-text("Attendance")',
-                    ]
-                    for sel in selectors:
-                        loc = page.locator(sel).first
-                        try:
-                            if loc.count() > 0:
-                                loc.click(force=True, timeout=2000)
-                                clicked = True
-                                print(f"Opened attendance section via locator: {sel}")
-                                break
-                        except Exception:
-                            continue
-            except Exception as e:
-                print("Attendance section could not be opened:", e)
-                try:
-                    print(
-                        "Attendance-like controls on current page:",
-                        page.locator('a, button').all_inner_texts()
-                    )
-                except Exception:
-                    pass
-                raise PortalUnavailableError(
-                    "The NIET attendance page could not be opened."
-                )
+                    print("JS fallback click result:", js_clicked)
+                except Exception as eval_err:
+                    print("JS fallback click failed:", eval_err)
 
             # Wait for both existing API responses.
-            deadline = time.perf_counter() + 10
+            deadline = time.perf_counter() + 12
             while (
                 (not attendance_data or not course_data)
                 and time.perf_counter() < deadline
             ):
                 page.wait_for_timeout(50)
 
-            # If attendance_data wasn't received via tab click, fetch it directly via page.request!
+            # If attendance_data wasn't received via tab click, fetch it directly via page.evaluate fetch!
             if not attendance_data:
-                print("Attendance data not captured via click; fetching via authenticated page.request...")
+                print("Attendance data not captured via click; fetching in-page via fetch API...")
                 try:
-                    resp = page.request.get(
-                        "https://nietcloud.niet.co.in/stu_getStudentBatchCourseAttendanceList.json",
-                        timeout=8000
-                    )
-                    if resp.ok:
-                        data = resp.json()
-                        if isinstance(data, list) and data:
-                            attendance_data.clear()
-                            attendance_data.extend(data)
-                            print("Captured", len(attendance_data), "subjects via direct session request!")
+                    data = page.evaluate("""async () => {
+                        try {
+                            const res = await fetch('/stu_getStudentBatchCourseAttendanceList.json', {
+                                credentials: 'same-origin',
+                                headers: {
+                                    'Accept': 'application/json, text/javascript, */*; q=0.01',
+                                    'X-Requested-With': 'XMLHttpRequest'
+                                }
+                            });
+                            if (res.ok) {
+                                return await res.json();
+                            }
+                        } catch(e) {}
+                        return null;
+                    }""")
+                    if isinstance(data, list) and data:
+                        attendance_data.clear()
+                        attendance_data.extend(data)
+                        print("Captured", len(attendance_data), "subjects via in-page fetch fallback!")
                 except Exception as direct_req_err:
-                    print("Direct request attempt failed:", direct_req_err)
+                    print("In-page fetch fallback failed:", direct_req_err)
 
             if not attendance_data:
                 raise PortalUnavailableError(
