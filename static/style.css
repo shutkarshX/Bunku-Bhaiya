@@ -9746,24 +9746,468 @@ textarea:focus,
 }
 
 @media (max-width: 640px) {
+    /* 1. Container & Spacing: Edge-to-edge breathing room with safe areas */
+    .container {
+        width: calc(100% - 20px) !important;
+        margin: 8px auto 32px !important;
+    }
+
+    /* 2. Frosted Glass Header: Compact & thumb-friendly */
+    header,
+    .dashboard-header {
+        position: sticky !important;
+        top: 6px !important;
+        padding: 12px 14px !important;
+        border-radius: 16px !important;
+        margin-bottom: 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    .dashboard-header h1,
+    header h1 {
+        font-size: 22px !important;
+        line-height: 1.15 !important;
+        margin-bottom: 1px !important;
+    }
+
+    .dashboard-header p,
+    header p {
+        font-size: 11.5px !important;
+        line-height: 1.2 !important;
+    }
+
+    .profile-avatar {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 16px !important;
+    }
+
+    /* 3. Page Navigation Pills: Horizontal fluid scrolling segmented control */
+    .page-nav {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 6px !important;
+        padding: 5px !important;
+        margin-bottom: 14px !important;
+        border-radius: 12px !important;
+        scrollbar-width: none !important;
+    }
+
+    .page-nav::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .page-nav a {
+        flex: 0 0 auto !important;
+        scroll-snap-align: start !important;
+        padding: 8px 14px !important;
+        font-size: 12.5px !important;
+        white-space: nowrap !important;
+        border-radius: 8px !important;
+        text-align: center !important;
+        min-height: 38px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* 4. Campus Sunset Hero Banner: Scaled down & balanced for portrait phones */
+    .campus-sunset-banner {
+        min-height: 130px !important;
+        border-radius: 16px !important;
+        margin-bottom: 14px !important;
+    }
+
     .campus-sunset-content {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 18px 20px;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 14px 16px !important;
+        gap: 12px !important;
     }
 
-    .campus-sunset-character-wrap {
-        align-self: center;
-        margin-top: 10px;
+    .campus-sunset-text {
+        max-width: 72% !important;
     }
 
-    .campus-mascot-sticker {
-        width: 90px;
-        height: 90px;
+    .campus-sunset-kicker {
+        font-size: 9.5px !important;
+        letter-spacing: 0.08em !important;
+        margin-bottom: 2px !important;
     }
 
     .campus-sunset-title {
-        font-size: 20px;
+        font-size: 16.5px !important;
+        line-height: 1.25 !important;
+        margin: 2px 0 3px !important;
+    }
+
+    .campus-sunset-sub {
+        font-size: 11.5px !important;
+        line-height: 1.35 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+    }
+
+    .campus-sunset-character-wrap {
+        align-self: center !important;
+        margin-top: 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .campus-mascot-sticker {
+        width: 62px !important;
+        height: 62px !important;
+        border-radius: 14px !important;
+    }
+
+    /* 5. Summary Cards & Headers */
+    .summary {
+        padding: 14px 14px 16px !important;
+        border-radius: 16px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .summary-header-row {
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .summary-header-row h2,
+    .summary h2 {
+        font-size: 18px !important;
+        line-height: 1.25 !important;
+    }
+
+    .attendance-status-badge {
+        font-size: 11px !important;
+        padding: 4px 9px !important;
+    }
+
+    /* 6. Metric Stat Cards: Compact, high-density 2-column grid */
+    .stats {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-top: 12px !important;
+    }
+
+    /* Span Effective card across 2 columns for full prominence */
+    .stats .stat-card:nth-child(3),
+    .stats .stat-card.overall:last-child {
+        grid-column: 1 / -1 !important;
+    }
+
+    .stat-card {
+        padding: 12px 14px !important;
+        min-height: 74px !important;
+        border-radius: 13px !important;
+    }
+
+    .stat-card span {
+        font-size: 11px !important;
+        margin-bottom: 3px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .stat-card strong {
+        font-size: 22px !important;
+        line-height: 1.15 !important;
+    }
+
+    .stat-card small {
+        font-size: 11px !important;
+        margin-top: 3px !important;
+    }
+
+    .stat-card-header {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+    }
+
+    .safe-indicator {
+        font-size: 10px !important;
+        padding: 2px 7px !important;
+    }
+
+    .stat-card-footer-row {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        margin-top: 6px !important;
+    }
+
+    .stat-margin-pill {
+        font-size: 10.5px !important;
+        padding: 2px 8px !important;
+    }
+
+    /* 7. Daily Journey: Mobile optimized pill switcher & timeline */
+    .today-attendance-heading {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+    }
+
+    .journey-date-badge {
+        font-size: 10.5px !important;
+        padding: 2px 7px !important;
+    }
+
+    .journey-segmented-nav {
+        padding: 3px !important;
+        gap: 3px !important;
+    }
+
+    .journey-tab {
+        padding: 5px 10px !important;
+        font-size: 11.5px !important;
+    }
+
+    .today-attendance-stats {
+        font-size: 12.5px !important;
+        gap: 6px !important;
+        padding: 8px 10px !important;
+        border-radius: 10px !important;
+    }
+
+    /* 8. What-If Unified Choice Grid: 2-column thumb tiles */
+    .unified-choice-grid,
+    .unified-choice-grid.unified-horizon-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .unified-choice {
+        min-height: 90px !important;
+        padding: 10px 12px !important;
+        border-radius: 12px !important;
+    }
+
+    .choice-top {
+        margin-bottom: 4px !important;
+    }
+
+    .choice-indicator {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    .choice-tag {
+        font-size: 9.5px !important;
+        padding: 2px 6px !important;
+    }
+
+    .choice-visual-row {
+        gap: 8px !important;
+    }
+
+    .choice-mascot-sticker {
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        border-radius: 9px !important;
+    }
+
+    .choice-label-col strong,
+    .unified-choice strong {
+        font-size: 13.5px !important;
+        line-height: 1.2 !important;
+    }
+
+    .choice-label-col small,
+    .unified-choice small {
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
+    }
+
+    /* 9. Interactive Calendar: Compact touch targets for iPhone */
+    .date-planner {
+        padding: 12px 10px !important;
+        border-radius: 12px !important;
+    }
+
+    .date-planner-toolbar {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .date-plan-mode {
+        padding: 7px 10px !important;
+        font-size: 12px !important;
+        border-radius: 8px !important;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+        grid-template-columns: 24px repeat(7, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+    }
+
+    .calendar-weekdays span {
+        font-size: 10px !important;
+        padding: 4px 0 !important;
+    }
+
+    .calendar-week-select {
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 9.5px !important;
+        border-radius: 6px !important;
+    }
+
+    .calendar-day {
+        min-height: 48px !important;
+        padding: 4px 2px !important;
+        border-radius: 8px !important;
+    }
+
+    .calendar-day strong {
+        font-size: 12.5px !important;
+    }
+
+    .calendar-day span {
+        font-size: 8.5px !important;
+    }
+
+    /* 10. Subject Overview Table: Responsive Card Transformation on Mobile */
+    .subject-overview-table-wrap {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    .subject-overview-table,
+    .subject-overview-table thead,
+    .subject-overview-table tbody,
+    .subject-overview-table th,
+    .subject-overview-table td,
+    .subject-overview-table tr {
+        display: block !important;
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .subject-overview-table thead {
+        display: none !important; /* Hide wide desktop headers on phone */
+    }
+
+    .subject-overview-table tbody {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .subject-attendance-row {
+        background: #ffffff !important;
+        border: 1px solid rgba(231, 226, 217, 0.9) !important;
+        border-radius: 14px !important;
+        padding: 14px !important;
+        box-shadow: 0 2px 8px rgba(120, 113, 108, 0.04) !important;
+        transition: transform 0.15s ease, border-color 0.15s ease !important;
+        position: relative !important;
+    }
+
+    .subject-attendance-row:active {
+        transform: scale(0.99) !important;
+        border-color: #f97316 !important;
+    }
+
+    .subject-attendance-row td {
+        padding: 2px 0 !important;
+        border: none !important;
+    }
+
+    .subject-attendance-row td.subject-name-cell {
+        margin-bottom: 6px !important;
+    }
+
+    .subject-attendance-row td.subject-name-cell strong {
+        font-size: 14.5px !important;
+        line-height: 1.3 !important;
+        color: #1c1917 !important;
+    }
+
+    /* Row 2: Code tag and Faculty */
+    .subject-attendance-row td:nth-child(2) {
+        display: inline-block !important;
+        margin-right: 8px !important;
+    }
+
+    .subject-attendance-row td.faculty-cell {
+        display: inline-block !important;
+        font-size: 11.5px !important;
+        color: #78716c !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* Row 3: Class count stats row */
+    .subject-attendance-row td.count-present,
+    .subject-attendance-row td.count-absent,
+    .subject-attendance-row td.count-total {
+        display: inline-block !important;
+        font-size: 12px !important;
+        margin-right: 12px !important;
+    }
+
+    .subject-attendance-row td.count-present::before {
+        content: "Attended: ";
+        font-weight: 500;
+        color: #78716c;
+    }
+
+    .subject-attendance-row td.count-absent::before {
+        content: "Missed: ";
+        font-weight: 500;
+        color: #78716c;
+    }
+
+    .subject-attendance-row td.count-total::before {
+        content: "Total: ";
+        font-weight: 500;
+        color: #78716c;
+    }
+
+    /* Row 4: Percentage meter & status margin badge */
+    .subject-attendance-row td:nth-child(6) {
+        margin-top: 8px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .subject-attendance-row td:nth-child(7) {
+        margin-top: 4px !important;
+    }
+
+    /* 11. Buttons & Form inputs: 44px min touch target */
+    .attendance-button,
+    button[type="submit"],
+    .unified-planner-footer button {
+        min-height: 44px !important;
+        font-size: 14.5px !important;
+        border-radius: 12px !important;
+    }
+
+    input, select, textarea {
+        font-size: 16px !important; /* Strictly prevent iOS Safari auto-zoom */
+        min-height: 44px !important;
     }
 }
 
