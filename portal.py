@@ -861,10 +861,16 @@ def get_attendance(username, password):
                     "The NIET portal did not respond correctly while opening courses."
                 )
 
+            # Wait for navigation to studentCourses.htm to complete
+            try:
+                page.wait_for_url("**/studentCourses.htm", timeout=10000)
+            except Exception:
+                pass
+
             # Open Attendance. This triggers the aggregate attendance request.
             try:
                 attendance_button = page.locator('button[data-tab="attendanceTab"]')
-                attendance_button.wait_for(state="visible", timeout=10000)
+                attendance_button.wait_for(state="visible", timeout=15000)
                 attendance_button.click()
             except Exception as e:
                 print("Attendance section could not be opened:", e)
