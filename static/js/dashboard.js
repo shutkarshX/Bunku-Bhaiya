@@ -103,8 +103,9 @@ async function loadAttendanceJourney(url, isPrevious) {
 
     const requestedTab = isPrevious ? "previous" : "today";
 
-    // If user clicks the tab that is already loaded and visible, ignore to avoid unnecessary flicker
+    // If user clicks the tab that is already loaded and visible, ensure it's comfortably in view without re-fetching
     if (currentLoadedJourneyTab === requestedTab && todayAttendanceData && (!result.hidden || !error.hidden)) {
+        scrollElementIntoComfortableView(card || result);
         return;
     }
 
@@ -163,6 +164,8 @@ async function loadAttendanceJourney(url, isPrevious) {
                 if (dateBadge) {
                     dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
                 }
+                // Fetch finished and expired card rendered: scroll to comfortably show reconnect options
+                scrollElementIntoComfortableView(card || error);
                 return;
             }
             throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
@@ -195,6 +198,9 @@ async function loadAttendanceJourney(url, isPrevious) {
             const isDetailsOpen = detailsEl && !detailsEl.hidden;
             detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
         }
+
+        // Fetch finished and DOM height settled: smoothly glide to show full card content
+        scrollElementIntoComfortableView(card || result);
     } catch (loadError) {
         if (loadError.name === "AbortError") {
             return;
@@ -208,6 +214,9 @@ async function loadAttendanceJourney(url, isPrevious) {
         error.hidden = false;
         error.style.transition = "opacity 0.22s ease";
         error.style.opacity = "1";
+
+        // Fetch failed and error box rendered: smoothly glide to show error message
+        scrollElementIntoComfortableView(card || error);
     } finally {
         stopUniversalLoading(null);
     }
@@ -1852,39 +1861,44 @@ window.addEventListener("keydown", function(event) {
 function scrollElementIntoComfortableView(el) {
     if (!el) return;
     requestAnimationFrame(function() {
-        try {
-            const rect = el.getBoundingClientRect();
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            const vh = window.innerHeight || document.documentElement.clientHeight;
-            const isMobile = window.innerWidth <= 768;
-            const topClearance = isMobile ? 70 : 85;
-            const bottomNavHeight = isMobile ? 75 : 25;
+        requestAnimationFrame(function() {
+            try {
+                const rect = el.getBoundingClientRect();
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                const isMobile = window.innerWidth <= 768;
+                const topClearance = isMobile ? 70 : 85;
+                const bottomNavHeight = isMobile ? 75 : 25;
 
-            // DEADBAND RULE:
-            // If already comfortably visible within viewport boundaries (with 35px padding), do NOT move
-            if (rect.top >= (topClearance - 30) && rect.bottom <= (vh - bottomNavHeight + 40)) {
-                return;
-            }
+                // DEADBAND RULE:
+                // If already comfortably visible within viewport boundaries, do NOT move
+                if (rect.top >= (topClearance - 25) && rect.bottom <= (vh - bottomNavHeight + 25)) {
+                    return;
+                }
 
-            let targetScrollY;
-            if (rect.top < topClearance) {
-                // Clipped above: align top comfortably below header
-                targetScrollY = scrollTop + rect.top - topClearance;
-            } else {
-                // Clipped below: scroll just enough to bring the bottom into view above bottom nav
-                targetScrollY = scrollTop + rect.bottom - (vh - bottomNavHeight);
-            }
+                let targetScrollY;
+                if (rect.top < topClearance) {
+                    // Clipped above: align top comfortably below header
+                    targetScrollY = scrollTop + rect.top - topClearance - 10;
+                } else if (rect.height <= (vh - topClearance - bottomNavHeight)) {
+                    // Fits on screen: bring bottom comfortably above bottom nav with 14px breathing room
+                    targetScrollY = scrollTop + rect.bottom - (vh - bottomNavHeight) + 14;
+                } else {
+                    // Taller than screen: align top of card comfortably below top header
+                    targetScrollY = scrollTop + rect.top - topClearance - 10;
+                }
 
-            // Don't scroll for microscopic distances (<25px) to eliminate jitter
-            if (Math.abs(targetScrollY - scrollTop) < 25) {
-                return;
-            }
+                // Don't scroll for microscopic distances (<15px) to eliminate jitter
+                if (Math.abs(targetScrollY - scrollTop) < 15) {
+                    return;
+                }
 
-            window.scrollTo({
-                top: Math.max(0, Math.round(targetScrollY)),
-                behavior: "smooth"
-            });
-        } catch (e) {}
+                window.scrollTo({
+                    top: Math.max(0, Math.round(targetScrollY)),
+                    behavior: "smooth"
+                });
+            } catch (e) {}
+        });
     });
 }
 
