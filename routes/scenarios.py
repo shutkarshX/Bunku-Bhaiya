@@ -72,8 +72,6 @@ def load_planner():
         session.modified = True
 
     next_target = request.form.get("next", "/what-if")
-    if next_target and "#" not in next_target and "scenario=" in next_target:
-        next_target = f"{next_target}#what-if-planner-section"
     return redirect(next_target)
 
 
@@ -96,15 +94,12 @@ def handle_checkpoint_submission(checkpoint_index):
     if next_index < len(CHECKPOINTS):
         session["sessional_step"] = next_index + 1
         session.modified = True
-        return redirect("/what-if?scenario=sessional#sessional-active-form")
+        return redirect("/what-if?scenario=sessional")
 
     session["sessional_step"] = 4
     session.modified = True
 
-    # Keep the user inside Scenario 2 after the final checkpoint.
-    # Redirecting also makes /what-if?scenario=sessional the single source
-    # of truth for rendering the completed planner state.
-    return redirect("/what-if?scenario=sessional#scenario-result")
+    return redirect("/what-if?scenario=sessional")
 
 
 @scenarios_bp.route("/event", methods=["POST"])
@@ -121,8 +116,6 @@ def save_event():
         session["planner_event_checked"] = True
         session.modified = True
         return_to = request.form.get("return_to", "/what-if")
-        if return_to and "#" not in return_to and "scenario=" in return_to:
-            return_to = f"{return_to}#what-if-planner-section"
         return redirect(return_to)
     elif action == "save":
         try:
@@ -160,8 +153,6 @@ def save_event():
     # Redirect after the event decision so the planner route becomes the
     # single source of truth for the next screen/state.
     return_to = request.form.get("return_to", "/what-if")
-    if return_to and "#" not in return_to and "scenario=" in return_to:
-        return_to = f"{return_to}#what-if-planner-section"
     return redirect(return_to)
 
 
@@ -172,9 +163,6 @@ def planner_target():
         return redirect("/")
 
     return_to = request.form.get("return_to", "/what-if?scenario=sessional")
-    if return_to and "#" not in return_to:
-        return_to = f"{return_to}#sessional-active-form"
-
     if not save_planner_target(request.form.get("target_attendance")):
         return redirect(return_to)
 
@@ -198,7 +186,7 @@ def today_scenario():
     )
     session["today_scenario_result"] = result
     session.modified = True
-    return redirect("/what-if?scenario=today#scenario-result")
+    return redirect("/what-if?scenario=today")
 
 
 @scenarios_bp.route("/what-if")
@@ -263,7 +251,7 @@ def until_date_scenario():
     )
     session["until_date_scenario"] = result
     session.modified = True
-    return redirect("/what-if?scenario=until-date#scenario-result")
+    return redirect("/what-if?scenario=until-date")
 
 
 @scenarios_bp.route("/scenario/target", methods=["POST"])
@@ -280,7 +268,7 @@ def target_scenario():
     result = calculate_target_scenario(attendance_data, pending_event, raw_target)
     session["target_scenario"] = result
     session.modified = True
-    return redirect("/what-if?scenario=target#scenario-result")
+    return redirect("/what-if?scenario=target")
 
 
 @scenarios_bp.route("/scenario/safe-leaves", methods=["POST"])
@@ -299,7 +287,7 @@ def safe_leaves_scenario():
     )
     session["safe_leaves_scenario"] = result
     session.modified = True
-    return redirect("/what-if?scenario=safe-leaves#scenario-result")
+    return redirect("/what-if?scenario=safe-leaves")
 
 
 @scenarios_bp.route("/what-if/today")

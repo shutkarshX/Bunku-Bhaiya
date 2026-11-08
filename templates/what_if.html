@@ -263,12 +263,10 @@
                     <span class="sync-icon">🔄</span>
                     <span class="sync-label">Sync Live</span>
                 </button>
-                {% if today_scenario and today_scenario.valid %}
                 <a href="/scenario/reset?scenario=today" class="scenario-reset-btn" title="Reset today's calculation">
                     <span class="reset-icon">↺</span>
                     <span class="reset-text">Reset</span>
                 </a>
-                {% endif %}
             </div>
         </div>
 
@@ -302,12 +300,10 @@
                     <span class="sync-icon">🔄</span>
                     <span class="sync-label">Sync Live</span>
                 </button>
-                {% if calculator_step > 1 or calculator_step == 4 or session.get("planner_choice_made") or planner_target_attendance is not none %}
                 <a href="/scenario/reset?scenario=sessional" class="scenario-reset-btn" title="Reset sessional checkpoints">
                     <span class="reset-icon">↺</span>
                     <span class="reset-text">Reset</span>
                 </a>
-                {% endif %}
             </div>
         </div>
 
@@ -366,12 +362,10 @@
                     <span class="sync-icon">🔄</span>
                     <span class="sync-label">Sync Live</span>
                 </button>
-                {% if (scenario == "target" and target_scenario and target_scenario.valid) or (scenario == "safe-leaves" and safe_leaves_scenario and safe_leaves_scenario.valid) or (scenario == "until-date" and until_date_scenario and until_date_scenario.valid) %}
                 <a href="/scenario/reset?scenario={{ scenario }}" class="scenario-reset-btn" title="Reset this calculation">
                     <span class="reset-icon">↺</span>
                     <span class="reset-text">Reset</span>
                 </a>
-                {% endif %}
             </div>
         </div>
 

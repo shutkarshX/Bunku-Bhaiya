@@ -81,6 +81,8 @@ document.addEventListener("click", function(event) {
    ========================================= */
 
 let todayAttendanceData = null;
+let journeyAbortController = null;
+let currentLoadedJourneyTab = null;
 
 async function loadTodayAttendance() {
     return loadAttendanceJourney("/today-attendance", false);
@@ -99,6 +101,19 @@ async function loadAttendanceJourney(url, isPrevious) {
     const card = document.getElementById("today-attendance-card");
     if (!result || !error) return;
 
+    const requestedTab = isPrevious ? "previous" : "today";
+
+    // If user clicks the tab that is already loaded and visible, ignore to avoid unnecessary flicker
+    if (currentLoadedJourneyTab === requestedTab && todayAttendanceData && (!result.hidden || !error.hidden)) {
+        return;
+    }
+
+    // Cancel any in-flight request to eliminate race conditions
+    if (journeyAbortController) {
+        try { journeyAbortController.abort(); } catch (e) {}
+    }
+    journeyAbortController = new AbortController();
+
     if (todayTab && prevTab) {
         todayTab.classList.toggle("active", !isPrevious);
         prevTab.classList.toggle("active", isPrevious);
@@ -109,17 +124,18 @@ async function loadAttendanceJourney(url, isPrevious) {
     }
     triggerUniversalLoading(null);
 
-    // In-place crossfade: If content is already showing (result or reconnect card), dim it smoothly instead of collapsing to 0 height!
+    // In-place soft dim: smoothly dim visible content without collapsing container height!
     const activeContent = (!result.hidden && result.innerHTML.trim()) ? result : ((!error.hidden && error.innerHTML.trim()) ? error : null);
     if (activeContent) {
-        activeContent.style.transition = "opacity 0.14s ease";
-        activeContent.style.opacity = "0.45";
+        activeContent.style.transition = "opacity 0.15s ease";
+        activeContent.style.opacity = "0.5";
     }
 
     try {
         const response = await fetch(url, {
             headers: {"Accept": "application/json"},
-            cache: "no-store"
+            cache: "no-store",
+            signal: journeyAbortController.signal
         });
         const data = await response.json().catch(function() { return null; });
         if (!response.ok || !data) {
@@ -140,21 +156,12 @@ async function loadAttendanceJourney(url, isPrevious) {
                         </button>
                     </div>`;
                 result.hidden = true;
+                error.hidden = false;
+                error.style.transition = "opacity 0.22s ease";
+                error.style.opacity = "1";
+                currentLoadedJourneyTab = requestedTab;
                 if (dateBadge) {
                     dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
-                }
-
-                if (activeContent === error) {
-                    // Already visible reconnect card: gentle crossfade in place, zero collapse, zero jitter
-                    error.style.transition = "opacity 0.22s ease";
-                    error.style.opacity = "1";
-                } else {
-                    error.classList.remove("journey-animated-entry");
-                    void error.offsetWidth;
-                    error.classList.add("journey-animated-entry");
-                    error.hidden = false;
-                    error.style.opacity = "1";
-                    scrollElementIntoComfortableView(card || error);
                 }
                 return;
             }
@@ -175,19 +182,10 @@ async function loadAttendanceJourney(url, isPrevious) {
 
         renderTodayAttendanceDetails();
         error.hidden = true;
-
-        if (activeContent === result) {
-            // In-place crossfade: Never collapse or bounce if already open
-            result.style.transition = "opacity 0.22s ease";
-            result.style.opacity = "1";
-        } else {
-            result.classList.remove("journey-animated-entry");
-            void result.offsetWidth;
-            result.classList.add("journey-animated-entry");
-            result.hidden = false;
-            result.style.opacity = "1";
-            scrollElementIntoComfortableView(card || result);
-        }
+        result.hidden = false;
+        result.style.transition = "opacity 0.22s ease";
+        result.style.opacity = "1";
+        currentLoadedJourneyTab = requestedTab;
 
         const detailsToggle = document.getElementById("today-attendance-details-toggle");
         if (detailsToggle) {
@@ -198,29 +196,20 @@ async function loadAttendanceJourney(url, isPrevious) {
             detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
         }
     } catch (loadError) {
+        if (loadError.name === "AbortError") {
+            return;
+        }
         error.innerHTML = `
             <div class="today-attendance-error-box">
                 <span class="error-box-icon">⚠️</span>
                 <span>${escapeTodayAttendanceText(loadError.message || "Attendance journey could not be loaded.")}</span>
             </div>`;
         result.hidden = true;
-        if (activeContent === error) {
-            error.style.transition = "opacity 0.22s ease";
-            error.style.opacity = "1";
-        } else {
-            error.classList.remove("journey-animated-entry");
-            void error.offsetWidth;
-            error.classList.add("journey-animated-entry");
-            error.hidden = false;
-            error.style.opacity = "1";
-            scrollElementIntoComfortableView(card || error);
-        }
+        error.hidden = false;
+        error.style.transition = "opacity 0.22s ease";
+        error.style.opacity = "1";
     } finally {
-        const beam = document.getElementById("app-top-progress");
-        if (beam) {
-            beam.classList.add("done");
-            setTimeout(function() { beam.classList.remove("active", "done"); }, 400);
-        }
+        stopUniversalLoading(null);
     }
 }
 
@@ -472,11 +461,13 @@ async function loadAttendanceByDate() {
             rows.innerHTML = '<tr><td colspan="7">No subjects were returned by the portal.</td></tr>';
         }
         results.hidden = false;
+        results.classList.remove("scenario-result-animated-entry");
+        void results.offsetWidth;
+        results.classList.add("scenario-result-animated-entry");
         message.textContent = "Attendance loaded. Subjects with no record are not counted as absent.";
-        scrollElementIntoViewIfNeeded(results);
+        glideDownToResult(results);
     } catch (error) {
         message.textContent = error.message || "Could not load attendance for this date.";
-        scrollElementIntoViewIfNeeded(message);
     } finally {
         button.disabled = false;
     }
@@ -674,11 +665,11 @@ async function showSubjectAttendance(index) {
         }
     });
 
-    // If already in DOM (cached), display and scroll
+    // If already in DOM (cached), display and smooth glide
     if (selectedPanel) {
         updateSubjectAttendanceCounts(selectedPanel);
         container.style.display = "block";
-        container.scrollIntoView({ behavior: "smooth", block: "start" });
+        glideDownToResult(selectedPanel);
         return;
     }
 
@@ -686,22 +677,11 @@ async function showSubjectAttendance(index) {
     const row = document.querySelector(`.subject-attendance-row[data-subject-index="${index}"]`);
     const subjectName = row ? (row.querySelector("td") ? row.querySelector("td").textContent.trim() : `Subject ${index + 1}`) : `Subject ${index + 1}`;
 
-    // Show loading state
-    let loadingEl = document.getElementById("subject-attendance-lazy-loader");
-    if (!loadingEl) {
-        loadingEl = document.createElement("div");
-        loadingEl.id = "subject-attendance-lazy-loader";
-        loadingEl.style.cssText = "padding: 32px 20px; text-align: center; background: #ffffff; border-radius: 16px; border: 1px solid rgba(231, 226, 217, 0.9); margin-top: 16px;";
-        container.appendChild(loadingEl);
+    // Wait to get data first before scrolling! Show subtle tactile loading beam
+    triggerUniversalLoading(null);
+    if (row) {
+        row.classList.add("loading-active-row");
     }
-    loadingEl.innerHTML = `
-        <div style="font-size: 24px; animation: pulseDot 1s infinite; margin-bottom: 8px;">⏳</div>
-        <div style="font-weight: 650; color: #1c1917; margin-bottom: 4px;">Loading lecture logs for ${escapeSubjectHtml(subjectName)}...</div>
-        <div style="font-size: 13px; color: #78716c;">Fetching directly from portal</div>
-    `;
-    loadingEl.style.display = "block";
-    container.style.display = "block";
-    container.scrollIntoView({ behavior: "smooth", block: "start" });
 
     try {
         const resp = await fetch(`/subject-details/${index}`);
@@ -711,29 +691,53 @@ async function showSubjectAttendance(index) {
 
         if (!resp.ok || !data || !data.success) {
             if (isSessionExpired) {
+                let loadingEl = document.getElementById("subject-attendance-lazy-loader");
+                if (!loadingEl) {
+                    loadingEl = document.createElement("div");
+                    loadingEl.id = "subject-attendance-lazy-loader";
+                    container.appendChild(loadingEl);
+                }
                 loadingEl.innerHTML = renderSubjectExpiredCard(index);
+                loadingEl.style.display = "block";
+                container.style.display = "block";
+                glideDownToResult(loadingEl);
                 return;
             }
             throw new Error(errMsg || "Could not retrieve subject records from college ERP.");
         }
 
-        loadingEl.style.display = "none";
         const newPanel = renderSubjectDetailPanel(index, data.subject_name || subjectName, data.records || []);
         container.appendChild(newPanel);
+        container.style.display = "block";
         newPanel.style.display = "block";
         updateSubjectAttendanceCounts(newPanel);
-        scrollElementIntoViewIfNeeded(newPanel);
+        newPanel.classList.add("scenario-result-animated-entry");
+        glideDownToResult(newPanel);
     } catch (err) {
         const errText = (err && err.message) ? err.message.toLowerCase() : "";
+        let loadingEl = document.getElementById("subject-attendance-lazy-loader");
+        if (!loadingEl) {
+            loadingEl = document.createElement("div");
+            loadingEl.id = "subject-attendance-lazy-loader";
+            container.appendChild(loadingEl);
+        }
         if (errText.includes("expired") || errText.includes("no longer available") || errText.includes("log in")) {
             loadingEl.innerHTML = renderSubjectExpiredCard(index);
-            return;
+        } else {
+            loadingEl.innerHTML = `
+                <div style="font-weight: 650; color: #dc2626; margin-bottom: 6px;">⚠️ Could not load lecture logs</div>
+                <div style="font-size: 13px; color: #78716c; margin-bottom: 12px;">${escapeSubjectHtml(err.message)}</div>
+                <button type="button" class="attendance-button" style="padding: 6px 14px; font-size: 13px;" onclick="showSubjectAttendance(${index})">Retry</button>
+            `;
         }
-        loadingEl.innerHTML = `
-            <div style="font-weight: 650; color: #dc2626; margin-bottom: 6px;">⚠️ Could not load lecture logs</div>
-            <div style="font-size: 13px; color: #78716c; margin-bottom: 12px;">${escapeSubjectHtml(err.message)}</div>
-            <button type="button" class="attendance-button" style="padding: 6px 14px; font-size: 13px;" onclick="showSubjectAttendance(${index})">Retry</button>
-        `;
+        loadingEl.style.display = "block";
+        container.style.display = "block";
+        glideDownToResult(loadingEl);
+    } finally {
+        if (row) {
+            row.classList.remove("loading-active-row");
+        }
+        stopUniversalLoading(null);
     }
 }
 
@@ -1939,32 +1943,30 @@ function scrollElementIntoViewIfNeeded(el) {
 }
 
 function autoScrollToResults() {
-    const hash = window.location.hash;
-    let target = null;
-
-    if (hash && hash !== "#") {
+    // If URL has an anchor hash, clean it so it doesn't linger in browser history
+    if (window.location.hash) {
         try {
-            target = document.querySelector(hash);
+            history.replaceState(null, "", window.location.pathname + window.location.search);
         } catch (e) {}
     }
 
     const shouldScroll = sessionStorage.getItem("tein_scroll_to_result") === "true";
-    if (!target && shouldScroll) {
-        target = document.querySelector("#scenario-result") ||
+    if (!shouldScroll) return;
+
+    sessionStorage.removeItem("tein_scroll_to_result");
+    const target = document.querySelector("#scenario-result") ||
                  document.querySelector(".what-if-result") ||
                  document.querySelector(".what-if-error") ||
                  document.querySelector("#sessional-active-form");
-    }
 
     if (target) {
-        sessionStorage.removeItem("tein_scroll_to_result");
         glideDownToResult(target);
     }
 }
 
 function initSmoothScenarioCalculations() {
     const forms = document.querySelectorAll(
-        "#target-scenario-form, .today-stepper-form, #date-plan-form, .safe-leaves-shell form"
+        "#target-scenario-form, .today-stepper-form, #date-plan-form, .safe-leaves-shell form, form[action^='/sessional-'], form[action='/planner-target']"
     );
 
     forms.forEach(function(form) {
@@ -1983,7 +1985,7 @@ function initSmoothScenarioCalculations() {
             // Activate progress beam, card shimmer, and spinner
             triggerUniversalLoading(submitBtn);
 
-            const parentCard = form.closest(".what-if-card, .summary, .what-if-scenario-box");
+            const parentCard = form.closest(".what-if-card, .summary, .what-if-scenario-box, .bunk-card");
             if (parentCard) {
                 parentCard.classList.add("calculating-shimmer");
             }
@@ -2005,6 +2007,25 @@ function initSmoothScenarioCalculations() {
                 const html = await resp.text();
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, "text/html");
+
+                // Check for Sessional multi-step form transition
+                const isSessionalAction = (form.action || "").includes("sessional") || (form.action || "").includes("planner-target");
+                if (isSessionalAction) {
+                    const newSection = doc.querySelector("#what-if-planner-section");
+                    const currentSection = document.querySelector("#what-if-planner-section");
+                    if (newSection && currentSection) {
+                        currentSection.innerHTML = newSection.innerHTML;
+                        initSmoothScenarioCalculations();
+                        attachSmoothResetHandlers();
+                        const nextTarget = currentSection.querySelector("#sessional-active-form") ||
+                                           currentSection.querySelector("#scenario-result") ||
+                                           currentSection.querySelector(".sessional-layout-grid") ||
+                                           currentSection;
+                        glideDownToResult(nextTarget);
+                        return;
+                    }
+                }
+
                 const newResult = doc.querySelector("#scenario-result") || doc.querySelector(".what-if-result") || doc.querySelector(".what-if-error");
                 const newResetInHeader = doc.querySelector(".scenario-heading-actions .scenario-reset-btn");
 
@@ -2058,6 +2079,21 @@ function attachSmoothResetHandlers() {
 
             // Clear any active loading state across UI
             stopUniversalLoading(null);
+
+            // Clean any dirty URL hashes immediately
+            if (window.location.hash) {
+                try {
+                    history.replaceState(null, "", window.location.pathname + window.location.search);
+                } catch (e) {}
+            }
+            sessionStorage.removeItem("tein_scroll_to_result");
+
+            const isSessional = btn.href.includes("scenario=sessional");
+            if (isSessional) {
+                sessionStorage.setItem("tein_reset_scrolled_top", "true");
+                window.location.href = btn.href;
+                return;
+            }
 
             const resultCard = document.querySelector("#scenario-result") || document.querySelector(".what-if-result") || document.querySelector(".what-if-error");
             const topReset = document.querySelector(".scenario-reset-btn");
@@ -2122,16 +2158,16 @@ function attachSmoothResetHandlers() {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
-    autoScrollToResults();
+    if (sessionStorage.getItem("tein_reset_scrolled_top") === "true") {
+        sessionStorage.removeItem("tein_reset_scrolled_top");
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+        window.scrollTo(0, 0);
+    } else {
+        autoScrollToResults();
+    }
     initSmoothScenarioCalculations();
-
-    // Track submission of non-ajax forms to smoothly scroll down to results on reload
-    const calculationForms = document.querySelectorAll("form[action^='/sessional-']");
-    calculationForms.forEach(function(f) {
-        f.addEventListener("submit", function() {
-            sessionStorage.setItem("tein_scroll_to_result", "true");
-        });
-    });
 });
 
 
