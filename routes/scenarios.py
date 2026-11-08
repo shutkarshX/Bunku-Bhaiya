@@ -8,6 +8,7 @@ from bunk_calculator import (
     run_phase_1,
 )
 from helpers import (
+    DEFAULT_SELECTED_LEAVES,
     empty_attendance,
     get_pending_event,
     get_planner_target,
@@ -315,3 +316,43 @@ def sessional_2():
 @scenarios_bp.route("/sessional-3", methods=["POST"])
 def sessional_3():
     return handle_checkpoint_submission(2)
+
+
+@scenarios_bp.route("/scenario/reset", methods=["POST", "GET"])
+def reset_scenario():
+    """Reset calculation projections while strictly preserving today's event check."""
+    target = (request.args.get("scenario") or request.form.get("scenario") or "").strip().lower()
+    return_to = request.args.get("return_to") or request.form.get("return_to")
+
+    if target == "today":
+        session.pop("today_scenario_result", None)
+    elif target == "target":
+        session.pop("target_scenario", None)
+    elif target == "safe-leaves":
+        session.pop("safe_leaves_scenario", None)
+    elif target == "until-date":
+        session.pop("until_date_scenario", None)
+        session.pop("custom_teaching_days", None)
+    elif target == "sessional":
+        session["sessional_step"] = 1
+        save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
+        session.pop("planner_target_attendance", None)
+    else:
+        # Reset all calculation projections
+        session.pop("today_scenario_result", None)
+        session.pop("target_scenario", None)
+        session.pop("safe_leaves_scenario", None)
+        session.pop("until_date_scenario", None)
+        session.pop("custom_teaching_days", None)
+        session["sessional_step"] = 1
+        save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
+        session.pop("planner_target_attendance", None)
+
+    # NOTE: planner_event_checked and pending_event are preserved untouched
+    session.modified = True
+
+    if return_to:
+        return redirect(return_to)
+    if target in ("today", "sessional", "until-date", "target", "safe-leaves"):
+        return redirect(f"/what-if?scenario={target}")
+    return redirect("/what-if")

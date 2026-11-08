@@ -13,7 +13,16 @@
     {% if not scenario %}
 
     <div class="summary unified-planner-intro">
-        <h2>Plan your attendance</h2>
+        <div class="what-if-header-title-row">
+            <div>
+                <span class="what-if-kicker">SIMULATION</span>
+                <h2>Plan your attendance</h2>
+            </div>
+            <button type="button" class="attendance-sync-btn" id="attendance-sync-btn-what-if" onclick="refreshLiveAttendance()" title="Sync live attendance with NIET ERP">
+                <span class="sync-icon">🔄</span>
+                <span class="sync-label">Sync Live</span>
+            </button>
+        </div>
     </div>
 
     <div class="what-if-unified-planner" id="unified-planner">
@@ -201,16 +210,47 @@
 
     {% else %}
 
-    <div class="what-if-change-plan">
-        <a href="/what-if">← Change plan</a>
+    <div class="what-if-top-bar">
+        <a href="/what-if" class="what-if-back-btn" title="Back to main planner menu">← Menu</a>
+        <div class="what-if-scenario-tabs" role="tablist" aria-label="Scenario switcher">
+            <a href="/what-if?scenario=today" class="what-if-tab-pill {% if scenario == 'today' %}active{% endif %}">
+                <span>⚡</span> Today
+            </a>
+            <a href="/what-if?scenario=target" class="what-if-tab-pill {% if scenario == 'target' %}active{% endif %}">
+                <span>🎯</span> Target %
+            </a>
+            <a href="/what-if?scenario=safe-leaves" class="what-if-tab-pill {% if scenario == 'safe-leaves' %}active{% endif %}">
+                <span>🛡️</span> Safe Leaves
+            </a>
+            <a href="/what-if?scenario=sessional" class="what-if-tab-pill {% if scenario == 'sessional' %}active{% endif %}">
+                <span>🏁</span> Sessional
+            </a>
+            <a href="/what-if?scenario=until-date" class="what-if-tab-pill {% if scenario == 'until-date' %}active{% endif %}">
+                <span>📆</span> Calendar
+            </a>
+        </div>
     </div>
 
     {% if scenario == "today" %}
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">IMMEDIATE</span>
-            <h2>Today's Lectures</h2>
+            <div>
+                <span class="what-if-kicker">IMMEDIATE</span>
+                <h2>Today's Lectures</h2>
+            </div>
+            <div class="scenario-heading-actions">
+                <button type="button" class="attendance-sync-btn" onclick="refreshLiveAttendance()" title="Sync live attendance with NIET ERP">
+                    <span class="sync-icon">🔄</span>
+                    <span class="sync-label">Sync Live</span>
+                </button>
+                {% if today_scenario and today_scenario.valid %}
+                <a href="/scenario/reset?scenario=today" class="scenario-reset-btn" title="Reset today's calculation">
+                    <span class="reset-icon">↺</span>
+                    <span class="reset-text">Reset</span>
+                </a>
+                {% endif %}
+            </div>
         </div>
 
         {% if not planner_loaded %}
@@ -234,8 +274,22 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">CHECKPOINT</span>
-            <h2>Sessional Checkpoints</h2>
+            <div>
+                <span class="what-if-kicker">CHECKPOINT</span>
+                <h2>Sessional Checkpoints</h2>
+            </div>
+            <div class="scenario-heading-actions">
+                <button type="button" class="attendance-sync-btn" onclick="refreshLiveAttendance()" title="Sync live attendance with NIET ERP">
+                    <span class="sync-icon">🔄</span>
+                    <span class="sync-label">Sync Live</span>
+                </button>
+                {% if calculator_step > 1 or calculator_step == 4 %}
+                <a href="/scenario/reset?scenario=sessional" class="scenario-reset-btn" title="Reset sessional checkpoints">
+                    <span class="reset-icon">↺</span>
+                    <span class="reset-text">Reset</span>
+                </a>
+                {% endif %}
+            </div>
         </div>
 
         {% if not planner_loaded %}
@@ -274,18 +328,32 @@
 
     <div class="what-if-scenario-box">
         <div class="what-if-scenario-heading">
-            <span class="what-if-kicker">
-                {% if scenario == "until-date" %}CALENDAR{% elif scenario == "target" %}GOAL{% else %}MARGIN{% endif %}
-            </span>
-            <h2>
-                {% if scenario == "until-date" %}
-                Plan Between Dates
-                {% elif scenario == "target" %}
-                Reach a Target
-                {% else %}
-                Safe Leaves
+            <div>
+                <span class="what-if-kicker">
+                    {% if scenario == "until-date" %}CALENDAR{% elif scenario == "target" %}GOAL{% else %}MARGIN{% endif %}
+                </span>
+                <h2>
+                    {% if scenario == "until-date" %}
+                    Plan Between Dates
+                    {% elif scenario == "target" %}
+                    Reach a Target
+                    {% else %}
+                    Safe Leaves
+                    {% endif %}
+                </h2>
+            </div>
+            <div class="scenario-heading-actions">
+                <button type="button" class="attendance-sync-btn" onclick="refreshLiveAttendance()" title="Sync live attendance with NIET ERP">
+                    <span class="sync-icon">🔄</span>
+                    <span class="sync-label">Sync Live</span>
+                </button>
+                {% if (scenario == "target" and target_scenario and target_scenario.valid) or (scenario == "safe-leaves" and safe_leaves_scenario and safe_leaves_scenario.valid) or (scenario == "until-date" and until_date_scenario and until_date_scenario.valid) %}
+                <a href="/scenario/reset?scenario={{ scenario }}" class="scenario-reset-btn" title="Reset this calculation">
+                    <span class="reset-icon">↺</span>
+                    <span class="reset-text">Reset</span>
+                </a>
                 {% endif %}
-            </h2>
+            </div>
         </div>
 
         {% if not planner_loaded %}

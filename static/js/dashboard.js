@@ -1377,6 +1377,15 @@ async function refreshLiveAttendance() {
             return;
         }
 
+        // If user is currently on /what-if, reload to refresh planning baseline
+        if (window.location.pathname.includes("/what-if")) {
+            showSyncToast("✨ Attendance updated! Refreshing planner...", "success");
+            setTimeout(function() {
+                window.location.reload();
+            }, 600);
+            return;
+        }
+
         // Update home dashboard stat cards in-place
         const sitePct = document.getElementById("stat-site-pct");
         const siteCount = document.getElementById("stat-site-count");
