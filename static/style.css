@@ -11404,10 +11404,17 @@ button[type="submit"]:not(.profile-menu-action):active,
 .what-if-error,
 #scenario-result,
 #sessional-active-form,
+#what-if-planner-section,
 .today-attendance-result,
 .today-attendance-error,
-.journey-expired-card {
+.journey-expired-card,
+#attendance-date-results,
+#subject-attendance-details,
+.subject-detail-panel,
+.event-form-error,
+.event-success {
     scroll-margin-top: 90px;
+    scroll-margin-bottom: 80px;
 }
 
 

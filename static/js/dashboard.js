@@ -359,6 +359,7 @@ function showEventDetails() {
     const details = document.getElementById("event-details");
     if (details) {
         details.style.display = "block";
+        scrollElementIntoViewIfNeeded(details);
     }
 }
 
@@ -432,8 +433,10 @@ async function loadAttendanceByDate() {
         }
         results.hidden = false;
         message.textContent = "Attendance loaded. Subjects with no record are not counted as absent.";
+        scrollElementIntoViewIfNeeded(results);
     } catch (error) {
         message.textContent = error.message || "Could not load attendance for this date.";
+        scrollElementIntoViewIfNeeded(message);
     } finally {
         button.disabled = false;
     }
@@ -605,7 +608,10 @@ async function handleInlineRelogin(event, index) {
     }
 }
 
+let currentOpenedSubjectIndex = null;
+
 async function showSubjectAttendance(index) {
+    currentOpenedSubjectIndex = index;
     const container = document.getElementById("subject-attendance-details");
     if (!container) {
         return;
@@ -676,6 +682,7 @@ async function showSubjectAttendance(index) {
         container.appendChild(newPanel);
         newPanel.style.display = "block";
         updateSubjectAttendanceCounts(newPanel);
+        scrollElementIntoViewIfNeeded(newPanel);
     } catch (err) {
         const errText = (err && err.message) ? err.message.toLowerCase() : "";
         if (errText.includes("expired") || errText.includes("no longer available") || errText.includes("log in")) {
@@ -694,9 +701,16 @@ function closeSubjectDetails() {
     const container = document.getElementById("subject-attendance-details");
     if (container) {
         container.style.display = "none";
-        const table = document.querySelector(".subject-overview-table-wrap");
-        if (table) {
-            table.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const targetRow = (currentOpenedSubjectIndex !== null)
+            ? document.querySelector(`.subject-attendance-row[data-subject-index="${currentOpenedSubjectIndex}"]`)
+            : null;
+        if (targetRow) {
+            targetRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+            const table = document.querySelector(".subject-overview-table-wrap");
+            if (table) {
+                table.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
         }
     }
 }
@@ -1754,8 +1768,11 @@ function scrollElementIntoViewIfNeeded(el) {
         try {
             const rect = el.getBoundingClientRect();
             const vh = window.innerHeight || document.documentElement.clientHeight;
-            // If the element extends below viewport or its top is hidden behind header, scroll smoothly
-            if (rect.bottom > vh || rect.top < 85) {
+            // On mobile devices, respect the fixed 64px bottom navigation bar
+            const bottomNavOffset = (window.innerWidth <= 768) ? 75 : 15;
+            const topNavOffset = 85;
+            // If the element extends below visible area (above bottom nav) or is hidden behind top header
+            if (rect.bottom > (vh - bottomNavOffset) || rect.top < topNavOffset) {
                 el.scrollIntoView({ behavior: "smooth", block: "nearest" });
             }
         } catch (e) {}

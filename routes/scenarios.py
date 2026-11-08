@@ -71,7 +71,10 @@ def load_planner():
 
         session.modified = True
 
-    return redirect(request.form.get("next", "/what-if"))
+    next_target = request.form.get("next", "/what-if")
+    if next_target and "#" not in next_target and "scenario=" in next_target:
+        next_target = f"{next_target}#what-if-planner-section"
+    return redirect(next_target)
 
 
 def handle_checkpoint_submission(checkpoint_index):
@@ -117,7 +120,10 @@ def save_event():
         save_user_event(None)
         session["planner_event_checked"] = True
         session.modified = True
-        return redirect(request.form.get("return_to", "/what-if"))
+        return_to = request.form.get("return_to", "/what-if")
+        if return_to and "#" not in return_to and "scenario=" in return_to:
+            return_to = f"{return_to}#what-if-planner-section"
+        return redirect(return_to)
     elif action == "save":
         try:
             classes = int(request.form.get("event_classes", 0) or 0)
@@ -153,7 +159,10 @@ def save_event():
 
     # Redirect after the event decision so the planner route becomes the
     # single source of truth for the next screen/state.
-    return redirect(request.form.get("return_to", "/what-if"))
+    return_to = request.form.get("return_to", "/what-if")
+    if return_to and "#" not in return_to and "scenario=" in return_to:
+        return_to = f"{return_to}#what-if-planner-section"
+    return redirect(return_to)
 
 
 @scenarios_bp.route("/planner-target", methods=["POST"])
@@ -163,6 +172,8 @@ def planner_target():
         return redirect("/")
 
     return_to = request.form.get("return_to", "/what-if?scenario=sessional")
+    if return_to and "#" not in return_to:
+        return_to = f"{return_to}#sessional-active-form"
 
     if not save_planner_target(request.form.get("target_attendance")):
         return redirect(return_to)
@@ -354,7 +365,9 @@ def reset_scenario():
     session.modified = True
 
     if return_to:
+        if "#" not in return_to and "scenario=" in return_to:
+            return_to = f"{return_to}#what-if-planner-section"
         return redirect(return_to)
     if target in ("today", "sessional", "until-date", "target", "safe-leaves"):
-        return redirect(f"/what-if?scenario={target}")
+        return redirect(f"/what-if?scenario={target}#what-if-planner-section")
     return redirect("/what-if")

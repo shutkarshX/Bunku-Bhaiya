@@ -180,6 +180,13 @@
                 horizonStep.hidden = false;
                 targetStep.hidden = true;
             }
+
+            const activeNextStep = (action === "target" || action === "safe-leaves") ? targetStep : horizonStep;
+            if (activeNextStep) {
+                setTimeout(function () {
+                    activeNextStep.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 100);
+            }
         };
 
         window.selectUnifiedHorizon = function (horizon) {
@@ -188,6 +195,13 @@
             document.querySelectorAll("[data-plan-horizon]").forEach(function (button) {
                 button.classList.toggle("active", button.dataset.planHorizon === horizon);
             });
+
+            const startBtn = document.querySelector("#unified-horizon-step .attendance-button");
+            if (startBtn) {
+                setTimeout(function () {
+                    startBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 80);
+            }
         };
 
         window.startUnifiedPlanner = function () {
@@ -233,7 +247,7 @@
 
     {% if scenario == "today" %}
 
-    <div class="what-if-scenario-box">
+    <div class="what-if-scenario-box" id="what-if-planner-section">
         <div class="what-if-scenario-heading">
             <div>
                 <span class="what-if-kicker">IMMEDIATE</span>
@@ -272,7 +286,7 @@
 
     {% elif scenario == "sessional" %}
 
-    <div class="what-if-scenario-box">
+    <div class="what-if-scenario-box" id="what-if-planner-section">
         <div class="what-if-scenario-heading">
             <div>
                 <span class="what-if-kicker">CHECKPOINT</span>
@@ -326,7 +340,7 @@
 
     {% elif scenario in ["until-date", "target", "safe-leaves"] %}
 
-    <div class="what-if-scenario-box">
+    <div class="what-if-scenario-box" id="what-if-planner-section">
         <div class="what-if-scenario-heading">
             <div>
                 <span class="what-if-kicker">
