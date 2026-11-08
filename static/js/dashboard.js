@@ -83,14 +83,10 @@ document.addEventListener("click", function(event) {
 let todayAttendanceData = null;
 
 async function loadTodayAttendance() {
-    const card = document.getElementById("today-attendance-card");
-    if (card) scrollElementIntoComfortableView(card);
     return loadAttendanceJourney("/today-attendance", false);
 }
 
 async function loadPreviousTeachingDay() {
-    const card = document.getElementById("today-attendance-card");
-    if (card) scrollElementIntoComfortableView(card);
     return loadAttendanceJourney("/today-attendance?date=previous", true);
 }
 
@@ -1824,7 +1820,7 @@ window.addEventListener("keydown", function(event) {
 
 function scrollElementIntoComfortableView(el) {
     if (!el) return;
-    setTimeout(function() {
+    requestAnimationFrame(function() {
         try {
             const rect = el.getBoundingClientRect();
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -1832,15 +1828,19 @@ function scrollElementIntoComfortableView(el) {
             const isMobile = window.innerWidth <= 768;
             const topClearance = isMobile ? 70 : 85;
             const bottomNavHeight = isMobile ? 75 : 25;
-            const availableHeight = vh - topClearance - bottomNavHeight;
+
+            // If already comfortably visible within viewport boundaries, do NOT move
+            if (rect.top >= topClearance && rect.bottom <= (vh - bottomNavHeight)) {
+                return;
+            }
 
             let targetScrollY;
-            if (rect.height <= availableHeight) {
-                // Center the element in the available space between header and bottom nav
-                const centeredOffset = (availableHeight - rect.height) / 2;
-                targetScrollY = scrollTop + rect.top - topClearance - centeredOffset;
-            } else {
+            if (rect.top < topClearance) {
+                // Clipped above: align top comfortably below header
                 targetScrollY = scrollTop + rect.top - topClearance;
+            } else {
+                // Clipped below: scroll just enough to bring the bottom into view above bottom nav
+                targetScrollY = scrollTop + rect.bottom - (vh - bottomNavHeight);
             }
 
             window.scrollTo({
@@ -1848,7 +1848,44 @@ function scrollElementIntoComfortableView(el) {
                 behavior: "smooth"
             });
         } catch (e) {}
-    }, 110);
+    });
+}
+
+function glideDownToResult(resultEl) {
+    if (!resultEl) return;
+
+    // Use double requestAnimationFrame to ensure DOM reflow and animations have fully started
+    requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+            try {
+                const rect = resultEl.getBoundingClientRect();
+                const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                const isMobile = window.innerWidth <= 768;
+                const topClearance = isMobile ? 70 : 85;
+                const bottomNavHeight = isMobile ? 75 : 25;
+
+                // When calculating, smoothly glide directly to the top of the Result Card with clean breathing room
+                let targetY = currentScrollY + rect.top - topClearance - 12;
+
+                // STRICT DOWNWARD INVARIANT:
+                // When calculating a new scenario, never jump or twitch backward/upward.
+                if (targetY < currentScrollY) {
+                    targetY = currentScrollY;
+                }
+
+                // If already comfortably in view, do not scroll
+                if (rect.top >= topClearance && rect.bottom <= (vh - bottomNavHeight)) {
+                    return;
+                }
+
+                window.scrollTo({
+                    top: Math.round(targetY),
+                    behavior: "smooth"
+                });
+            } catch (e) {}
+        });
+    });
 }
 
 function scrollElementIntoViewIfNeeded(el) {
@@ -1875,7 +1912,7 @@ function autoScrollToResults() {
 
     if (target) {
         sessionStorage.removeItem("tein_scroll_to_result");
-        scrollElementIntoComfortableView(target);
+        glideDownToResult(target);
     }
 }
 
@@ -1944,7 +1981,7 @@ function initSmoothScenarioCalculations() {
                     newResult.classList.add("scenario-result-animated-entry");
 
                     attachSmoothResetHandlers();
-                    scrollElementIntoComfortableView(newResult);
+                    glideDownToResult(newResult);
                 } else {
                     stopUniversalLoading(submitBtn);
                     form.submit();
@@ -1981,9 +2018,9 @@ function attachSmoothResetHandlers() {
             const formCard = document.querySelector(".what-if-card, .what-if-scenario-box");
 
             if (resultCard) {
-                resultCard.style.transition = "opacity 0.22s ease, transform 0.22s ease";
+                resultCard.style.transition = "opacity 0.2s ease, transform 0.2s ease";
                 resultCard.style.opacity = "0";
-                resultCard.style.transform = "translateY(-10px)";
+                resultCard.style.transform = "translateY(-6px)";
             }
             if (topReset) {
                 topReset.style.transition = "opacity 0.2s ease";
@@ -2003,10 +2040,19 @@ function attachSmoothResetHandlers() {
                 if (attendInput) attendInput.value = "0";
                 if (leaveInput) leaveInput.value = "0";
 
+                // ON RESET: Keep user on the form.
+                // Never scroll downward. Only if the form card scrolled off above top header, gently align its top.
                 if (formCard) {
-                    scrollElementIntoComfortableView(formCard);
+                    const rect = formCard.getBoundingClientRect();
+                    const topClearance = (window.innerWidth <= 768) ? 70 : 85;
+                    if (rect.top < topClearance) {
+                        window.scrollTo({
+                            top: Math.round(window.pageYOffset + rect.top - topClearance),
+                            behavior: "smooth"
+                        });
+                    }
                 }
-            }, 240);
+            }, 200);
         });
     });
 }
