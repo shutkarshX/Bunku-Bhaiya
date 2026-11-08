@@ -63,14 +63,14 @@
     </div>
 
     {% if until_date_scenario and not until_date_scenario.valid %}
-    <div class="what-if-error">
+    <div class="what-if-error" id="scenario-result">
         <strong>Check the plan</strong>
         <span>{{ until_date_scenario.error }}</span>
     </div>
     {% endif %}
 
     {% if until_date_scenario and until_date_scenario.valid %}
-    <div class="what-if-result date-plan-result-flow">
+    <div class="what-if-result date-plan-result-flow" id="scenario-result">
         <div class="date-plan-result-hero">
             <div class="date-plan-flow-col">
                 <span class="date-plan-flow-label">Current</span>
@@ -760,7 +760,7 @@
     </div>
 
     {% if target_scenario and not target_scenario.valid %}
-    <div class="what-if-error">
+    <div class="what-if-error" id="scenario-result">
         <strong>Target not available</strong>
         <span>{{ target_scenario.error }}</span>
     </div>
@@ -781,7 +781,7 @@
     </form>
 
     {% if target_scenario and target_scenario.valid %}
-    <div class="what-if-result target-result-flow">
+    <div class="what-if-result target-result-flow" id="scenario-result">
         {% if target_scenario.status == "already_reached" %}
         <div class="target-banner-achieved">
             <span class="target-tag-success">Goal Met</span>
@@ -883,7 +883,7 @@
     </form>
 
     {% if safe_leaves_scenario and safe_leaves_scenario.valid %}
-    <div class="what-if-result safe-leaves-result-flow">
+    <div class="what-if-result safe-leaves-result-flow" id="scenario-result">
         {% if safe_leaves_scenario.starting.percentage < safe_leaves_scenario.target_attendance %}
         <div class="safe-leaves-deficit-banner">
             <span class="safe-leaves-deficit-tag">Below Threshold</span>

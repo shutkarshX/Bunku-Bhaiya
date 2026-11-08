@@ -137,6 +137,7 @@ async function loadAttendanceJourney(url, isPrevious) {
                 if (dateBadge) {
                     dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
                 }
+                scrollElementIntoViewIfNeeded(error);
                 return;
             }
             throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
@@ -165,6 +166,7 @@ async function loadAttendanceJourney(url, isPrevious) {
             const isDetailsOpen = detailsEl && !detailsEl.hidden;
             detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
         }
+        scrollElementIntoViewIfNeeded(result);
     } catch (loadError) {
         error.innerHTML = `
             <div class="today-attendance-error-box">
@@ -175,6 +177,7 @@ async function loadAttendanceJourney(url, isPrevious) {
         if (dateBadge) {
             dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
         }
+        scrollElementIntoViewIfNeeded(error);
     } finally {
         const beam = document.getElementById("app-top-progress");
         if (beam) {
@@ -335,6 +338,9 @@ function toggleTodayAttendanceDetails() {
         ? "previous day's"
         : "today's";
     button.textContent = hidden ? "Hide " + label + " journey" : "View " + label + " journey";
+    if (hidden) {
+        scrollElementIntoViewIfNeeded(details);
+    }
 }
 
 function escapeTodayAttendanceText(value) {
@@ -1737,3 +1743,64 @@ window.addEventListener("keydown", function(event) {
         closeQuickReloginModal();
     }
 });
+
+/* =========================================
+   RESPONSIVE SMART SCROLL & RESULT POSITIONING
+   ========================================= */
+
+function scrollElementIntoViewIfNeeded(el) {
+    if (!el) return;
+    setTimeout(function() {
+        try {
+            const rect = el.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            // If the element extends below viewport or its top is hidden behind header, scroll smoothly
+            if (rect.bottom > vh || rect.top < 85) {
+                el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        } catch (e) {}
+    }, 130);
+}
+
+function autoScrollToResults() {
+    const hash = window.location.hash;
+    let target = null;
+
+    if (hash && hash !== "#") {
+        try {
+            target = document.querySelector(hash);
+        } catch (e) {}
+    }
+
+    const shouldScroll = sessionStorage.getItem("tein_scroll_to_result") === "true";
+    if (!target && shouldScroll) {
+        target = document.querySelector("#scenario-result") ||
+                 document.querySelector(".what-if-result") ||
+                 document.querySelector(".what-if-error") ||
+                 document.querySelector("#sessional-active-form");
+    }
+
+    if (target) {
+        sessionStorage.removeItem("tein_scroll_to_result");
+        setTimeout(function() {
+            try {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (e) {}
+        }, 180);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    autoScrollToResults();
+
+    // Track submission of calculation forms to smoothly scroll down to results on reload
+    const calculationForms = document.querySelectorAll(
+        "#date-plan-form, #target-scenario-form, .today-stepper-form, .what-if-form, form[action^='/sessional-']"
+    );
+    calculationForms.forEach(function(f) {
+        f.addEventListener("submit", function() {
+            sessionStorage.setItem("tein_scroll_to_result", "true");
+        });
+    });
+});
+

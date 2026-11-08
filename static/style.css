@@ -11396,6 +11396,21 @@ button[type="submit"]:not(.profile-menu-action):active,
     }
 }
 
+/* =========================================
+   SMOOTH SCROLL MARGINS & CALCULATION TARGETS
+   ========================================= */
+
+.what-if-result,
+.what-if-error,
+#scenario-result,
+#sessional-active-form,
+.today-attendance-result,
+.today-attendance-error,
+.journey-expired-card {
+    scroll-margin-top: 90px;
+}
+
+
 
 
 

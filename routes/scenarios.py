@@ -93,7 +93,7 @@ def handle_checkpoint_submission(checkpoint_index):
     if next_index < len(CHECKPOINTS):
         session["sessional_step"] = next_index + 1
         session.modified = True
-        return redirect("/what-if?scenario=sessional")
+        return redirect("/what-if?scenario=sessional#sessional-active-form")
 
     session["sessional_step"] = 4
     session.modified = True
@@ -101,7 +101,7 @@ def handle_checkpoint_submission(checkpoint_index):
     # Keep the user inside Scenario 2 after the final checkpoint.
     # Redirecting also makes /what-if?scenario=sessional the single source
     # of truth for rendering the completed planner state.
-    return redirect("/what-if?scenario=sessional")
+    return redirect("/what-if?scenario=sessional#scenario-result")
 
 
 @scenarios_bp.route("/event", methods=["POST"])
@@ -187,7 +187,7 @@ def today_scenario():
     )
     session["today_scenario_result"] = result
     session.modified = True
-    return redirect(request.form.get("return_to", "/what-if?scenario=today"))
+    return redirect("/what-if?scenario=today#scenario-result")
 
 
 @scenarios_bp.route("/what-if")
@@ -252,7 +252,7 @@ def until_date_scenario():
     )
     session["until_date_scenario"] = result
     session.modified = True
-    return redirect("/what-if?scenario=until-date")
+    return redirect("/what-if?scenario=until-date#scenario-result")
 
 
 @scenarios_bp.route("/scenario/target", methods=["POST"])
@@ -269,7 +269,7 @@ def target_scenario():
     result = calculate_target_scenario(attendance_data, pending_event, raw_target)
     session["target_scenario"] = result
     session.modified = True
-    return redirect("/what-if?scenario=target")
+    return redirect("/what-if?scenario=target#scenario-result")
 
 
 @scenarios_bp.route("/scenario/safe-leaves", methods=["POST"])
@@ -288,7 +288,7 @@ def safe_leaves_scenario():
     )
     session["safe_leaves_scenario"] = result
     session.modified = True
-    return redirect("/what-if?scenario=safe-leaves")
+    return redirect("/what-if?scenario=safe-leaves#scenario-result")
 
 
 @scenarios_bp.route("/what-if/today")

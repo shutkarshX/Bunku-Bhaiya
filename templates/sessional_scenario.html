@@ -1,5 +1,5 @@
 {% if calculator_step in [1, 2, 3] %}
-<div class="sessional-layout-grid">
+<div class="sessional-layout-grid" id="sessional-active-form">
     <div class="sessional-main-column">
     <!-- STEP 1 -->
     <!-- ================================= -->
@@ -825,7 +825,7 @@
     {% endif %}
 </div>
 {% elif calculator_step == 4 and (phase_1 or planner_loaded) %}
-<div class="sessional-step-4-wrap">
+<div class="sessional-step-4-wrap" id="scenario-result">
     {% include "checkpoint_tracker.html" %}
     <div class="scenario-result-reset-wrap" style="text-align: center; margin-top: 24px;">
         <a href="/scenario/reset?scenario=sessional" class="result-card-reset-btn" title="Restart sessional planning from Step 1">
