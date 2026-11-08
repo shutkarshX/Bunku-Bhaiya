@@ -107,8 +107,14 @@ async function loadAttendanceJourney(url, isPrevious) {
     if (dateBadge) {
         dateBadge.textContent = "Loading...";
     }
-    error.hidden = true;
     triggerUniversalLoading(null);
+
+    // In-place crossfade: If content is already showing (result or reconnect card), dim it smoothly instead of collapsing to 0 height!
+    const activeContent = (!result.hidden && result.innerHTML.trim()) ? result : ((!error.hidden && error.innerHTML.trim()) ? error : null);
+    if (activeContent) {
+        activeContent.style.transition = "opacity 0.14s ease";
+        activeContent.style.opacity = "0.45";
+    }
 
     try {
         const response = await fetch(url, {
@@ -133,15 +139,23 @@ async function loadAttendanceJourney(url, isPrevious) {
                             <span>Reconnect Portal</span>
                         </button>
                     </div>`;
-                error.classList.remove("journey-animated-entry");
-                void error.offsetWidth;
-                error.classList.add("journey-animated-entry");
-                error.hidden = false;
                 result.hidden = true;
                 if (dateBadge) {
                     dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
                 }
-                scrollElementIntoComfortableView(card || error);
+
+                if (activeContent === error) {
+                    // Already visible reconnect card: gentle crossfade in place, zero collapse, zero jitter
+                    error.style.transition = "opacity 0.22s ease";
+                    error.style.opacity = "1";
+                } else {
+                    error.classList.remove("journey-animated-entry");
+                    void error.offsetWidth;
+                    error.classList.add("journey-animated-entry");
+                    error.hidden = false;
+                    error.style.opacity = "1";
+                    scrollElementIntoComfortableView(card || error);
+                }
                 return;
             }
             throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
@@ -160,10 +174,20 @@ async function loadAttendanceJourney(url, isPrevious) {
         }
 
         renderTodayAttendanceDetails();
-        result.classList.remove("journey-animated-entry");
-        void result.offsetWidth;
-        result.classList.add("journey-animated-entry");
-        result.hidden = false;
+        error.hidden = true;
+
+        if (activeContent === result) {
+            // In-place crossfade: Never collapse or bounce if already open
+            result.style.transition = "opacity 0.22s ease";
+            result.style.opacity = "1";
+        } else {
+            result.classList.remove("journey-animated-entry");
+            void result.offsetWidth;
+            result.classList.add("journey-animated-entry");
+            result.hidden = false;
+            result.style.opacity = "1";
+            scrollElementIntoComfortableView(card || result);
+        }
 
         const detailsToggle = document.getElementById("today-attendance-details-toggle");
         if (detailsToggle) {
@@ -173,21 +197,24 @@ async function loadAttendanceJourney(url, isPrevious) {
             const isDetailsOpen = detailsEl && !detailsEl.hidden;
             detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
         }
-        scrollElementIntoComfortableView(card || result);
     } catch (loadError) {
         error.innerHTML = `
             <div class="today-attendance-error-box">
                 <span class="error-box-icon">⚠️</span>
                 <span>${escapeTodayAttendanceText(loadError.message || "Attendance journey could not be loaded.")}</span>
             </div>`;
-        error.classList.remove("journey-animated-entry");
-        void error.offsetWidth;
-        error.classList.add("journey-animated-entry");
-        error.hidden = false;
-        if (dateBadge) {
-            dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
+        result.hidden = true;
+        if (activeContent === error) {
+            error.style.transition = "opacity 0.22s ease";
+            error.style.opacity = "1";
+        } else {
+            error.classList.remove("journey-animated-entry");
+            void error.offsetWidth;
+            error.classList.add("journey-animated-entry");
+            error.hidden = false;
+            error.style.opacity = "1";
+            scrollElementIntoComfortableView(card || error);
         }
-        scrollElementIntoComfortableView(card || error);
     } finally {
         const beam = document.getElementById("app-top-progress");
         if (beam) {
@@ -1829,8 +1856,9 @@ function scrollElementIntoComfortableView(el) {
             const topClearance = isMobile ? 70 : 85;
             const bottomNavHeight = isMobile ? 75 : 25;
 
-            // If already comfortably visible within viewport boundaries, do NOT move
-            if (rect.top >= topClearance && rect.bottom <= (vh - bottomNavHeight)) {
+            // DEADBAND RULE:
+            // If already comfortably visible within viewport boundaries (with 35px padding), do NOT move
+            if (rect.top >= (topClearance - 30) && rect.bottom <= (vh - bottomNavHeight + 40)) {
                 return;
             }
 
@@ -1841,6 +1869,11 @@ function scrollElementIntoComfortableView(el) {
             } else {
                 // Clipped below: scroll just enough to bring the bottom into view above bottom nav
                 targetScrollY = scrollTop + rect.bottom - (vh - bottomNavHeight);
+            }
+
+            // Don't scroll for microscopic distances (<25px) to eliminate jitter
+            if (Math.abs(targetScrollY - scrollTop) < 25) {
+                return;
             }
 
             window.scrollTo({
@@ -1865,17 +1898,30 @@ function glideDownToResult(resultEl) {
                 const topClearance = isMobile ? 70 : 85;
                 const bottomNavHeight = isMobile ? 75 : 25;
 
-                // When calculating, smoothly glide directly to the top of the Result Card with clean breathing room
-                let targetY = currentScrollY + rect.top - topClearance - 12;
+                // DEADBAND RULE:
+                // If the entire result card is already comfortably inside the viewport above bottom nav, do NOT move
+                if (rect.top >= topClearance && rect.bottom <= (vh - bottomNavHeight)) {
+                    return;
+                }
+
+                // If result bottom is clipped below screen/nav, glide down just enough to show the full card
+                let targetY;
+                if (rect.height <= (vh - topClearance - bottomNavHeight)) {
+                    // Fits on screen: bring bottom comfortably above bottom nav with 14px breathing room
+                    targetY = currentScrollY + rect.bottom - (vh - bottomNavHeight) + 14;
+                } else {
+                    // Taller than screen: align top of card comfortably below top header
+                    targetY = currentScrollY + rect.top - topClearance - 12;
+                }
 
                 // STRICT DOWNWARD INVARIANT:
-                // When calculating a new scenario, never jump or twitch backward/upward.
+                // Never jump or twitch backward/upward.
                 if (targetY < currentScrollY) {
                     targetY = currentScrollY;
                 }
 
-                // If already comfortably in view, do not scroll
-                if (rect.top >= topClearance && rect.bottom <= (vh - bottomNavHeight)) {
+                // Ignore microscopic distances (<15px) to eliminate jitter
+                if (Math.abs(targetY - currentScrollY) < 15) {
                     return;
                 }
 
@@ -2017,21 +2063,39 @@ function attachSmoothResetHandlers() {
             const topReset = document.querySelector(".scenario-reset-btn");
             const formCard = document.querySelector(".what-if-card, .what-if-scenario-box");
 
-            if (resultCard) {
-                resultCard.style.transition = "opacity 0.2s ease, transform 0.2s ease";
-                resultCard.style.opacity = "0";
-                resultCard.style.transform = "translateY(-6px)";
-            }
+            // Tactile feedback on the header Reset button: spin the icon once
             if (topReset) {
-                topReset.style.transition = "opacity 0.2s ease";
-                topReset.style.opacity = "0";
+                const icon = topReset.querySelector(".reset-icon");
+                if (icon) {
+                    icon.style.transition = "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)";
+                    icon.style.transform = "rotate(-360deg)";
+                    setTimeout(function() {
+                        icon.style.transition = "none";
+                        icon.style.transform = "rotate(0deg)";
+                    }, 420);
+                }
+            }
+
+            // ACCORDION DISSOLVE FOR RESULT CARD:
+            // Smoothly collapse its height and fade it out over 250ms
+            if (resultCard) {
+                resultCard.style.overflow = "hidden";
+                resultCard.style.maxHeight = resultCard.offsetHeight + "px";
+                resultCard.style.transition = "opacity 0.22s ease, max-height 0.26s cubic-bezier(0.16, 1, 0.3, 1), margin 0.26s ease, padding 0.26s ease";
+                void resultCard.offsetHeight; // Force reflow
+                resultCard.style.opacity = "0";
+                resultCard.style.maxHeight = "0px";
+                resultCard.style.marginTop = "0px";
+                resultCard.style.marginBottom = "0px";
+                resultCard.style.paddingTop = "0px";
+                resultCard.style.paddingBottom = "0px";
             }
 
             fetch(btn.href, { headers: { "Accept": "text/html" } }).catch(function() {});
 
             setTimeout(function() {
                 if (resultCard) resultCard.remove();
-                if (topReset) topReset.remove();
+                // CRITICAL INVARIANT: DO NOT REMOVE topReset! It stays permanently next to Sync Live!
 
                 const targetInput = document.getElementById("target_attendance_scenario") || document.getElementById("safe_target_attendance");
                 if (targetInput) targetInput.value = "75";
@@ -2045,14 +2109,14 @@ function attachSmoothResetHandlers() {
                 if (formCard) {
                     const rect = formCard.getBoundingClientRect();
                     const topClearance = (window.innerWidth <= 768) ? 70 : 85;
-                    if (rect.top < topClearance) {
+                    if (rect.top < (topClearance - 30)) {
                         window.scrollTo({
                             top: Math.round(window.pageYOffset + rect.top - topClearance),
                             behavior: "smooth"
                         });
                     }
                 }
-            }, 200);
+            }, 270);
         });
     });
 }
