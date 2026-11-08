@@ -147,6 +147,13 @@
             <span class="date-plan-pill total">{{ today_scenario.remaining_after_plan }} unplanned</span>
             {% endif %}
         </div>
+
+        <div class="scenario-result-reset-wrap" style="text-align: center; margin-top: 14px;">
+            <a href="/scenario/reset?scenario=today" class="result-card-reset-btn" title="Reset this calculation and try other numbers">
+                <span class="reset-icon">↺</span>
+                <span class="reset-text">Reset Calculation</span>
+            </a>
+        </div>
     </div>
 
     {% endif %}

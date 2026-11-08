@@ -337,6 +337,7 @@ def reset_scenario():
         session["sessional_step"] = 1
         save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
         session.pop("planner_target_attendance", None)
+        session["planner_choice_made"] = False
     else:
         # Reset all calculation projections
         session.pop("today_scenario_result", None)
@@ -347,6 +348,7 @@ def reset_scenario():
         session["sessional_step"] = 1
         save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
         session.pop("planner_target_attendance", None)
+        session["planner_choice_made"] = False
 
     # NOTE: planner_event_checked and pending_event are preserved untouched
     session.modified = True

@@ -27,7 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}?v=5.2">
+          href="{{ url_for('static', filename='style.css') }}?v=5.3">
 
 </head>
 
@@ -618,10 +618,17 @@
                     <span class="sync-icon">🔄</span>
                     <span class="sync-label">Sync Live</span>
                 </button>
-                <div class="attendance-status-badge">
+                {% if is_portal_session_active %}
+                <div class="attendance-status-badge active" id="attendance-session-badge" title="Live portal session is connected and active">
                     <span class="status-badge-dot"></span>
-                    <span>Active Semester Status</span>
+                    <span class="status-badge-text">Session Active</span>
                 </div>
+                {% else %}
+                <button type="button" class="attendance-status-badge expired" id="attendance-session-badge" onclick="openQuickReloginModal()" title="ERP session expired. Tap to reconnect with college portal without leaving this page">
+                    <span class="status-badge-dot expired"></span>
+                    <span class="status-badge-text">Session Expired · Reconnect</span>
+                </button>
+                {% endif %}
             </div>
         </div>
 
@@ -1100,10 +1107,64 @@
 
 
 <!-- ================================= -->
+<!-- QUICK PORTAL RECONNECT MODAL -->
+<!-- ================================= -->
+<div id="quick-reconnect-modal" class="tein-modal-backdrop" hidden>
+    <div class="tein-modal-card" role="dialog" aria-modal="true" aria-labelledby="quick-reconnect-title">
+        <div class="tein-modal-header">
+            <div class="tein-modal-icon-badge">🔒</div>
+            <div class="tein-modal-titles">
+                <h3 id="quick-reconnect-title" class="tein-modal-title">Reconnect NIET Portal</h3>
+                <p class="tein-modal-sub">Your live ERP session timed out. Re-authenticate to sync live attendance without losing your place.</p>
+            </div>
+            <button type="button" class="tein-modal-close" onclick="closeQuickReloginModal()" aria-label="Close modal">✕</button>
+        </div>
+
+        <form id="quick-reconnect-form" onsubmit="handleQuickReconnect(event)">
+            <div class="tein-modal-field">
+                <label for="reconnect-username-input">Student Roll Number / Username</label>
+                <input type="text" id="reconnect-username-input" name="username" readonly class="tein-modal-input-readonly">
+            </div>
+
+            <div class="tein-modal-field">
+                <div class="tein-modal-field-header">
+                    <label for="reconnect-password-input">Portal Password</label>
+                    <button type="button" class="toggle-pwd-btn" onclick="toggleReconnectPasswordVisibility()" aria-label="Toggle password visibility">👁️ Show</button>
+                </div>
+                <input type="password" id="reconnect-password-input" name="password" placeholder="Enter college ERP password" required autocomplete="current-password" class="tein-modal-input">
+            </div>
+
+            <div class="login-remember-row" style="margin: 10px 0 16px 2px;">
+                <label class="switch-toggle" for="reconnect-remember-me" aria-label="Toggle keep me signed in">
+                    <input type="checkbox" id="reconnect-remember-me" name="remember_me" value="true" checked>
+                    <span class="switch-slider"></span>
+                </label>
+                <label for="reconnect-remember-me" class="switch-label">
+                    Keep me signed in
+                    <span class="switch-sublabel">(Remember on this device)</span>
+                </label>
+            </div>
+
+            <div id="quick-reconnect-error" class="tein-modal-error" style="display: none;"></div>
+
+            <div class="tein-modal-actions">
+                <button type="submit" id="quick-reconnect-submit-btn" class="attendance-button" style="width: 100%; min-height: 44px;">
+                    ⚡ Unlock &amp; Sync Live
+                </button>
+            </div>
+
+            <div class="tein-modal-footer">
+                <a href="/login?reason=expired" class="tein-modal-switch-link">Or sign in on the full login page →</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================================= -->
 <!-- JAVASCRIPT -->
 <!-- ================================= -->
 
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=5.2"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=5.3"></script>
 
     {% if attendance.subjects %}
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">

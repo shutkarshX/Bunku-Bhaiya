@@ -1363,10 +1363,19 @@ async function refreshLiveAttendance() {
         }
 
         if (!resp.ok || !data || !data.success) {
-            const errMsg = (data && data.message) ? data.message : "Sync failed. Please try again.";
-            showSyncToast("⚠️ " + errMsg, "error");
+            const isExpired = resp.status === 401 || (data && (data.error === "expired" || String(data.message || "").toLowerCase().includes("expired")));
+            if (isExpired) {
+                updateSessionBadge(false);
+                showSyncToast("⚠️ College portal session expired. Please reconnect.", "error");
+                openQuickReloginModal();
+            } else {
+                const errMsg = (data && data.message) ? data.message : "Sync failed. Please try again.";
+                showSyncToast("⚠️ " + errMsg, "error");
+            }
             return;
         }
+
+        updateSessionBadge(true);
 
         // If user is currently on /subjects, reload to display fresh subject rows
         if (window.location.pathname.includes("/subjects")) {
@@ -1540,3 +1549,148 @@ function clearSubjectSearch() {
     }
     onSubjectSearchInput("");
 }
+
+
+/* =========================================
+   QUICK RECONNECT MODAL & PORTAL AUTH
+   ========================================= */
+
+function openQuickReloginModal() {
+    const modal = document.getElementById("quick-reconnect-modal");
+    if (!modal) return;
+    const userInput = document.getElementById("reconnect-username-input");
+    const pwdInput = document.getElementById("reconnect-password-input");
+    const errEl = document.getElementById("quick-reconnect-error");
+
+    const username = (document.body.dataset.studentUsername || sessionStorage.getItem("tein_remembered_username") || "").trim();
+    if (userInput) userInput.value = username;
+    if (pwdInput) {
+        pwdInput.value = "";
+        setTimeout(function() { pwdInput.focus(); }, 120);
+    }
+    if (errEl) errEl.style.display = "none";
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+}
+
+function closeQuickReloginModal() {
+    const modal = document.getElementById("quick-reconnect-modal");
+    if (modal) modal.hidden = true;
+    document.body.classList.remove("modal-open");
+}
+
+function toggleReconnectPasswordVisibility() {
+    const pwd = document.getElementById("reconnect-password-input");
+    const btn = document.querySelector(".toggle-pwd-btn");
+    if (!pwd) return;
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        if (btn) btn.textContent = "🙈 Hide";
+    } else {
+        pwd.type = "password";
+        if (btn) btn.textContent = "👁️ Show";
+    }
+}
+
+function updateSessionBadge(isActive) {
+    const badge = document.getElementById("attendance-session-badge");
+    if (!badge) return;
+    if (isActive) {
+        badge.className = "attendance-status-badge active";
+        badge.title = "Live portal session is active";
+        badge.onclick = null;
+        const text = badge.querySelector(".status-badge-text");
+        if (text) text.textContent = "Session Active";
+    } else {
+        badge.className = "attendance-status-badge expired";
+        badge.title = "ERP session expired. Tap to reconnect without leaving this page";
+        badge.onclick = openQuickReloginModal;
+        const text = badge.querySelector(".status-badge-text");
+        if (text) text.textContent = "Session Expired · Reconnect";
+    }
+}
+
+async function handleQuickReconnect(event) {
+    event.preventDefault();
+    const userInput = document.getElementById("reconnect-username-input");
+    const pwdInput = document.getElementById("reconnect-password-input");
+    const remInput = document.getElementById("reconnect-remember-me");
+    const btn = document.getElementById("quick-reconnect-submit-btn");
+    const errEl = document.getElementById("quick-reconnect-error");
+    if (!pwdInput || !btn) return;
+
+    const username = (userInput && userInput.value ? userInput.value : (document.body.dataset.studentUsername || "")).trim();
+    const password = pwdInput.value;
+    const rememberMe = remInput ? remInput.checked : true;
+
+    if (!username || !password) {
+        if (errEl) {
+            errEl.textContent = "Please enter your portal password.";
+            errEl.style.display = "block";
+        }
+        return;
+    }
+
+    btn.disabled = true;
+    const origText = btn.innerHTML;
+    btn.innerHTML = `<span style="display:inline-block; width:13px; height:13px; border:2px solid #fff; border-top-color:transparent; border-radius:50%; animation:spinnerRotate 0.6s linear infinite; vertical-align:middle; margin-right:6px;"></span> Connecting...`;
+    if (errEl) errEl.style.display = "none";
+
+    try {
+        const resp = await fetch("/api/quick-relogin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                username: username,
+                password: password,
+                remember_me: rememberMe
+            })
+        });
+
+        const data = await resp.json().catch(function() { return null; });
+        if (resp.ok && data && data.success) {
+            btn.innerHTML = `✅ Connected!`;
+            closeQuickReloginModal();
+            updateSessionBadge(true);
+            showSyncToast("✨ Portal reconnected! Syncing live attendance...", "success");
+
+            // If on /what-if or /subjects, reload to display fresh session attendance
+            if (window.location.pathname.includes("/what-if") || window.location.pathname.includes("/subjects")) {
+                setTimeout(function() {
+                    window.location.reload();
+                }, 400);
+            } else {
+                await refreshLiveAttendance();
+            }
+        } else {
+            const msg = (data && data.error) ? data.error : "Could not re-authenticate. Check your password.";
+            if (errEl) {
+                errEl.textContent = msg;
+                errEl.style.display = "block";
+            }
+            btn.disabled = false;
+            btn.innerHTML = origText;
+        }
+    } catch (e) {
+        if (errEl) {
+            errEl.textContent = "Network error while connecting to college portal. Please try again.";
+            errEl.style.display = "block";
+        }
+        btn.disabled = false;
+        btn.innerHTML = origText;
+    }
+}
+
+// Global modal dismiss listeners
+window.addEventListener("click", function(event) {
+    const modal = document.getElementById("quick-reconnect-modal");
+    if (modal && event.target === modal) {
+        closeQuickReloginModal();
+    }
+});
+
+window.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeQuickReloginModal();
+    }
+});

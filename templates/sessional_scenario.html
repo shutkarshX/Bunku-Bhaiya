@@ -1,3 +1,6 @@
+{% if calculator_step in [1, 2, 3] %}
+<div class="sessional-layout-grid">
+    <div class="sessional-main-column">
     <!-- STEP 1 -->
     <!-- ================================= -->
 
@@ -813,15 +816,22 @@
     </div>
 
     {% endif %}
+    </div>
 
-
-    <!-- ================================= -->
-    <!-- SEMESTER COMPLETE -->
-    <!-- ================================= -->
-
-    <!-- ================================= -->
-
-
-{% if phase_1 or planner_loaded %}
-{% include "checkpoint_tracker.html" %}
+    {% if phase_1 or planner_loaded %}
+    <aside class="sessional-sidebar-column">
+        {% include "checkpoint_tracker.html" %}
+    </aside>
+    {% endif %}
+</div>
+{% elif calculator_step == 4 and (phase_1 or planner_loaded) %}
+<div class="sessional-step-4-wrap">
+    {% include "checkpoint_tracker.html" %}
+    <div class="scenario-result-reset-wrap" style="text-align: center; margin-top: 24px;">
+        <a href="/scenario/reset?scenario=sessional" class="result-card-reset-btn" title="Restart sessional planning from Step 1">
+            <span class="reset-icon">↺</span>
+            <span class="reset-text">Reset &amp; Plan Again</span>
+        </a>
+    </div>
+</div>
 {% endif %}
