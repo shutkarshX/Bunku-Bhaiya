@@ -348,7 +348,7 @@ def get_today_attendance_details(details_token, target_date=None):
 
     try:
         schedule = load_today_schedule(details_token, target_date)
-    except PortalUnavailableError as error:
+    except (PortalUnavailableError, PortalLoginError) as error:
         print(f"Timetable unavailable for {target_date.isoformat()}; using attendance records only: {error}", flush=True)
         schedule = []
 

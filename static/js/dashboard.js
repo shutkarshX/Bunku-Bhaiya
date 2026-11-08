@@ -114,9 +114,17 @@ async function loadAttendanceJourney(url, isPrevious) {
             headers: {"Accept": "application/json"},
             cache: "no-store"
         });
-        const data = await response.json();
-        if (!response.ok) {
-            throw new Error(data.error || "Attendance journey could not be loaded.");
+        const data = await response.json().catch(function() { return null; });
+        if (!response.ok || !data) {
+            if (response.status === 401 || (data && data.session_expired)) {
+                updateSessionBadge(false);
+                error.innerHTML = "<div class=\"journey-expired-msg\" style=\"display:flex; align-items:center; justify-content:space-between; gap:10px;\"><span>🔒 College portal session expired. Reconnect to view journey.</span> <button type=\"button\" onclick=\"openQuickReloginModal()\" class=\"attendance-sync-btn\" style=\"padding:4px 14px; font-size:12px; flex-shrink:0;\">Reconnect</button></div>";
+                error.hidden = false;
+                result.hidden = true;
+                if (dateBadge) dateBadge.textContent = "Session expired";
+                return;
+            }
+            throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
         }
 
         todayAttendanceData = data;
@@ -277,6 +285,10 @@ function renderTodayAttendanceDetails() {
             ? "<img src=\"/static/characters/mascot_absent.webp\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
             : "<span class=\"timeline-upcoming-dot\">⏳</span>";
 
+        const statusNote = (item.statusLabel && !["present", "absent", "p", "a"].includes(String(item.statusLabel).trim().toLowerCase()))
+            ? "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
+            : "";
+
         return "<div class=\"today-attendance-timeline-item " + item.statusClass + "\">"
             + "<div class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</div>"
             + "<div class=\"today-attendance-tube\"><div class=\"today-attendance-tube-fill\"></div></div>"
@@ -285,7 +297,7 @@ function renderTodayAttendanceDetails() {
             + mascotImg
             + "<strong>" + escapeTodayAttendanceText(item.subject) + "</strong>"
             + "</div>"
-            + "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
+            + statusNote
             + "<span class=\"today-attendance-status " + item.statusClass + "\">"
             + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "·")
             + " " + escapeTodayAttendanceText(item.statusLabel)
@@ -354,8 +366,15 @@ async function loadAttendanceByDate() {
             headers: {"Accept": "application/json"},
             credentials: "same-origin"
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Could not load attendance for this date.");
+        const data = await response.json().catch(function() { return null; });
+        if (!response.ok || !data) {
+            if (response.status === 401 || (data && data.session_expired)) {
+                updateSessionBadge(false);
+                openQuickReloginModal();
+                throw new Error("Portal session expired. Please reconnect.");
+            }
+            throw new Error((data && data.error) || "Could not load attendance for this date.");
+        }
 
         selectedHeading.textContent = "Attendance recorded on " + data.date_label;
         const totals = data.summary || {};

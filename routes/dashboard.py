@@ -77,11 +77,16 @@ def attendance_by_date():
         return jsonify({"error": "Choose a date."}), 400
     try:
         return jsonify(get_attendance_for_date(token, selected_date))
+    except PortalLoginError as error:
+        return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
     except ValueError as error:
         return jsonify({"error": str(error)}), 400
     except PortalUnavailableError as error:
         print("\nAttendance-by-date load failed\n", error)
         return jsonify({"error": str(error)}), 503
+    except Exception as error:
+        print("\nUnexpected error in attendance-by-date\n", error)
+        return jsonify({"error": "Unable to load attendance for selected date."}), 500
 
 
 @dashboard_bp.route("/today-attendance")
@@ -90,11 +95,16 @@ def today_attendance():
     attendance_data = get_user_attendance()
     token = get_planner_token(attendance_data)
     if not token:
-        return jsonify({"error": "Attendance session is not available."}), 404
+        return jsonify({"error": "Attendance session is not available.", "session_expired": True}), 401
     try:
         if request.args.get("date") == "previous":
             return jsonify(get_previous_teaching_day(token))
         return jsonify(get_today_attendance_details(token))
+    except PortalLoginError as e:
+        return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
     except PortalUnavailableError as e:
         print("\nAttendance journey load failed\n", e)
         return jsonify({"error": str(e)}), 503
+    except Exception as e:
+        print("\nAttendance journey load failed\n", e)
+        return jsonify({"error": "Unable to load attendance journey. Please try again."}), 500

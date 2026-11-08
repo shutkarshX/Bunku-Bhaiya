@@ -100,13 +100,12 @@ def get_planner_token(attendance_data):
 
 
 def get_dashboard_step(phase_1_result):
+    active_index = phase_1_result.get("active_checkpoint_index") if phase_1_result else None
+    min_step = (active_index + 1) if active_index is not None else 4
     saved_step = session.get("sessional_step")
-    if isinstance(saved_step, int) and 1 <= saved_step <= 4:
+    if isinstance(saved_step, int) and min_step <= saved_step <= 4:
         return saved_step
-    active_index = phase_1_result.get("active_checkpoint_index")
-    if active_index is None:
-        return 4
-    return active_index + 1
+    return min_step
 
 
 def get_requested_leave_classes(form, step):

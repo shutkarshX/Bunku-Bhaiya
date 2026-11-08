@@ -334,7 +334,7 @@ def reset_scenario():
         session.pop("until_date_scenario", None)
         session.pop("custom_teaching_days", None)
     elif target == "sessional":
-        session["sessional_step"] = 1
+        session.pop("sessional_step", None)
         save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
         session.pop("planner_target_attendance", None)
         session["planner_choice_made"] = False
@@ -345,7 +345,7 @@ def reset_scenario():
         session.pop("safe_leaves_scenario", None)
         session.pop("until_date_scenario", None)
         session.pop("custom_teaching_days", None)
-        session["sessional_step"] = 1
+        session.pop("sessional_step", None)
         save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
         session.pop("planner_target_attendance", None)
         session["planner_choice_made"] = False
