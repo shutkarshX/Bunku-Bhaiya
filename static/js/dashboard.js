@@ -1353,16 +1353,59 @@ function triggerUniversalLoading(button, customText) {
 
     if (button && !button.disabled) {
         button.classList.add("is-calculating");
-        button.dataset.originalHtml = button.innerHTML;
+        if (!button.dataset.originalHtml) {
+            button.dataset.originalHtml = button.innerHTML;
+        }
         const text = customText || (button.textContent.toLowerCase().includes("calculat") ? "Calculating..." : "Working...");
         button.innerHTML = '<span class="inline-spinner" aria-hidden="true"></span> ' + text;
     }
 }
 
+function stopUniversalLoading(button) {
+    const beam = document.getElementById("app-top-progress");
+    if (beam) {
+        beam.classList.remove("active");
+        beam.classList.add("done");
+        setTimeout(function() {
+            beam.classList.remove("done");
+        }, 400);
+    }
+
+    if (button) {
+        button.classList.remove("is-calculating");
+        button.disabled = false;
+        if (button.dataset.originalHtml) {
+            button.innerHTML = button.dataset.originalHtml;
+            delete button.dataset.originalHtml;
+        }
+    }
+
+    document.querySelectorAll(".is-calculating").forEach(function(btn) {
+        if (!button || btn === button) {
+            btn.classList.remove("is-calculating");
+            btn.disabled = false;
+            if (btn.dataset.originalHtml) {
+                btn.innerHTML = btn.dataset.originalHtml;
+                delete btn.dataset.originalHtml;
+            }
+        }
+    });
+
+    document.querySelectorAll(".calculating-shimmer").forEach(function(el) {
+        el.classList.remove("calculating-shimmer");
+    });
+}
+
+window.addEventListener("pageshow", function() {
+    stopUniversalLoading(null);
+});
+
 // Hook all calculator forms across the dashboard
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll("form").forEach(function(form) {
         if (form.id === "login-form" || form.getAttribute("action") === "/get-attendance") return;
+        // Skip forms handled with smooth in-place AJAX
+        if (form.matches && form.matches("#target-scenario-form, .today-stepper-form, #date-plan-form, .safe-leaves-shell form")) return;
 
         form.addEventListener("submit", function() {
             const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
@@ -1846,12 +1889,20 @@ function initSmoothScenarioCalculations() {
         form.dataset.ajaxAttached = "true";
 
         form.addEventListener("submit", async function(event) {
+            // Check HTML5 validity before preventing default
+            if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+                return;
+            }
+
             event.preventDefault();
-            const submitBtn = form.querySelector("button[type='submit']");
-            const origHtml = submitBtn ? submitBtn.innerHTML : "";
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = `<span style="display:inline-block; width:13px; height:13px; border:2px solid currentColor; border-top-color:transparent; border-radius:50%; animation:spinnerRotate 0.6s linear infinite; vertical-align:middle; margin-right:6px;"></span> Calculating...`;
+            const submitBtn = form.querySelector("button[type='submit'], input[type='submit']");
+
+            // Activate progress beam, card shimmer, and spinner
+            triggerUniversalLoading(submitBtn);
+
+            const parentCard = form.closest(".what-if-card, .summary, .what-if-scenario-box");
+            if (parentCard) {
+                parentCard.classList.add("calculating-shimmer");
             }
 
             try {
@@ -1863,6 +1914,7 @@ function initSmoothScenarioCalculations() {
                 });
 
                 if (!resp.ok) {
+                    stopUniversalLoading(submitBtn);
                     form.submit();
                     return;
                 }
@@ -1894,15 +1946,17 @@ function initSmoothScenarioCalculations() {
                     attachSmoothResetHandlers();
                     scrollElementIntoComfortableView(newResult);
                 } else {
+                    stopUniversalLoading(submitBtn);
                     form.submit();
+                    return;
                 }
             } catch (err) {
+                console.error("AJAX scenario calculation failed, falling back to standard submit:", err);
+                stopUniversalLoading(submitBtn);
                 form.submit();
+                return;
             } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = origHtml;
-                }
+                stopUniversalLoading(submitBtn);
             }
         });
     });
@@ -1918,6 +1972,9 @@ function attachSmoothResetHandlers() {
         btn.addEventListener("click", function(event) {
             if (!btn.href || !btn.href.includes("scenario=")) return;
             event.preventDefault();
+
+            // Clear any active loading state across UI
+            stopUniversalLoading(null);
 
             const resultCard = document.querySelector("#scenario-result") || document.querySelector(".what-if-result") || document.querySelector(".what-if-error");
             const topReset = document.querySelector(".scenario-reset-btn");
