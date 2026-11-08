@@ -27,7 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}?v=5.0">
+          href="{{ url_for('static', filename='style.css') }}?v=5.1">
 
 </head>
 
@@ -265,10 +265,13 @@
                 </div>
             </div>
 
-            <div class="login-remember-row" style="display:flex; align-items:center; gap:8px; margin: 6px 0 16px 2px;">
-                <input type="checkbox" id="remember-me-checkbox" name="remember_me" value="true" checked style="width:16px; height:16px; accent-color:#f59e0b; cursor:pointer;">
-                <label for="remember-me-checkbox" style="font-size:13px; color:#57534e; cursor:pointer; user-select:none; font-weight:500;">
-                    Keep me signed in for 7 days
+            <div class="login-remember-row">
+                <label class="switch-toggle" for="remember-me-checkbox" aria-label="Toggle keep me signed in">
+                    <input type="checkbox" id="remember-me-checkbox" name="remember_me" value="true" checked>
+                    <span class="switch-slider"></span>
+                </label>
+                <label for="remember-me-checkbox" class="switch-label">
+                    Keep me signed in <span class="switch-sublabel">(7 days)</span>
                 </label>
             </div>
 
@@ -806,29 +809,6 @@
     </div>
 
 
-    <div class="summary date-attendance-card" id="attendance-by-date">
-        <span class="what-if-kicker">DAILY ARCHIVE</span>
-        <h2>Attendance by Date</h2>
-        <div class="date-attendance-controls">
-            <label for="attendance-history-date">Select date</label>
-            <input id="attendance-history-date" type="date" max="{{ today_date }}" value="{{ today_date }}">
-            <button type="button" class="attendance-button" id="load-attendance-date" onclick="loadAttendanceByDate()">Load date</button>
-        </div>
-        <p class="date-attendance-message" id="attendance-date-message" role="status" aria-live="polite">Select a date and load its attendance.</p>
-        <div id="attendance-date-results" hidden>
-            <p class="date-attendance-selected" id="attendance-date-heading"></p>
-            <div class="date-attendance-summary" id="attendance-date-summary"></div>
-            <div class="table-container date-attendance-table-wrap">
-                <table>
-                    <thead>
-                        <tr><th>Subject</th><th>Code</th><th>Status</th><th>Present</th><th>Absent</th><th>Unmarked</th><th>Classes</th></tr>
-                    </thead>
-                    <tbody id="attendance-date-rows"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
     <!-- Live Subject Search & Status Bar -->
     <div class="subject-search-bar-wrap">
         <div class="subject-search-input-box">
@@ -1081,6 +1061,33 @@
 
     </div>
 
+    <!-- ================================= -->
+    <!-- DAILY ARCHIVE: ATTENDANCE BY DATE -->
+    <!-- ================================= -->
+
+    <div class="summary date-attendance-card" id="attendance-by-date">
+        <span class="what-if-kicker">DAILY ARCHIVE</span>
+        <h2>Attendance by Date</h2>
+        <div class="date-attendance-controls">
+            <label for="attendance-history-date">Select date</label>
+            <input id="attendance-history-date" type="date" max="{{ today_date }}" value="{{ today_date }}">
+            <button type="button" class="attendance-button" id="load-attendance-date" onclick="loadAttendanceByDate()">Load date</button>
+        </div>
+        <p class="date-attendance-message" id="attendance-date-message" role="status" aria-live="polite">Select a date and load its attendance.</p>
+        <div id="attendance-date-results" hidden>
+            <p class="date-attendance-selected" id="attendance-date-heading"></p>
+            <div class="date-attendance-summary" id="attendance-date-summary"></div>
+            <div class="table-container date-attendance-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Subject</th><th>Code</th><th>Status</th><th>Present</th><th>Absent</th><th>Unmarked</th><th>Classes</th></tr>
+                    </thead>
+                    <tbody id="attendance-date-rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
 
 
 
@@ -1096,7 +1103,7 @@
 <!-- JAVASCRIPT -->
 <!-- ================================= -->
 
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=5.0"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=5.1"></script>
 
     {% if attendance.subjects %}
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">

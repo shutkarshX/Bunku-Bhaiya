@@ -64,9 +64,9 @@ def quick_relogin():
 
     session["attendance_data"] = attendance_data
     session["portal_username"] = username
-    remember_val = request.form.get("remember_me")
-    # Default to permanent session unless explicitly unchecked
-    session.permanent = False if remember_val in ("false", "0", "no") else True
+    if "remember_me" in data:
+        rem_val = data.get("remember_me")
+        session.permanent = bool(rem_val and str(rem_val).strip().lower() in ("true", "1", "on", "yes"))
     session.modified = True
 
     return jsonify({"success": True, "message": "Re-authenticated successfully."})
@@ -116,8 +116,8 @@ def get_attendance_page():
     session["attendance_data"] = attendance_data
     session["portal_username"] = username
     remember_val = request.form.get("remember_me")
-    # Default to permanent session unless explicitly unchecked
-    session.permanent = False if remember_val in ("false", "0", "no") else True
+    # Form checkbox sends "true" or "on" if checked; sends nothing (None) if unchecked
+    session.permanent = bool(remember_val and str(remember_val).strip().lower() in ("true", "1", "on", "yes"))
     save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
     session["planner_loaded"] = False
     session["planner_choice_made"] = False
