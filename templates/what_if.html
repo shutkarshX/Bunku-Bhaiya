@@ -182,11 +182,14 @@
             }
 
             const activeNextStep = (action === "target" || action === "safe-leaves") ? targetStep : horizonStep;
-            if (activeNextStep) {
-                setTimeout(function () {
-                    activeNextStep.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                }, 100);
-            }
+            const footer = document.querySelector(".unified-planner-footer");
+            setTimeout(function () {
+                if (typeof scrollElementIntoComfortableView === "function") {
+                    scrollElementIntoComfortableView(footer || activeNextStep);
+                } else if (footer) {
+                    footer.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+            }, 100);
         };
 
         window.selectUnifiedHorizon = function (horizon) {
@@ -196,12 +199,14 @@
                 button.classList.toggle("active", button.dataset.planHorizon === horizon);
             });
 
-            const startBtn = document.querySelector("#unified-horizon-step .attendance-button");
-            if (startBtn) {
-                setTimeout(function () {
-                    startBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                }, 80);
-            }
+            const footer = document.querySelector(".unified-planner-footer");
+            setTimeout(function () {
+                if (typeof scrollElementIntoComfortableView === "function") {
+                    scrollElementIntoComfortableView(footer);
+                } else if (footer) {
+                    footer.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+            }, 80);
         };
 
         window.startUnifiedPlanner = function () {

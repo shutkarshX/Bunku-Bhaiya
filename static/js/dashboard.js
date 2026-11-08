@@ -83,10 +83,14 @@ document.addEventListener("click", function(event) {
 let todayAttendanceData = null;
 
 async function loadTodayAttendance() {
+    const card = document.getElementById("today-attendance-card");
+    if (card) scrollElementIntoComfortableView(card);
     return loadAttendanceJourney("/today-attendance", false);
 }
 
 async function loadPreviousTeachingDay() {
+    const card = document.getElementById("today-attendance-card");
+    if (card) scrollElementIntoComfortableView(card);
     return loadAttendanceJourney("/today-attendance?date=previous", true);
 }
 
@@ -96,6 +100,7 @@ async function loadAttendanceJourney(url, isPrevious) {
     const result = document.getElementById("today-attendance-result");
     const error = document.getElementById("today-attendance-error");
     const dateBadge = document.getElementById("journey-date-badge");
+    const card = document.getElementById("today-attendance-card");
     if (!result || !error) return;
 
     if (todayTab && prevTab) {
@@ -132,12 +137,15 @@ async function loadAttendanceJourney(url, isPrevious) {
                             <span>Reconnect Portal</span>
                         </button>
                     </div>`;
+                error.classList.remove("journey-animated-entry");
+                void error.offsetWidth;
+                error.classList.add("journey-animated-entry");
                 error.hidden = false;
                 result.hidden = true;
                 if (dateBadge) {
                     dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
                 }
-                scrollElementIntoViewIfNeeded(error);
+                scrollElementIntoComfortableView(card || error);
                 return;
             }
             throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
@@ -156,6 +164,9 @@ async function loadAttendanceJourney(url, isPrevious) {
         }
 
         renderTodayAttendanceDetails();
+        result.classList.remove("journey-animated-entry");
+        void result.offsetWidth;
+        result.classList.add("journey-animated-entry");
         result.hidden = false;
 
         const detailsToggle = document.getElementById("today-attendance-details-toggle");
@@ -166,18 +177,21 @@ async function loadAttendanceJourney(url, isPrevious) {
             const isDetailsOpen = detailsEl && !detailsEl.hidden;
             detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
         }
-        scrollElementIntoViewIfNeeded(result);
+        scrollElementIntoComfortableView(card || result);
     } catch (loadError) {
         error.innerHTML = `
             <div class="today-attendance-error-box">
                 <span class="error-box-icon">⚠️</span>
                 <span>${escapeTodayAttendanceText(loadError.message || "Attendance journey could not be loaded.")}</span>
             </div>`;
+        error.classList.remove("journey-animated-entry");
+        void error.offsetWidth;
+        error.classList.add("journey-animated-entry");
         error.hidden = false;
         if (dateBadge) {
             dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
         }
-        scrollElementIntoViewIfNeeded(error);
+        scrollElementIntoComfortableView(card || error);
     } finally {
         const beam = document.getElementById("app-top-progress");
         if (beam) {
@@ -339,7 +353,10 @@ function toggleTodayAttendanceDetails() {
         : "today's";
     button.textContent = hidden ? "Hide " + label + " journey" : "View " + label + " journey";
     if (hidden) {
-        scrollElementIntoViewIfNeeded(details);
+        details.classList.remove("journey-animated-entry");
+        void details.offsetWidth;
+        details.classList.add("journey-animated-entry");
+        scrollElementIntoComfortableView(details);
     }
 }
 
@@ -1762,21 +1779,37 @@ window.addEventListener("keydown", function(event) {
    RESPONSIVE SMART SCROLL & RESULT POSITIONING
    ========================================= */
 
-function scrollElementIntoViewIfNeeded(el) {
+function scrollElementIntoComfortableView(el) {
     if (!el) return;
     setTimeout(function() {
         try {
             const rect = el.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
             const vh = window.innerHeight || document.documentElement.clientHeight;
-            // On mobile devices, respect the fixed 64px bottom navigation bar
-            const bottomNavOffset = (window.innerWidth <= 768) ? 75 : 15;
-            const topNavOffset = 85;
-            // If the element extends below visible area (above bottom nav) or is hidden behind top header
-            if (rect.bottom > (vh - bottomNavOffset) || rect.top < topNavOffset) {
-                el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            const isMobile = window.innerWidth <= 768;
+            const topClearance = isMobile ? 70 : 85;
+            const bottomNavHeight = isMobile ? 75 : 25;
+            const availableHeight = vh - topClearance - bottomNavHeight;
+
+            let targetScrollY;
+            if (rect.height <= availableHeight) {
+                // Center the element in the available space between header and bottom nav
+                const centeredOffset = (availableHeight - rect.height) / 2;
+                targetScrollY = scrollTop + rect.top - topClearance - centeredOffset;
+            } else {
+                targetScrollY = scrollTop + rect.top - topClearance;
             }
+
+            window.scrollTo({
+                top: Math.max(0, Math.round(targetScrollY)),
+                behavior: "smooth"
+            });
         } catch (e) {}
-    }, 130);
+    }, 110);
+}
+
+function scrollElementIntoViewIfNeeded(el) {
+    scrollElementIntoComfortableView(el);
 }
 
 function autoScrollToResults() {
@@ -1799,25 +1832,139 @@ function autoScrollToResults() {
 
     if (target) {
         sessionStorage.removeItem("tein_scroll_to_result");
-        setTimeout(function() {
-            try {
-                target.scrollIntoView({ behavior: "smooth", block: "start" });
-            } catch (e) {}
-        }, 180);
+        scrollElementIntoComfortableView(target);
     }
+}
+
+function initSmoothScenarioCalculations() {
+    const forms = document.querySelectorAll(
+        "#target-scenario-form, .today-stepper-form, #date-plan-form, .safe-leaves-shell form"
+    );
+
+    forms.forEach(function(form) {
+        if (form.dataset.ajaxAttached) return;
+        form.dataset.ajaxAttached = "true";
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const submitBtn = form.querySelector("button[type='submit']");
+            const origHtml = submitBtn ? submitBtn.innerHTML : "";
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<span style="display:inline-block; width:13px; height:13px; border:2px solid currentColor; border-top-color:transparent; border-radius:50%; animation:spinnerRotate 0.6s linear infinite; vertical-align:middle; margin-right:6px;"></span> Calculating...`;
+            }
+
+            try {
+                const formData = new FormData(form);
+                const resp = await fetch(form.action, {
+                    method: "POST",
+                    body: formData,
+                    headers: { "Accept": "text/html" }
+                });
+
+                if (!resp.ok) {
+                    form.submit();
+                    return;
+                }
+
+                const html = await resp.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, "text/html");
+                const newResult = doc.querySelector("#scenario-result") || doc.querySelector(".what-if-result") || doc.querySelector(".what-if-error");
+                const newResetInHeader = doc.querySelector(".scenario-heading-actions .scenario-reset-btn");
+
+                if (newResult) {
+                    const currentResult = document.querySelector("#scenario-result") || document.querySelector(".what-if-result") || document.querySelector(".what-if-error");
+                    if (currentResult) {
+                        currentResult.replaceWith(newResult);
+                    } else {
+                        form.insertAdjacentElement("afterend", newResult);
+                    }
+
+                    // Update header reset button if needed
+                    const headerActions = document.querySelector(".scenario-heading-actions");
+                    if (headerActions && newResetInHeader && !headerActions.querySelector(".scenario-reset-btn")) {
+                        headerActions.appendChild(newResetInHeader);
+                    }
+
+                    newResult.classList.remove("scenario-result-animated-entry");
+                    void newResult.offsetWidth; // trigger reflow
+                    newResult.classList.add("scenario-result-animated-entry");
+
+                    attachSmoothResetHandlers();
+                    scrollElementIntoComfortableView(newResult);
+                } else {
+                    form.submit();
+                }
+            } catch (err) {
+                form.submit();
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origHtml;
+                }
+            }
+        });
+    });
+
+    attachSmoothResetHandlers();
+}
+
+function attachSmoothResetHandlers() {
+    document.querySelectorAll(".result-card-reset-btn, .scenario-reset-btn").forEach(function(btn) {
+        if (btn.dataset.ajaxAttached) return;
+        btn.dataset.ajaxAttached = "true";
+
+        btn.addEventListener("click", function(event) {
+            if (!btn.href || !btn.href.includes("scenario=")) return;
+            event.preventDefault();
+
+            const resultCard = document.querySelector("#scenario-result") || document.querySelector(".what-if-result") || document.querySelector(".what-if-error");
+            const topReset = document.querySelector(".scenario-reset-btn");
+            const formCard = document.querySelector(".what-if-card, .what-if-scenario-box");
+
+            if (resultCard) {
+                resultCard.style.transition = "opacity 0.22s ease, transform 0.22s ease";
+                resultCard.style.opacity = "0";
+                resultCard.style.transform = "translateY(-10px)";
+            }
+            if (topReset) {
+                topReset.style.transition = "opacity 0.2s ease";
+                topReset.style.opacity = "0";
+            }
+
+            fetch(btn.href, { headers: { "Accept": "text/html" } }).catch(function() {});
+
+            setTimeout(function() {
+                if (resultCard) resultCard.remove();
+                if (topReset) topReset.remove();
+
+                const targetInput = document.getElementById("target_attendance_scenario") || document.getElementById("safe_target_attendance");
+                if (targetInput) targetInput.value = "75";
+                const attendInput = document.getElementById("scenario_attended");
+                const leaveInput = document.getElementById("scenario_leave");
+                if (attendInput) attendInput.value = "0";
+                if (leaveInput) leaveInput.value = "0";
+
+                if (formCard) {
+                    scrollElementIntoComfortableView(formCard);
+                }
+            }, 240);
+        });
+    });
 }
 
 document.addEventListener("DOMContentLoaded", function() {
     autoScrollToResults();
+    initSmoothScenarioCalculations();
 
-    // Track submission of calculation forms to smoothly scroll down to results on reload
-    const calculationForms = document.querySelectorAll(
-        "#date-plan-form, #target-scenario-form, .today-stepper-form, .what-if-form, form[action^='/sessional-']"
-    );
+    // Track submission of non-ajax forms to smoothly scroll down to results on reload
+    const calculationForms = document.querySelectorAll("form[action^='/sessional-']");
     calculationForms.forEach(function(f) {
         f.addEventListener("submit", function() {
             sessionStorage.setItem("tein_scroll_to_result", "true");
         });
     });
 });
+
 

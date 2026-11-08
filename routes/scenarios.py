@@ -365,9 +365,7 @@ def reset_scenario():
     session.modified = True
 
     if return_to:
-        if "#" not in return_to and "scenario=" in return_to:
-            return_to = f"{return_to}#what-if-planner-section"
         return redirect(return_to)
     if target in ("today", "sessional", "until-date", "target", "safe-leaves"):
-        return redirect(f"/what-if?scenario={target}#what-if-planner-section")
+        return redirect(f"/what-if?scenario={target}")
     return redirect("/what-if")
