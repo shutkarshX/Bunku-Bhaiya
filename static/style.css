@@ -11270,5 +11270,132 @@ button[type="submit"]:not(.profile-menu-action):active,
     font-weight: 550;
 }
 
+/* =========================================
+   DAILY JOURNEY SESSION EXPIRED & ERROR CARDS
+   ========================================= */
+
+.today-attendance-error {
+    margin-top: 14px;
+}
+
+.journey-expired-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
+    border: 1.5px solid #fed7aa;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.06);
+    animation: cardFloatIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.journey-expired-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.journey-expired-icon {
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+    flex-shrink: 0;
+}
+
+.journey-expired-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.journey-expired-text strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #9a3412;
+    line-height: 1.25;
+}
+
+.journey-expired-text p {
+    margin: 0;
+    font-size: 12px;
+    color: #b45309;
+    line-height: 1.35;
+}
+
+.journey-reconnect-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.journey-reconnect-btn:hover {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.36);
+}
+
+.journey-reconnect-btn:active {
+    transform: scale(0.97);
+}
+
+.today-attendance-error-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #fef2f2;
+    border: 1.5px solid #fecaca;
+    border-radius: 12px;
+    color: #b42318;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.today-attendance-error-box .error-box-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 620px) {
+    .journey-expired-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px 14px;
+    }
+    .journey-expired-left {
+        align-items: flex-start;
+    }
+    .journey-reconnect-btn {
+        justify-content: center;
+        width: 100%;
+        padding: 9px 14px;
+    }
+}
+
+
 
 

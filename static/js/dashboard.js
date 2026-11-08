@@ -118,10 +118,25 @@ async function loadAttendanceJourney(url, isPrevious) {
         if (!response.ok || !data) {
             if (response.status === 401 || (data && data.session_expired)) {
                 updateSessionBadge(false);
-                error.innerHTML = "<div class=\"journey-expired-msg\" style=\"display:flex; align-items:center; justify-content:space-between; gap:10px;\"><span>🔒 College portal session expired. Reconnect to view journey.</span> <button type=\"button\" onclick=\"openQuickReloginModal()\" class=\"attendance-sync-btn\" style=\"padding:4px 14px; font-size:12px; flex-shrink:0;\">Reconnect</button></div>";
+                error.innerHTML = `
+                    <div class="journey-expired-card">
+                        <div class="journey-expired-left">
+                            <span class="journey-expired-icon">🔒</span>
+                            <div class="journey-expired-text">
+                                <strong>College Portal Session Expired</strong>
+                                <p>Reconnect your session to view timetable &amp; marked classes.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openQuickReloginModal()" class="journey-reconnect-btn" title="Tap to sign in with college portal">
+                            <span class="sync-icon">⚡</span>
+                            <span>Reconnect Portal</span>
+                        </button>
+                    </div>`;
                 error.hidden = false;
                 result.hidden = true;
-                if (dateBadge) dateBadge.textContent = "Session expired";
+                if (dateBadge) {
+                    dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
+                }
                 return;
             }
             throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
@@ -151,10 +166,14 @@ async function loadAttendanceJourney(url, isPrevious) {
             detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
         }
     } catch (loadError) {
-        error.textContent = loadError.message;
+        error.innerHTML = `
+            <div class="today-attendance-error-box">
+                <span class="error-box-icon">⚠️</span>
+                <span>${escapeTodayAttendanceText(loadError.message || "Attendance journey could not be loaded.")}</span>
+            </div>`;
         error.hidden = false;
         if (dateBadge) {
-            dateBadge.textContent = "Error loading";
+            dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
         }
     } finally {
         const beam = document.getElementById("app-top-progress");
@@ -1448,6 +1467,11 @@ async function refreshLiveAttendance() {
         });
 
         showSyncToast("✨ Live attendance synced with NIET ERP!", "success");
+
+        // Reload daily journey card with freshly synced timetable & marked classes
+        if (typeof loadTodayAttendance === "function") {
+            loadTodayAttendance().catch(function() {});
+        }
 
     } catch (err) {
         if (beam) beam.classList.remove("active", "done");
