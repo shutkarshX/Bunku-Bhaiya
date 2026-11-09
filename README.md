@@ -22,6 +22,10 @@ Bunku-Bhaiya retrieves college attendance, normalizes it into portal/site/effect
 - Provides an event submission flow with source information; unverified reports remain pending review and are not shown in the public feed
 - Keeps published event records separate from submissions and supports curated club media from official NIET PDF sources
 - Provides a student-focused web dashboard
+- 7-Day Session Persistence: Encrypted session cookies with HttpOnly security for seamless access across devices
+- Unbreakable What-If Simulation: Predictive attendance scenario planning that never locks students out
+- 1-Click Inline Lecture Records Unlock: Instant direct-HTTP re-authentication without losing page context
+- Keep-Alive Endpoint: Dedicated `/health` probe for instant cold-start prevention on cloud platforms
 
 ## → Attendance model
 
