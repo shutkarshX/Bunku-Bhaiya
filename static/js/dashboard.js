@@ -491,6 +491,76 @@ function renderSubjectDetailPanel(index, subjectName, records) {
 }
 
 
+function renderSubjectExpiredCard(index) {
+    return `
+        <div class="subject-expired-card" style="padding: 20px 16px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 16px; margin: 12px 0; text-align: center; box-shadow: 0 4px 16px rgba(225, 29, 72, 0.06);">
+            <div style="font-size: 24px; margin-bottom: 6px;">⏱️</div>
+            <div style="font-weight: 700; color: #9f1239; margin-bottom: 4px; font-size: 15px;">College Session Expired</div>
+            <div style="font-size: 13px; color: #881337; margin-bottom: 14px; line-height: 1.4;">Your portal session timed out. Enter your password to unlock lecture logs right here:</div>
+            
+            <form id="inline-relogin-form-${index}" onsubmit="handleInlineRelogin(event, ${index})" style="display:flex; flex-direction:column; gap:8px; max-width:280px; margin:0 auto;">
+                <input type="password" id="inline-relogin-pwd-${index}" placeholder="Enter college ERP password" required autocomplete="current-password" style="padding: 10px 14px; border: 1px solid #fca5a5; border-radius: 10px; font-size: 14px; width: 100%; box-sizing: border-box; outline: none; background: #ffffff;">
+                <div id="inline-relogin-err-${index}" style="display:none; color:#dc2626; font-size:12px; font-weight:600; margin-top: 2px;"></div>
+                <button type="submit" id="inline-relogin-btn-${index}" class="attendance-button" style="padding: 10px 16px; font-size: 13px; font-weight: 600; width: 100%;">
+                    Unlock Lecture Logs
+                </button>
+            </form>
+            
+            <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed #fecdd3;">
+                <a href="/login?next=subjects&reason=expired" style="font-size: 12px; color: #9f1239; text-decoration: underline;">Or sign in on full login page →</a>
+            </div>
+        </div>
+    `;
+}
+
+async function handleInlineRelogin(event, index) {
+    event.preventDefault();
+    const pwdInput = document.getElementById(`inline-relogin-pwd-${index}`);
+    const btn = document.getElementById(`inline-relogin-btn-${index}`);
+    const errEl = document.getElementById(`inline-relogin-err-${index}`);
+    if (!pwdInput || !btn) return;
+    
+    const password = pwdInput.value;
+    if (!password) return;
+    
+    const username = (document.body.dataset.studentUsername || "").trim();
+    
+    btn.disabled = true;
+    const origBtnText = btn.innerHTML;
+    btn.innerHTML = `<span style="display:inline-block; width:13px; height:13px; border:2px solid #fff; border-top-color:transparent; border-radius:50%; animation:spinnerRotate 0.6s linear infinite; vertical-align:middle; margin-right:6px;"></span> Unlocking...`;
+    if (errEl) errEl.style.display = "none";
+    
+    try {
+        const resp = await fetch("/api/quick-relogin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: username, password: password })
+        });
+        const data = await resp.json().catch(function() { return null; });
+        if (resp.ok && data && data.success) {
+            btn.innerHTML = `✅ Unlocked! Loading...`;
+            setTimeout(function() {
+                showSubjectAttendance(index);
+            }, 300);
+        } else {
+            const msg = (data && data.error) ? data.error : "Could not re-authenticate. Check your password.";
+            if (errEl) {
+                errEl.textContent = msg;
+                errEl.style.display = "block";
+            }
+            btn.disabled = false;
+            btn.innerHTML = origBtnText;
+        }
+    } catch (e) {
+        if (errEl) {
+            errEl.textContent = "Network error. Please try again or use the full login page.";
+            errEl.style.display = "block";
+        }
+        btn.disabled = false;
+        btn.innerHTML = origBtnText;
+    }
+}
+
 async function showSubjectAttendance(index) {
     const container = document.getElementById("subject-attendance-details");
     if (!container) {
@@ -546,20 +616,15 @@ async function showSubjectAttendance(index) {
     try {
         const resp = await fetch(`/subject-details/${index}`);
         const data = await resp.json().catch(function() { return null; });
+        const errMsg = (data && data.error) ? data.error : "";
+        const isSessionExpired = resp.status === 401 || (data && data.expired) || errMsg.toLowerCase().includes("expired") || errMsg.toLowerCase().includes("no longer available") || errMsg.toLowerCase().includes("log in");
+
         if (!resp.ok || !data || !data.success) {
-            const isSessionExpired = resp.status === 401 || (data && data.error && (data.error.toLowerCase().includes("expired") || data.error.toLowerCase().includes("log in")));
             if (isSessionExpired) {
-                loadingEl.innerHTML = `
-                    <div class="subject-expired-card" style="padding: 16px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; margin: 10px 0; text-align: center;">
-                        <div style="font-weight: 700; color: #9f1239; margin-bottom: 4px; font-size: 14px;">⏱️ College Session Expired</div>
-                        <div style="font-size: 13px; color: #881337; margin-bottom: 12px;">Your college portal session timed out. Sign in again to view lecture logs.</div>
-                        <a href="/login?next=subjects" class="attendance-button" style="display: inline-block; padding: 7px 18px; font-size: 13px; text-decoration: none;">Sign In Again</a>
-                    </div>
-                `;
+                loadingEl.innerHTML = renderSubjectExpiredCard(index);
                 return;
             }
-            const msg = (data && data.error) ? data.error : "Could not retrieve subject records from college ERP.";
-            throw new Error(msg);
+            throw new Error(errMsg || "Could not retrieve subject records from college ERP.");
         }
 
         loadingEl.style.display = "none";
@@ -568,6 +633,11 @@ async function showSubjectAttendance(index) {
         newPanel.style.display = "block";
         updateSubjectAttendanceCounts(newPanel);
     } catch (err) {
+        const errText = (err && err.message) ? err.message.toLowerCase() : "";
+        if (errText.includes("expired") || errText.includes("no longer available") || errText.includes("log in")) {
+            loadingEl.innerHTML = renderSubjectExpiredCard(index);
+            return;
+        }
         loadingEl.innerHTML = `
             <div style="font-weight: 650; color: #dc2626; margin-bottom: 6px;">⚠️ Could not load lecture logs</div>
             <div style="font-size: 13px; color: #78716c; margin-bottom: 12px;">${escapeSubjectHtml(err.message)}</div>

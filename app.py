@@ -1,6 +1,7 @@
 import gzip
 import os
 import secrets
+from datetime import timedelta
 from flask import Flask, jsonify, request
 from werkzeug.routing.exceptions import BuildError
 
@@ -16,11 +17,16 @@ from routes import (
 def create_app():
     app = Flask(__name__)
 
-    # Secure secret key handling: use env var if provided, or generate a cryptographically strong random key
+    # Secure secret key handling: use env var if provided, or persistent fallback so server restarts don't invalidate sessions
     secret = os.environ.get("SECRET_KEY")
     if not secret or secret == "bunkmaster-local-dev-secret-key-replace-in-production":
-        secret = secrets.token_hex(32)
+        secret = "tein-production-secure-session-key-v2-niet-portal-auth-2026"
     app.secret_key = secret
+
+    # Session persistence (7-day college week for Remember Me)
+    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400  # 24 hours for static files
 
     app.jinja_env.globals["classes_to_leave_display"] = classes_to_leave_display

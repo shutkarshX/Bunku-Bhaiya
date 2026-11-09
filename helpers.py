@@ -16,6 +16,7 @@ from bunk_calculator import (
 from portal import (
     get_portal_profile,
     get_subject_details,
+    is_portal_session_active,
 )
 from scenario_engine import (
     get_effective_starting_state,
@@ -257,6 +258,7 @@ def render_dashboard(
             phase_1,
             session.get("planner_choice_made", False),
         ),
+        is_portal_session_active=is_portal_session_active(token),
         page=page,
         scenario=request.args.get("scenario") if page == "what_if" else None,
     )

@@ -17,7 +17,7 @@ from .client import (
     _fetch_subject_details_http,
 )
 from .browser import _fetch_subject_details
-from .exceptions import PortalUnavailableError
+from .exceptions import PortalLoginError, PortalUnavailableError
 
 
 def _normalize_subject_id(value):
@@ -68,7 +68,7 @@ def get_single_subject_detail(details_token, index):
 
     portal_session = _get_portal_session(details_token)
     if not portal_session:
-        raise PortalUnavailableError("The saved portal session is no longer available. Please log in again.")
+        raise PortalLoginError("The saved portal session is no longer available. Please log in again.")
 
     course_data = portal_session.get("course_data") or []
     if not course_data:
@@ -125,7 +125,7 @@ def load_subject_details(details_token):
 
     portal_session = _get_portal_session(details_token)
     if not portal_session:
-        raise PortalUnavailableError(
+        raise PortalLoginError(
             "The saved portal session is no longer available. Please log in again."
         )
 
@@ -185,7 +185,7 @@ def load_today_schedule(details_token, target_date=None):
 
     portal_session = _get_portal_session(details_token)
     if not portal_session:
-        raise PortalUnavailableError("The saved portal session is no longer available. Please log in again.")
+        raise PortalLoginError("The saved portal session is no longer available. Please log in again.")
 
     cookies = portal_session.get("cookies")
     if not cookies and portal_session.get("storage_state"):

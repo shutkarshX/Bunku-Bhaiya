@@ -1,9 +1,9 @@
-const CACHE_NAME = "tein-pwa-v3";
-const PAGES_CACHE = "tein-pages-v1";
+const CACHE_NAME = "tein-pwa-v5";
+const PAGES_CACHE = "tein-pages-v2";
 
 const STATIC_ASSETS = [
-  "/static/style.css",
-  "/static/js/dashboard.js",
+  "/static/style.css?v=5.0",
+  "/static/js/dashboard.js?v=5.0",
   "/static/favicon.svg",
   "/static/icon-192.png",
   "/static/icon-512.png",

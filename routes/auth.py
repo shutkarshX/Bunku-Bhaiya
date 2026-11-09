@@ -26,7 +26,50 @@ auth_bp = Blueprint("auth", __name__)
 def login_page():
     """Show the login view preserving the destination page."""
     next_page = request.args.get("next", "").strip() or "home"
-    return render_dashboard(empty_attendance(), page=next_page)
+    reason = request.args.get("reason", "").strip().lower()
+    portal_error = "expired" if reason in ("expired", "timeout") else None
+    return render_dashboard(empty_attendance(), portal_error=portal_error, page=next_page)
+
+
+@auth_bp.route("/api/quick-relogin", methods=["POST"], endpoint="quick_relogin")
+def quick_relogin():
+    """Quick AJAX re-authentication when session expires without full page reload."""
+    data = request.get_json(silent=True) or request.form or {}
+    username = (data.get("username") or session.get("portal_username") or "").strip()
+    password = (data.get("password") or "").strip()
+
+    if not username or not password:
+        return jsonify({"success": False, "error": "Username and password are required."}), 400
+
+    try:
+        subjects = get_attendance(username, password)
+    except PortalLoginError:
+        return jsonify({"success": False, "error": "Incorrect college password. Please try again."}), 401
+    except PortalUnavailableError as e:
+        return jsonify({"success": False, "error": str(e) or "College portal is currently unreachable."}), 503
+    except Exception as e:
+        return jsonify({"success": False, "error": f"Portal login failed: {e}"}), 500
+
+    if not subjects:
+        return jsonify({"success": False, "error": "No attendance data returned from portal."}), 503
+
+    state = build_attendance_state({"subjects": subjects})
+    attendance_data = {
+        "subjects": subjects,
+        "total_attended": state["portal"]["present"],
+        "total_absent": state["portal"]["absent"],
+        "total_classes": state["portal"]["total"],
+        "overall_percentage": state["portal"]["percentage"],
+    }
+
+    session["attendance_data"] = attendance_data
+    session["portal_username"] = username
+    remember_val = request.form.get("remember_me")
+    # Default to permanent session unless explicitly unchecked
+    session.permanent = False if remember_val in ("false", "0", "no") else True
+    session.modified = True
+
+    return jsonify({"success": True, "message": "Re-authenticated successfully."})
 
 
 @auth_bp.route("/get-attendance", methods=["POST"], endpoint="get_attendance_page")
@@ -72,6 +115,9 @@ def get_attendance_page():
 
     session["attendance_data"] = attendance_data
     session["portal_username"] = username
+    remember_val = request.form.get("remember_me")
+    # Default to permanent session unless explicitly unchecked
+    session.permanent = False if remember_val in ("false", "0", "no") else True
     save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
     session["planner_loaded"] = False
     session["planner_choice_made"] = False

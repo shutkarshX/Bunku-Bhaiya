@@ -37,33 +37,22 @@ scenarios_bp = Blueprint("scenarios", __name__)
 
 @scenarios_bp.route("/load-planner", methods=["POST"])
 def load_planner():
-    """Load expensive subject-wise data only when planning is requested."""
+    """Load subject-wise data for planning, gracefully continuing even if portal session timed out."""
     attendance_data = get_user_attendance()
+    if not attendance_data.get("subjects"):
+        return render_dashboard(empty_attendance(), page="what_if")
+
     token = get_planner_token(attendance_data)
+    today_logged = 0
+    remaining_today = 0
 
-    if not token:
-        return render_dashboard(
-            empty_attendance(),
-            portal_error="expired",
-            page="what_if",
-        )
-
-    try:
-        today_logged, remaining_today = get_today_attendance(token)
-    except PortalLoginError as e:
-        print("\nDeferred planner load session expired\n", e)
-        return render_dashboard(
-            empty_attendance(),
-            portal_error="expired",
-            page="what_if",
-        )
-    except PortalUnavailableError as e:
-        print("\nDeferred planner load failed\n", e)
-        return render_dashboard(
-            empty_attendance(),
-            portal_error="unavailable",
-            page="what_if",
-        )
+    if token:
+        try:
+            today_logged, remaining_today = get_today_attendance(token)
+        except Exception as e:
+            print(f"[PLANNER] Note: Live portal session inactive, continuing with saved attendance: {e}", flush=True)
+            today_logged = 0
+            remaining_today = 0
 
     subjects = attendance_data.get("subjects") or []
     if subjects:

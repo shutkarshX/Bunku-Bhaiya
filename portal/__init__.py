@@ -9,6 +9,7 @@ from .cache import (
     get_subject_details,
     clear_portal_session,
     get_portal_profile,
+    is_portal_session_active,
 )
 
 from .client import (
