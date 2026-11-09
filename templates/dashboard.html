@@ -27,12 +27,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css') }}?v=5.0">
 
 </head>
 
 
-<body>
+<body data-student-username="{{ profile.username if profile and profile.username else (session.get('portal_username') or '') }}">
 
 <!-- Universal Tactile Feedback Progress Beam -->
 <div id="app-top-progress" class="top-progress-bar"></div>
@@ -263,6 +263,13 @@
                         </svg>
                     </button>
                 </div>
+            </div>
+
+            <div class="login-remember-row" style="display:flex; align-items:center; gap:8px; margin: 6px 0 16px 2px;">
+                <input type="checkbox" id="remember-me-checkbox" name="remember_me" value="true" checked style="width:16px; height:16px; accent-color:#f59e0b; cursor:pointer;">
+                <label for="remember-me-checkbox" style="font-size:13px; color:#57534e; cursor:pointer; user-select:none; font-weight:500;">
+                    Keep me signed in for 7 days
+                </label>
             </div>
 
             <button
@@ -1089,7 +1096,7 @@
 <!-- JAVASCRIPT -->
 <!-- ================================= -->
 
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=5.0"></script>
 
     {% if attendance.subjects %}
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">

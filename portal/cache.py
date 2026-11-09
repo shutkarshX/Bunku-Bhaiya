@@ -87,3 +87,11 @@ def get_portal_profile(details_token):
     return {
         "photo_url": portal_session.get("profile_photo_url")
     }
+
+
+def is_portal_session_active(details_token):
+    """Check if the live authenticated portal session is still active in memory."""
+    if not details_token:
+        return False
+    return _get_portal_session(details_token) is not None
+

@@ -1,6 +1,15 @@
 <!-- Unified What-If Planner -->
 <div class="what-if-page">
 
+    {% if not is_portal_session_active and attendance.subjects %}
+    <div class="session-expired-notice" style="background:#fffbeb; border:1px solid #fef3c7; border-radius:12px; padding:12px 16px; margin: 0 0 16px 0; display:flex; align-items:center; gap:10px;">
+        <span style="font-size:18px;">ℹ️</span>
+        <div style="font-size:13px; color:#92400e; line-height:1.4;">
+            <strong>Using saved attendance:</strong> Your live portal session timed out, so this simulation is using your last saved attendance data.
+        </div>
+    </div>
+    {% endif %}
+
     {% if not scenario %}
 
     <div class="summary unified-planner-intro">

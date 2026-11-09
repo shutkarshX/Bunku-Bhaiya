@@ -6,6 +6,7 @@ from helpers import (
     render_dashboard,
 )
 from portal import (
+    PortalLoginError,
     PortalUnavailableError,
     get_attendance_for_date,
     get_previous_teaching_day,
@@ -45,7 +46,7 @@ def subject_details_endpoint(index):
     attendance_data = get_user_attendance()
     token = get_planner_token(attendance_data)
     if not token:
-        return jsonify({"error": "The session has expired. Please log in again."}), 401
+        return jsonify({"error": "The session has expired. Please log in again.", "expired": True}), 401
 
     try:
         detail = get_single_subject_detail(token, index)
@@ -54,7 +55,11 @@ def subject_details_endpoint(index):
             "subject_name": detail.get("subject_name", ""),
             "records": detail.get("records", []),
         })
+    except PortalLoginError as e:
+        return jsonify({"error": str(e), "expired": True}), 401
     except PortalUnavailableError as e:
+        if "no longer available" in str(e).lower() or "log in again" in str(e).lower():
+            return jsonify({"error": str(e), "expired": True}), 401
         return jsonify({"error": str(e)}), 503
     except Exception as e:
         return jsonify({"error": "Could not load subject details."}), 500
