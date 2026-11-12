@@ -3,7 +3,7 @@ services:
     name: tein
     env: docker
     plan: free
-    branch: anti-bunk
+    branch: main
     autoDeploy: true
     healthCheckPath: /
     envVars:
