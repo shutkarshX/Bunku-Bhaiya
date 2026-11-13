@@ -120,6 +120,14 @@
 
     </header>
 
+    <!-- Offline Mode Live Indicator -->
+    <div id="offline-status-banner" class="offline-status-banner" role="status" aria-live="polite">
+        <div class="offline-banner-content">
+            <span class="offline-banner-icon">📶</span>
+            <span class="offline-banner-text" id="offline-banner-text">Offline Mode · Showing last synced attendance</span>
+        </div>
+    </div>
+
 
     {% if attendance.subjects %}
 
@@ -813,11 +821,11 @@
                     {% set danger_count.val = danger_count.val + 1 %}
                 {% endif %}
             {% endfor %}
-            <div class="subject-health-summary-pills">
-                <span class="subject-summary-pill total">{{ total_subs }} subjects</span>
-                <span class="subject-summary-pill safe">{{ safe_count.val }} safe (&ge;75%)</span>
+            <div class="subject-health-summary-pills" role="tablist" aria-label="Subject attendance filter">
+                <button type="button" class="subject-summary-pill total active" data-subject-filter="all" onclick="filterOverviewSubjects('all', this)" title="Show all subjects">{{ total_subs }} subjects</button>
+                <button type="button" class="subject-summary-pill safe" data-subject-filter="safe" onclick="filterOverviewSubjects('safe', this)" title="Show subjects with safe attendance (>=75%)">{{ safe_count.val }} safe (&ge;75%)</button>
                 {% if danger_count.val > 0 %}
-                <span class="subject-summary-pill danger">{{ danger_count.val }} need recovery</span>
+                <button type="button" class="subject-summary-pill danger" data-subject-filter="danger" onclick="filterOverviewSubjects('danger', this)" title="Show subjects that need recovery (<75%)">{{ danger_count.val }} need recovery</button>
                 {% endif %}
             </div>
             {% endif %}
@@ -848,6 +856,30 @@
         </div>
     </div>
 
+    <!-- Live Subject Search & Status Bar -->
+    <div class="subject-search-bar-wrap">
+        <div class="subject-search-input-box">
+            <span class="subject-search-icon">🔍</span>
+            <input
+                type="text"
+                id="subject-search-input"
+                class="subject-search-input"
+                placeholder="Search subject or code (e.g. BCS501, Operating Systems)..."
+                oninput="onSubjectSearchInput(this.value)"
+                autocomplete="off"
+                spellcheck="false"
+            >
+            <button
+                type="button"
+                id="subject-search-clear"
+                class="subject-search-clear"
+                onclick="clearSubjectSearch()"
+                style="display:none;"
+                title="Clear search"
+            >✕</button>
+        </div>
+        <span class="subject-match-count" id="subject-match-count" style="display:none;"></span>
+    </div>
 
     <div class="table-container subject-overview-table-wrap">
 
@@ -872,6 +904,12 @@
 
             <tbody>
 
+            <tr id="subject-no-matches-row" style="display:none;">
+                <td colspan="8" style="text-align:center; padding:32px; color:#64748b;">
+                    No subjects match your search or filter.
+                </td>
+            </tr>
+
             {% for subject in attendance.subjects %}
                 {% set attended = subject.get("attendedLecture", 0)|int %}
                 {% set absent = subject.get("absentLecture", 0)|int %}
@@ -879,6 +917,9 @@
                 {% set pct = subject.get("percentageOfLec", 0)|float %}
                 <tr class="subject-attendance-row"
                     data-subject-index="{{ loop.index0 }}"
+                    data-subject-name="{{ (subject.get('subjectName') or '')|lower }}"
+                    data-subject-code="{{ (subject.get('subjectCode') or '')|lower }}"
+                    data-subject-status="{% if pct >= 75 %}safe{% else %}danger{% endif %}"
                     onclick="showSubjectAttendance({{ loop.index0 }})"
                     style="cursor:pointer;"
                 >

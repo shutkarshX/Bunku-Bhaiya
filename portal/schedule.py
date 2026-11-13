@@ -71,10 +71,31 @@ def get_single_subject_detail(details_token, index):
         raise PortalUnavailableError("The saved portal session is no longer available. Please log in again.")
 
     course_data = portal_session.get("course_data") or []
-    if not (0 <= index < len(course_data)):
+    if not course_data:
+        raise PortalUnavailableError("Course data is not available.")
+
+    attendance_subjects = portal_session.get("attendance_subjects") or []
+    target_course = None
+
+    # First attempt: match with attendance_subjects[index] by subject code or subject name
+    if 0 <= index < len(attendance_subjects):
+        subj = attendance_subjects[index]
+        s_code = str(subj.get("subjectCode") or subj.get("courseCode") or "").strip().lower()
+        s_name = str(_get_attendance_subject_name(subj) or "").strip().lower()
+        for c in course_data:
+            c_code = str(c.get("subjectCode") or c.get("courseCode") or "").strip().lower()
+            c_name = str(c.get("subjectName") or c.get("courseName") or "").strip().lower()
+            if (s_code and c_code and s_code == c_code) or (s_name and c_name and s_name == c_name):
+                target_course = c
+                break
+
+    # Second attempt: fallback to direct index if within bounds
+    if not target_course and 0 <= index < len(course_data):
+        target_course = course_data[index]
+
+    if not target_course:
         raise PortalUnavailableError(f"Subject index {index} is out of range.")
 
-    target_course = course_data[index]
     encrypted_id = target_course.get("encoSubjectwiseStudentId")
     if not encrypted_id:
         raise PortalUnavailableError("Subject attendance ID not found in course data.")

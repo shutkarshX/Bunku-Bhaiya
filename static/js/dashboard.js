@@ -545,9 +545,10 @@ async function showSubjectAttendance(index) {
 
     try {
         const resp = await fetch(`/subject-details/${index}`);
-        const data = await resp.json();
-        if (!resp.ok || !data.success) {
-            throw new Error(data.error || "Failed to load subject records");
+        const data = await resp.json().catch(function() { return null; });
+        if (!resp.ok || !data || !data.success) {
+            const msg = (data && data.error) ? data.error : "Could not retrieve subject records from college ERP.";
+            throw new Error(msg);
         }
 
         loadingEl.style.display = "none";
@@ -1239,6 +1240,11 @@ function showSyncToast(message, type) {
 }
 
 async function refreshLiveAttendance() {
+    if (!navigator.onLine) {
+        showSyncToast("📶 You are offline. Connect to the internet to sync live with NIET.", "error");
+        return;
+    }
+
     const buttons = document.querySelectorAll(".attendance-sync-btn");
     buttons.forEach(function(btn) {
         btn.classList.add("syncing");
@@ -1323,7 +1329,11 @@ async function refreshLiveAttendance() {
 
     } catch (err) {
         if (beam) beam.classList.remove("active", "done");
-        showSyncToast("⚠️ Connection error while syncing attendance.", "error");
+        if (!navigator.onLine) {
+            showSyncToast("📶 Offline · Connect to internet to sync live with NIET.", "error");
+        } else {
+            showSyncToast("⚠️ Connection error while syncing attendance.", "error");
+        }
     } finally {
         buttons.forEach(function(btn) {
             btn.classList.remove("syncing");
@@ -1333,4 +1343,106 @@ async function refreshLiveAttendance() {
             }
         });
     }
+}
+
+
+/* =========================================
+   OFFLINE DETECTION & CAMPUS FALLBACK
+   ========================================= */
+
+function updateOnlineStatus() {
+    const banner = document.getElementById("offline-status-banner");
+    const text = document.getElementById("offline-banner-text");
+    if (!banner) return;
+
+    if (!navigator.onLine) {
+        banner.classList.remove("online");
+        banner.classList.add("offline", "show");
+        if (text) text.textContent = "📶 Offline Mode · Showing last synced attendance";
+    } else if (banner.classList.contains("offline")) {
+        banner.classList.remove("offline");
+        banner.classList.add("online");
+        if (text) text.textContent = "🟢 Back Online · Tap Sync Live to refresh";
+        setTimeout(function() {
+            banner.classList.remove("show", "online");
+        }, 4000);
+    }
+}
+
+window.addEventListener("online", updateOnlineStatus);
+window.addEventListener("offline", updateOnlineStatus);
+document.addEventListener("DOMContentLoaded", updateOnlineStatus);
+
+
+/* =========================================
+   INSTANT SEARCH & HEALTH FILTER (ON /SUBJECTS)
+   ========================================= */
+
+let currentSubjectFilter = "all";
+let currentSubjectQuery = "";
+
+function applySubjectFilters() {
+    const rows = document.querySelectorAll(".subject-attendance-row");
+    const countEl = document.getElementById("subject-match-count");
+    const noMatchesRow = document.getElementById("subject-no-matches-row");
+    const query = currentSubjectQuery.trim().toLowerCase();
+    let visibleCount = 0;
+
+    rows.forEach(function(row) {
+        const name = (row.dataset.subjectName || "").toLowerCase();
+        const code = (row.dataset.subjectCode || "").toLowerCase();
+        const status = row.dataset.subjectStatus || "";
+
+        const matchesFilter = (currentSubjectFilter === "all") || (status === currentSubjectFilter);
+        const matchesQuery = !query || name.includes(query) || code.includes(query);
+
+        if (matchesFilter && matchesQuery) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+    });
+
+    if (noMatchesRow) {
+        noMatchesRow.style.display = (visibleCount === 0 && rows.length > 0) ? "" : "none";
+    }
+
+    if (countEl) {
+        if (query || currentSubjectFilter !== "all") {
+            countEl.textContent = "Showing " + visibleCount + " of " + rows.length;
+            countEl.style.display = "inline-block";
+        } else {
+            countEl.style.display = "none";
+        }
+    }
+}
+
+function filterOverviewSubjects(filterType, buttonEl) {
+    currentSubjectFilter = filterType;
+    document.querySelectorAll(".subject-summary-pill").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+    if (buttonEl) {
+        buttonEl.classList.add("active");
+    }
+    applySubjectFilters();
+}
+
+function onSubjectSearchInput(val) {
+    currentSubjectQuery = val || "";
+    const clearBtn = document.getElementById("subject-search-clear");
+    if (clearBtn) {
+        clearBtn.style.display = currentSubjectQuery ? "inline-flex" : "none";
+    }
+    applySubjectFilters();
+}
+
+function clearSubjectSearch() {
+    const input = document.getElementById("subject-search-input");
+    if (input) {
+        input.value = "";
+        input.focus();
+    }
+    onSubjectSearchInput("");
 }

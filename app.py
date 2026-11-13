@@ -1,5 +1,6 @@
+import gzip
 import os
-from flask import Flask
+from flask import Flask, request
 from werkzeug.routing.exceptions import BuildError
 
 from bunk_calculator import classes_to_leave_display
@@ -18,6 +19,7 @@ def create_app():
         "SECRET_KEY",
         "bunkmaster-local-dev-secret-key-replace-in-production",
     )
+    app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400  # 24 hours for static files
 
     app.jinja_env.globals["classes_to_leave_display"] = classes_to_leave_display
 
@@ -54,6 +56,37 @@ def create_app():
             raise
 
     app.jinja_env.globals["url_for"] = flexible_url_for
+
+    @app.after_request
+    def post_process_response(response):
+        # 1. Long-term caching for static assets only (CSS, JS, WebP, SVG, PNG, ICO)
+        if request.path.startswith("/static/"):
+            response.headers["Cache-Control"] = "public, max-age=86400"
+
+        # 2. Gzip compression with strict safeguards (text/CSS/JS/HTML/JSON only, >= 1 KB)
+        accept_encoding = request.headers.get("Accept-Encoding", "").lower()
+        if "gzip" in accept_encoding and 200 <= response.status_code < 300 and "Content-Encoding" not in response.headers:
+            content_type = response.headers.get("Content-Type", "").lower()
+            compressible_types = (
+                "text/html",
+                "text/css",
+                "application/javascript",
+                "text/javascript",
+                "application/json",
+                "image/svg+xml",
+            )
+            if any(t in content_type for t in compressible_types):
+                if response.direct_passthrough:
+                    response.direct_passthrough = False
+                data = response.get_data()
+                if len(data) >= 1024:
+                    compressed = gzip.compress(data, compresslevel=6)
+                    response.set_data(compressed)
+                    response.headers["Content-Encoding"] = "gzip"
+                    response.headers["Content-Length"] = len(compressed)
+                    response.headers["Vary"] = "Accept-Encoding"
+
+        return response
 
     return app
 

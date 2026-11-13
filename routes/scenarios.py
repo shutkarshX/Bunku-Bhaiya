@@ -53,6 +53,7 @@ def load_planner():
         return render_dashboard(
             attendance_data,
             portal_error="unavailable",
+            page="what_if",
         )
 
     subjects = attendance_data.get("subjects") or []
