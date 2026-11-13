@@ -159,97 +159,46 @@
 
 
     <!-- ================================= -->
-    <!-- PORTAL ERROR -->
+    <!-- PORTAL ACCESS / LOGIN / RE-AUTH -->
     <!-- ================================= -->
 
-    {% if portal_error == "unavailable" %}
-
-    <div class="summary">
-
-        <h2>⚠️ College Portal Unavailable</h2>
-
-        <p>
-            TEIN could not reach the NIET
-            attendance portal right now.
-        </p>
-
-        <p>
-            Your attendance has not been changed.
-            Please try again later.
-        </p>
-
-        <form action="/" method="GET">
-
-            <button
-                type="submit"
-                class="attendance-button">
-
-                Try Again
-
-            </button>
-
-        </form>
-
-    </div>
-
-
-    <!-- ================================= -->
-    <!-- LOGIN ERROR -->
-    <!-- ================================= -->
-
-    {% elif portal_error == "login" %}
-
-    <div class="summary">
-
-        <h2>❌ Login Failed</h2>
-
-        <p>
-            The NIET portal is reachable, but
-            your login was not successful.
-        </p>
-
-        <p>
-            Please check your college username
-            and password and try again.
-        </p>
-
-        <form action="/" method="GET">
-
-            <button
-                type="submit"
-                class="attendance-button">
-
-                Try Again
-
-            </button>
-
-        </form>
-
-    </div>
-
-    <!-- ================================= -->
-    <!-- SESSION EXPIRED -->
-    <!-- ================================= -->
-
-    {% elif portal_error == "expired" %}
-
-    <div class="summary">
-        <h2>⏱️ Session Expired</h2>
-        <p>Your college portal session has expired due to inactivity. Please sign in again to sync attendance and calculate.</p>
-        <form action="/" method="GET">
-            <button type="submit" class="attendance-button">Sign In Again</button>
-        </form>
-    </div>
-
-    <!-- ================================= -->
-    <!-- LOGIN -->
-    <!-- ================================= -->
-
-    {% elif not attendance.subjects %}
+    {% if not attendance.subjects or portal_error %}
 
     <div
         class="summary"
         id="login-section">
+
+        {% if portal_error == "unavailable" %}
+        <div class="portal-error-card unavailable">
+            <div class="portal-error-header">
+                <span class="portal-error-icon">⚠️</span>
+                <div>
+                    <h3 class="portal-error-title">College Portal Unavailable</h3>
+                    <p class="portal-error-desc">TEIN could not reach the NIET portal right now. You can try signing in below or check back in a few minutes.</p>
+                </div>
+            </div>
+        </div>
+        {% elif portal_error == "login" %}
+        <div class="portal-error-card login-failed">
+            <div class="portal-error-header">
+                <span class="portal-error-icon">❌</span>
+                <div>
+                    <h3 class="portal-error-title">Login Failed</h3>
+                    <p class="portal-error-desc">Incorrect college username or password. Please verify your ERP credentials and try again.</p>
+                </div>
+            </div>
+        </div>
+        {% elif portal_error == "expired" %}
+        <div class="portal-error-card expired">
+            <div class="portal-error-header">
+                <span class="portal-error-icon">⏱️</span>
+                <div>
+                    <h3 class="portal-error-title">College Session Expired</h3>
+                    <p class="portal-error-desc">Your portal session timed out due to inactivity. Enter your password below to continue on {{ 'What-If Planner' if page == 'what_if' else ('Subjects Overview' if page == 'subjects' else 'TEIN') }}.</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
 
         <span class="what-if-kicker">PORTAL ACCESS</span>
         <h2>Sign in to NIET Portal</h2>
@@ -260,6 +209,8 @@
             class="login-auth-form"
             onsubmit="return handleLoginSubmit(event)">
 
+            <input type="hidden" name="next" value="{{ page or 'home' }}">
+
             <div id="manual-login-fields" class="login-fields-wrapper">
                 <label class="login-field-label">College ERP ID / Username</label>
                 <div class="email-field-shell">
@@ -269,6 +220,7 @@
                         placeholder="e.g. 02xxcdsdxxx"
                         autocomplete="username"
                         required
+                        value="{{ (profile.username.split('@')[0]) if profile.username else '' }}"
                         oninput="updateManualEmailPreview()"
                     >
                     <span id="manual-email-domain">@niet.co.in</span>
@@ -279,6 +231,7 @@
                 type="hidden"
                 name="username"
                 id="manual-username-input"
+                value="{{ profile.username if profile.username else '' }}"
             >
 
             <div class="login-fields-wrapper">

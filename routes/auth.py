@@ -22,35 +22,44 @@ from portal import (
 auth_bp = Blueprint("auth", __name__)
 
 
+@auth_bp.route("/login", endpoint="login")
+def login_page():
+    """Show the login view preserving the destination page."""
+    next_page = request.args.get("next", "").strip() or "home"
+    return render_dashboard(empty_attendance(), page=next_page)
+
+
 @auth_bp.route("/get-attendance", methods=["POST"], endpoint="get_attendance_page")
 def get_attendance_page():
     username = request.form.get("username")
     password = request.form.get("password")
+    next_page = request.form.get("next", "").strip() or "home"
 
     print("\n[LOGIN] POST /get-attendance received", flush=True)
     print(f"[LOGIN] Username: {username or '<missing>'}", flush=True)
     print(f"[LOGIN] Password supplied: {bool(password)}", flush=True)
+    print(f"[LOGIN] Target destination: {next_page}", flush=True)
     print("[LOGIN] Starting attendance retrieval...", flush=True)
 
     if not username or not password:
         print("[LOGIN] Missing username or password; refusing portal request.", flush=True)
-        return render_dashboard(empty_attendance(), portal_error="login")
+        return render_dashboard(empty_attendance(), portal_error="login", page=next_page)
 
     try:
         subjects = get_attendance(username, password)
     except PortalUnavailableError as e:
         print("\nNIET PORTAL UNAVAILABLE\n", e, flush=True)
-        return render_dashboard(empty_attendance(), portal_error="unavailable")
+        return render_dashboard(empty_attendance(), portal_error="unavailable", page=next_page)
     except PortalLoginError as e:
         print("\nNIET LOGIN FAILED\n", e, flush=True)
-        return render_dashboard(empty_attendance(), portal_error="login")
+        return render_dashboard(empty_attendance(), portal_error="login", page=next_page)
     except Exception as e:
         print("\nUnexpected portal error:\n", e, flush=True)
-        return render_dashboard(empty_attendance(), portal_error="unavailable")
+        return render_dashboard(empty_attendance(), portal_error="unavailable", page=next_page)
 
     if not subjects:
         print("No attendance data was returned.", flush=True)
-        return render_dashboard(empty_attendance(), portal_error="unavailable")
+        return render_dashboard(empty_attendance(), portal_error="unavailable", page=next_page)
 
     state = build_attendance_state({"subjects": subjects})
     attendance_data = {
@@ -82,7 +91,14 @@ def get_attendance_page():
     print(f"Effective: {state['effective']['percentage']}%", flush=True)
     print("Planner data is deferred until the user opens the planner.", flush=True)
 
-    return render_dashboard(attendance_data)
+    if next_page in ("what_if", "what-if", "/what-if"):
+        return redirect("/what-if")
+    elif next_page in ("subjects", "/subjects"):
+        return redirect("/subjects")
+    elif next_page.startswith("/") and not next_page.startswith("//"):
+        return redirect(next_page)
+
+    return redirect("/")
 
 
 @auth_bp.route("/sync-attendance", methods=["POST"], endpoint="sync_attendance")

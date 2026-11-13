@@ -10543,5 +10543,80 @@ textarea:focus,
     }
 }
 
+/* =========================================
+   PORTAL ERROR CARDS & SESSION TIMEOUT BANNERS
+   ========================================= */
+.portal-error-card {
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.portal-error-card.expired {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+}
+
+.portal-error-card.unavailable {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+}
+
+.portal-error-card.login-failed {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.portal-error-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.portal-error-icon {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.portal-error-title {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.portal-error-card.expired .portal-error-title {
+    color: #9f1239;
+}
+
+.portal-error-card.unavailable .portal-error-title {
+    color: #92400e;
+}
+
+.portal-error-card.login-failed .portal-error-title {
+    color: #991b1b;
+}
+
+.portal-error-desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+.portal-error-card.expired .portal-error-desc {
+    color: #881337;
+}
+
+.portal-error-card.unavailable .portal-error-desc {
+    color: #78350f;
+}
+
+.portal-error-card.login-failed .portal-error-desc {
+    color: #7f1d1d;
+}
+
 
 
