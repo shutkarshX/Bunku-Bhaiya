@@ -1,0 +1,95 @@
+from flask import Blueprint, jsonify, redirect, request
+
+from helpers import (
+    get_planner_token,
+    get_user_attendance,
+    render_dashboard,
+)
+from portal import (
+    PortalUnavailableError,
+    get_attendance_for_date,
+    get_previous_teaching_day,
+    get_single_subject_detail,
+    get_today_attendance_details,
+    load_subject_details,
+)
+
+dashboard_bp = Blueprint("dashboard", __name__)
+
+
+@dashboard_bp.route("/")
+def dashboard():
+    attendance_data = get_user_attendance()
+    return render_dashboard(attendance_data, page="home")
+
+
+@dashboard_bp.route("/planner")
+def planner_page():
+    """Compatibility route; planner setup now lives inside What-If scenarios."""
+    return redirect("/what-if")
+
+
+@dashboard_bp.route("/subjects")
+def subjects_page():
+    """Show subject-wise attendance using lazy on-demand details."""
+    attendance_data = get_user_attendance()
+    if not attendance_data.get("subjects"):
+        return render_dashboard(attendance_data, page="home")
+
+    return render_dashboard(attendance_data, page="subjects")
+
+
+@dashboard_bp.route("/subject-details/<int:index>")
+def subject_details_endpoint(index):
+    """Lazy-load attendance records for one subject on demand."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+    if not token:
+        return jsonify({"error": "The session has expired. Please log in again."}), 401
+
+    try:
+        detail = get_single_subject_detail(token, index)
+        return jsonify({
+            "success": True,
+            "subject_name": detail.get("subject_name", ""),
+            "records": detail.get("records", []),
+        })
+    except PortalUnavailableError as e:
+        return jsonify({"error": str(e)}), 503
+    except Exception as e:
+        return jsonify({"error": "Could not load subject details."}), 500
+
+
+@dashboard_bp.route("/attendance-by-date")
+def attendance_by_date():
+    """Return date-specific attendance without changing planner state."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+    if not token:
+        return jsonify({"error": "Attendance session is not available."}), 404
+    selected_date = request.args.get("date", "").strip()
+    if not selected_date:
+        return jsonify({"error": "Choose a date."}), 400
+    try:
+        return jsonify(get_attendance_for_date(token, selected_date))
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    except PortalUnavailableError as error:
+        print("\nAttendance-by-date load failed\n", error)
+        return jsonify({"error": str(error)}), 503
+
+
+@dashboard_bp.route("/today-attendance")
+def today_attendance():
+    """Return today's journey or the previous teaching day's history."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+    if not token:
+        return jsonify({"error": "Attendance session is not available."}), 404
+    try:
+        if request.args.get("date") == "previous":
+            return jsonify(get_previous_teaching_day(token))
+        return jsonify(get_today_attendance_details(token))
+    except PortalUnavailableError as e:
+        print("\nAttendance journey load failed\n", e)
+        return jsonify({"error": str(e)}), 503

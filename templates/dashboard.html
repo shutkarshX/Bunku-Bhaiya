@@ -11,6 +11,17 @@
 
     <title>TEIN - Attendance</title>
 
+    <!-- PWA & Mobile Meta -->
+    <meta name="theme-color" content="#f59e0b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TEIN">
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="alternate icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,7 +64,7 @@
                 {% if profile.photo_url %}
                 <img
                     class="profile-avatar"
-                    src="{{ url_for('profile_photo') }}"
+                    src="{{ url_for('profile_photo', v=profile.token[:8] if profile.token else None) }}"
                     alt="Student profile photo"
                     onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
                 >
@@ -67,7 +78,7 @@
                 {% if profile.photo_url %}
                 <img
                     class="profile-menu-photo"
-                    src="{{ url_for('profile_photo') }}"
+                    src="{{ url_for('profile_photo', v=profile.token[:8] if profile.token else None) }}"
                     alt=""
                     onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
                 >
@@ -83,6 +94,17 @@
 
                 <div class="profile-menu-divider"></div>
 
+                <button
+                    type="button"
+                    class="profile-menu-action pwa-install-action"
+                    id="pwa-install-btn"
+                    onclick="installPwaApp()"
+                    style="display:none;"
+                >
+                    <span>📲</span>
+                    <span>Install App</span>
+                </button>
+
                 <form action="/logout" method="POST" onsubmit="try { localStorage.removeItem('bunku_custom_teaching_days'); } catch(e){}">
                     <button
                         type="submit"
@@ -97,6 +119,14 @@
         </div>
 
     </header>
+
+    <!-- Offline Mode Live Indicator -->
+    <div id="offline-status-banner" class="offline-status-banner" role="status" aria-live="polite">
+        <div class="offline-banner-content">
+            <span class="offline-banner-icon">📶</span>
+            <span class="offline-banner-text" id="offline-banner-text">Offline Mode · Showing last synced attendance</span>
+        </div>
+    </div>
 
 
     {% if attendance.subjects %}
@@ -197,6 +227,19 @@
 
     </div>
 
+    <!-- ================================= -->
+    <!-- SESSION EXPIRED -->
+    <!-- ================================= -->
+
+    {% elif portal_error == "expired" %}
+
+    <div class="summary">
+        <h2>⏱️ Session Expired</h2>
+        <p>Your college portal session has expired due to inactivity. Please sign in again to sync attendance and calculate.</p>
+        <form action="/" method="GET">
+            <button type="submit" class="attendance-button">Sign In Again</button>
+        </form>
+    </div>
 
     <!-- ================================= -->
     <!-- LOGIN -->
@@ -582,7 +625,7 @@
     <!-- Dynamic Baran Animated Sunset Campus Hero Banner -->
     <div class="campus-sunset-banner">
         <div class="campus-sunset-media">
-            <img src="/static/characters/campus_sunset.jpg" alt="Sunset Campus" class="campus-sunset-bg">
+            <img src="/static/characters/campus_sunset.webp" alt="Sunset Campus" class="campus-sunset-bg">
             <div class="campus-sunset-overlay"></div>
             <div class="campus-sunset-particles" aria-hidden="true">
                 <span class="petal petal-1">🌸</span>
@@ -599,7 +642,7 @@
                 <p class="campus-sunset-sub">Plan smart, stay above 75%, and enjoy college life with zero stress.</p>
             </div>
             <div class="campus-sunset-character-wrap">
-                <img src="/static/characters/hero_bhaiya.jpg" alt="Bunku Bhaiya Character" class="campus-mascot-sticker character-bhaiya">
+                <img src="/static/characters/hero_bhaiya.webp" alt="Bunku Bhaiya Character" class="campus-mascot-sticker character-bhaiya">
             </div>
         </div>
     </div>
@@ -607,9 +650,15 @@
     <div class="summary">
         <div class="summary-header-row">
             <h2>Your Attendance</h2>
-            <div class="attendance-status-badge">
-                <span class="status-badge-dot"></span>
-                <span>Active Semester Status</span>
+            <div class="summary-header-actions">
+                <button type="button" class="attendance-sync-btn" id="attendance-sync-btn" onclick="refreshLiveAttendance()" title="Sync live attendance with NIET ERP">
+                    <span class="sync-icon">🔄</span>
+                    <span class="sync-label">Sync Live</span>
+                </button>
+                <div class="attendance-status-badge">
+                    <span class="status-badge-dot"></span>
+                    <span>Active Semester Status</span>
+                </div>
             </div>
         </div>
 
@@ -617,41 +666,41 @@
 
         <div class="stats">
 
-            <div class="stat-card overall">
+            <div class="stat-card overall" id="stat-card-site">
                 <span>College Site Attendance</span>
-                <strong>{{ phase_1.site_percentage }}%</strong>
-                <small>
+                <strong id="stat-site-pct">{{ phase_1.site_percentage }}%</strong>
+                <small id="stat-site-count">
                     {{ phase_1.site_attended }} /
                     {{ phase_1.site_total }}
                 </small>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" id="stat-card-unmarked">
                 <span>Freeze / Unmarked Classes</span>
-                <strong>{{ phase_1.unmarked_classes }}</strong>
+                <strong id="stat-unmarked-count">{{ phase_1.unmarked_classes }}</strong>
                 <small>Already held, not yet posted</small>
             </div>
 
-            <div class="stat-card overall">
+            <div class="stat-card overall" id="stat-card-effective">
                 <div class="stat-card-header">
                     <span>Effective Attendance</span>
-                    {% if phase_1.effective_percentage >= 75 %}
-                    <span class="safe-indicator safe">✓ Safe &ge; 75%</span>
-                    {% else %}
-                    <span class="safe-indicator warning">⚠ Need Recovery</span>
-                    {% endif %}
+                    <span id="stat-effective-indicator" class="safe-indicator {% if phase_1.effective_percentage >= 75 %}safe{% else %}warning{% endif %}">
+                        {% if phase_1.effective_percentage >= 75 %}✓ Safe &ge; 75%{% else %}⚠ Need Recovery{% endif %}
+                    </span>
                 </div>
-                <strong>{{ phase_1.effective_percentage }}%</strong>
+                <strong id="stat-effective-pct">{{ phase_1.effective_percentage }}%</strong>
                 <div class="stat-card-footer-row">
-                    <small>{{ phase_1.effective_attended }} / {{ phase_1.effective_total }} classes</small>
+                    <small id="stat-effective-count">{{ phase_1.effective_attended }} / {{ phase_1.effective_total }} classes</small>
                     {% if phase_1.effective_total > 0 %}
                         {% if phase_1.effective_percentage >= 75 %}
                             {% set eff_margin = ((phase_1.effective_attended - 0.75 * phase_1.effective_total) / 0.75)|int %}
-                            <span class="stat-margin-pill safe" title="Classes you can skip while remaining above 75%">{{ eff_margin }} can skip</span>
+                            <span id="stat-effective-margin-pill" class="stat-margin-pill safe" title="Classes you can skip while remaining above 75%">{{ eff_margin }} can skip</span>
                         {% else %}
                             {% set eff_needed = ((0.75 * phase_1.effective_total - phase_1.effective_attended) / 0.25)|round(0, 'ceil')|int %}
-                            <span class="stat-margin-pill danger" title="Classes needed consecutively to reach 75%">Need +{{ eff_needed }}</span>
+                            <span id="stat-effective-margin-pill" class="stat-margin-pill danger" title="Classes needed consecutively to reach 75%">Need +{{ eff_needed }}</span>
                         {% endif %}
+                    {% else %}
+                        <span id="stat-effective-margin-pill" class="stat-margin-pill safe" style="display:none;"></span>
                     {% endif %}
                 </div>
             </div>
@@ -662,41 +711,41 @@
 
         <div class="stats">
 
-            <div class="stat-card overall">
+            <div class="stat-card overall" id="stat-card-site">
                 <span>College Site Attendance</span>
-                <strong>{{ current_state.site.percentage }}%</strong>
-                <small>
+                <strong id="stat-site-pct">{{ current_state.site.percentage }}%</strong>
+                <small id="stat-site-count">
                     {{ current_state.site.present }} /
                     {{ current_state.site.total }}
                 </small>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" id="stat-card-unmarked">
                 <span>Freeze / Unmarked Classes</span>
-                <strong>{{ current_state.unmarked }}</strong>
+                <strong id="stat-unmarked-count">{{ current_state.unmarked }}</strong>
                 <small>Already held, not yet posted</small>
             </div>
 
-            <div class="stat-card overall">
+            <div class="stat-card overall" id="stat-card-effective">
                 <div class="stat-card-header">
                     <span>Effective Attendance</span>
-                    {% if current_state.effective.percentage >= 75 %}
-                    <span class="safe-indicator safe">✓ Safe &ge; 75%</span>
-                    {% else %}
-                    <span class="safe-indicator warning">⚠ Need Recovery</span>
-                    {% endif %}
+                    <span id="stat-effective-indicator" class="safe-indicator {% if current_state.effective.percentage >= 75 %}safe{% else %}warning{% endif %}">
+                        {% if current_state.effective.percentage >= 75 %}✓ Safe &ge; 75%{% else %}⚠ Need Recovery{% endif %}
+                    </span>
                 </div>
-                <strong>{{ current_state.effective.percentage }}%</strong>
+                <strong id="stat-effective-pct">{{ current_state.effective.percentage }}%</strong>
                 <div class="stat-card-footer-row">
-                    <small>{{ current_state.effective.present }} / {{ current_state.effective.total }} classes</small>
+                    <small id="stat-effective-count">{{ current_state.effective.present }} / {{ current_state.effective.total }} classes</small>
                     {% if current_state.effective.total > 0 %}
                         {% if current_state.effective.percentage >= 75 %}
                             {% set eff_margin = ((current_state.effective.present - 0.75 * current_state.effective.total) / 0.75)|int %}
-                            <span class="stat-margin-pill safe" title="Classes you can skip while remaining above 75%">{{ eff_margin }} can skip</span>
+                            <span id="stat-effective-margin-pill" class="stat-margin-pill safe" title="Classes you can skip while remaining above 75%">{{ eff_margin }} can skip</span>
                         {% else %}
                             {% set eff_needed = ((0.75 * current_state.effective.total - current_state.effective.present) / 0.25)|round(0, 'ceil')|int %}
-                            <span class="stat-margin-pill danger" title="Classes needed consecutively to reach 75%">Need +{{ eff_needed }}</span>
+                            <span id="stat-effective-margin-pill" class="stat-margin-pill danger" title="Classes needed consecutively to reach 75%">Need +{{ eff_needed }}</span>
                         {% endif %}
+                    {% else %}
+                        <span id="stat-effective-margin-pill" class="stat-margin-pill safe" style="display:none;"></span>
                     {% endif %}
                 </div>
             </div>
@@ -764,9 +813,15 @@
 
     <div class="summary subject-attendance-header-card">
         <div class="subject-header-main">
-            <div>
-                <span class="what-if-kicker">ACADEMICS</span>
-                <h2>Subject Attendance</h2>
+            <div class="subject-header-title-row">
+                <div>
+                    <span class="what-if-kicker">ACADEMICS</span>
+                    <h2>Subject Attendance</h2>
+                </div>
+                <button type="button" class="attendance-sync-btn" id="attendance-sync-btn-subjects" onclick="refreshLiveAttendance()" title="Sync live attendance with NIET ERP">
+                    <span class="sync-icon">🔄</span>
+                    <span class="sync-label">Sync Live</span>
+                </button>
             </div>
             {% if attendance.subjects %}
             {% set total_subs = attendance.subjects|length %}
@@ -779,11 +834,11 @@
                     {% set danger_count.val = danger_count.val + 1 %}
                 {% endif %}
             {% endfor %}
-            <div class="subject-health-summary-pills">
-                <span class="subject-summary-pill total">{{ total_subs }} subjects</span>
-                <span class="subject-summary-pill safe">{{ safe_count.val }} safe (&ge;75%)</span>
+            <div class="subject-health-summary-pills" role="tablist" aria-label="Subject attendance filter">
+                <button type="button" class="subject-summary-pill total active" data-subject-filter="all" onclick="filterOverviewSubjects('all', this)" title="Show all subjects">{{ total_subs }} subjects</button>
+                <button type="button" class="subject-summary-pill safe" data-subject-filter="safe" onclick="filterOverviewSubjects('safe', this)" title="Show subjects with safe attendance (>=75%)">{{ safe_count.val }} safe (&ge;75%)</button>
                 {% if danger_count.val > 0 %}
-                <span class="subject-summary-pill danger">{{ danger_count.val }} need recovery</span>
+                <button type="button" class="subject-summary-pill danger" data-subject-filter="danger" onclick="filterOverviewSubjects('danger', this)" title="Show subjects that need recovery (<75%)">{{ danger_count.val }} need recovery</button>
                 {% endif %}
             </div>
             {% endif %}
@@ -814,6 +869,30 @@
         </div>
     </div>
 
+    <!-- Live Subject Search & Status Bar -->
+    <div class="subject-search-bar-wrap">
+        <div class="subject-search-input-box">
+            <span class="subject-search-icon">🔍</span>
+            <input
+                type="text"
+                id="subject-search-input"
+                class="subject-search-input"
+                placeholder="Search subject or code (e.g. BCS501, Operating Systems)..."
+                oninput="onSubjectSearchInput(this.value)"
+                autocomplete="off"
+                spellcheck="false"
+            >
+            <button
+                type="button"
+                id="subject-search-clear"
+                class="subject-search-clear"
+                onclick="clearSubjectSearch()"
+                style="display:none;"
+                title="Clear search"
+            >✕</button>
+        </div>
+        <span class="subject-match-count" id="subject-match-count" style="display:none;"></span>
+    </div>
 
     <div class="table-container subject-overview-table-wrap">
 
@@ -838,6 +917,12 @@
 
             <tbody>
 
+            <tr id="subject-no-matches-row" style="display:none;">
+                <td colspan="8" style="text-align:center; padding:32px; color:#64748b;">
+                    No subjects match your search or filter.
+                </td>
+            </tr>
+
             {% for subject in attendance.subjects %}
                 {% set attended = subject.get("attendedLecture", 0)|int %}
                 {% set absent = subject.get("absentLecture", 0)|int %}
@@ -845,6 +930,9 @@
                 {% set pct = subject.get("percentageOfLec", 0)|float %}
                 <tr class="subject-attendance-row"
                     data-subject-index="{{ loop.index0 }}"
+                    data-subject-name="{{ (subject.get('subjectName') or '')|lower }}"
+                    data-subject-code="{{ (subject.get('subjectCode') or '')|lower }}"
+                    data-subject-status="{% if pct >= 75 %}safe{% else %}danger{% endif %}"
                     onclick="showSubjectAttendance({{ loop.index0 }})"
                     style="cursor:pointer;"
                 >
@@ -1048,1061 +1136,7 @@
 <!-- JAVASCRIPT -->
 <!-- ================================= -->
 
-<script>
-
-
-/* =========================================
-   PROFILE MENU
-   ========================================= */
-
-function toggleProfileMenu(event) {
-    event.stopPropagation();
-
-    const panel = document.getElementById("profile-menu-panel");
-    const trigger = document.querySelector(".profile-menu-trigger");
-
-    if (!panel || !trigger) {
-        return;
-    }
-
-    const isOpen = panel.classList.toggle("open");
-    trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-}
-
-document.addEventListener("click", function(event) {
-    const menu = document.querySelector(".profile-menu");
-
-    if (!menu || menu.contains(event.target)) {
-        return;
-    }
-
-    const panel = document.getElementById("profile-menu-panel");
-    const trigger = document.querySelector(".profile-menu-trigger");
-
-    if (panel) {
-        panel.classList.remove("open");
-    }
-
-    if (trigger) {
-        trigger.setAttribute("aria-expanded", "false");
-    }
-});
-
-
-/* =========================================
-   TODAY'S ATTENDANCE
-   ========================================= */
-
-let todayAttendanceData = null;
-
-async function loadTodayAttendance() {
-    return loadAttendanceJourney("/today-attendance", false);
-}
-
-async function loadPreviousTeachingDay() {
-    return loadAttendanceJourney("/today-attendance?date=previous", true);
-}
-
-async function loadAttendanceJourney(url, isPrevious) {
-    const todayTab = document.getElementById("tab-journey-today");
-    const prevTab = document.getElementById("tab-journey-previous");
-    const result = document.getElementById("today-attendance-result");
-    const error = document.getElementById("today-attendance-error");
-    const dateBadge = document.getElementById("journey-date-badge");
-    if (!result || !error) return;
-
-    if (todayTab && prevTab) {
-        todayTab.classList.toggle("active", !isPrevious);
-        prevTab.classList.toggle("active", isPrevious);
-    }
-
-    if (dateBadge) {
-        dateBadge.textContent = "Loading...";
-    }
-    error.hidden = true;
-    triggerUniversalLoading(null);
-
-    try {
-        const response = await fetch(url, {
-            headers: {"Accept": "application/json"},
-            cache: "no-store"
-        });
-        const data = await response.json();
-        if (!response.ok) {
-            throw new Error(data.error || "Attendance journey could not be loaded.");
-        }
-
-        todayAttendanceData = data;
-        const pres = data.present != null ? data.present : (data.present_count != null ? data.present_count : 0);
-        const abs = data.absent != null ? data.absent : (data.absent_count != null ? data.absent_count : 0);
-        const rem = data.remaining != null ? data.remaining : (data.remaining_count != null ? data.remaining_count : 0);
-        document.getElementById("today-present-count").textContent = pres + " Present";
-        document.getElementById("today-absent-count").textContent = abs + " Absent";
-        document.getElementById("today-remaining-count").textContent = rem + " Remaining";
-
-        if (dateBadge) {
-            dateBadge.textContent = data.date_label || data.date_display || (data.is_today ? "Today" : "Previous Day");
-        }
-
-        renderTodayAttendanceDetails();
-        result.hidden = false;
-
-        const detailsToggle = document.getElementById("today-attendance-details-toggle");
-        if (detailsToggle) {
-            const hasClasses = (data.schedule || []).length || (data.classes || []).length;
-            detailsToggle.hidden = !hasClasses;
-            const detailsEl = document.getElementById("today-attendance-details");
-            const isDetailsOpen = detailsEl && !detailsEl.hidden;
-            detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
-        }
-    } catch (loadError) {
-        error.textContent = loadError.message;
-        error.hidden = false;
-        if (dateBadge) {
-            dateBadge.textContent = "Error loading";
-        }
-    } finally {
-        const beam = document.getElementById("app-top-progress");
-        if (beam) {
-            beam.classList.add("done");
-            setTimeout(function() { beam.classList.remove("active", "done"); }, 400);
-        }
-    }
-}
-
-function renderTodayAttendanceDetails() {
-    const details = document.getElementById("today-attendance-details");
-    if (!details || !todayAttendanceData) return;
-
-    const markedClasses = todayAttendanceData.classes || [];
-    const schedule = todayAttendanceData.schedule || [];
-    const isToday = todayAttendanceData.is_today !== false;
-    const dateLabel = todayAttendanceData.date_display || todayAttendanceData.date_label || (isToday ? "Today" : "previous teaching day");
-
-    if (!schedule.length && !markedClasses.length) {
-        details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for "
-            + escapeTodayAttendanceText(dateLabel)
-            + ". You can view the previous teaching day instead.</p>";
-        return;
-    }
-
-    function timeMinutes(value) {
-        const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
-        if (!match) return Number.MAX_SAFE_INTEGER;
-        let hour = Number(match[1]);
-        const minute = Number(match[2]);
-        const period = match[3].toUpperCase();
-        if (period === "AM" && hour === 12) hour = 0;
-        if (period === "PM" && hour !== 12) hour += 12;
-        return hour * 60 + minute;
-    }
-
-    function normalizeTime(value) {
-        return String(value || "").replace(/\s+/g, " ").trim().toUpperCase();
-    }
-
-    let rows = [];
-
-    // The actual marked classes for this date are the ground truth for attendance
-    if (markedClasses.length) {
-        // If timetable schedule exists for this date, map each marked record to its matching scheduled slot if possible
-        const usedScheduleIndices = new Set();
-
-        rows = markedClasses.map(function(marked) {
-            const markedSubjectId = String(marked.subject_id || "").trim();
-            const markedSubject = String(marked.subject || "").trim().toLowerCase();
-            const markedTime = normalizeTime(marked.time);
-
-            // Attempt to find a matching slot in the day's schedule
-            let matchTime = marked.time;
-            for (let i = 0; i < schedule.length; i++) {
-                if (usedScheduleIndices.has(i)) continue;
-                const slot = schedule[i];
-                const slotSubjectId = String(slot.subject_id || "").trim();
-                const slotSubject = String(slot.subject || slot.code || "").trim().toLowerCase();
-                const slotStart = normalizeTime(slot.start_time);
-                const slotEnd = normalizeTime(slot.end_time);
-
-                const idMatches = markedSubjectId && slotSubjectId && markedSubjectId === slotSubjectId;
-                const nameMatches = markedSubject && slotSubject && (
-                    markedSubject.includes(slotSubject) || slotSubject.includes(markedSubject)
-                );
-                const timeMatches = !markedTime || (slotStart && markedTime.includes(slotStart)) || (slotEnd && markedTime.includes(slotEnd));
-
-                if ((idMatches || nameMatches) && timeMatches) {
-                    usedScheduleIndices.add(i);
-                    if (slot.start_time && slot.end_time) {
-                        matchTime = slot.start_time + " - " + slot.end_time;
-                    }
-                    break;
-                }
-            }
-
-            const timeParts = String(matchTime || "").split(" - ");
-            return {
-                time: matchTime || "Time not available",
-                subject: marked.subject || "Unknown subject",
-                statusClass: marked.status === "present" ? "present" : marked.status === "absent" ? "absent" : "unknown",
-                statusLabel: marked.status === "present" ? "Present" : marked.status === "absent" ? "Absent" : (marked.status_label || "Not marked"),
-                sortKey: timeMinutes(timeParts[0])
-            };
-        });
-
-        // Only for TODAY do we show un-held classes that are scheduled for later today
-        if (isToday && schedule.length) {
-            schedule.forEach(function(slot, index) {
-                if (!usedScheduleIndices.has(index)) {
-                    const time = slot.start_time && slot.end_time
-                        ? slot.start_time + " - " + slot.end_time
-                        : slot.start_time || slot.end_time || "Time not available";
-                    rows.push({
-                        time: time,
-                        subject: slot.subject || slot.code || "Upcoming class",
-                        statusClass: "unknown",
-                        statusLabel: "Upcoming",
-                        sortKey: timeMinutes(slot.start_time)
-                    });
-                }
-            });
-        }
-    } else if (schedule.length) {
-        // No attendance records marked yet (e.g. earlier today before attendance is posted)
-        rows = schedule.map(function(item) {
-            const time = item.start_time && item.end_time
-                ? item.start_time + " - " + item.end_time
-                : item.start_time || item.end_time || "Time not available";
-            return {
-                time: time,
-                subject: item.subject || item.code || "Unknown subject",
-                statusClass: "unknown",
-                statusLabel: isToday ? "Upcoming" : "Not marked",
-                sortKey: timeMinutes(item.start_time)
-            };
-        });
-    }
-
-    rows.sort(function(a, b) { return a.sortKey - b.sortKey; });
-
-    details.innerHTML = rows.map(function(item) {
-        const mascotImg = item.statusClass === "present"
-            ? "<img src=\"/static/characters/mascot_present.jpg\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
-            : item.statusClass === "absent"
-            ? "<img src=\"/static/characters/mascot_absent.jpg\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
-            : "<span class=\"timeline-upcoming-dot\">⏳</span>";
-
-        return "<div class=\"today-attendance-timeline-item " + item.statusClass + "\">"
-            + "<div class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</div>"
-            + "<div class=\"today-attendance-tube\"><div class=\"today-attendance-tube-fill\"></div></div>"
-            + "<div class=\"today-attendance-class\">"
-            + "<div class=\"today-class-title-row\">"
-            + mascotImg
-            + "<strong>" + escapeTodayAttendanceText(item.subject) + "</strong>"
-            + "</div>"
-            + "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
-            + "<span class=\"today-attendance-status " + item.statusClass + "\">"
-            + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "·")
-            + " " + escapeTodayAttendanceText(item.statusLabel)
-            + "</span></div></div>";
-    }).join("");
-}
-
-function toggleTodayAttendanceDetails() {
-    const details = document.getElementById("today-attendance-details");
-    const button = document.getElementById("today-attendance-details-toggle");
-    if (!details || !button) return;
-
-    const hidden = details.hidden;
-    details.hidden = !hidden;
-    const label = todayAttendanceData && todayAttendanceData.is_today === false
-        ? "previous day's"
-        : "today's";
-    button.textContent = hidden ? "Hide " + label + " journey" : "View " + label + " journey";
-}
-
-function escapeTodayAttendanceText(value) {
-    const element = document.createElement("div");
-    element.textContent = value == null ? "" : String(value);
-    return element.innerHTML;
-}
-
-
-/* =========================================
-   SUBJECT ATTENDANCE DETAILS
-   ========================================= */
-
-
-function showEventDetails() {
-    const details = document.getElementById("event-details");
-    if (details) {
-        details.style.display = "block";
-    }
-}
-
-
-/* =========================================
-   ATTENDANCE BY DATE
-   ========================================= */
-
-async function loadAttendanceByDate() {
-    const input = document.getElementById("attendance-history-date");
-    const button = document.getElementById("load-attendance-date");
-    const message = document.getElementById("attendance-date-message");
-    const results = document.getElementById("attendance-date-results");
-    const selectedHeading = document.getElementById("attendance-date-heading");
-    const summary = document.getElementById("attendance-date-summary");
-    const rows = document.getElementById("attendance-date-rows");
-    if (!input || !button || !message || !results || !summary || !rows) return;
-
-    if (!input.value) {
-        message.textContent = "Choose a date first.";
-        results.hidden = true;
-        return;
-    }
-
-    button.disabled = true;
-    message.textContent = "Loading attendance for " + input.value + "…";
-    results.hidden = true;
-    try {
-        const response = await fetch("/attendance-by-date?date=" + encodeURIComponent(input.value), {
-            headers: {"Accept": "application/json"},
-            credentials: "same-origin"
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Could not load attendance for this date.");
-
-        selectedHeading.textContent = "Attendance recorded on " + data.date_label;
-        const totals = data.summary || {};
-        const cards = [
-            ["Present classes", totals.present || 0, "present"],
-            ["Absent classes", totals.absent || 0, "absent"],
-            ["Unmarked classes", totals.unmarked || 0, "unmarked"],
-            ["Subjects with no record", totals.no_record_subjects || 0, "no-record"]
-        ];
-        summary.innerHTML = cards.map(function(card) {
-            return '<div class="date-attendance-stat ' + card[2] + '"><span>' +
-                escapeTodayAttendanceText(card[0]) + '</span><strong>' +
-                escapeTodayAttendanceText(card[1]) + '</strong></div>';
-        }).join("");
-
-        const statusLabels = {present: "Present", absent: "Absent", unmarked: "Unmarked", no_record: "No record", mixed: "Mixed"};
-        rows.innerHTML = (data.subjects || []).map(function(subject) {
-            const status = subject.status || "no_record";
-            return "<tr><td>" + escapeTodayAttendanceText(subject.subject) +
-                "</td><td>" + escapeTodayAttendanceText(subject.code || "-") +
-                '</td><td><span class="date-attendance-status ' + status + '">' +
-                escapeTodayAttendanceText(statusLabels[status] || "Unknown") +
-                "</span></td><td>" + escapeTodayAttendanceText(subject.present || 0) +
-                "</td><td>" + escapeTodayAttendanceText(subject.absent || 0) +
-                "</td><td>" + escapeTodayAttendanceText(subject.unmarked || 0) +
-                "</td><td>" + escapeTodayAttendanceText(subject.classes || 0) + "</td></tr>";
-        }).join("");
-        if (!(data.subjects || []).length) {
-            rows.innerHTML = '<tr><td colspan="7">No subjects were returned by the portal.</td></tr>';
-        }
-        results.hidden = false;
-        message.textContent = "Attendance loaded. Subjects with no record are not counted as absent.";
-    } catch (error) {
-        message.textContent = error.message || "Could not load attendance for this date.";
-    } finally {
-        button.disabled = false;
-    }
-}
-
-
-function showSubjectAttendance(index) {
-
-    const container =
-        document.getElementById("subject-attendance-details");
-
-    if (!container) {
-        return;
-    }
-
-    const panels =
-        container.querySelectorAll("[data-subject-detail]");
-
-    let selectedPanel = null;
-
-    panels.forEach(function(panel) {
-
-        const selected =
-            panel.dataset.subjectDetail === String(index);
-
-        panel.style.display = selected ? "block" : "none";
-
-        if (selected) {
-            selectedPanel = panel;
-        }
-
-    });
-
-    if (!selectedPanel) {
-        container.style.display = "none";
-        return;
-    }
-
-    updateSubjectAttendanceCounts(selectedPanel);
-    container.style.display = "block";
-
-    container.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
-
-function closeSubjectDetails() {
-    const container = document.getElementById("subject-attendance-details");
-    if (container) {
-        container.style.display = "none";
-        const table = document.querySelector(".subject-overview-table-wrap");
-        if (table) {
-            table.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-    }
-}
-
-
-/* =========================================
-   INITIALIZE SUBJECT ATTENDANCE COUNTS
-   ========================================= */
-
-document.querySelectorAll(".subject-detail-panel").forEach(function(panel) {
-    updateSubjectAttendanceCounts(panel);
-});
-
-
-/* =========================================
-   SUBJECT ATTENDANCE FILTER
-   ========================================= */
-
-function isPresentAttendanceStatus(status) {
-    status = String(status || "").trim().toLowerCase();
-    return status === "p" || status === "present" || status.includes("present");
-}
-
-
-function isAbsentAttendanceStatus(status) {
-    status = String(status || "").trim().toLowerCase();
-    return status === "a" || status === "absent" || status.includes("absent");
-}
-
-
-function updateSubjectAttendanceCounts(panel) {
-
-    if (!panel) {
-        return;
-    }
-
-    const rows = panel.querySelectorAll("[data-attendance-row]");
-    let presentCount = 0;
-    let absentCount = 0;
-
-    rows.forEach(function(row) {
-        const status = row.dataset.attendanceStatus || "";
-
-        if (isPresentAttendanceStatus(status)) {
-            presentCount += 1;
-        } else if (isAbsentAttendanceStatus(status)) {
-            absentCount += 1;
-        }
-    });
-
-    const presentCountElement = panel.querySelector('[data-filter-count="present"]');
-    const absentCountElement = panel.querySelector('[data-filter-count="absent"]');
-
-    if (presentCountElement) {
-        presentCountElement.textContent = presentCount;
-    }
-
-    if (absentCountElement) {
-        absentCountElement.textContent = absentCount;
-    }
-}
-
-
-function filterSubjectAttendance(button, filter) {
-
-    const panel = button.closest(".subject-detail-panel");
-
-    if (!panel) {
-        return;
-    }
-
-    panel.querySelectorAll(".subject-filter-button").forEach(function(filterButton) {
-        filterButton.classList.toggle(
-            "active",
-            filterButton.dataset.filter === filter
-        );
-    });
-
-    const rows = panel.querySelectorAll("[data-attendance-row]");
-    let visibleCount = 0;
-
-    rows.forEach(function(row) {
-        const status = row.dataset.attendanceStatus || "";
-
-        let visible = true;
-
-        if (filter === "present") {
-            visible = isPresentAttendanceStatus(status);
-        } else if (filter === "absent") {
-            visible = isAbsentAttendanceStatus(status);
-        }
-
-        row.style.display = visible ? "" : "none";
-
-        if (visible) {
-            visibleCount += 1;
-        }
-    });
-
-    panel.querySelectorAll("[data-filter-count]").forEach(function(count) {
-        const countFilter = count.dataset.filterCount;
-        let countValue = 0;
-
-        rows.forEach(function(row) {
-            const status = row.dataset.attendanceStatus || "";
-
-            if (
-                (countFilter === "present" && isPresentAttendanceStatus(status)) ||
-                (countFilter === "absent" && isAbsentAttendanceStatus(status))
-            ) {
-                countValue += 1;
-            }
-        });
-
-        count.textContent = countValue;
-    });
-}
-
-
-/* =========================================
-   FORMAT LEAVE
-   ========================================= */
-
-function formatLeave(totalClasses) {
-
-    totalClasses = Math.max(
-        0,
-        parseInt(totalClasses || "0", 10) || 0
-    );
-
-    const days =
-        Math.floor(totalClasses / 8);
-
-    const classes =
-        totalClasses % 8;
-
-    if (days === 0) {
-        return `${classes} class(es)`;
-    }
-
-    if (classes === 0) {
-        return `${days} day(s)`;
-    }
-
-    return `${days} day(s) ${classes} class(es)`;
-}
-
-
-/* =========================================
-   GET FORM VALUES
-   ========================================= */
-function getLeaveValues(form) {
-
-    const daysInput =
-        form.querySelector('input[name$="_days"]');
-
-    const classesInput =
-        form.querySelector('input[name$="_classes"]');
-
-    let days =
-        Math.max(
-            0,
-            parseInt(daysInput.value || "0", 10) || 0
-        );
-
-    let classes =
-        Math.max(
-            0,
-            parseInt(classesInput.value || "0", 10) || 0
-        );
-
-    return {
-        daysInput,
-        classesInput,
-        total: days * 8 + classes
-    };
-}
-
-
-/* =========================================
-   UPDATE PROJECTION
-   ========================================= */
-function updateProjection(form) {
-
-    const values =        getLeaveValues(form);
-
-    let leave =
-        values.total;
-
-    const maximum =
-        parseInt(
-            form.dataset.maximumClasses || "0",
-            10
-        ) || 0;
-
-    if (maximum >= 0) {
-        leave = Math.min(
-            leave,
-            maximum
-        );
-    }
-
-    const attended =
-        parseInt(
-            form.dataset.attended || "0",
-            10
-        ) || 0;
-
-    const total =
-        parseInt(
-            form.dataset.total || "0",
-            10
-        ) || 0;
-
-    const future =
-        parseInt(
-            form.dataset.future || "0",
-            10
-        ) || 0;
-
-    const projectedAttended =
-        attended + future - leave;
-
-    const projectedTotal =
-        total + future;
-
-    const percentage =
-        projectedTotal > 0
-            ? (projectedAttended / projectedTotal) * 100
-            : 0;
-
-    const preview =
-        form.querySelector(".leave-preview strong");
-
-    if (preview) {
-        preview.textContent =
-            formatLeave(leave);
-    }
-
-    const projection =
-        form.querySelector(
-            '[id^="projection_"]'
-        );
-
-    if (projection) {
-
-        projection.textContent =
-            `${projectedAttended} / ${projectedTotal} — ${percentage.toFixed(2)}%`;
-
-    }
-}
-
-
-/* =========================================
-   UPDATE LEAVE PREVIEW
-   ========================================= */
-
-function updateLeavePreview(form) {
-    const values = getLeaveValues(form);
-    let total = values.total;
-    const maximum = parseInt(form.dataset.maximumClasses || "0", 10) || 0;
-
-    if (maximum >= 0) {
-        total = Math.min(total, maximum);
-    }
-
-    updateProjection(form);
-}
-
-function normalizeFormInputs(form) {
-    const values = getLeaveValues(form);
-    let total = values.total;
-    const maximum = parseInt(form.dataset.maximumClasses || "0", 10) || 0;
-
-    if (maximum >= 0) {
-        total = Math.min(total, maximum);
-    }
-
-    /*
-     * Normalize the inputs themselves on blur or submit.
-     * Example: 1 day + 10 classes becomes 2 days + 2 classes
-     */
-    const normalizedDays = Math.floor(total / 8);
-    const normalizedClasses = total % 8;
-
-    if (values.daysInput) values.daysInput.value = normalizedDays;
-    if (values.classesInput) values.classesInput.value = normalizedClasses;
-
-    updateProjection(form);
-}
-
-
-/* =========================================
-   NORMALIZE BEFORE SUBMIT
-   ========================================= */
-
-function normalizeLeaveInputs(form) {
-    normalizeFormInputs(form);
-    return true;
-}
-
-
-/* =========================================
-   INPUT LISTENERS
-   ========================================= */
-
-document
-    .querySelectorAll(
-        'form[action^="/sessional-"]'
-    )
-    .forEach(function(form) {
-
-        const inputs =
-            form.querySelectorAll(
-                'input[type="number"]'
-            );
-
-        inputs.forEach(function(input) {
-
-            input.addEventListener(
-                "input",
-                function() {
-                    updateLeavePreview(form);
-                }
-            );
-
-            input.addEventListener(
-                "blur",
-                function() {
-                    normalizeFormInputs(form);
-                }
-            );
-
-        });
-
-        updateLeavePreview(form);
-
-    });
-
-
-/* =========================================
-   LOGIN SUBMISSION
-   ========================================= */
-function handleLoginSubmit(event) {
-
-    const password = document.querySelector('input[name="password"]');
-    const manual = document.getElementById("manual-username-input");
-    const error = document.getElementById("login-error");
-
-    if (error) {
-        error.style.display = "none";
-        error.textContent = "";
-    }
-
-    updateManualUsername();
-    const username = manual ? manual.value.trim() : "";
-
-    if (!username) {
-        event.preventDefault();
-        if (error) {
-            error.textContent = "Please enter your College ERP first.";
-            error.style.display = "block";
-        }
-        return false;
-    }
-
-    if (!password || !password.value) {
-        event.preventDefault();
-        if (error) {
-            error.textContent = "Please enter your college password.";
-            error.style.display = "block";
-        }
-        return false;
-    }
-
-    // Seamless UX: remember username so student never has to re-type it if retrying
-    try {
-        const rawUserInput = document.getElementById("manual-username");
-        if (rawUserInput && rawUserInput.value) {
-            sessionStorage.setItem("tein_remembered_username", rawUserInput.value.trim());
-        }
-    } catch(e) {}
-
-    showLoading();
-    return true;
-}
-
-// Prefill saved ERP ID on load
-document.addEventListener("DOMContentLoaded", function() {
-    try {
-        const saved = sessionStorage.getItem("tein_remembered_username");
-        const rawUserInput = document.getElementById("manual-username");
-        if (saved && rawUserInput && !rawUserInput.value) {
-            rawUserInput.value = saved;
-            updateManualEmailPreview();
-        }
-    } catch(e) {}
-});
-
-
-/* =========================================
-   MANUAL USERNAME
-   ========================================= */
-
-function updateManualEmailPreview() {
-    const manualUsername = document.getElementById("manual-username");
-    const domain = document.getElementById("manual-email-domain");
-
-    if (!manualUsername || !domain) return;
-    const val = manualUsername.value.trim();
-    // Only show domain suffix if user hasn't already typed an @ domain
-    domain.style.display = (val && !val.includes("@")) ? "inline-block" : "none";
-    updateManualUsername();
-}
-
-
-function updateManualUsername() {
-
-    const manualUsername =
-        document.getElementById("manual-username");
-
-    const hidden =
-        document.getElementById("manual-username-input");
-
-    if (!manualUsername || !hidden) {
-        return;
-    }
-
-    const domainInput =
-        document.getElementById("manual-email-domain");
-
-    const value =
-        manualUsername.value.trim();
-
-    const domain =
-        domainInput ? domainInput.textContent.trim() : "";
-
-    if (!value) {
-        hidden.value = "";
-        return;
-    }
-
-    if (value.includes("@")) {
-        hidden.value = value;
-    } else if (domain) {
-        hidden.value = value + (domain.startsWith("@") ? domain : "@" + domain);
-    } else {
-        hidden.value = value;
-    }
-}
-
-function togglePasswordVisibility() {
-    const input = document.getElementById("portal-password-input");
-    const btn = document.getElementById("password-toggle-btn");
-    if (!input || !btn) return;
-
-    const isPassword = input.type === "password";
-    input.type = isPassword ? "text" : "password";
-
-    const showIcon = btn.querySelector(".eye-icon-show");
-    const hideIcon = btn.querySelector(".eye-icon-hide");
-
-    if (showIcon && hideIcon) {
-        showIcon.style.display = isPassword ? "none" : "block";
-        hideIcon.style.display = isPassword ? "block" : "none";
-    }
-
-    btn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
-    btn.setAttribute("title", isPassword ? "Hide password" : "Show password");
-}
-function initMagneticCard() {
-    const viewport = document.getElementById("magnetic-card-viewport");
-    const card = document.getElementById("magnetic-card");
-    const glare = document.getElementById("magnetic-card-glare");
-    const idEl = document.getElementById("magnetic-card-user-id");
-
-    if (!viewport || !card) return;
-
-    // Populate actual entered username
-    const manualInput = document.getElementById("manual-username");
-    if (manualInput && manualInput.value.trim() && idEl) {
-        const raw = manualInput.value.trim();
-        idEl.textContent = raw.includes("@") ? raw.split("@")[0].toUpperCase() : raw.toUpperCase();
-    }
-
-    let isHovered = false;
-    let currentX = 0;
-    let currentY = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let rafId = null;
-
-    function updateCardPhysics() {
-        // Smooth lerp interpolation for silky organic feel
-        currentX += (targetX - currentX) * 0.15;
-        currentY += (targetY - currentY) * 0.15;
-
-        card.style.transform = `rotateX(${currentX}deg) rotateY(${currentY}deg)`;
-
-        // Calculate specular glare position
-        if (glare) {
-            const glareX = 50 + (currentY / 20) * 45;
-            const glareY = 50 - (currentX / 20) * 45;
-            card.style.setProperty("--glare-x", `${glareX}%`);
-            card.style.setProperty("--glare-y", `${glareY}%`);
-        }
-
-        if (isHovered || Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
-            rafId = requestAnimationFrame(updateCardPhysics);
-        } else {
-            rafId = null;
-        }
-    }
-
-    function onPointerMove(e) {
-        isHovered = true;
-        const rect = viewport.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        // Max tilt range +- 18 degrees
-        targetX = ((y - centerY) / centerY) * -18;
-        targetY = ((x - centerX) / centerX) * 18;
-
-        if (!rafId) {
-            rafId = requestAnimationFrame(updateCardPhysics);
-        }
-    }
-
-    function onPointerLeave() {
-        isHovered = false;
-        targetX = 0;
-        targetY = 0;
-        if (!rafId) {
-            rafId = requestAnimationFrame(updateCardPhysics);
-        }
-    }
-
-    viewport.addEventListener("mousemove", onPointerMove);
-    viewport.addEventListener("mouseleave", onPointerLeave);
-    viewport.addEventListener("touchmove", onPointerMove, { passive: true });
-    viewport.addEventListener("touchend", onPointerLeave);
-
-    // Subtle gentle ambient float animation when idle
-    let floatAngle = 0;
-    setInterval(function() {
-        if (!isHovered && !rafId) {
-            floatAngle += 0.035;
-            targetX = Math.sin(floatAngle) * 4;
-            targetY = Math.cos(floatAngle * 0.8) * 5;
-            rafId = requestAnimationFrame(updateCardPhysics);
-        }
-    }, 40);
-}
-
-function showLoading() {
-    const loginSection = document.getElementById("login-section");
-    const loadingScreen = document.getElementById("loading-screen");
-
-    if (loginSection) {
-        loginSection.style.display = "none";
-    }
-
-    if (loadingScreen) {
-        loadingScreen.style.display = "flex";
-        initMagneticCard();
-    }
-
-    const title = document.getElementById("loading-stage-title");
-    const desc = document.getElementById("loading-stage-desc");
-    const fill = document.getElementById("loading-progress-fill");
-    const cardStatus = document.getElementById("magnetic-card-status-text");
-
-    const stages = [
-        { progress: "25%", title: "Connecting to NIET...", desc: "Opening secure portal session", status: "Handshake..." },
-        { progress: "55%", title: "Verifying Credentials...", desc: "Authenticating with college ERP", status: "Verifying..." },
-        { progress: "80%", title: "Retrieving Attendance...", desc: "Reading subject batches and logs", status: "Reading data..." },
-        { progress: "95%", title: "Calculating Analytics...", desc: "Almost there, preparing your dashboard", status: "Preparing..." }
-    ];
-
-    let currentStage = 0;
-    let asymptoticPct = 95;
-    const interval = setInterval(function() {
-        currentStage++;
-        if (currentStage < stages.length) {
-            if (title) title.textContent = stages[currentStage].title;
-            if (desc) desc.textContent = stages[currentStage].desc;
-            if (fill) fill.style.width = stages[currentStage].progress;
-            if (cardStatus) cardStatus.textContent = stages[currentStage].status;
-        } else {
-            // Keep crawling asymptotically (95% -> 96% -> 97% -> 98% -> 99%) so it never halts or looks stuck
-            if (asymptoticPct < 99) {
-                asymptoticPct += 0.8;
-                if (fill) fill.style.width = asymptoticPct + "%";
-            }
-            if (cardStatus) cardStatus.textContent = "Finalizing session...";
-        }
-    }, 1400);
-}
-
-
-/* =========================================
-   UNIVERSAL TACTILE FEEDBACK & PROGRESS BEAM
-   ========================================= */
-
-function triggerUniversalLoading(button, customText) {
-    const beam = document.getElementById("app-top-progress");
-    if (beam) {
-        beam.classList.remove("active", "done");
-        void beam.offsetWidth; // Force CSS reflow
-        beam.classList.add("active");
-    }
-
-    if (button && !button.disabled) {
-        button.classList.add("is-calculating");
-        button.dataset.originalHtml = button.innerHTML;
-        const text = customText || (button.textContent.toLowerCase().includes("calculat") ? "Calculating..." : "Working...");
-        button.innerHTML = '<span class="inline-spinner" aria-hidden="true"></span> ' + text;
-    }
-}
-
-// Hook all calculator forms across the dashboard
-document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll("form").forEach(function(form) {
-        if (form.id === "login-form" || form.getAttribute("action") === "/get-attendance") return;
-
-        form.addEventListener("submit", function() {
-            const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
-            triggerUniversalLoading(submitBtn);
-
-            // Give subtle soft shimmer to target results cards
-            const parentCard = form.closest(".what-if-card, .summary");
-            if (parentCard) {
-                parentCard.classList.add("calculating-shimmer");
-            }
-        });
-    });
-});
-
-</script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
     {% if attendance.subjects %}
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">

@@ -1,0 +1,262 @@
+from datetime import date
+import json
+
+from flask import render_template, request, session
+
+from academic_calendar import (
+    CALENDAR_EVENTS,
+    TEACHING_CLASSES_PER_DAY,
+    TEACHING_DAYS,
+)
+from attendance_state import build_attendance_state
+from bunk_calculator import (
+    CHECKPOINTS,
+    days_and_classes_to_classes,
+)
+from portal import (
+    get_portal_profile,
+    get_subject_details,
+)
+from scenario_engine import (
+    get_effective_starting_state,
+    get_target_capacity,
+)
+
+CHECKPOINT_KEYS = tuple(
+    checkpoint_date.strftime("%Y-%m-%d")
+    for _, checkpoint_date in CHECKPOINTS
+)
+DEFAULT_SELECTED_LEAVES = {checkpoint: 0 for checkpoint in CHECKPOINT_KEYS}
+
+# Pre-computed static calendar constants (computed once at startup, not on every page render)
+SEMESTER_END_DATE = max(date.fromisoformat(value) for value in TEACHING_DAYS).isoformat()
+TEACHING_DAYS_JSON = json.dumps(sorted(TEACHING_DAYS))
+CALENDAR_EVENTS_JSON = json.dumps(CALENDAR_EVENTS)
+
+
+def empty_attendance():
+    return {
+        "subjects": [],
+        "total_attended": 0,
+        "total_absent": 0,
+        "total_classes": 0,
+        "overall_percentage": 0,
+    }
+
+
+def get_user_attendance():
+    return session.get("attendance_data", empty_attendance())
+
+
+def get_user_leaves():
+    return session.get("selected_leaves", dict(DEFAULT_SELECTED_LEAVES))
+
+
+def get_pending_event():
+    event = session.get("pending_event")
+    return event if isinstance(event, dict) else None
+
+
+def save_user_event(event):
+    if event is None:
+        session.pop("pending_event", None)
+    else:
+        session["pending_event"] = event
+    session.modified = True
+
+
+def save_user_leaves(leaves):
+    session["selected_leaves"] = leaves
+    session.modified = True
+
+
+def get_planner_target():
+    return session.get("planner_target_attendance")
+
+
+def save_planner_target(value):
+    try:
+        target = int(value)
+    except (TypeError, ValueError):
+        return False
+    if target < 1 or target > 99:
+        return False
+    session["planner_target_attendance"] = target
+    session.modified = True
+    return True
+
+
+def get_today_scenario_result():
+    result = session.get("today_scenario_result")
+    return result if isinstance(result, dict) else None
+
+
+def get_planner_token(attendance_data):
+    subjects = attendance_data.get("subjects") or []
+    if not subjects:
+        return None
+    return subjects[0].get("_bunkmaster_subject_details_token")
+
+
+def get_dashboard_step(phase_1_result):
+    saved_step = session.get("sessional_step")
+    if isinstance(saved_step, int) and 1 <= saved_step <= 4:
+        return saved_step
+    active_index = phase_1_result.get("active_checkpoint_index")
+    if active_index is None:
+        return 4
+    return active_index + 1
+
+
+def get_requested_leave_classes(form, step):
+    try:
+        days = int(form.get(f"leave_{step}_days", 0))
+    except (TypeError, ValueError):
+        days = 0
+    try:
+        classes = int(form.get(f"leave_{step}_classes", 0))
+    except (TypeError, ValueError):
+        classes = 0
+    return days_and_classes_to_classes(days, classes)
+
+
+def build_checkpoint_tracker_data(phase_1_result=None, choice_made=False):
+    current_date = date.today()
+
+    if phase_1_result:
+        source = phase_1_result.get("checkpoints", [])
+        active_index = phase_1_result.get("active_checkpoint_index")
+        return [
+            {
+                "checkpoint": item.get("checkpoint", ""),
+                "state_class": (
+                    "passed"
+                    if item.get("is_completed")
+                    else "current"
+                    if index == active_index
+                    else "upcoming"
+                ),
+                "icon": (
+                    "✓"
+                    if item.get("is_completed")
+                    else "●"
+                    if index == active_index
+                    else "○"
+                ),
+                "label": (
+                    "Passed"
+                    if item.get("is_completed")
+                    else "Current"
+                    if index == active_index
+                    else "Upcoming"
+                ),
+                "show_projection": (
+                    choice_made
+                    and index == active_index
+                    and not item.get("is_completed")
+                ),
+                "starting_percentage": item.get("starting_percentage", 0),
+                "projected_percentage": item.get("requested_projected_percentage", 0),
+                "projected_attended": item.get("requested_projected_attended", 0),
+                "projected_total": item.get("requested_projected_total", 0),
+            }
+            for index, item in enumerate(source)
+        ]
+
+    active_index = next(
+        (
+            index
+            for index, (_, checkpoint_date) in enumerate(CHECKPOINTS)
+            if current_date < checkpoint_date
+        ),
+        None,
+    )
+    return [
+        {
+            "checkpoint": checkpoint_name,
+            "state_class": (
+                "passed"
+                if current_date >= checkpoint_date
+                else "current"
+                if index == active_index
+                else "upcoming"
+            ),
+            "icon": (
+                "✓"
+                if current_date >= checkpoint_date
+                else "●"
+                if index == active_index
+                else "○"
+            ),
+            "label": (
+                "Passed"
+                if current_date >= checkpoint_date
+                else "Current"
+                if index == active_index
+                else "Upcoming"
+            ),
+            "show_projection": False,
+            "projected_percentage": 0,
+            "projected_attended": 0,
+            "projected_total": 0,
+        }
+        for index, (checkpoint_name, checkpoint_date) in enumerate(CHECKPOINTS)
+    ]
+
+
+def render_dashboard(
+    attendance_data,
+    phase_1=None,
+    portal_error=None,
+    calculator_step=None,
+    page="home",
+):
+    if phase_1 is None:
+        calculator_step = 0
+    elif calculator_step is None:
+        calculator_step = get_dashboard_step(phase_1)
+
+    attendance = dict(attendance_data)
+    token = get_planner_token(attendance)
+    attendance["subject_details"] = get_subject_details(token)
+    current_state = build_attendance_state(attendance)
+
+    effective_start = get_effective_starting_state(attendance, get_pending_event())
+
+    return render_template(
+        "dashboard.html",
+        attendance=attendance,
+        current_state=current_state,
+        profile={
+            **get_portal_profile(token),
+            "username": session.get("portal_username", ""),
+            "token": token,
+        },
+        phase_1=phase_1,
+        calculator_step=calculator_step,
+        portal_error=portal_error,
+        planner_loaded=session.get("planner_loaded", False),
+        planner_choice_made=session.get("planner_choice_made", False),
+        planner_target_attendance=get_planner_target(),
+        planner_target_required=get_planner_target() is None,
+        today_scenario=get_today_scenario_result(),
+        today_scenario_start=effective_start,
+        until_date_scenario=session.get("until_date_scenario"),
+        target_scenario=session.get("target_scenario"),
+        safe_leaves_scenario=session.get("safe_leaves_scenario"),
+        today_date=date.today().isoformat(),
+        today_date_display=date.today().strftime("%d %B %Y"),
+        today_remaining_classes=effective_start["today_remaining"],
+        classes_per_day=TEACHING_CLASSES_PER_DAY,
+        semester_end_date=SEMESTER_END_DATE,
+        teaching_days_json=TEACHING_DAYS_JSON,
+        custom_teaching_days_json=json.dumps(session.get("custom_teaching_days") or []),
+        calendar_events_json=CALENDAR_EVENTS_JSON,
+        target_capacity=get_target_capacity(attendance, get_pending_event()),
+        tracker_checkpoints=build_checkpoint_tracker_data(
+            phase_1,
+            session.get("planner_choice_made", False),
+        ),
+        page=page,
+        scenario=request.args.get("scenario") if page == "what_if" else None,
+    )

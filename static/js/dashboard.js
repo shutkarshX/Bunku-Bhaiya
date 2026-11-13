@@ -1,0 +1,1448 @@
+/* =========================================
+   PWA & SERVICE WORKER INSTALLATION
+   ========================================= */
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function(err) {
+            console.warn("ServiceWorker registration note:", err);
+        });
+    });
+}
+
+let deferredPwaPrompt = null;
+window.addEventListener("beforeinstallprompt", function(event) {
+    event.preventDefault();
+    deferredPwaPrompt = event;
+    const installBtn = document.getElementById("pwa-install-btn");
+    if (installBtn) {
+        installBtn.style.display = "flex";
+    }
+});
+
+function installPwaApp() {
+    if (!deferredPwaPrompt) {
+        alert("To install TEIN, tap your browser's menu (⋮ or Share) and select 'Add to Home screen' or 'Install app'.");
+        return;
+    }
+    deferredPwaPrompt.prompt();
+    deferredPwaPrompt.userChoice.then(function(choiceResult) {
+        if (choiceResult.outcome === "accepted") {
+            const installBtn = document.getElementById("pwa-install-btn");
+            if (installBtn) {
+                installBtn.style.display = "none";
+            }
+        }
+        deferredPwaPrompt = null;
+    });
+}
+
+
+/* =========================================
+   PROFILE MENU
+   ========================================= */
+
+function toggleProfileMenu(event) {
+    event.stopPropagation();
+
+    const panel = document.getElementById("profile-menu-panel");
+    const trigger = document.querySelector(".profile-menu-trigger");
+
+    if (!panel || !trigger) {
+        return;
+    }
+
+    const isOpen = panel.classList.toggle("open");
+    trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.querySelector(".profile-menu");
+
+    if (!menu || menu.contains(event.target)) {
+        return;
+    }
+
+    const panel = document.getElementById("profile-menu-panel");
+    const trigger = document.querySelector(".profile-menu-trigger");
+
+    if (panel) {
+        panel.classList.remove("open");
+    }
+
+    if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+    }
+});
+
+
+/* =========================================
+   TODAY'S ATTENDANCE
+   ========================================= */
+
+let todayAttendanceData = null;
+
+async function loadTodayAttendance() {
+    return loadAttendanceJourney("/today-attendance", false);
+}
+
+async function loadPreviousTeachingDay() {
+    return loadAttendanceJourney("/today-attendance?date=previous", true);
+}
+
+async function loadAttendanceJourney(url, isPrevious) {
+    const todayTab = document.getElementById("tab-journey-today");
+    const prevTab = document.getElementById("tab-journey-previous");
+    const result = document.getElementById("today-attendance-result");
+    const error = document.getElementById("today-attendance-error");
+    const dateBadge = document.getElementById("journey-date-badge");
+    if (!result || !error) return;
+
+    if (todayTab && prevTab) {
+        todayTab.classList.toggle("active", !isPrevious);
+        prevTab.classList.toggle("active", isPrevious);
+    }
+
+    if (dateBadge) {
+        dateBadge.textContent = "Loading...";
+    }
+    error.hidden = true;
+    triggerUniversalLoading(null);
+
+    try {
+        const response = await fetch(url, {
+            headers: {"Accept": "application/json"},
+            cache: "no-store"
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Attendance journey could not be loaded.");
+        }
+
+        todayAttendanceData = data;
+        const pres = data.present != null ? data.present : (data.present_count != null ? data.present_count : 0);
+        const abs = data.absent != null ? data.absent : (data.absent_count != null ? data.absent_count : 0);
+        const rem = data.remaining != null ? data.remaining : (data.remaining_count != null ? data.remaining_count : 0);
+        document.getElementById("today-present-count").textContent = pres + " Present";
+        document.getElementById("today-absent-count").textContent = abs + " Absent";
+        document.getElementById("today-remaining-count").textContent = rem + " Remaining";
+
+        if (dateBadge) {
+            dateBadge.textContent = data.date_label || data.date_display || (data.is_today ? "Today" : "Previous Day");
+        }
+
+        renderTodayAttendanceDetails();
+        result.hidden = false;
+
+        const detailsToggle = document.getElementById("today-attendance-details-toggle");
+        if (detailsToggle) {
+            const hasClasses = (data.schedule || []).length || (data.classes || []).length;
+            detailsToggle.hidden = !hasClasses;
+            const detailsEl = document.getElementById("today-attendance-details");
+            const isDetailsOpen = detailsEl && !detailsEl.hidden;
+            detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
+        }
+    } catch (loadError) {
+        error.textContent = loadError.message;
+        error.hidden = false;
+        if (dateBadge) {
+            dateBadge.textContent = "Error loading";
+        }
+    } finally {
+        const beam = document.getElementById("app-top-progress");
+        if (beam) {
+            beam.classList.add("done");
+            setTimeout(function() { beam.classList.remove("active", "done"); }, 400);
+        }
+    }
+}
+
+function renderTodayAttendanceDetails() {
+    const details = document.getElementById("today-attendance-details");
+    if (!details || !todayAttendanceData) return;
+
+    const markedClasses = todayAttendanceData.classes || [];
+    const schedule = todayAttendanceData.schedule || [];
+    const isToday = todayAttendanceData.is_today !== false;
+    const dateLabel = todayAttendanceData.date_display || todayAttendanceData.date_label || (isToday ? "Today" : "previous teaching day");
+
+    if (!schedule.length && !markedClasses.length) {
+        details.innerHTML = "<p class=\"today-attendance-empty\">No classes were returned for "
+            + escapeTodayAttendanceText(dateLabel)
+            + ". You can view the previous teaching day instead.</p>";
+        return;
+    }
+
+    function timeMinutes(value) {
+        const match = String(value || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        if (!match) return Number.MAX_SAFE_INTEGER;
+        let hour = Number(match[1]);
+        const minute = Number(match[2]);
+        const period = match[3].toUpperCase();
+        if (period === "AM" && hour === 12) hour = 0;
+        if (period === "PM" && hour !== 12) hour += 12;
+        return hour * 60 + minute;
+    }
+
+    function normalizeTime(value) {
+        return String(value || "").replace(/\s+/g, " ").trim().toUpperCase();
+    }
+
+    let rows = [];
+
+    // The actual marked classes for this date are the ground truth for attendance
+    if (markedClasses.length) {
+        // If timetable schedule exists for this date, map each marked record to its matching scheduled slot if possible
+        const usedScheduleIndices = new Set();
+
+        rows = markedClasses.map(function(marked) {
+            const markedSubjectId = String(marked.subject_id || "").trim();
+            const markedSubject = String(marked.subject || "").trim().toLowerCase();
+            const markedTime = normalizeTime(marked.time);
+
+            // Attempt to find a matching slot in the day's schedule
+            let matchTime = marked.time;
+            for (let i = 0; i < schedule.length; i++) {
+                if (usedScheduleIndices.has(i)) continue;
+                const slot = schedule[i];
+                const slotSubjectId = String(slot.subject_id || "").trim();
+                const slotSubject = String(slot.subject || slot.code || "").trim().toLowerCase();
+                const slotStart = normalizeTime(slot.start_time);
+                const slotEnd = normalizeTime(slot.end_time);
+
+                const idMatches = markedSubjectId && slotSubjectId && markedSubjectId === slotSubjectId;
+                const nameMatches = markedSubject && slotSubject && (
+                    markedSubject.includes(slotSubject) || slotSubject.includes(markedSubject)
+                );
+                const timeMatches = !markedTime || (slotStart && markedTime.includes(slotStart)) || (slotEnd && markedTime.includes(slotEnd));
+
+                if ((idMatches || nameMatches) && timeMatches) {
+                    usedScheduleIndices.add(i);
+                    if (slot.start_time && slot.end_time) {
+                        matchTime = slot.start_time + " - " + slot.end_time;
+                    }
+                    break;
+                }
+            }
+
+            const timeParts = String(matchTime || "").split(" - ");
+            return {
+                time: matchTime || "Time not available",
+                subject: marked.subject || "Unknown subject",
+                statusClass: marked.status === "present" ? "present" : marked.status === "absent" ? "absent" : "unknown",
+                statusLabel: marked.status === "present" ? "Present" : marked.status === "absent" ? "Absent" : (marked.status_label || "Not marked"),
+                sortKey: timeMinutes(timeParts[0])
+            };
+        });
+
+        // Only for TODAY do we show un-held classes that are scheduled for later today
+        if (isToday && schedule.length) {
+            schedule.forEach(function(slot, index) {
+                if (!usedScheduleIndices.has(index)) {
+                    const time = slot.start_time && slot.end_time
+                        ? slot.start_time + " - " + slot.end_time
+                        : slot.start_time || slot.end_time || "Time not available";
+                    rows.push({
+                        time: time,
+                        subject: slot.subject || slot.code || "Upcoming class",
+                        statusClass: "unknown",
+                        statusLabel: "Upcoming",
+                        sortKey: timeMinutes(slot.start_time)
+                    });
+                }
+            });
+        }
+    } else if (schedule.length) {
+        // No attendance records marked yet (e.g. earlier today before attendance is posted)
+        rows = schedule.map(function(item) {
+            const time = item.start_time && item.end_time
+                ? item.start_time + " - " + item.end_time
+                : item.start_time || item.end_time || "Time not available";
+            return {
+                time: time,
+                subject: item.subject || item.code || "Unknown subject",
+                statusClass: "unknown",
+                statusLabel: isToday ? "Upcoming" : "Not marked",
+                sortKey: timeMinutes(item.start_time)
+            };
+        });
+    }
+
+    rows.sort(function(a, b) { return a.sortKey - b.sortKey; });
+
+    details.innerHTML = rows.map(function(item) {
+        const mascotImg = item.statusClass === "present"
+            ? "<img src=\"/static/characters/mascot_present.webp\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
+            : item.statusClass === "absent"
+            ? "<img src=\"/static/characters/mascot_absent.webp\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
+            : "<span class=\"timeline-upcoming-dot\">⏳</span>";
+
+        return "<div class=\"today-attendance-timeline-item " + item.statusClass + "\">"
+            + "<div class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</div>"
+            + "<div class=\"today-attendance-tube\"><div class=\"today-attendance-tube-fill\"></div></div>"
+            + "<div class=\"today-attendance-class\">"
+            + "<div class=\"today-class-title-row\">"
+            + mascotImg
+            + "<strong>" + escapeTodayAttendanceText(item.subject) + "</strong>"
+            + "</div>"
+            + "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
+            + "<span class=\"today-attendance-status " + item.statusClass + "\">"
+            + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "·")
+            + " " + escapeTodayAttendanceText(item.statusLabel)
+            + "</span></div></div>";
+    }).join("");
+}
+
+function toggleTodayAttendanceDetails() {
+    const details = document.getElementById("today-attendance-details");
+    const button = document.getElementById("today-attendance-details-toggle");
+    if (!details || !button) return;
+
+    const hidden = details.hidden;
+    details.hidden = !hidden;
+    const label = todayAttendanceData && todayAttendanceData.is_today === false
+        ? "previous day's"
+        : "today's";
+    button.textContent = hidden ? "Hide " + label + " journey" : "View " + label + " journey";
+}
+
+function escapeTodayAttendanceText(value) {
+    const element = document.createElement("div");
+    element.textContent = value == null ? "" : String(value);
+    return element.innerHTML;
+}
+
+
+/* =========================================
+   SUBJECT ATTENDANCE DETAILS
+   ========================================= */
+
+
+function showEventDetails() {
+    const details = document.getElementById("event-details");
+    if (details) {
+        details.style.display = "block";
+    }
+}
+
+
+/* =========================================
+   ATTENDANCE BY DATE
+   ========================================= */
+
+async function loadAttendanceByDate() {
+    const input = document.getElementById("attendance-history-date");
+    const button = document.getElementById("load-attendance-date");
+    const message = document.getElementById("attendance-date-message");
+    const results = document.getElementById("attendance-date-results");
+    const selectedHeading = document.getElementById("attendance-date-heading");
+    const summary = document.getElementById("attendance-date-summary");
+    const rows = document.getElementById("attendance-date-rows");
+    if (!input || !button || !message || !results || !summary || !rows) return;
+
+    if (!input.value) {
+        message.textContent = "Choose a date first.";
+        results.hidden = true;
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Loading attendance for " + input.value + "…";
+    results.hidden = true;
+    try {
+        const response = await fetch("/attendance-by-date?date=" + encodeURIComponent(input.value), {
+            headers: {"Accept": "application/json"},
+            credentials: "same-origin"
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load attendance for this date.");
+
+        selectedHeading.textContent = "Attendance recorded on " + data.date_label;
+        const totals = data.summary || {};
+        const cards = [
+            ["Present classes", totals.present || 0, "present"],
+            ["Absent classes", totals.absent || 0, "absent"],
+            ["Unmarked classes", totals.unmarked || 0, "unmarked"],
+            ["Subjects with no record", totals.no_record_subjects || 0, "no-record"]
+        ];
+        summary.innerHTML = cards.map(function(card) {
+            return '<div class="date-attendance-stat ' + card[2] + '"><span>' +
+                escapeTodayAttendanceText(card[0]) + '</span><strong>' +
+                escapeTodayAttendanceText(card[1]) + '</strong></div>';
+        }).join("");
+
+        const statusLabels = {present: "Present", absent: "Absent", unmarked: "Unmarked", no_record: "No record", mixed: "Mixed"};
+        rows.innerHTML = (data.subjects || []).map(function(subject) {
+            const status = subject.status || "no_record";
+            return "<tr><td>" + escapeTodayAttendanceText(subject.subject) +
+                "</td><td>" + escapeTodayAttendanceText(subject.code || "-") +
+                '</td><td><span class="date-attendance-status ' + status + '">' +
+                escapeTodayAttendanceText(statusLabels[status] || "Unknown") +
+                "</span></td><td>" + escapeTodayAttendanceText(subject.present || 0) +
+                "</td><td>" + escapeTodayAttendanceText(subject.absent || 0) +
+                "</td><td>" + escapeTodayAttendanceText(subject.unmarked || 0) +
+                "</td><td>" + escapeTodayAttendanceText(subject.classes || 0) + "</td></tr>";
+        }).join("");
+        if (!(data.subjects || []).length) {
+            rows.innerHTML = '<tr><td colspan="7">No subjects were returned by the portal.</td></tr>';
+        }
+        results.hidden = false;
+        message.textContent = "Attendance loaded. Subjects with no record are not counted as absent.";
+    } catch (error) {
+        message.textContent = error.message || "Could not load attendance for this date.";
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+function escapeSubjectHtml(str) {
+    if (!str) return "";
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+function renderSubjectDetailPanel(index, subjectName, records) {
+    const panel = document.createElement("div");
+    panel.className = "subject-detail-panel";
+    panel.dataset.subjectDetail = String(index);
+
+    let rowsHtml = "";
+    if (records && records.length > 0) {
+        records.forEach(function(rec, idx) {
+            const rawStatus = String(rec.presenty || "").trim().toLowerCase();
+            let badgeClass = "badge-pill-unmarked";
+            let badgeText = rec.presenty || "Unmarked";
+            if (rawStatus === "p" || rawStatus === "present" || rawStatus.includes("present")) {
+                badgeClass = "badge-pill-present";
+                badgeText = "Present";
+            } else if (rawStatus === "a" || rawStatus === "absent" || rawStatus.includes("absent")) {
+                badgeClass = "badge-pill-absent";
+                badgeText = "Absent";
+            }
+
+            const timeRange = (rec.stime && rec.etime) ? `${rec.stime} - ${rec.etime}` : (rec.stime || rec.etime || "-");
+
+            rowsHtml += `
+                <tr data-attendance-status="${rawStatus}" data-attendance-row>
+                    <td>${idx + 1}</td>
+                    <td>${escapeSubjectHtml(rec.Date || "-")}</td>
+                    <td>${escapeSubjectHtml(timeRange)}</td>
+                    <td>${escapeSubjectHtml(rec.sessionNo || "-")}</td>
+                    <td><span class="badge-pill ${badgeClass}">${escapeSubjectHtml(badgeText)}</span></td>
+                </tr>
+            `;
+        });
+    }
+
+    panel.innerHTML = `
+        <div class="summary subject-detail-header" style="margin-bottom:16px;">
+            <div class="subject-detail-heading-row">
+                <div>
+                    <span class="what-if-kicker">LECTURE LOGS</span>
+                    <h2>${escapeSubjectHtml(subjectName)}</h2>
+                </div>
+                <button type="button" class="subject-detail-close-btn" onclick="closeSubjectDetails()">
+                    ✕ Close log
+                </button>
+            </div>
+        </div>
+
+        ${records && records.length > 0 ? `
+            <div class="subject-attendance-filter" role="group" aria-label="Attendance filter">
+                <button type="button" class="subject-filter-button active" data-filter="all" onclick="filterSubjectAttendance(this, 'all')">
+                    All <span>${records.length}</span>
+                </button>
+                <button type="button" class="subject-filter-button" data-filter="present" onclick="filterSubjectAttendance(this, 'present')">
+                    Present <span data-filter-count="present">0</span>
+                </button>
+                <button type="button" class="subject-filter-button" data-filter="absent" onclick="filterSubjectAttendance(this, 'absent')">
+                    Absent <span data-filter-count="absent">0</span>
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Date</th>
+                            <th>Lecture Time</th>
+                            <th>Session</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            </div>
+        ` : `
+            <p style="padding:16px; color:#78716c;">No attendance details were returned for this subject.</p>
+        `}
+    `;
+
+    return panel;
+}
+
+
+async function showSubjectAttendance(index) {
+    const container = document.getElementById("subject-attendance-details");
+    if (!container) {
+        return;
+    }
+
+    // Hide any loader from a previous click
+    const existingLoader = document.getElementById("subject-attendance-lazy-loader");
+    if (existingLoader) {
+        existingLoader.style.display = "none";
+    }
+
+    // Hide all existing panels first
+    const panels = container.querySelectorAll("[data-subject-detail]");
+    let selectedPanel = null;
+    panels.forEach(function(panel) {
+        const selected = panel.dataset.subjectDetail === String(index);
+        panel.style.display = selected ? "block" : "none";
+        if (selected) {
+            selectedPanel = panel;
+        }
+    });
+
+    // If already in DOM (cached), display and scroll
+    if (selectedPanel) {
+        updateSubjectAttendanceCounts(selectedPanel);
+        container.style.display = "block";
+        container.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+    }
+
+    // Otherwise, lazy fetch this single subject on demand
+    const row = document.querySelector(`.subject-attendance-row[data-subject-index="${index}"]`);
+    const subjectName = row ? (row.querySelector("td") ? row.querySelector("td").textContent.trim() : `Subject ${index + 1}`) : `Subject ${index + 1}`;
+
+    // Show loading state
+    let loadingEl = document.getElementById("subject-attendance-lazy-loader");
+    if (!loadingEl) {
+        loadingEl = document.createElement("div");
+        loadingEl.id = "subject-attendance-lazy-loader";
+        loadingEl.style.cssText = "padding: 32px 20px; text-align: center; background: #ffffff; border-radius: 16px; border: 1px solid rgba(231, 226, 217, 0.9); margin-top: 16px;";
+        container.appendChild(loadingEl);
+    }
+    loadingEl.innerHTML = `
+        <div style="font-size: 24px; animation: pulseDot 1s infinite; margin-bottom: 8px;">⏳</div>
+        <div style="font-weight: 650; color: #1c1917; margin-bottom: 4px;">Loading lecture logs for ${escapeSubjectHtml(subjectName)}...</div>
+        <div style="font-size: 13px; color: #78716c;">Fetching directly from portal</div>
+    `;
+    loadingEl.style.display = "block";
+    container.style.display = "block";
+    container.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    try {
+        const resp = await fetch(`/subject-details/${index}`);
+        const data = await resp.json().catch(function() { return null; });
+        if (!resp.ok || !data || !data.success) {
+            const msg = (data && data.error) ? data.error : "Could not retrieve subject records from college ERP.";
+            throw new Error(msg);
+        }
+
+        loadingEl.style.display = "none";
+        const newPanel = renderSubjectDetailPanel(index, data.subject_name || subjectName, data.records || []);
+        container.appendChild(newPanel);
+        newPanel.style.display = "block";
+        updateSubjectAttendanceCounts(newPanel);
+    } catch (err) {
+        loadingEl.innerHTML = `
+            <div style="font-weight: 650; color: #dc2626; margin-bottom: 6px;">⚠️ Could not load lecture logs</div>
+            <div style="font-size: 13px; color: #78716c; margin-bottom: 12px;">${escapeSubjectHtml(err.message)}</div>
+            <button type="button" class="attendance-button" style="padding: 6px 14px; font-size: 13px;" onclick="showSubjectAttendance(${index})">Retry</button>
+        `;
+    }
+}
+
+function closeSubjectDetails() {
+    const container = document.getElementById("subject-attendance-details");
+    if (container) {
+        container.style.display = "none";
+        const table = document.querySelector(".subject-overview-table-wrap");
+        if (table) {
+            table.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+    }
+}
+
+
+/* =========================================
+   INITIALIZE SUBJECT ATTENDANCE COUNTS
+   ========================================= */
+
+document.querySelectorAll(".subject-detail-panel").forEach(function(panel) {
+    updateSubjectAttendanceCounts(panel);
+});
+
+
+/* =========================================
+   SUBJECT ATTENDANCE FILTER
+   ========================================= */
+
+function isPresentAttendanceStatus(status) {
+    status = String(status || "").trim().toLowerCase();
+    return status === "p" || status === "present" || status.includes("present");
+}
+
+
+function isAbsentAttendanceStatus(status) {
+    status = String(status || "").trim().toLowerCase();
+    return status === "a" || status === "absent" || status.includes("absent");
+}
+
+
+function updateSubjectAttendanceCounts(panel) {
+
+    if (!panel) {
+        return;
+    }
+
+    const rows = panel.querySelectorAll("[data-attendance-row]");
+    let presentCount = 0;
+    let absentCount = 0;
+
+    rows.forEach(function(row) {
+        const status = row.dataset.attendanceStatus || "";
+
+        if (isPresentAttendanceStatus(status)) {
+            presentCount += 1;
+        } else if (isAbsentAttendanceStatus(status)) {
+            absentCount += 1;
+        }
+    });
+
+    const presentCountElement = panel.querySelector('[data-filter-count="present"]');
+    const absentCountElement = panel.querySelector('[data-filter-count="absent"]');
+
+    if (presentCountElement) {
+        presentCountElement.textContent = presentCount;
+    }
+
+    if (absentCountElement) {
+        absentCountElement.textContent = absentCount;
+    }
+}
+
+
+function filterSubjectAttendance(button, filter) {
+
+    const panel = button.closest(".subject-detail-panel");
+
+    if (!panel) {
+        return;
+    }
+
+    panel.querySelectorAll(".subject-filter-button").forEach(function(filterButton) {
+        filterButton.classList.toggle(
+            "active",
+            filterButton.dataset.filter === filter
+        );
+    });
+
+    const rows = panel.querySelectorAll("[data-attendance-row]");
+    let visibleCount = 0;
+
+    rows.forEach(function(row) {
+        const status = row.dataset.attendanceStatus || "";
+
+        let visible = true;
+
+        if (filter === "present") {
+            visible = isPresentAttendanceStatus(status);
+        } else if (filter === "absent") {
+            visible = isAbsentAttendanceStatus(status);
+        }
+
+        row.style.display = visible ? "" : "none";
+
+        if (visible) {
+            visibleCount += 1;
+        }
+    });
+
+    panel.querySelectorAll("[data-filter-count]").forEach(function(count) {
+        const countFilter = count.dataset.filterCount;
+        let countValue = 0;
+
+        rows.forEach(function(row) {
+            const status = row.dataset.attendanceStatus || "";
+
+            if (
+                (countFilter === "present" && isPresentAttendanceStatus(status)) ||
+                (countFilter === "absent" && isAbsentAttendanceStatus(status))
+            ) {
+                countValue += 1;
+            }
+        });
+
+        count.textContent = countValue;
+    });
+}
+
+
+/* =========================================
+   FORMAT LEAVE
+   ========================================= */
+
+function formatLeave(totalClasses) {
+
+    totalClasses = Math.max(
+        0,
+        parseInt(totalClasses || "0", 10) || 0
+    );
+
+    const days =
+        Math.floor(totalClasses / 8);
+
+    const classes =
+        totalClasses % 8;
+
+    if (days === 0) {
+        return `${classes} class(es)`;
+    }
+
+    if (classes === 0) {
+        return `${days} day(s)`;
+    }
+
+    return `${days} day(s) ${classes} class(es)`;
+}
+
+
+/* =========================================
+   GET FORM VALUES
+   ========================================= */
+function getLeaveValues(form) {
+
+    const daysInput =
+        form.querySelector('input[name$="_days"]');
+
+    const classesInput =
+        form.querySelector('input[name$="_classes"]');
+
+    let days =
+        Math.max(
+            0,
+            parseInt(daysInput.value || "0", 10) || 0
+        );
+
+    let classes =
+        Math.max(
+            0,
+            parseInt(classesInput.value || "0", 10) || 0
+        );
+
+    return {
+        daysInput,
+        classesInput,
+        total: days * 8 + classes
+    };
+}
+
+
+/* =========================================
+   UPDATE PROJECTION
+   ========================================= */
+function updateProjection(form) {
+
+    const values =        getLeaveValues(form);
+
+    let leave =
+        values.total;
+
+    const maximum =
+        parseInt(
+            form.dataset.maximumClasses || "0",
+            10
+        ) || 0;
+
+    if (maximum >= 0) {
+        leave = Math.min(
+            leave,
+            maximum
+        );
+    }
+
+    const attended =
+        parseInt(
+            form.dataset.attended || "0",
+            10
+        ) || 0;
+
+    const total =
+        parseInt(
+            form.dataset.total || "0",
+            10
+        ) || 0;
+
+    const future =
+        parseInt(
+            form.dataset.future || "0",
+            10
+        ) || 0;
+
+    const projectedAttended =
+        attended + future - leave;
+
+    const projectedTotal =
+        total + future;
+
+    const percentage =
+        projectedTotal > 0
+            ? (projectedAttended / projectedTotal) * 100
+            : 0;
+
+    const preview =
+        form.querySelector(".leave-preview strong");
+
+    if (preview) {
+        preview.textContent =
+            formatLeave(leave);
+    }
+
+    const projection =
+        form.querySelector(
+            '[id^="projection_"]'
+        );
+
+    if (projection) {
+
+        projection.textContent =
+            `${projectedAttended} / ${projectedTotal} — ${percentage.toFixed(2)}%`;
+
+    }
+}
+
+
+/* =========================================
+   UPDATE LEAVE PREVIEW
+   ========================================= */
+
+function updateLeavePreview(form) {
+    const values = getLeaveValues(form);
+    let total = values.total;
+    const maximum = parseInt(form.dataset.maximumClasses || "0", 10) || 0;
+
+    if (maximum >= 0) {
+        total = Math.min(total, maximum);
+    }
+
+    updateProjection(form);
+}
+
+function normalizeFormInputs(form) {
+    const values = getLeaveValues(form);
+    let total = values.total;
+    const maximum = parseInt(form.dataset.maximumClasses || "0", 10) || 0;
+
+    if (maximum >= 0) {
+        total = Math.min(total, maximum);
+    }
+
+    /*
+     * Normalize the inputs themselves on blur or submit.
+     * Example: 1 day + 10 classes becomes 2 days + 2 classes
+     */
+    const normalizedDays = Math.floor(total / 8);
+    const normalizedClasses = total % 8;
+
+    if (values.daysInput) values.daysInput.value = normalizedDays;
+    if (values.classesInput) values.classesInput.value = normalizedClasses;
+
+    updateProjection(form);
+}
+
+
+/* =========================================
+   NORMALIZE BEFORE SUBMIT
+   ========================================= */
+
+function normalizeLeaveInputs(form) {
+    normalizeFormInputs(form);
+    return true;
+}
+
+
+/* =========================================
+   INPUT LISTENERS
+   ========================================= */
+
+document
+    .querySelectorAll(
+        'form[action^="/sessional-"]'
+    )
+    .forEach(function(form) {
+
+        const inputs =
+            form.querySelectorAll(
+                'input[type="number"]'
+            );
+
+        inputs.forEach(function(input) {
+
+            input.addEventListener(
+                "input",
+                function() {
+                    updateLeavePreview(form);
+                }
+            );
+
+            input.addEventListener(
+                "blur",
+                function() {
+                    normalizeFormInputs(form);
+                }
+            );
+
+        });
+
+        updateLeavePreview(form);
+
+    });
+
+
+/* =========================================
+   LOGIN SUBMISSION
+   ========================================= */
+function handleLoginSubmit(event) {
+
+    const password = document.querySelector('input[name="password"]');
+    const manual = document.getElementById("manual-username-input");
+    const error = document.getElementById("login-error");
+
+    if (error) {
+        error.style.display = "none";
+        error.textContent = "";
+    }
+
+    updateManualUsername();
+    const username = manual ? manual.value.trim() : "";
+
+    if (!username) {
+        event.preventDefault();
+        if (error) {
+            error.textContent = "Please enter your College ERP first.";
+            error.style.display = "block";
+        }
+        return false;
+    }
+
+    if (!password || !password.value) {
+        event.preventDefault();
+        if (error) {
+            error.textContent = "Please enter your college password.";
+            error.style.display = "block";
+        }
+        return false;
+    }
+
+    // Seamless UX: remember username so student never has to re-type it if retrying
+    try {
+        const rawUserInput = document.getElementById("manual-username");
+        if (rawUserInput && rawUserInput.value) {
+            sessionStorage.setItem("tein_remembered_username", rawUserInput.value.trim());
+        }
+    } catch(e) {}
+
+    showLoading();
+    return true;
+}
+
+// Prefill saved ERP ID on load
+document.addEventListener("DOMContentLoaded", function() {
+    try {
+        const saved = sessionStorage.getItem("tein_remembered_username");
+        const rawUserInput = document.getElementById("manual-username");
+        if (saved && rawUserInput && !rawUserInput.value) {
+            rawUserInput.value = saved;
+            updateManualEmailPreview();
+        }
+    } catch(e) {}
+});
+
+
+/* =========================================
+   MANUAL USERNAME
+   ========================================= */
+
+function updateManualEmailPreview() {
+    const manualUsername = document.getElementById("manual-username");
+    const domain = document.getElementById("manual-email-domain");
+
+    if (!manualUsername || !domain) return;
+    const val = manualUsername.value.trim();
+    // Only show domain suffix if user hasn't already typed an @ domain
+    domain.style.display = (val && !val.includes("@")) ? "inline-block" : "none";
+    updateManualUsername();
+}
+
+
+function updateManualUsername() {
+
+    const manualUsername =
+        document.getElementById("manual-username");
+
+    const hidden =
+        document.getElementById("manual-username-input");
+
+    if (!manualUsername || !hidden) {
+        return;
+    }
+
+    const domainInput =
+        document.getElementById("manual-email-domain");
+
+    const value =
+        manualUsername.value.trim();
+
+    const domain =
+        domainInput ? domainInput.textContent.trim() : "";
+
+    if (!value) {
+        hidden.value = "";
+        return;
+    }
+
+    if (value.includes("@")) {
+        hidden.value = value;
+    } else if (domain) {
+        hidden.value = value + (domain.startsWith("@") ? domain : "@" + domain);
+    } else {
+        hidden.value = value;
+    }
+}
+
+function togglePasswordVisibility() {
+    const input = document.getElementById("portal-password-input");
+    const btn = document.getElementById("password-toggle-btn");
+    if (!input || !btn) return;
+
+    const isPassword = input.type === "password";
+    input.type = isPassword ? "text" : "password";
+
+    const showIcon = btn.querySelector(".eye-icon-show");
+    const hideIcon = btn.querySelector(".eye-icon-hide");
+
+    if (showIcon && hideIcon) {
+        showIcon.style.display = isPassword ? "none" : "block";
+        hideIcon.style.display = isPassword ? "block" : "none";
+    }
+
+    btn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    btn.setAttribute("title", isPassword ? "Hide password" : "Show password");
+}
+function initMagneticCard() {
+    const viewport = document.getElementById("magnetic-card-viewport");
+    const card = document.getElementById("magnetic-card");
+    const glare = document.getElementById("magnetic-card-glare");
+    const idEl = document.getElementById("magnetic-card-user-id");
+
+    if (!viewport || !card) return;
+
+    // Populate actual entered username
+    const manualInput = document.getElementById("manual-username");
+    if (manualInput && manualInput.value.trim() && idEl) {
+        const raw = manualInput.value.trim();
+        idEl.textContent = raw.includes("@") ? raw.split("@")[0].toUpperCase() : raw.toUpperCase();
+    }
+
+    let isHovered = false;
+    let currentX = 0;
+    let currentY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let rafId = null;
+
+    function updateCardPhysics() {
+        // Smooth lerp interpolation for silky organic feel
+        currentX += (targetX - currentX) * 0.15;
+        currentY += (targetY - currentY) * 0.15;
+
+        card.style.transform = `rotateX(${currentX}deg) rotateY(${currentY}deg)`;
+
+        // Calculate specular glare position
+        if (glare) {
+            const glareX = 50 + (currentY / 20) * 45;
+            const glareY = 50 - (currentX / 20) * 45;
+            card.style.setProperty("--glare-x", `${glareX}%`);
+            card.style.setProperty("--glare-y", `${glareY}%`);
+        }
+
+        if (isHovered || Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+            rafId = requestAnimationFrame(updateCardPhysics);
+        } else {
+            rafId = null;
+        }
+    }
+
+    function onPointerMove(e) {
+        isHovered = true;
+        const rect = viewport.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        // Max tilt range +- 18 degrees
+        targetX = ((y - centerY) / centerY) * -18;
+        targetY = ((x - centerX) / centerX) * 18;
+
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateCardPhysics);
+        }
+    }
+
+    function onPointerLeave() {
+        isHovered = false;
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateCardPhysics);
+        }
+    }
+
+    viewport.addEventListener("mousemove", onPointerMove);
+    viewport.addEventListener("mouseleave", onPointerLeave);
+    viewport.addEventListener("touchmove", onPointerMove, { passive: true });
+    viewport.addEventListener("touchend", onPointerLeave);
+
+    // Subtle gentle ambient float animation when idle
+    let floatAngle = 0;
+    setInterval(function() {
+        if (!isHovered && !rafId) {
+            floatAngle += 0.035;
+            targetX = Math.sin(floatAngle) * 4;
+            targetY = Math.cos(floatAngle * 0.8) * 5;
+            rafId = requestAnimationFrame(updateCardPhysics);
+        }
+    }, 40);
+}
+
+function showLoading() {
+    const loginSection = document.getElementById("login-section");
+    const loadingScreen = document.getElementById("loading-screen");
+
+    if (loginSection) {
+        loginSection.style.display = "none";
+    }
+
+    if (loadingScreen) {
+        loadingScreen.style.display = "flex";
+        initMagneticCard();
+    }
+
+    const title = document.getElementById("loading-stage-title");
+    const desc = document.getElementById("loading-stage-desc");
+    const fill = document.getElementById("loading-progress-fill");
+    const cardStatus = document.getElementById("magnetic-card-status-text");
+
+    const stages = [
+        { progress: "25%", title: "Connecting to NIET...", desc: "Opening secure portal session", status: "Handshake..." },
+        { progress: "55%", title: "Verifying Credentials...", desc: "Authenticating with college ERP", status: "Verifying..." },
+        { progress: "80%", title: "Retrieving Attendance...", desc: "Reading subject batches and logs", status: "Reading data..." },
+        { progress: "95%", title: "Calculating Analytics...", desc: "Almost there, preparing your dashboard", status: "Preparing..." }
+    ];
+
+    let currentStage = 0;
+    let asymptoticPct = 95;
+    const interval = setInterval(function() {
+        currentStage++;
+        if (currentStage < stages.length) {
+            if (title) title.textContent = stages[currentStage].title;
+            if (desc) desc.textContent = stages[currentStage].desc;
+            if (fill) fill.style.width = stages[currentStage].progress;
+            if (cardStatus) cardStatus.textContent = stages[currentStage].status;
+        } else {
+            // Keep crawling asymptotically (95% -> 96% -> 97% -> 98% -> 99%) so it never halts or looks stuck
+            if (asymptoticPct < 99) {
+                asymptoticPct += 0.8;
+                if (fill) fill.style.width = asymptoticPct + "%";
+            }
+            if (cardStatus) cardStatus.textContent = "Finalizing session...";
+        }
+    }, 1400);
+}
+
+
+/* =========================================
+   UNIVERSAL TACTILE FEEDBACK & PROGRESS BEAM
+   ========================================= */
+
+function triggerUniversalLoading(button, customText) {
+    const beam = document.getElementById("app-top-progress");
+    if (beam) {
+        beam.classList.remove("active", "done");
+        void beam.offsetWidth; // Force CSS reflow
+        beam.classList.add("active");
+    }
+
+    if (button && !button.disabled) {
+        button.classList.add("is-calculating");
+        button.dataset.originalHtml = button.innerHTML;
+        const text = customText || (button.textContent.toLowerCase().includes("calculat") ? "Calculating..." : "Working...");
+        button.innerHTML = '<span class="inline-spinner" aria-hidden="true"></span> ' + text;
+    }
+}
+
+// Hook all calculator forms across the dashboard
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("form").forEach(function(form) {
+        if (form.id === "login-form" || form.getAttribute("action") === "/get-attendance") return;
+
+        form.addEventListener("submit", function() {
+            const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+            triggerUniversalLoading(submitBtn);
+
+            // Give subtle soft shimmer to target results cards
+            const parentCard = form.closest(".what-if-card, .summary");
+            if (parentCard) {
+                parentCard.classList.add("calculating-shimmer");
+            }
+        });
+    });
+});
+
+
+/* =========================================
+   ONE-TAP LIVE ATTENDANCE SYNC
+   ========================================= */
+
+function showSyncToast(message, type) {
+    type = type || "success";
+    let toast = document.getElementById("tein-sync-toast");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "tein-sync-toast";
+        toast.className = "tein-sync-toast";
+        document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.className = "tein-sync-toast show " + type;
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(function() {
+        toast.classList.remove("show");
+    }, 3800);
+}
+
+async function refreshLiveAttendance() {
+    if (!navigator.onLine) {
+        showSyncToast("📶 You are offline. Connect to the internet to sync live with NIET.", "error");
+        return;
+    }
+
+    const buttons = document.querySelectorAll(".attendance-sync-btn");
+    buttons.forEach(function(btn) {
+        btn.classList.add("syncing");
+        const label = btn.querySelector(".sync-label");
+        if (label) {
+            btn.dataset.prevLabel = label.textContent;
+            label.textContent = "Syncing...";
+        }
+    });
+
+    const beam = document.getElementById("app-top-progress");
+    if (beam) {
+        beam.classList.remove("active", "done");
+        void beam.offsetWidth;
+        beam.classList.add("active");
+    }
+
+    try {
+        const resp = await fetch("/sync-attendance", {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+            },
+        });
+
+        const data = await resp.json().catch(function() { return null; });
+
+        if (beam) {
+            beam.classList.add("done");
+            setTimeout(function() { beam.classList.remove("active", "done"); }, 400);
+        }
+
+        if (!resp.ok || !data || !data.success) {
+            const errMsg = (data && data.message) ? data.message : "Sync failed. Please try again.";
+            showSyncToast("⚠️ " + errMsg, "error");
+            return;
+        }
+
+        // If user is currently on /subjects, reload to display fresh subject rows
+        if (window.location.pathname.includes("/subjects")) {
+            showSyncToast("✨ Attendance updated! Refreshing subject logs...", "success");
+            setTimeout(function() {
+                window.location.reload();
+            }, 600);
+            return;
+        }
+
+        // Update home dashboard stat cards in-place
+        const sitePct = document.getElementById("stat-site-pct");
+        const siteCount = document.getElementById("stat-site-count");
+        const unmarkedCount = document.getElementById("stat-unmarked-count");
+        const effPct = document.getElementById("stat-effective-pct");
+        const effCount = document.getElementById("stat-effective-count");
+        const effIndicator = document.getElementById("stat-effective-indicator");
+        const effMargin = document.getElementById("stat-effective-margin-pill");
+
+        if (sitePct) sitePct.textContent = data.site_percentage + "%";
+        if (siteCount) siteCount.textContent = data.site_present + " / " + data.site_total;
+        if (unmarkedCount) unmarkedCount.textContent = data.unmarked;
+        if (effPct) effPct.textContent = data.effective_percentage + "%";
+        if (effCount) effCount.textContent = data.effective_present + " / " + data.effective_total + " classes";
+
+        if (effIndicator) {
+            effIndicator.className = "safe-indicator " + (data.is_safe ? "safe" : "warning");
+            effIndicator.innerHTML = data.is_safe ? "✓ Safe &ge; 75%" : "⚠ Need Recovery";
+        }
+
+        if (effMargin) {
+            effMargin.className = "stat-margin-pill " + data.margin_type;
+            effMargin.textContent = data.margin_text;
+            effMargin.style.display = "";
+        }
+
+        // Flash pulse highlight on stat cards
+        document.querySelectorAll(".stat-card").forEach(function(card) {
+            card.classList.remove("stat-card-synced");
+            void card.offsetWidth;
+            card.classList.add("stat-card-synced");
+        });
+
+        showSyncToast("✨ Live attendance synced with NIET ERP!", "success");
+
+    } catch (err) {
+        if (beam) beam.classList.remove("active", "done");
+        if (!navigator.onLine) {
+            showSyncToast("📶 Offline · Connect to internet to sync live with NIET.", "error");
+        } else {
+            showSyncToast("⚠️ Connection error while syncing attendance.", "error");
+        }
+    } finally {
+        buttons.forEach(function(btn) {
+            btn.classList.remove("syncing");
+            const label = btn.querySelector(".sync-label");
+            if (label && btn.dataset.prevLabel) {
+                label.textContent = btn.dataset.prevLabel;
+            }
+        });
+    }
+}
+
+
+/* =========================================
+   OFFLINE DETECTION & CAMPUS FALLBACK
+   ========================================= */
+
+function updateOnlineStatus() {
+    const banner = document.getElementById("offline-status-banner");
+    const text = document.getElementById("offline-banner-text");
+    if (!banner) return;
+
+    if (!navigator.onLine) {
+        banner.classList.remove("online");
+        banner.classList.add("offline", "show");
+        if (text) text.textContent = "📶 Offline Mode · Showing last synced attendance";
+    } else if (banner.classList.contains("offline")) {
+        banner.classList.remove("offline");
+        banner.classList.add("online");
+        if (text) text.textContent = "🟢 Back Online · Tap Sync Live to refresh";
+        setTimeout(function() {
+            banner.classList.remove("show", "online");
+        }, 4000);
+    }
+}
+
+window.addEventListener("online", updateOnlineStatus);
+window.addEventListener("offline", updateOnlineStatus);
+document.addEventListener("DOMContentLoaded", updateOnlineStatus);
+
+
+/* =========================================
+   INSTANT SEARCH & HEALTH FILTER (ON /SUBJECTS)
+   ========================================= */
+
+let currentSubjectFilter = "all";
+let currentSubjectQuery = "";
+
+function applySubjectFilters() {
+    const rows = document.querySelectorAll(".subject-attendance-row");
+    const countEl = document.getElementById("subject-match-count");
+    const noMatchesRow = document.getElementById("subject-no-matches-row");
+    const query = currentSubjectQuery.trim().toLowerCase();
+    let visibleCount = 0;
+
+    rows.forEach(function(row) {
+        const name = (row.dataset.subjectName || "").toLowerCase();
+        const code = (row.dataset.subjectCode || "").toLowerCase();
+        const status = row.dataset.subjectStatus || "";
+
+        const matchesFilter = (currentSubjectFilter === "all") || (status === currentSubjectFilter);
+        const matchesQuery = !query || name.includes(query) || code.includes(query);
+
+        if (matchesFilter && matchesQuery) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+    });
+
+    if (noMatchesRow) {
+        noMatchesRow.style.display = (visibleCount === 0 && rows.length > 0) ? "" : "none";
+    }
+
+    if (countEl) {
+        if (query || currentSubjectFilter !== "all") {
+            countEl.textContent = "Showing " + visibleCount + " of " + rows.length;
+            countEl.style.display = "inline-block";
+        } else {
+            countEl.style.display = "none";
+        }
+    }
+}
+
+function filterOverviewSubjects(filterType, buttonEl) {
+    currentSubjectFilter = filterType;
+    document.querySelectorAll(".subject-summary-pill").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+    if (buttonEl) {
+        buttonEl.classList.add("active");
+    }
+    applySubjectFilters();
+}
+
+function onSubjectSearchInput(val) {
+    currentSubjectQuery = val || "";
+    const clearBtn = document.getElementById("subject-search-clear");
+    if (clearBtn) {
+        clearBtn.style.display = currentSubjectQuery ? "inline-flex" : "none";
+    }
+    applySubjectFilters();
+}
+
+function clearSubjectSearch() {
+    const input = document.getElementById("subject-search-input");
+    if (input) {
+        input.value = "";
+        input.focus();
+    }
+    onSubjectSearchInput("");
+}
