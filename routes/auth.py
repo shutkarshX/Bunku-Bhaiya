@@ -1,0 +1,224 @@
+import math
+from flask import Blueprint, Response, jsonify, redirect, request, send_from_directory, session
+
+from attendance_state import build_attendance_state
+from helpers import (
+    DEFAULT_SELECTED_LEAVES,
+    empty_attendance,
+    get_planner_token,
+    get_user_attendance,
+    render_dashboard,
+    save_user_leaves,
+)
+from portal import (
+    PortalLoginError,
+    PortalUnavailableError,
+    clear_portal_session,
+    get_attendance,
+    get_profile_photo_response,
+    refresh_portal_attendance,
+)
+
+auth_bp = Blueprint("auth", __name__)
+
+
+@auth_bp.route("/get-attendance", methods=["POST"], endpoint="get_attendance_page")
+def get_attendance_page():
+    username = request.form.get("username")
+    password = request.form.get("password")
+
+    print("\n[LOGIN] POST /get-attendance received", flush=True)
+    print(f"[LOGIN] Username: {username or '<missing>'}", flush=True)
+    print(f"[LOGIN] Password supplied: {bool(password)}", flush=True)
+    print("[LOGIN] Starting attendance retrieval...", flush=True)
+
+    if not username or not password:
+        print("[LOGIN] Missing username or password; refusing portal request.", flush=True)
+        return render_dashboard(empty_attendance(), portal_error="login")
+
+    try:
+        subjects = get_attendance(username, password)
+    except PortalUnavailableError as e:
+        print("\nNIET PORTAL UNAVAILABLE\n", e, flush=True)
+        return render_dashboard(empty_attendance(), portal_error="unavailable")
+    except PortalLoginError as e:
+        print("\nNIET LOGIN FAILED\n", e, flush=True)
+        return render_dashboard(empty_attendance(), portal_error="login")
+    except Exception as e:
+        print("\nUnexpected portal error:\n", e, flush=True)
+        return render_dashboard(empty_attendance(), portal_error="unavailable")
+
+    if not subjects:
+        print("No attendance data was returned.", flush=True)
+        return render_dashboard(empty_attendance(), portal_error="unavailable")
+
+    state = build_attendance_state({"subjects": subjects})
+    attendance_data = {
+        "subjects": subjects,
+        "total_attended": state["portal"]["present"],
+        "total_absent": state["portal"]["absent"],
+        "total_classes": state["portal"]["total"],
+        "overall_percentage": state["portal"]["percentage"],
+    }
+
+    session["attendance_data"] = attendance_data
+    session["portal_username"] = username
+    save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
+    session["planner_loaded"] = False
+    session["planner_choice_made"] = False
+    session.pop("sessional_step", None)
+    session.pop("planner_target_attendance", None)
+    session.pop("planner_event_checked", None)
+    session.pop("pending_event", None)
+    session.pop("today_scenario_result", None)
+    session.pop("until_date_scenario", None)
+    session.pop("target_scenario", None)
+    session.pop("safe_leaves_scenario", None)
+
+    print("Website received:", len(subjects), "subjects", flush=True)
+    print(f"Portal attendance: {state['portal']['present']} / {state['portal']['total']}", flush=True)
+    print(f"Portal: {state['portal']['percentage']}%", flush=True)
+    print(f"Site: {state['site']['percentage']}%", flush=True)
+    print(f"Effective: {state['effective']['percentage']}%", flush=True)
+    print("Planner data is deferred until the user opens the planner.", flush=True)
+
+    return render_dashboard(attendance_data)
+
+
+@auth_bp.route("/sync-attendance", methods=["POST"], endpoint="sync_attendance")
+def sync_attendance():
+    """Live re-sync of student attendance directly from NIET ERP in ~150ms without re-login."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+    if not token:
+        return jsonify({"success": False, "error": "expired", "message": "Session expired. Please sign in again."}), 401
+
+    try:
+        new_subjects = refresh_portal_attendance(token)
+    except PortalLoginError as e:
+        return jsonify({"success": False, "error": "expired", "message": "College portal session expired. Please sign in again."}), 401
+    except PortalUnavailableError as e:
+        return jsonify({"success": False, "error": "unavailable", "message": str(e)}), 503
+    except Exception as e:
+        return jsonify({"success": False, "error": "failed", "message": f"Sync failed: {e}"}), 500
+
+    # Ensure details token remains intact on first record
+    if new_subjects and isinstance(new_subjects, list):
+        new_subjects[0]["_bunkmaster_subject_details_token"] = token
+
+    # Build fresh attendance state using standard calculation rules
+    state = build_attendance_state({"subjects": new_subjects})
+
+    # Update session attendance data
+    attendance_data = {
+        "subjects": new_subjects,
+        "total_attended": state["portal"]["present"],
+        "total_absent": state["portal"]["absent"],
+        "total_classes": state["portal"]["total"],
+        "overall_percentage": state["portal"]["percentage"],
+    }
+    session["attendance_data"] = attendance_data
+    session.pop("today_scenario_result", None)
+    session.pop("until_date_scenario", None)
+    session.pop("target_scenario", None)
+    session.pop("safe_leaves_scenario", None)
+    session.modified = True
+
+    # Compute margin / recovery pill details
+    eff_present = state["effective"]["present"]
+    eff_total = state["effective"]["total"]
+    eff_pct = state["effective"]["percentage"]
+    if eff_total > 0:
+        if eff_pct >= 75:
+            eff_margin = int((eff_present - 0.75 * eff_total) / 0.75)
+            margin_text = f"{eff_margin} can skip"
+            margin_type = "safe"
+        else:
+            eff_needed = int(math.ceil((0.75 * eff_total - eff_present) / 0.25))
+            margin_text = f"Need +{eff_needed}"
+            margin_type = "danger"
+    else:
+        margin_text = "0 can skip"
+        margin_type = "safe"
+
+    return jsonify({
+        "success": True,
+        "portal_present": state["portal"]["present"],
+        "portal_absent": state["portal"]["absent"],
+        "portal_total": state["portal"]["total"],
+        "portal_percentage": state["portal"]["percentage"],
+        "site_present": state["site"]["present"],
+        "site_total": state["site"]["total"],
+        "site_percentage": state["site"]["percentage"],
+        "effective_present": state["effective"]["present"],
+        "effective_total": state["effective"]["total"],
+        "effective_percentage": state["effective"]["percentage"],
+        "unmarked": state.get("unmarked", 0),
+        "is_safe": eff_pct >= 75,
+        "margin_text": margin_text,
+        "margin_type": margin_type,
+    })
+
+
+@auth_bp.route("/profile-photo", endpoint="profile_photo")
+def profile_photo():
+    """Serve the authenticated NIET profile photo to the dashboard."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+
+    if not token:
+        return ("", 404)
+
+    try:
+        body, content_type = get_profile_photo_response(token)
+    except PortalUnavailableError:
+        return ("", 404)
+
+    response = Response(body, mimetype=content_type.split(";")[0])
+    response.headers["Cache-Control"] = "private, max-age=1800"
+    response.headers["Vary"] = "Cookie"
+    return response
+
+
+@auth_bp.route("/sw.js", endpoint="service_worker")
+def service_worker():
+    """Serve the PWA service worker with root scope permissions."""
+    response = send_from_directory("static", "sw.js", mimetype="application/javascript")
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@auth_bp.route("/manifest.json", endpoint="pwa_manifest")
+def pwa_manifest():
+    """Serve the Web App Manifest for mobile PWA installation."""
+    response = send_from_directory("static", "manifest.json", mimetype="application/manifest+json")
+    response.headers["Cache-Control"] = "max-age=86400"
+    return response
+
+
+@auth_bp.route("/favicon.ico", endpoint="favicon")
+def favicon():
+    """Serve standard favicon for browser tabs."""
+    response = send_from_directory("static", "favicon.ico", mimetype="image/x-icon")
+    response.headers["Cache-Control"] = "max-age=86400"
+    return response
+
+
+@auth_bp.route("/logout", methods=["POST"], endpoint="logout")
+def logout():
+    """End the current BunkMaster login and discard saved portal state."""
+    attendance_data = get_user_attendance()
+    token = get_planner_token(attendance_data)
+
+    if token:
+        clear_portal_session(token)
+
+    session.clear()
+    return redirect("/")
+
+
+@auth_bp.route("/reset", endpoint="reset_session")
+def reset_session():
+    session.clear()
+    return render_dashboard(empty_attendance(), page="home")

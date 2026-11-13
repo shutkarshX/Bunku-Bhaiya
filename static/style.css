@@ -9775,6 +9775,131 @@ textarea:focus,
     50% { transform: scale(1.3); opacity: 0.65; }
 }
 
+/* Summary Header Actions & One-Tap Live Sync */
+.summary-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.attendance-sync-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 5px 13px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #b45309;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.attendance-sync-btn:hover {
+    background: #fde68a;
+    border-color: #f59e0b;
+    color: #92400e;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(245, 158, 11, 0.15);
+}
+
+.attendance-sync-btn:active {
+    transform: scale(0.97);
+}
+
+.attendance-sync-btn .sync-icon {
+    display: inline-block;
+    font-size: 13px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.attendance-sync-btn.syncing {
+    opacity: 0.8;
+    cursor: not-allowed;
+    background: #fef3c7 !important;
+}
+
+.attendance-sync-btn.syncing .sync-icon {
+    animation: syncRotate 0.75s linear infinite;
+}
+
+@keyframes syncRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.subject-header-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+/* Stat card live update glow */
+.stat-card.stat-card-synced {
+    animation: statGlowPulse 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes statGlowPulse {
+    0% {
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: none;
+        transform: scale(1);
+    }
+}
+
+/* Floating Live Sync Toast */
+.tein-sync-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.tein-sync-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.tein-sync-toast.success {
+    background: #064e3b;
+    border: 1px solid #059669;
+    color: #ecfdf5;
+}
+
+.tein-sync-toast.error {
+    background: #7f1d1d;
+    border: 1px solid #dc2626;
+    color: #fef2f2;
+}
+
 @media (max-width: 640px) {
     /* 1. Container & Spacing: Edge-to-edge breathing room with safe areas */
     .container {
@@ -9920,6 +10045,11 @@ textarea:focus,
     .attendance-status-badge {
         font-size: 11px !important;
         padding: 4px 9px !important;
+    }
+
+    .attendance-sync-btn {
+        font-size: 11.5px !important;
+        padding: 4px 10px !important;
     }
 
     /* 6. Metric Stat Cards: Compact, high-density 2-column grid */
