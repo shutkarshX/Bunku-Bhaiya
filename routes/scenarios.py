@@ -8,6 +8,7 @@ from bunk_calculator import (
     run_phase_1,
 )
 from helpers import (
+    empty_attendance,
     get_pending_event,
     get_planner_target,
     get_planner_token,
@@ -20,6 +21,7 @@ from helpers import (
     save_user_leaves,
 )
 from portal import (
+    PortalLoginError,
     PortalUnavailableError,
     get_today_attendance,
 )
@@ -41,17 +43,24 @@ def load_planner():
 
     if not token:
         return render_dashboard(
-            attendance_data,
-            portal_error="unavailable",
+            empty_attendance(),
+            portal_error="expired",
             page="what_if",
         )
 
     try:
         today_logged, remaining_today = get_today_attendance(token)
+    except PortalLoginError as e:
+        print("\nDeferred planner load session expired\n", e)
+        return render_dashboard(
+            empty_attendance(),
+            portal_error="expired",
+            page="what_if",
+        )
     except PortalUnavailableError as e:
         print("\nDeferred planner load failed\n", e)
         return render_dashboard(
-            attendance_data,
+            empty_attendance(),
             portal_error="unavailable",
             page="what_if",
         )
@@ -196,7 +205,7 @@ def what_if_page():
     """Show the What-If scenario selector and the selected scenario flow."""
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
-        return render_dashboard(attendance_data, page="home")
+        return render_dashboard(attendance_data, page="what_if")
 
     phase_1_result = None
     if (
@@ -222,7 +231,7 @@ def what_if_page():
 def until_date_scenario():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
-        return render_dashboard(attendance_data, portal_error="expired", page="home")
+        return render_dashboard(empty_attendance(), portal_error="expired", page="what_if")
     if not session.get("planner_loaded", False):
         return redirect("/what-if?scenario=until-date")
     if not session.get("planner_event_checked", False):
@@ -260,7 +269,7 @@ def until_date_scenario():
 def target_scenario():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
-        return render_dashboard(attendance_data, portal_error="expired", page="home")
+        return render_dashboard(empty_attendance(), portal_error="expired", page="what_if")
     if not session.get("planner_loaded", False):
         return redirect("/what-if?scenario=target")
     if not session.get("planner_event_checked", False):
@@ -277,7 +286,7 @@ def target_scenario():
 def safe_leaves_scenario():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
-        return render_dashboard(attendance_data, portal_error="expired", page="home")
+        return render_dashboard(empty_attendance(), portal_error="expired", page="what_if")
     if not session.get("planner_loaded", False):
         return redirect("/what-if?scenario=safe-leaves")
     if not session.get("planner_event_checked", False):

@@ -547,6 +547,17 @@ async function showSubjectAttendance(index) {
         const resp = await fetch(`/subject-details/${index}`);
         const data = await resp.json().catch(function() { return null; });
         if (!resp.ok || !data || !data.success) {
+            const isSessionExpired = resp.status === 401 || (data && data.error && (data.error.toLowerCase().includes("expired") || data.error.toLowerCase().includes("log in")));
+            if (isSessionExpired) {
+                loadingEl.innerHTML = `
+                    <div class="subject-expired-card" style="padding: 16px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; margin: 10px 0; text-align: center;">
+                        <div style="font-weight: 700; color: #9f1239; margin-bottom: 4px; font-size: 14px;">⏱️ College Session Expired</div>
+                        <div style="font-size: 13px; color: #881337; margin-bottom: 12px;">Your college portal session timed out. Sign in again to view lecture logs.</div>
+                        <a href="/login?next=subjects" class="attendance-button" style="display: inline-block; padding: 7px 18px; font-size: 13px; text-decoration: none;">Sign In Again</a>
+                    </div>
+                `;
+                return;
+            }
             const msg = (data && data.error) ? data.error : "Could not retrieve subject records from college ERP.";
             throw new Error(msg);
         }
@@ -964,9 +975,13 @@ document.addEventListener("DOMContentLoaded", function() {
     try {
         const saved = sessionStorage.getItem("tein_remembered_username");
         const rawUserInput = document.getElementById("manual-username");
-        if (saved && rawUserInput && !rawUserInput.value) {
-            rawUserInput.value = saved;
-            updateManualEmailPreview();
+        if (rawUserInput) {
+            if (saved && !rawUserInput.value) {
+                rawUserInput.value = saved;
+            }
+            if (rawUserInput.value) {
+                updateManualEmailPreview();
+            }
         }
     } catch(e) {}
 });

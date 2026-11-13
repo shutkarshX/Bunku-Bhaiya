@@ -34,7 +34,7 @@ def subjects_page():
     """Show subject-wise attendance using lazy on-demand details."""
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
-        return render_dashboard(attendance_data, page="home")
+        return render_dashboard(attendance_data, page="subjects")
 
     return render_dashboard(attendance_data, page="subjects")
 
