@@ -227,6 +227,19 @@
 
     </div>
 
+    <!-- ================================= -->
+    <!-- SESSION EXPIRED -->
+    <!-- ================================= -->
+
+    {% elif portal_error == "expired" %}
+
+    <div class="summary">
+        <h2>⏱️ Session Expired</h2>
+        <p>Your college portal session has expired due to inactivity. Please sign in again to sync attendance and calculate.</p>
+        <form action="/" method="GET">
+            <button type="submit" class="attendance-button">Sign In Again</button>
+        </form>
+    </div>
 
     <!-- ================================= -->
     <!-- LOGIN -->

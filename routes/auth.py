@@ -160,19 +160,30 @@ def sync_attendance():
     })
 
 
+DEFAULT_AVATAR_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="50" fill="#f8fafc"/>
+<circle cx="50" cy="38" r="18" fill="#94a3b8"/>
+<path d="M50 62 c-18 0 -32 10 -32 24 a50 50 0 0 0 64 0 c0 -14 -14 -24 -32 -24 z" fill="#94a3b8"/>
+</svg>"""
+
+
 @auth_bp.route("/profile-photo", endpoint="profile_photo")
 def profile_photo():
-    """Serve the authenticated NIET profile photo to the dashboard."""
+    """Serve the authenticated NIET profile photo to the dashboard, or fallback cleanly to default avatar."""
     attendance_data = get_user_attendance()
     token = get_planner_token(attendance_data)
 
     if not token:
-        return ("", 404)
+        resp = Response(DEFAULT_AVATAR_SVG, mimetype="image/svg+xml")
+        resp.headers["Cache-Control"] = "private, max-age=1800"
+        return resp
 
     try:
         body, content_type = get_profile_photo_response(token)
     except PortalUnavailableError:
-        return ("", 404)
+        resp = Response(DEFAULT_AVATAR_SVG, mimetype="image/svg+xml")
+        resp.headers["Cache-Control"] = "private, max-age=1800"
+        return resp
 
     response = Response(body, mimetype=content_type.split(";")[0])
     response.headers["Cache-Control"] = "private, max-age=1800"

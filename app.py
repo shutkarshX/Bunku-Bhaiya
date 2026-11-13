@@ -1,6 +1,7 @@
 import gzip
 import os
-from flask import Flask, request
+import secrets
+from flask import Flask, jsonify, request
 from werkzeug.routing.exceptions import BuildError
 
 from bunk_calculator import classes_to_leave_display
@@ -15,13 +16,18 @@ from routes import (
 def create_app():
     app = Flask(__name__)
 
-    app.secret_key = os.environ.get(
-        "SECRET_KEY",
-        "bunkmaster-local-dev-secret-key-replace-in-production",
-    )
+    # Secure secret key handling: use env var if provided, or generate a cryptographically strong random key
+    secret = os.environ.get("SECRET_KEY")
+    if not secret or secret == "bunkmaster-local-dev-secret-key-replace-in-production":
+        secret = secrets.token_hex(32)
+    app.secret_key = secret
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400  # 24 hours for static files
 
     app.jinja_env.globals["classes_to_leave_display"] = classes_to_leave_display
+
+    @app.route("/health")
+    def health_check():
+        return jsonify({"status": "ok", "service": "tein"}), 200
 
     # Register modular blueprints
     app.register_blueprint(dashboard_bp)

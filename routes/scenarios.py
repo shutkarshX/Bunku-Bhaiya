@@ -221,7 +221,9 @@ def what_if_page():
 @scenarios_bp.route("/scenario/until-date", methods=["POST"])
 def until_date_scenario():
     attendance_data = get_user_attendance()
-    if not attendance_data.get("subjects") or not session.get("planner_loaded", False):
+    if not attendance_data.get("subjects"):
+        return render_dashboard(attendance_data, portal_error="expired", page="home")
+    if not session.get("planner_loaded", False):
         return redirect("/what-if?scenario=until-date")
     if not session.get("planner_event_checked", False):
         return redirect("/what-if?scenario=until-date")
@@ -257,7 +259,9 @@ def until_date_scenario():
 @scenarios_bp.route("/scenario/target", methods=["POST"])
 def target_scenario():
     attendance_data = get_user_attendance()
-    if not attendance_data.get("subjects") or not session.get("planner_loaded", False):
+    if not attendance_data.get("subjects"):
+        return render_dashboard(attendance_data, portal_error="expired", page="home")
+    if not session.get("planner_loaded", False):
         return redirect("/what-if?scenario=target")
     if not session.get("planner_event_checked", False):
         return redirect("/what-if?scenario=target")
@@ -272,7 +276,9 @@ def target_scenario():
 @scenarios_bp.route("/scenario/safe-leaves", methods=["POST"])
 def safe_leaves_scenario():
     attendance_data = get_user_attendance()
-    if not attendance_data.get("subjects") or not session.get("planner_loaded", False):
+    if not attendance_data.get("subjects"):
+        return render_dashboard(attendance_data, portal_error="expired", page="home")
+    if not session.get("planner_loaded", False):
         return redirect("/what-if?scenario=safe-leaves")
     if not session.get("planner_event_checked", False):
         return redirect("/what-if?scenario=safe-leaves")
