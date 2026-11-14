@@ -238,24 +238,24 @@ DEFAULT_AVATAR_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100
 
 @auth_bp.route("/profile-photo", endpoint="profile_photo")
 def profile_photo():
-    """Serve the authenticated NIET profile photo to the dashboard, or fallback cleanly to default avatar."""
+    """Serve the authenticated NIET profile photo to the dashboard, or fallback cleanly to default avatar without blocking."""
     attendance_data = get_user_attendance()
-    token = ensure_active_portal_token(attendance_data)
+    token = get_planner_token(attendance_data)
 
-    if not token:
+    if not token or not is_portal_session_active(token):
         resp = Response(DEFAULT_AVATAR_SVG, mimetype="image/svg+xml")
         resp.headers["Cache-Control"] = "private, max-age=1800"
         return resp
 
     try:
         body, content_type = get_profile_photo_response(token)
-    except PortalUnavailableError:
+    except Exception:
         resp = Response(DEFAULT_AVATAR_SVG, mimetype="image/svg+xml")
         resp.headers["Cache-Control"] = "private, max-age=1800"
         return resp
 
     response = Response(body, mimetype=content_type.split(";")[0])
-    response.headers["Cache-Control"] = "private, max-age=1800"
+    response.headers["Cache-Control"] = "private, max-age=86400"
     response.headers["Vary"] = "Cookie"
     return response
 

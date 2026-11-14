@@ -162,26 +162,16 @@ def ensure_planner_initialized():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
         return
-    token = ensure_active_portal_token(attendance_data)
-    today_logged = 0
-    remaining_today = 0
-    if token:
-        try:
-            from portal import get_today_attendance
-            today_logged, remaining_today = get_today_attendance(token)
-        except Exception:
-            today_logged = 0
-            remaining_today = 0
 
     subjects = attendance_data.get("subjects") or []
     if subjects:
-        subjects[0]["_bunkmaster_today_logged"] = today_logged
-        subjects[0]["_bunkmaster_remaining_today"] = remaining_today
+        if "_bunkmaster_today_logged" not in subjects[0]:
+            subjects[0]["_bunkmaster_today_logged"] = 0
+            subjects[0]["_bunkmaster_remaining_today"] = 0
         attendance_data["subjects"] = subjects
         session["attendance_data"] = attendance_data
         session["planner_loaded"] = True
-        if remaining_today <= 0:
-            session["planner_event_checked"] = True
+        session["planner_event_checked"] = True
         session.modified = True
 
 
