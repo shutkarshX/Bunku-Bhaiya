@@ -34,6 +34,7 @@ def login_page():
 
 
 @auth_bp.route("/api/quick-relogin", methods=["POST"], endpoint="quick_relogin")
+@auth_bp.route("/quick-relogin", methods=["POST"])
 def quick_relogin():
     """Quick AJAX re-authentication when session expires without full page reload."""
     data = request.get_json(silent=True) or request.form or {}
@@ -292,7 +293,7 @@ def favicon():
     return response
 
 
-@auth_bp.route("/logout", methods=["POST"], endpoint="logout")
+@auth_bp.route("/logout", methods=["GET", "POST"], endpoint="logout")
 def logout():
     """End the current BunkMaster login and discard saved portal state."""
     attendance_data = get_user_attendance()

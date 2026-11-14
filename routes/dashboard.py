@@ -83,7 +83,7 @@ def attendance_by_date():
     attendance_data = get_user_attendance()
     token = ensure_active_portal_token(attendance_data)
     if not token:
-        return jsonify({"error": "Attendance session is not available."}), 404
+        return jsonify({"error": "Attendance session is not available.", "session_expired": True}), 401
     selected_date = request.args.get("date", "").strip()
     if not selected_date:
         return jsonify({"error": "Choose a date."}), 400
