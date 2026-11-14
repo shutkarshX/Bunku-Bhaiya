@@ -45,7 +45,9 @@ def subjects_page():
 def subject_details_endpoint(index):
     """Lazy-load attendance records for one subject on demand."""
     attendance_data = get_user_attendance()
-    token = ensure_active_portal_token(attendance_data)
+    token = get_planner_token(attendance_data)
+    if not token:
+        token = ensure_active_portal_token(attendance_data)
     if not token:
         return jsonify({"error": "The session has expired. Please log in again.", "expired": True}), 401
 
@@ -81,7 +83,9 @@ def subject_details_endpoint(index):
 def attendance_by_date():
     """Return date-specific attendance without changing planner state."""
     attendance_data = get_user_attendance()
-    token = ensure_active_portal_token(attendance_data)
+    token = get_planner_token(attendance_data)
+    if not token:
+        token = ensure_active_portal_token(attendance_data)
     if not token:
         return jsonify({"error": "Attendance session is not available.", "session_expired": True}), 401
     selected_date = request.args.get("date", "").strip()
