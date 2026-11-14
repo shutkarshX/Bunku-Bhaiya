@@ -23,8 +23,8 @@ def create_app():
         secret = "tein-production-secure-session-key-v2-niet-portal-auth-2026"
     app.secret_key = secret
 
-    # Session persistence (7-day college week for Remember Me)
-    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
+    # Session persistence (30-day semester persistence so students don't get logged out)
+    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400  # 24 hours for static files

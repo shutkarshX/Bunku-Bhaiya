@@ -2,9 +2,11 @@ import math
 from flask import Blueprint, Response, jsonify, redirect, request, send_from_directory, session
 
 from attendance_state import build_attendance_state
+from crypto_utils import encrypt_credential
 from helpers import (
     DEFAULT_SELECTED_LEAVES,
     empty_attendance,
+    ensure_active_portal_token,
     get_planner_token,
     get_user_attendance,
     render_dashboard,
@@ -64,9 +66,8 @@ def quick_relogin():
 
     session["attendance_data"] = attendance_data
     session["portal_username"] = username
-    if "remember_me" in data:
-        rem_val = data.get("remember_me")
-        session.permanent = bool(rem_val and str(rem_val).strip().lower() in ("true", "1", "on", "yes"))
+    session["portal_auth_enc"] = encrypt_credential(password)
+    session.permanent = True
     session.modified = True
 
     return jsonify({"success": True, "message": "Re-authenticated successfully."})
@@ -115,9 +116,8 @@ def get_attendance_page():
 
     session["attendance_data"] = attendance_data
     session["portal_username"] = username
-    remember_val = request.form.get("remember_me")
-    # Form checkbox sends "true" or "on" if checked; sends nothing (None) if unchecked
-    session.permanent = bool(remember_val and str(remember_val).strip().lower() in ("true", "1", "on", "yes"))
+    session["portal_auth_enc"] = encrypt_credential(password)
+    session.permanent = True
     save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
     session["planner_loaded"] = False
     session["planner_choice_made"] = False
@@ -151,14 +151,21 @@ def get_attendance_page():
 def sync_attendance():
     """Live re-sync of student attendance directly from NIET ERP in ~150ms without re-login."""
     attendance_data = get_user_attendance()
-    token = get_planner_token(attendance_data)
+    token = ensure_active_portal_token(attendance_data)
     if not token:
         return jsonify({"success": False, "error": "expired", "message": "Session expired. Please sign in again."}), 401
 
     try:
         new_subjects = refresh_portal_attendance(token)
-    except PortalLoginError as e:
-        return jsonify({"success": False, "error": "expired", "message": "College portal session expired. Please sign in again."}), 401
+    except PortalLoginError:
+        # If token was invalidated by ERP, re-auth on their behalf once
+        token = ensure_active_portal_token(None)
+        if not token:
+            return jsonify({"success": False, "error": "expired", "message": "College portal session expired. Please sign in again."}), 401
+        try:
+            new_subjects = refresh_portal_attendance(token)
+        except Exception as e:
+            return jsonify({"success": False, "error": "failed", "message": f"Sync failed: {e}"}), 500
     except PortalUnavailableError as e:
         return jsonify({"success": False, "error": "unavailable", "message": str(e)}), 503
     except Exception as e:
@@ -233,7 +240,7 @@ DEFAULT_AVATAR_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100
 def profile_photo():
     """Serve the authenticated NIET profile photo to the dashboard, or fallback cleanly to default avatar."""
     attendance_data = get_user_attendance()
-    token = get_planner_token(attendance_data)
+    token = ensure_active_portal_token(attendance_data)
 
     if not token:
         resp = Response(DEFAULT_AVATAR_SVG, mimetype="image/svg+xml")

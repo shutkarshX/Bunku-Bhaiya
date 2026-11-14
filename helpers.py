@@ -13,7 +13,10 @@ from bunk_calculator import (
     CHECKPOINTS,
     days_and_classes_to_classes,
 )
+from crypto_utils import decrypt_credential, encrypt_credential
 from portal import (
+    PortalLoginError,
+    PortalUnavailableError,
     get_portal_profile,
     get_subject_details,
     is_portal_session_active,
@@ -97,6 +100,89 @@ def get_planner_token(attendance_data):
     if not subjects:
         return None
     return subjects[0].get("_bunkmaster_subject_details_token")
+
+
+def ensure_active_portal_token(attendance_data=None):
+    """Ensure there is an active portal session token in memory.
+    If the in-memory token expired or server restarted, attempt silent background re-login
+    on the student's behalf using the encrypted credential stored in the session cookie.
+    """
+    if attendance_data is None:
+        attendance_data = get_user_attendance()
+
+    token = get_planner_token(attendance_data)
+    if token and is_portal_session_active(token):
+        return token
+
+    # Token is inactive, expired, or missing. Check if we have saved credentials to sign in on their behalf!
+    username = session.get("portal_username")
+    enc_pw = session.get("portal_auth_enc")
+
+    if not username or not enc_pw:
+        return None
+
+    password = decrypt_credential(enc_pw)
+    if not password:
+        return None
+
+    try:
+        print(f"[AUTO-AUTH] College portal session inactive. Silently signing in on behalf of {username}...", flush=True)
+        from portal import get_attendance
+        new_subjects = get_attendance(username, password)
+        if new_subjects:
+            state = build_attendance_state({"subjects": new_subjects})
+            updated_data = {
+                "subjects": new_subjects,
+                "total_attended": state["portal"]["present"],
+                "total_absent": state["portal"]["absent"],
+                "total_classes": state["portal"]["total"],
+                "overall_percentage": state["portal"]["percentage"],
+            }
+            session["attendance_data"] = updated_data
+            session.modified = True
+            new_token = new_subjects[0].get("_bunkmaster_subject_details_token")
+            print(f"[AUTO-AUTH] Successfully re-authenticated on behalf of {username}! New token: {new_token}", flush=True)
+            return new_token
+    except PortalLoginError as ple:
+        print(f"[AUTO-AUTH] Silent login failed (password changed or invalid): {ple}", flush=True)
+        session.pop("portal_auth_enc", None)
+        session.modified = True
+        return None
+    except Exception as err:
+        print(f"[AUTO-AUTH] Unexpected error during silent login: {err}", flush=True)
+        return None
+
+    return None
+
+
+def ensure_planner_initialized():
+    """Ensure the planner is initialized so calculations can run immediately without manual load attendance step."""
+    if session.get("planner_loaded", False):
+        return
+    attendance_data = get_user_attendance()
+    if not attendance_data.get("subjects"):
+        return
+    token = ensure_active_portal_token(attendance_data)
+    today_logged = 0
+    remaining_today = 0
+    if token:
+        try:
+            from portal import get_today_attendance
+            today_logged, remaining_today = get_today_attendance(token)
+        except Exception:
+            today_logged = 0
+            remaining_today = 0
+
+    subjects = attendance_data.get("subjects") or []
+    if subjects:
+        subjects[0]["_bunkmaster_today_logged"] = today_logged
+        subjects[0]["_bunkmaster_remaining_today"] = remaining_today
+        attendance_data["subjects"] = subjects
+        session["attendance_data"] = attendance_data
+        session["planner_loaded"] = True
+        if remaining_today <= 0:
+            session["planner_event_checked"] = True
+        session.modified = True
 
 
 def get_dashboard_step(phase_1_result):

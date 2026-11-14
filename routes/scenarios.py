@@ -10,6 +10,8 @@ from bunk_calculator import (
 from helpers import (
     DEFAULT_SELECTED_LEAVES,
     empty_attendance,
+    ensure_active_portal_token,
+    ensure_planner_initialized,
     get_pending_event,
     get_planner_target,
     get_planner_token,
@@ -43,7 +45,7 @@ def load_planner():
     if not attendance_data.get("subjects"):
         return render_dashboard(empty_attendance(), page="what_if")
 
-    token = get_planner_token(attendance_data)
+    token = ensure_active_portal_token(attendance_data)
     today_logged = 0
     remaining_today = 0
 
@@ -173,11 +175,13 @@ def planner_target():
 def today_scenario():
     """Calculate a planning-only projection for today's remaining classes."""
     attendance_data = get_user_attendance()
-    if not attendance_data.get("subjects") or not session.get("planner_loaded", False):
+    if not attendance_data.get("subjects"):
         return redirect("/what-if?scenario=today")
 
+    ensure_planner_initialized()
     if not session.get("planner_event_checked", False):
-        return redirect("/what-if?scenario=today")
+        session["planner_event_checked"] = True
+
     result = calculate_today_scenario(
         attendance_data,
         get_pending_event(),
@@ -195,6 +199,8 @@ def what_if_page():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
         return render_dashboard(attendance_data, page="what_if")
+
+    ensure_planner_initialized()
 
     phase_1_result = None
     if (
@@ -221,10 +227,9 @@ def until_date_scenario():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
         return render_dashboard(empty_attendance(), portal_error="expired", page="what_if")
-    if not session.get("planner_loaded", False):
-        return redirect("/what-if?scenario=until-date")
+    ensure_planner_initialized()
     if not session.get("planner_event_checked", False):
-        return redirect("/what-if?scenario=until-date")
+        session["planner_event_checked"] = True
 
     try:
         plan = json.loads(request.form.get("plan", "{}") or "{}")
@@ -259,10 +264,9 @@ def target_scenario():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
         return render_dashboard(empty_attendance(), portal_error="expired", page="what_if")
-    if not session.get("planner_loaded", False):
-        return redirect("/what-if?scenario=target")
+    ensure_planner_initialized()
     if not session.get("planner_event_checked", False):
-        return redirect("/what-if?scenario=target")
+        session["planner_event_checked"] = True
     pending_event = get_pending_event()
     raw_target = request.form.get("target_attendance", 75)
     result = calculate_target_scenario(attendance_data, pending_event, raw_target)
@@ -276,10 +280,9 @@ def safe_leaves_scenario():
     attendance_data = get_user_attendance()
     if not attendance_data.get("subjects"):
         return render_dashboard(empty_attendance(), portal_error="expired", page="what_if")
-    if not session.get("planner_loaded", False):
-        return redirect("/what-if?scenario=safe-leaves")
+    ensure_planner_initialized()
     if not session.get("planner_event_checked", False):
-        return redirect("/what-if?scenario=safe-leaves")
+        session["planner_event_checked"] = True
     result = calculate_safe_leaves_scenario(
         attendance_data,
         get_pending_event(),

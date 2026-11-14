@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, redirect, request
 
 from helpers import (
+    ensure_active_portal_token,
     get_planner_token,
     get_user_attendance,
     render_dashboard,
@@ -44,7 +45,7 @@ def subjects_page():
 def subject_details_endpoint(index):
     """Lazy-load attendance records for one subject on demand."""
     attendance_data = get_user_attendance()
-    token = get_planner_token(attendance_data)
+    token = ensure_active_portal_token(attendance_data)
     if not token:
         return jsonify({"error": "The session has expired. Please log in again.", "expired": True}), 401
 
@@ -55,8 +56,19 @@ def subject_details_endpoint(index):
             "subject_name": detail.get("subject_name", ""),
             "records": detail.get("records", []),
         })
-    except PortalLoginError as e:
-        return jsonify({"error": str(e), "expired": True}), 401
+    except PortalLoginError:
+        token = ensure_active_portal_token(None)
+        if token:
+            try:
+                detail = get_single_subject_detail(token, index)
+                return jsonify({
+                    "success": True,
+                    "subject_name": detail.get("subject_name", ""),
+                    "records": detail.get("records", []),
+                })
+            except Exception:
+                pass
+        return jsonify({"error": "The session has expired. Please log in again.", "expired": True}), 401
     except PortalUnavailableError as e:
         if "no longer available" in str(e).lower() or "log in again" in str(e).lower():
             return jsonify({"error": str(e), "expired": True}), 401
@@ -69,7 +81,7 @@ def subject_details_endpoint(index):
 def attendance_by_date():
     """Return date-specific attendance without changing planner state."""
     attendance_data = get_user_attendance()
-    token = get_planner_token(attendance_data)
+    token = ensure_active_portal_token(attendance_data)
     if not token:
         return jsonify({"error": "Attendance session is not available."}), 404
     selected_date = request.args.get("date", "").strip()
@@ -78,6 +90,12 @@ def attendance_by_date():
     try:
         return jsonify(get_attendance_for_date(token, selected_date))
     except PortalLoginError as error:
+        token = ensure_active_portal_token(None)
+        if token:
+            try:
+                return jsonify(get_attendance_for_date(token, selected_date))
+            except Exception:
+                pass
         return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
     except ValueError as error:
         return jsonify({"error": str(error)}), 400
@@ -93,7 +111,7 @@ def attendance_by_date():
 def today_attendance():
     """Return today's journey or the previous teaching day's history."""
     attendance_data = get_user_attendance()
-    token = get_planner_token(attendance_data)
+    token = ensure_active_portal_token(attendance_data)
     if not token:
         return jsonify({"error": "Attendance session is not available.", "session_expired": True}), 401
     try:
@@ -101,6 +119,14 @@ def today_attendance():
             return jsonify(get_previous_teaching_day(token))
         return jsonify(get_today_attendance_details(token))
     except PortalLoginError as e:
+        token = ensure_active_portal_token(None)
+        if token:
+            try:
+                if request.args.get("date") == "previous":
+                    return jsonify(get_previous_teaching_day(token))
+                return jsonify(get_today_attendance_details(token))
+            except Exception:
+                pass
         return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
     except PortalUnavailableError as e:
         print("\nAttendance journey load failed\n", e)
