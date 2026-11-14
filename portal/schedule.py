@@ -317,6 +317,8 @@ def load_today_schedule(details_token, target_date=None):
             )
             if timetable_payload is not None:
                 print(f"[FAST API] Timetable retrieved via direct HTTP in ~40ms.", flush=True)
+        except PortalLoginError:
+            raise
         except Exception as e:
             print("Direct HTTP timetable warning (falling back to browser):", e, flush=True)
 
@@ -405,7 +407,9 @@ def get_today_attendance_details(details_token, target_date=None):
     # Step 1: Timetable First (~40ms)
     try:
         schedule = load_today_schedule(details_token, target_date)
-    except (PortalUnavailableError, PortalLoginError) as error:
+    except PortalLoginError:
+        raise
+    except PortalUnavailableError as error:
         print(f"Timetable unavailable for {target_date.isoformat()}; will fallback to existing records: {error}", flush=True)
         schedule = []
 

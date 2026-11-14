@@ -49,11 +49,27 @@ def _http_get_json(url, params=None, cookies=None, timeout=15):
                 cookies=cookies or {},
                 headers=DEFAULT_HTTP_HEADERS,
                 timeout=timeout,
+                allow_redirects=False,
             )
+            # Fast fail on login redirect (~30ms) instead of hanging or falling back to heavy browser
+            if resp.status_code in (301, 302, 303, 307):
+                loc = resp.headers.get("Location", "")
+                if "login" in loc.lower() or "j_spring" in loc.lower() or "auth" in loc.lower():
+                    raise PortalLoginError("College portal session expired.")
+                resp = requests.get(loc, cookies=cookies or {}, headers=DEFAULT_HTTP_HEADERS, timeout=timeout)
+
+            if resp.status_code in (401, 403):
+                raise PortalLoginError("College portal session expired.")
+
             if resp.status_code == 200:
+                first_chunk = resp.text[:300].lower()
+                if "<html" in first_chunk and ("login" in first_chunk or "username" in first_chunk or "password" in first_chunk):
+                    raise PortalLoginError("College portal session expired.")
                 return resp.json()
             print(f"[FAST API] GET {url} returned HTTP {resp.status_code}", flush=True)
             return None
+        except PortalLoginError:
+            raise
         except Exception as e:
             print(f"[FAST API] requests.get error for {url}: {e}", flush=True)
             return None

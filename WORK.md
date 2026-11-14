@@ -158,6 +158,7 @@ Student clicks the `[Today]` tab on the Daily Journey card to see their classes 
 
 #### Inactive Session & Error Handling
 - **Never Stuck on Loading:** If the fetch fails, the date badge is immediately restored to `Today` (or `Previous Day`), eliminating any permanent "Loading..." display.
+- **Fast-Fail Direct HTTP (< 50ms):** Direct HTTP immediately detects HTTP 302 login redirects from NIET ERP and fails fast with `PortalLoginError`. It never launches a heavy headless Chromium browser when a session cookie is simply expired, ensuring the Reconnect card appears in under 0.2s.
 - **Prioritizing Reconnect Over Blind Retry:** When the college ERP session is expired or unavailable, the card renders the **`[⚡ Reconnect Portal]`** card with a secondary `[↻ Retry]` option.
 - **Automatic Re-Trigger:** Tapping Reconnect Portal opens the Quick Re-login modal. Once reconnected, it **automatically re-triggers the journey fetch** and populates today's timetable immediately with 0 extra clicks.
 
