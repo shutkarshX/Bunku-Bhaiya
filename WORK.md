@@ -156,6 +156,11 @@ Student clicks the `[Today]` tab on the Daily Journey card to see their classes 
 - Stats row displays: `X Present · Y Absent · Z Remaining`.
 - Toggle button: `[View journey details]` expands the mascot timeline showing every period, subject name, time, and status badge.
 
+#### Inactive Session & Error Handling
+- **Never Stuck on Loading:** If the fetch fails, the date badge is immediately restored to `Today` (or `Previous Day`), eliminating any permanent "Loading..." display.
+- **Prioritizing Reconnect Over Blind Retry:** When the college ERP session is expired or unavailable, the card renders the **`[⚡ Reconnect Portal]`** card with a secondary `[↻ Retry]` option.
+- **Automatic Re-Trigger:** Tapping Reconnect Portal opens the Quick Re-login modal. Once reconnected, it **automatically re-triggers the journey fetch** and populates today's timetable immediately with 0 extra clicks.
+
 ---
 
 ### Step 4: Daily Journey — Clicking `[Previous Day]` (`GET /today-attendance?date=previous`)
@@ -481,7 +486,8 @@ Appears if the college ERP session expired and the student did not use "Remember
    - Fast direct HTTP auth to NIET ERP (~300ms).
    - If Remember Me is checked, saves `session["portal_auth_enc"]`.
    - Updates session token in memory.
-   - Silently closes modal and immediately resumes the action (Sync Live or loading data) with zero lost context!
+   - Flips top session badge to `Session Active` (green dot).
+   - Silently closes modal and **automatically re-triggers the active action** (syncs live or re-loads the active Today/Previous journey) with zero lost context!
 
 ---
 

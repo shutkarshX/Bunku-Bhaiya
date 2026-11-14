@@ -375,45 +375,33 @@ async function loadAttendanceJourney(url, isPrevious) {
             return;
         }
 
-        const errText = (loadError && loadError.message) ? loadError.message.toLowerCase() : "";
-        if (errText.includes("expired") || errText.includes("log in") || errText.includes("session")) {
-            updateSessionBadge(false);
-            error.innerHTML = `
-                <div class="journey-expired-card">
-                    <div class="journey-expired-left">
-                        <span class="journey-expired-icon">🔒</span>
-                        <div class="journey-expired-text">
-                            <strong>College Portal Session Expired</strong>
-                            <p>Reconnect your session to view timetable &amp; marked classes.</p>
-                        </div>
+        // Prefer Reconnect Portal as primary action with a secondary quick retry link
+        const retryFn = isPrevious ? "loadPreviousTeachingDay()" : "loadTodayAttendance()";
+        updateSessionBadge(false);
+        error.innerHTML = `
+            <div class="journey-expired-card">
+                <div class="journey-expired-left">
+                    <span class="journey-expired-icon">🔒</span>
+                    <div class="journey-expired-text">
+                        <strong>College Portal Connection Inactive</strong>
+                        <p>Reconnect your session to view live timetable &amp; marked classes.</p>
                     </div>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                     <button type="button" onclick="openQuickReloginModal()" class="journey-reconnect-btn" title="Tap to sign in with college portal">
                         <span class="sync-icon">⚡</span>
                         <span>Reconnect Portal</span>
                     </button>
-                </div>`;
-            result.hidden = true;
-            error.hidden = false;
-            error.style.transition = "opacity 0.22s ease";
-            error.style.opacity = "1";
-            currentLoadedJourneyTab = requestedTab;
-            scrollElementIntoComfortableView(card || error);
-            return;
-        }
-
-        const retryFn = isPrevious ? "loadPreviousTeachingDay()" : "loadTodayAttendance()";
-        error.innerHTML = `
-            <div class="today-attendance-error-box">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <span class="error-box-icon">⚠️</span>
-                    <span>${escapeTodayAttendanceText(loadError.message || "Attendance journey could not be loaded.")}</span>
+                    <button type="button" onclick="${retryFn}" class="attendance-button" style="padding: 6px 12px; font-size: 12px; background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); color: inherit;" title="Retry connection without credentials">
+                        <span>↻ Retry</span>
+                    </button>
                 </div>
-                <button type="button" class="attendance-button" style="margin-top: 10px; padding: 6px 16px; font-size: 13px;" onclick="${retryFn}">Retry</button>
             </div>`;
         result.hidden = true;
         error.hidden = false;
         error.style.transition = "opacity 0.22s ease";
         error.style.opacity = "1";
+        currentLoadedJourneyTab = requestedTab;
         scrollElementIntoComfortableView(card || error);
     } finally {
         stopUniversalLoading(null);
@@ -1846,8 +1834,10 @@ async function refreshLiveAttendance() {
             TeinLibrary.clearSubjects();
         }
 
-        // Reload daily journey card with freshly synced timetable & marked classes
-        if (typeof loadTodayAttendance === "function") {
+        // Reload active daily journey tab with freshly synced timetable & marked classes
+        if (currentLoadedJourneyTab === "previous" && typeof loadPreviousTeachingDay === "function") {
+            loadPreviousTeachingDay().catch(function() {});
+        } else if (typeof loadTodayAttendance === "function") {
             loadTodayAttendance().catch(function() {});
         }
 
