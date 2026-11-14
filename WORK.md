@@ -4,34 +4,39 @@
 
 ---
 
-## 1. System Architecture: The Granular Data "Library"
+## 1. System Architecture: The Client-Side Granular "Library" (`localStorage`)
 
-Instead of monolithic full-semester dumps, TEIN operates on an in-memory **Session-Scoped Library**:
+Instead of monolithic full-semester dumps or keeping heavy user data in server RAM, TEIN operates on a **Client-Side Granular Library** stored directly in the student's browser `localStorage`:
 
 ```
                                 [NIET College ERP]
                                         │
+                         [TEIN Server: Lean Gateway]
+                                        │
            ┌────────────────────────────┴────────────────────────────┐
            ▼                                                         ▼
    [Summary Layer]                                      [Granular Subject Library]
-• Portal Present (P)                                    _SUBJECT_CACHE = {
-• Portal Absent (A)                                        subject_id: {
-• Freeze / Unmarked (U)                                       name,
-• Overall % & Subject %                                       records: [date, time, status, count]
-(Saved in session cookie on login)                         }
-                                                        }
-                                                        _SCHEDULE_CACHE = {
-                                                           date_iso: [timetable slots]
+• Portal Present (P)                                    localStorage: tein_library_{username} = {
+• Portal Absent (A)                                       subjects: {
+• Freeze / Unmarked (U)                                     [subject_id]: { name, records: [...], updated_at }
+• Overall % & Subject %                                   },
+(Saved in session cookie & localStorage)                  journey: {
+                                                            [date_iso]: { journey_data, updated_at }
+                                                          },
+                                                          meta: { last_sync }
                                                         }
 ```
 
 ### Core Invariants
 1. **Lightweight Login:** Login retrieves only the summary table. Never fetch heavy subject lecture logs on initial login.
-2. **Never Calculate in Today's Journey:** Today's Journey is a real-time status viewer only. It never calculates What-If projections or bunk math.
-3. **Never Invent Data:** Timetable slots and subject periods are never fabricated. Missing attendance records are never classified as Absent.
-4. **Historical Isolation:** Historical lookups (Previous Day, Date Search) are strictly display-only and must never alter today's planning state.
-5. **Granular On-Demand Deposits:** Every API call either reads from the Library or deposits into it. Nothing is ever re-fetched if it already exists in the Library.
-6. **Data vs. Viewpoint Isolation:** The underlying data in the Library is shared seamlessly across the entire app, but each page's **UI viewpoint** opens clean and fresh (no sticky open drawers, half-scrolled cards, or dirty UI state carried over between pages).
+2. **Client-Owned Library (`localStorage`):** The student's device holds their granular Library in `localStorage`. The server remains a lean, stateless gateway and does not store per-user lecture history in Python memory.
+3. **Instant 0.0ms Reads:** If a subject or journey date is already present in `localStorage` and fresh (< 15 mins TTL), the UI reads and renders it instantly with **0 server requests**.
+4. **Granular On-Demand Deposits:** When a subject or date is missing (cache miss) or stale, the client requests only that specific item from the server. The server fetches it from NIET ERP, returns JSON, and the client deposits it into `localStorage`.
+5. **Sync Live Updates:** On clicking Sync Live, fresh data from ERP replaces the old records in `localStorage` one-by-one.
+6. **Never Calculate in Today's Journey:** Today's Journey is a real-time status viewer only. It never calculates What-If projections or bunk math.
+7. **Never Invent Data:** Timetable slots and subject periods are never fabricated. Missing attendance records are never classified as Absent.
+8. **Historical Isolation:** Historical lookups (Previous Day, Date Search) are strictly display-only and must never alter today's planning state.
+9. **Data vs. Viewpoint Isolation:** The underlying data in the Library is shared seamlessly across the entire app, but each page's **UI viewpoint** opens clean and fresh (no sticky open drawers, half-scrolled cards, or dirty UI state carried over between pages).
 
 ---
 
@@ -110,14 +115,18 @@ Student lands on `/` immediately after login, or by clicking **Home** in the nav
 Student clicks the `[Today]` tab on the Daily Journey card to see their classes today.
 
 #### Frontend Working (`static/js/dashboard.js:loadTodayAttendance`)
-- Switches tab highlight to `[Today]`.
-- Sets date badge to *Loading...*.
-- Sends `GET /today-attendance` with `signal: journeyAbortController.signal`.
+1. **Client-Side Library Check (`localStorage`):**
+   - Checks `localStorage` for `tein_library_{user}.journey[today_iso]`.
+   - **Hit (< 15 min TTL):** Renders the timeline and stats **instantly in 0.0ms with 0 server requests**!
+2. **On Cache Miss or Stale:**
+   - Switches tab highlight to `[Today]`.
+   - Sets date badge to *Loading...*.
+   - Sends `GET /today-attendance` with `signal: journeyAbortController.signal`.
+   - On response: deposits result into `localStorage` (`journey[today_iso]`) with timestamp and renders.
 
 #### Backend Working (`routes/dashboard.py:today_attendance` $\rightarrow$ `portal/schedule.py:get_today_attendance_details`)
 1. **Cache Check:**
-   - Checks `_TODAY_ATTENDANCE_CACHE[(token, today_iso)]`.
-   - If present $\rightarrow$ returns immediately in **0ms**!
+   - Checks server-side memory cache if warm. If present $\rightarrow$ returns immediately in **0ms**!
 2. **Step 3.1 — Fetch Timetable First (~40ms):**
    - Calls NIET timetable endpoint:
      `GET /stu_getTodaysScheduleForStudentLoggedIn.json?date=Nov 14,2026`
@@ -125,10 +134,10 @@ Student clicks the `[Today]` tab on the Daily Journey card to see their classes 
    - Extracts the **distinct subject IDs** scheduled for today (typically 2 to 4 subjects out of 8–10 total).
 3. **Step 3.2 — Targeted Subject Fetch (~100ms):**
    - For each distinct subject ID scheduled today:
-     - Is it already in the Library (`_SUBJECT_CACHE[subject_id]`)?
+     - Is it already in the Library?
        - **YES:** Reuse cached records in 0ms.
        - **NO:** Fetch lecture records for that subject via direct HTTP worker (`/stu_getSubjectWiseStudentAttendance.json`).
-       - Deposit into Library (`_SUBJECT_CACHE[subject_id]`).
+       - Deposit into Library.
 4. **Step 3.3 — Slot Status Classification:**
    For each scheduled period in today's timetable:
    - Check if a lecture record exists for this subject on today's date matching the time slot:
@@ -138,8 +147,7 @@ Student clicks the `[Today]` tab on the Daily Journey card to see their classes 
      - Compare slot end time with current clock time:
        - **Unmarked:** Slot end time has **already passed** $\rightarrow$ `status: "unknown"`, label: `Unmarked` (held but attendance not posted yet / free period / frozen).
        - **Upcoming:** Slot start/end time is **in the future** $\rightarrow$ `status: "unknown"`, label: `Upcoming` (`⏳ Upcoming`).
-5. **Step 3.4 — Store in Cache:**
-   - Deposits the derived journey object into `_TODAY_ATTENDANCE_CACHE[(token, today_iso)]`.
+5. **Step 3.4 — Store and Return:**
    - Returns JSON: `{ date, is_today: true, date_display, present, absent, logged, remaining, classes, schedule }`.
    - **Crucial Rule:** No What-If bunk math or scenario projections are forced here. Pure live schedule & status.
 
@@ -156,16 +164,21 @@ Student clicks the `[Today]` tab on the Daily Journey card to see their classes 
 Student clicks the `[Previous Day]` tab to see what happened on the previous teaching day.
 
 #### Frontend Working (`static/js/dashboard.js:loadPreviousTeachingDay`)
-- Switches tab highlight to `[Previous Day]`.
-- Sends `GET /today-attendance?date=previous`.
+1. **Client-Side Library Check (`localStorage`):**
+   - Checks `localStorage` for `tein_library_{user}.journey["previous"]`.
+   - **Hit (< 15 min TTL):** Renders the timeline and stats **instantly in 0.0ms with 0 server requests**!
+2. **On Cache Miss or Stale:**
+   - Switches tab highlight to `[Previous Day]`.
+   - Sends `GET /today-attendance?date=previous`.
+   - On response: deposits result into `localStorage` (`journey["previous"]`) with timestamp and renders.
 
 #### Backend Working (`routes/dashboard.py:today_attendance` $\rightarrow$ `portal/schedule.py:get_previous_teaching_day`)
 1. **Cache Check:**
-   - Checks `_TODAY_ATTENDANCE_CACHE[(token, "previous")]`. If present $\rightarrow$ returns in **0ms**.
+   - Checks server memory cache. If present $\rightarrow$ returns in **0ms**.
 2. **Finding the Previous Teaching Day:**
    - Needs to find the latest teaching date before today with recorded attendance: $\text{target\_date} = \max(\text{recorded\_dates} < \text{today})$.
    - Checks the Library for all subjects:
-     - Any subjects missing from `_SUBJECT_CACHE`? Fetch only the missing subjects.
+     - Any subjects missing? Fetch only the missing subjects.
      - **Massive Win:** The Library now contains **100% of all subjects**!
 3. **Retrieving the Past Journey:**
    - Calls `load_today_schedule(token, target_date)` for that past date.
@@ -174,9 +187,7 @@ Student clicks the `[Previous Day]` tab to see what happened on the previous tea
 4. **Historical Isolation Invariant (`Mind.md` Section 13):**
    - The Previous Day view is **DISPLAY-ONLY HISTORY**.
    - It **never mutates today's planner state**, today's remaining classes, or What-If calculations.
-5. **Caches and Returns:**
-   - Caches in `_TODAY_ATTENDANCE_CACHE[(token, "previous")]`.
-   - Returns JSON.
+5. **Returns JSON to client.**
 
 #### Frontend Presentation
 - Date badge updates to past date (e.g. `Friday, 13 November 2026`).
@@ -212,11 +223,10 @@ Student was on another page (e.g. Subjects, What-If, Clubs) and clicks **Home** 
 
 | Item | Storage Location | When It Is Created / Populated | When It Is Cleared / Reset | Reused By |
 |---|---|---|---|---|
-| **Summary Table ($P, A, U, \%$)** | `session["attendance_data"]` (Flask cookie) | On Login (`POST /get-attendance`) | On Logout (`/logout`) or Sync Live | Home cards, Subjects table, What-If baseline |
-| **Profile Photo Bytes** | `_PROFILE_PHOTO_CACHE[token]` (Server RAM) | On Login | On Logout or Session Expire | Home avatar, Top nav menu |
-| **Subject Library (`_SUBJECT_CACHE`)** | Server memory keyed by `subject_id` | Granularly when a subject is fetched (Today, Previous, or Drawer) | On Logout or Sync Live | Shared by Today, Previous Day, Subject Drawers, Date Search, What-If |
-| **Timetable Cache (`_SCHEDULE_CACHE`)** | Server memory keyed by `(token, date_iso)` | When timetable endpoint is called for a date | On Logout or Sync Live | Reused if the same date's journey is requested again |
-| **Today Journey Cache** | `_TODAY_ATTENDANCE_CACHE[(token, date)]` | First time `[Today]` or `[Previous Day]` is clicked | On Logout or Sync Live | Instant 0ms re-render on repeated clicks |
+| **Summary Table ($P, A, U, \%$)** | `session["attendance_data"]` (Flask cookie) & `localStorage` | On Login (`POST /get-attendance`) | On Logout (`/logout`) or updated on Sync Live | Home cards, Subjects table, What-If baseline |
+| **Profile Photo Bytes** | `_PROFILE_PHOTO_CACHE[token]` (Server RAM) / browser cache | On Login | On Logout or Session Expire | Home avatar, Top nav menu |
+| **Subject Library** | Browser `localStorage` (`tein_library_{user}.subjects`) | Granularly when a subject is viewed (Today, Previous, or Drawer) | Replaced on Sync Live or cleared on Logout | Shared by Today, Previous Day, Subject Drawers, Date Search, What-If |
+| **Today Journey Cache** | Browser `localStorage` (`tein_library_{user}.journey`) | First time `[Today]` or `[Previous Day]` is clicked | Replaced on Sync Live or cleared on Logout | Instant 0ms re-render on repeated clicks (< 15m TTL) |
 
 ---
 
@@ -381,11 +391,11 @@ Student clicks **Subjects** in the top navigation bar.
 Student clicks on any subject row (e.g. *Operating Systems*).
 
 #### Behavior
-1. **Library Check:**
-   - **Was this subject already fetched?** (e.g. from clicking "Today" or "Previous Day" on Home, or opened earlier):
-     - **YES:** The drawer expands **instantly in 0ms** from memory! Zero network calls.
+1. **Client-Side Library Check (`localStorage`):**
+   - **Was this subject already fetched?** (e.g. exists in `localStorage` under `tein_library_{user}.subjects[subject_id]`):
+     - **YES:** The drawer expands **instantly in 0.0ms from localStorage**! Zero network calls.
      - **NO:** Calls `GET /subject-details/<index>` to fetch **only that single subject's lecture history** (~80ms).
-     - Deposits that subject into the Library so it's cached permanently for the rest of the session.
+     - Deposits that subject into `localStorage` (`tein_library_{user}.subjects[subject_id]`) so it is stored directly on the student's device.
 2. **Inside the Lecture Log Drawer:**
    - Header: *LECTURE LOGS · [Subject Name]*, `[✕ Close log]` button.
    - Filter Buttons: `[All (count)]`, `[Present (count)]`, `[Absent (count)]`.
@@ -438,21 +448,20 @@ Student clicks the **Sync Live** button (available on Home, Subjects, and What-I
      - **Path B (User did NOT check Remember Me):**
        - Returns `{"success": false, "error": "expired"}` (status 401).
        - Frontend immediately opens the **Quick Re-login Modal** so the student enters their password to reconnect.
-2. **Step 13.2 — Live Refresh & Cache Invalidation:**
+2. **Step 13.2 — Live Refresh & localStorage Update:**
    - Once session is confirmed/renewed:
    - Fetches the **live summary attendance table** from NIET ERP.
    - Updates `session["attendance_data"]` ($P, A, U, \%$, Margin pill).
-   - **Invalidates old cached Today/Journey data:**
-     - Clears `_TODAY_ATTENDANCE_CACHE` so any future click on `[Today]` acts just like a brand new session, fetching fresh live timetable and live records!
+   - Replaces/updates the cached records in `localStorage` one by one, keeping the student's device in sync with the live portal state.
 3. **Step 13.3 — Active Viewpoint Refresh & Other Pages Fresh Reset:**
    - **Active Viewpoint Maintained:** Sync Live only refreshes the visual state of the *current active screen* (e.g. if the user is on Home with Today's Journey open, it re-fetches up to that active viewpoint).
    - **Other Pages Open Fresh (Viewpoint Isolation):** Other pages do **not** carry over dirty scroll positions, half-opened drawers, or previous expanded states:
      - For example, if the student previously opened the *Operating Systems* drawer on the Subjects page, then navigated back to Home and clicked Sync Live:
        - The Home page updates live up to its open Today's Journey.
        - But when the student later clicks into the Subjects page, the Subjects page starts with a **clean, fresh viewpoint** (drawers collapsed, table at top, clean default state).
-     - **Data vs. Viewpoint Principle:** The underlying **data** (newly synced OS records) is deposited into the Library and shared across all pages, but the **visual viewpoint** for any other page always opens clean and fresh!
+     - **Data vs. Viewpoint Principle:** The underlying **data** (newly synced OS records) is deposited into the Library (`localStorage`) and shared across all pages, but the **visual viewpoint** for any other page always opens clean and fresh!
 4. **Data Sharing:**
-   - Fresh data retrieved during sync is deposited into the Library / Session, and shared across all pages just like in a brand-new session.
+   - Fresh data retrieved during sync is deposited into the Library (`localStorage`) / Session, and shared across all pages just like in a brand-new session.
 
 ---
 
@@ -482,15 +491,15 @@ Appears if the college ERP session expired and the student did not use "Remember
 |---|---|---|---|---|
 | **Login** | Summary Table ($P, A, U, \%$) + Photo URL | N/A (creates session) | Fetches summary only (~300ms) | Initializes fresh state |
 | **Home: Overview** | None (uses session) | 0ms instant render | N/A | No |
-| **Home: Today** | Today's timetable + today's 2–4 subjects | 0ms from `_TODAY_ATTENDANCE_CACHE` | Fetches today's timetable (~40ms) + missing subjects (~100ms) | No (viewer only) |
-| **Home: Previous** | Past timetable + all subjects | 0ms from `_TODAY_ATTENDANCE_CACHE` | Fetches missing subjects (fills Library to 100%) + past timetable | **Strictly No** |
+| **Home: Today** | Today's timetable + today's 2–4 subjects | 0ms from `localStorage` (< 15m TTL) | Fetches today's timetable (~40ms) + missing subjects (~100ms) | No (viewer only) |
+| **Home: Previous** | Past timetable + all subjects | 0ms from `localStorage` | Fetches missing subjects (fills Library to 100%) + past timetable | **Strictly No** |
 | **Subjects: Overview** | None (uses session summary) | 0ms instant render | N/A | No |
-| **Subjects: Drawer** | That 1 subject's lecture history | 0ms instant drawer | Fetches **only that 1 subject** (~80ms) | No |
+| **Subjects: Drawer** | That 1 subject's lecture history | 0ms instant drawer from `localStorage` | Fetches **only that 1 subject** (~80ms) | No |
 | **Subjects: Date Search**| All subjects for that past date | 0ms if Library complete | Fetches only missing subjects | **Strictly No** |
 | **What-If: Entry** | None (uses session summary) | 0ms instant menu | N/A | Baseline for planning |
 | **What-If: Load** | Today's timetable + today's subjects | 0ms if already in Library | Fetches today's timetable + today's subjects | Calculates $\text{remaining\_today}$ |
 | **What-If: Event** | User input (No event / attended $k$) | Saved in session | N/A | Computes Effective Attendance |
 | **What-If: Scenarios** | Local CPU math (< 5ms) | 0ms instant local math | N/A | Generates scenario projections |
 | **What-If: Reset** | None | Clears scenario projections | N/A | **Preserves** event prompt |
-| **Sync Live** | Live ERP summary + Live timetable | Invalidates stale journey cache | Silently re-auths if Remember Me; Modal if not $\rightarrow$ Live refresh | Updates live baseline |
+| **Sync Live** | Live ERP summary + Live timetable | Replaces old records in `localStorage` | Silently re-auths if Remember Me; Modal if not $\rightarrow$ Live refresh | Updates live baseline |
 

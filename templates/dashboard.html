@@ -105,7 +105,7 @@
                     <span>Install App</span>
                 </button>
 
-                <form action="/logout" method="POST" onsubmit="try { localStorage.removeItem('bunku_custom_teaching_days'); } catch(e){}">
+                <form action="/logout" method="POST" onsubmit="try { if (window.TeinLibrary) { TeinLibrary.clearAll(); } localStorage.removeItem('bunku_custom_teaching_days'); } catch(e){}">
                     <button
                         type="submit"
                         class="profile-menu-action logout"

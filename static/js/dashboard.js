@@ -77,6 +77,104 @@ document.addEventListener("click", function(event) {
 
 
 /* =========================================
+   TEIN CLIENT-SIDE GRANULAR LIBRARY (localStorage)
+   ========================================= */
+
+const TeinLibrary = {
+    TTL_MS: 15 * 60 * 1000, // 15 minutes TTL
+
+    getKey: function() {
+        const user = (document.body && document.body.dataset && document.body.dataset.studentUsername)
+            ? document.body.dataset.studentUsername.trim().toLowerCase()
+            : "";
+        return user ? ("tein_library_" + user) : "tein_library_default";
+    },
+
+    getStore: function() {
+        try {
+            const raw = localStorage.getItem(this.getKey());
+            if (!raw) return { subjects: {}, journey: {}, meta: {} };
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return { subjects: {}, journey: {}, meta: {} };
+            if (!parsed.subjects) parsed.subjects = {};
+            if (!parsed.journey) parsed.journey = {};
+            if (!parsed.meta) parsed.meta = {};
+            return parsed;
+        } catch (e) {
+            return { subjects: {}, journey: {}, meta: {} };
+        }
+    },
+
+    saveStore: function(store) {
+        try {
+            localStorage.setItem(this.getKey(), JSON.stringify(store));
+        } catch (e) {
+            console.warn("TeinLibrary localStorage quota exceeded or disabled", e);
+        }
+    },
+
+    isFresh: function(entry, customTtl) {
+        if (!entry || !entry.updated_at) return false;
+        const maxAge = (typeof customTtl === "number") ? customTtl : this.TTL_MS;
+        return (Date.now() - entry.updated_at) < maxAge;
+    },
+
+    getSubject: function(indexOrId, customTtl) {
+        const store = this.getStore();
+        const entry = store.subjects[String(indexOrId)];
+        if (entry && this.isFresh(entry, customTtl)) {
+            return entry.data;
+        }
+        return null;
+    },
+
+    setSubject: function(indexOrId, data) {
+        const store = this.getStore();
+        store.subjects[String(indexOrId)] = {
+            data: data,
+            updated_at: Date.now()
+        };
+        this.saveStore(store);
+    },
+
+    getJourney: function(key, customTtl) {
+        const store = this.getStore();
+        const entry = store.journey[String(key)];
+        if (entry && this.isFresh(entry, customTtl)) {
+            return entry.data;
+        }
+        return null;
+    },
+
+    setJourney: function(key, data) {
+        const store = this.getStore();
+        store.journey[String(key)] = {
+            data: data,
+            updated_at: Date.now()
+        };
+        this.saveStore(store);
+    },
+
+    clearJourney: function() {
+        const store = this.getStore();
+        store.journey = {};
+        this.saveStore(store);
+    },
+
+    clearAll: function() {
+        try {
+            localStorage.removeItem(this.getKey());
+        } catch (e) {}
+    }
+};
+
+window.TeinLibrary = TeinLibrary;
+
+// In-flight request deduplication map
+const activeSubjectFetches = new Map();
+
+
+/* =========================================
    TODAY'S ATTENDANCE
    ========================================= */
 
@@ -90,6 +188,47 @@ async function loadTodayAttendance() {
 
 async function loadPreviousTeachingDay() {
     return loadAttendanceJourney("/today-attendance?date=previous", true);
+}
+
+function applyJourneyData(data, requestedTab) {
+    const result = document.getElementById("today-attendance-result");
+    const error = document.getElementById("today-attendance-error");
+    const dateBadge = document.getElementById("journey-date-badge");
+    const card = document.getElementById("today-attendance-card");
+    if (!result || !error) return;
+
+    todayAttendanceData = data;
+    const pres = data.present != null ? data.present : (data.present_count != null ? data.present_count : 0);
+    const abs = data.absent != null ? data.absent : (data.absent_count != null ? data.absent_count : 0);
+    const rem = data.remaining != null ? data.remaining : (data.remaining_count != null ? data.remaining_count : 0);
+    const presEl = document.getElementById("today-present-count");
+    const absEl = document.getElementById("today-absent-count");
+    const remEl = document.getElementById("today-remaining-count");
+    if (presEl) presEl.textContent = pres + " Present";
+    if (absEl) absEl.textContent = abs + " Absent";
+    if (remEl) remEl.textContent = rem + " Remaining";
+
+    if (dateBadge) {
+        dateBadge.textContent = data.date_label || data.date_display || (data.is_today ? "Today" : "Previous Day");
+    }
+
+    renderTodayAttendanceDetails();
+    error.hidden = true;
+    result.hidden = false;
+    result.style.transition = "opacity 0.22s ease";
+    result.style.opacity = "1";
+    currentLoadedJourneyTab = requestedTab;
+
+    const detailsToggle = document.getElementById("today-attendance-details-toggle");
+    if (detailsToggle) {
+        const hasClasses = (data.schedule || []).length || (data.classes || []).length;
+        detailsToggle.hidden = !hasClasses;
+        const detailsEl = document.getElementById("today-attendance-details");
+        const isDetailsOpen = detailsEl && !detailsEl.hidden;
+        detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
+    }
+
+    scrollElementIntoComfortableView(card || result);
 }
 
 async function loadAttendanceJourney(url, isPrevious) {
@@ -106,6 +245,17 @@ async function loadAttendanceJourney(url, isPrevious) {
     // If user clicks the tab that is already loaded and visible, ensure it's comfortably in view without re-fetching
     if (currentLoadedJourneyTab === requestedTab && todayAttendanceData && (!result.hidden || !error.hidden)) {
         scrollElementIntoComfortableView(card || result);
+        return;
+    }
+
+    // 1. Check client-side Library (localStorage) first! (0.0ms instant load, 0 server requests)
+    const cachedJourney = TeinLibrary.getJourney(requestedTab);
+    if (cachedJourney) {
+        if (todayTab && prevTab) {
+            todayTab.classList.toggle("active", !isPrevious);
+            prevTab.classList.toggle("active", isPrevious);
+        }
+        applyJourneyData(cachedJourney, requestedTab);
         return;
     }
 
@@ -164,47 +314,28 @@ async function loadAttendanceJourney(url, isPrevious) {
                 if (dateBadge) {
                     dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
                 }
-                // Fetch finished and expired card rendered: scroll to comfortably show reconnect options
                 scrollElementIntoComfortableView(card || error);
                 return;
             }
             throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
         }
 
-        todayAttendanceData = data;
-        const pres = data.present != null ? data.present : (data.present_count != null ? data.present_count : 0);
-        const abs = data.absent != null ? data.absent : (data.absent_count != null ? data.absent_count : 0);
-        const rem = data.remaining != null ? data.remaining : (data.remaining_count != null ? data.remaining_count : 0);
-        document.getElementById("today-present-count").textContent = pres + " Present";
-        document.getElementById("today-absent-count").textContent = abs + " Absent";
-        document.getElementById("today-remaining-count").textContent = rem + " Remaining";
+        // Save into client-side Library!
+        TeinLibrary.setJourney(requestedTab, data);
 
-        if (dateBadge) {
-            dateBadge.textContent = data.date_label || data.date_display || (data.is_today ? "Today" : "Previous Day");
-        }
-
-        renderTodayAttendanceDetails();
-        error.hidden = true;
-        result.hidden = false;
-        result.style.transition = "opacity 0.22s ease";
-        result.style.opacity = "1";
-        currentLoadedJourneyTab = requestedTab;
-
-        const detailsToggle = document.getElementById("today-attendance-details-toggle");
-        if (detailsToggle) {
-            const hasClasses = (data.schedule || []).length || (data.classes || []).length;
-            detailsToggle.hidden = !hasClasses;
-            const detailsEl = document.getElementById("today-attendance-details");
-            const isDetailsOpen = detailsEl && !detailsEl.hidden;
-            detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
-        }
-
-        // Fetch finished and DOM height settled: smoothly glide to show full card content
-        scrollElementIntoComfortableView(card || result);
+        applyJourneyData(data, requestedTab);
     } catch (loadError) {
         if (loadError.name === "AbortError") {
             return;
         }
+
+        // Fallback to offline stored journey in Library if available even if stale
+        const offlineJourney = TeinLibrary.getJourney(requestedTab, Infinity);
+        if (offlineJourney) {
+            applyJourneyData(offlineJourney, requestedTab);
+            return;
+        }
+
         error.innerHTML = `
             <div class="today-attendance-error-box">
                 <span class="error-box-icon">⚠️</span>
@@ -214,8 +345,6 @@ async function loadAttendanceJourney(url, isPrevious) {
         error.hidden = false;
         error.style.transition = "opacity 0.22s ease";
         error.style.opacity = "1";
-
-        // Fetch failed and error box rendered: smoothly glide to show error message
         scrollElementIntoComfortableView(card || error);
     } finally {
         stopUniversalLoading(null);
@@ -697,19 +826,46 @@ async function showSubjectAttendance(index) {
         return;
     }
 
-    // Otherwise, lazy fetch this single subject on demand
     const row = document.querySelector(`.subject-attendance-row[data-subject-index="${index}"]`);
     const subjectName = row ? (row.querySelector("td") ? row.querySelector("td").textContent.trim() : `Subject ${index + 1}`) : `Subject ${index + 1}`;
 
-    // Wait to get data first before scrolling! Show subtle tactile loading beam
+    // 1. Check client-side Library (localStorage) first! (0.0ms instant load, 0 server requests)
+    const cachedSubject = TeinLibrary.getSubject(index);
+    if (cachedSubject) {
+        const newPanel = renderSubjectDetailPanel(index, cachedSubject.subject_name || subjectName, cachedSubject.records || []);
+        container.appendChild(newPanel);
+        container.style.display = "block";
+        newPanel.style.display = "block";
+        updateSubjectAttendanceCounts(newPanel);
+        newPanel.classList.add("scenario-result-animated-entry");
+        glideDownToResult(newPanel);
+        return;
+    }
+
+    // Otherwise, lazy fetch this single subject on demand with deduplication
     triggerUniversalLoading(null);
     if (row) {
         row.classList.add("loading-active-row");
     }
 
     try {
-        const resp = await fetch(`/subject-details/${index}`);
-        const data = await resp.json().catch(function() { return null; });
+        let fetchPromise = activeSubjectFetches.get(index);
+        if (!fetchPromise) {
+            fetchPromise = fetch(`/subject-details/${index}`).then(function(resp) {
+                return resp.json().then(function(data) {
+                    return { resp: resp, data: data };
+                }).catch(function() {
+                    return { resp: resp, data: null };
+                });
+            }).finally(function() {
+                activeSubjectFetches.delete(index);
+            });
+            activeSubjectFetches.set(index, fetchPromise);
+        }
+
+        const result = await fetchPromise;
+        const resp = result.resp;
+        const data = result.data;
         const errMsg = (data && data.error) ? data.error : "";
         const isSessionExpired = resp.status === 401 || (data && data.expired) || errMsg.toLowerCase().includes("expired") || errMsg.toLowerCase().includes("no longer available") || errMsg.toLowerCase().includes("log in");
 
@@ -730,6 +886,9 @@ async function showSubjectAttendance(index) {
             throw new Error(errMsg || "Could not retrieve subject records from college ERP.");
         }
 
+        // Deposit into client-side Library!
+        TeinLibrary.setSubject(index, data);
+
         const newPanel = renderSubjectDetailPanel(index, data.subject_name || subjectName, data.records || []);
         container.appendChild(newPanel);
         container.style.display = "block";
@@ -738,6 +897,19 @@ async function showSubjectAttendance(index) {
         newPanel.classList.add("scenario-result-animated-entry");
         glideDownToResult(newPanel);
     } catch (err) {
+        // Offline fallback to stored subject in Library if available even if stale
+        const fallbackSubject = TeinLibrary.getSubject(index, Infinity);
+        if (fallbackSubject) {
+            const newPanel = renderSubjectDetailPanel(index, fallbackSubject.subject_name || subjectName, fallbackSubject.records || []);
+            container.appendChild(newPanel);
+            container.style.display = "block";
+            newPanel.style.display = "block";
+            updateSubjectAttendanceCounts(newPanel);
+            newPanel.classList.add("scenario-result-animated-entry");
+            glideDownToResult(newPanel);
+            return;
+        }
+
         const errText = (err && err.message) ? err.message.toLowerCase() : "";
         let loadingEl = document.getElementById("subject-attendance-lazy-loader");
         if (!loadingEl) {
@@ -1598,6 +1770,11 @@ async function refreshLiveAttendance() {
         });
 
         showSyncToast("✨ Live attendance synced with NIET ERP!", "success");
+
+        // Invalidate stale daily journey in client-side Library so fresh live timetable/classes are fetched
+        if (typeof TeinLibrary !== "undefined") {
+            TeinLibrary.clearJourney();
+        }
 
         // Reload daily journey card with freshly synced timetable & marked classes
         if (typeof loadTodayAttendance === "function") {
