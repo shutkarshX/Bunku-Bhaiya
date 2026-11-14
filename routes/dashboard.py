@@ -139,7 +139,9 @@ def today_attendance():
         today_details = get_today_attendance_details(token)
         _sync_today_into_session(today_details)
         return jsonify(today_details)
-    except PortalLoginError as e:
+    except (PortalLoginError, PortalUnavailableError, Exception) as e:
+        print("\nAttendance journey load failed:", e, flush=True)
+        # Try silent background auto-auth if credentials are saved
         token = ensure_active_portal_token(None)
         if token:
             try:
@@ -150,16 +152,4 @@ def today_attendance():
                 return jsonify(today_details)
             except Exception:
                 pass
-        return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
-    except PortalUnavailableError as e:
-        print("\nAttendance journey load failed\n", e)
-        err_str = str(e).lower()
-        if "login" in err_str or "session" in err_str or "expired" in err_str or "unavailable" in err_str:
-            return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
-        return jsonify({"error": str(e)}), 503
-    except Exception as e:
-        print("\nAttendance journey load failed\n", e)
-        err_str = str(e).lower()
-        if "login" in err_str or "session" in err_str or "expired" in err_str or "credential" in err_str:
-            return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
-        return jsonify({"error": "Unable to load attendance journey. Please try again."}), 500
+        return jsonify({"error": "College portal session inactive. Please reconnect.", "session_expired": True}), 401
