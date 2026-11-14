@@ -302,16 +302,21 @@ function renderTodayAttendanceDetails() {
 
         // Only for TODAY do we show un-held classes that are scheduled for later today
         if (isToday && schedule.length) {
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
             schedule.forEach(function(slot, index) {
                 if (!usedScheduleIndices.has(index)) {
                     const time = slot.start_time && slot.end_time
                         ? slot.start_time + " - " + slot.end_time
                         : slot.start_time || slot.end_time || "Time not available";
+                    const slotEndMinutes = timeMinutes(slot.end_time || slot.start_time);
+                    const hasPassed = slotEndMinutes !== Number.MAX_SAFE_INTEGER && slotEndMinutes <= currentMinutes;
+                    const statusLabel = hasPassed ? "Unmarked" : "Upcoming";
                     rows.push({
                         time: time,
-                        subject: slot.subject || slot.code || "Upcoming class",
+                        subject: slot.subject || slot.code || (hasPassed ? "Unmarked class" : "Upcoming class"),
                         statusClass: "unknown",
-                        statusLabel: "Upcoming",
+                        statusLabel: statusLabel,
                         sortKey: timeMinutes(slot.start_time)
                     });
                 }
@@ -319,15 +324,23 @@ function renderTodayAttendanceDetails() {
         }
     } else if (schedule.length) {
         // No attendance records marked yet (e.g. earlier today before attendance is posted)
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
         rows = schedule.map(function(item) {
             const time = item.start_time && item.end_time
                 ? item.start_time + " - " + item.end_time
                 : item.start_time || item.end_time || "Time not available";
+            let statusLabel = "Not marked";
+            if (isToday) {
+                const slotEndMinutes = timeMinutes(item.end_time || item.start_time);
+                const hasPassed = slotEndMinutes !== Number.MAX_SAFE_INTEGER && slotEndMinutes <= currentMinutes;
+                statusLabel = hasPassed ? "Unmarked" : "Upcoming";
+            }
             return {
                 time: time,
                 subject: item.subject || item.code || "Unknown subject",
                 statusClass: "unknown",
-                statusLabel: isToday ? "Upcoming" : "Not marked",
+                statusLabel: statusLabel,
                 sortKey: timeMinutes(item.start_time)
             };
         });
@@ -340,7 +353,9 @@ function renderTodayAttendanceDetails() {
             ? "<img src=\"/static/characters/mascot_present.webp\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
             : item.statusClass === "absent"
             ? "<img src=\"/static/characters/mascot_absent.webp\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
-            : "<span class=\"timeline-upcoming-dot\">⏳</span>";
+            : (item.statusLabel === "Upcoming"
+                ? "<span class=\"timeline-upcoming-dot\">⏳</span>"
+                : "<span class=\"timeline-unmarked-dot\">·</span>");
 
         const statusNote = (item.statusLabel && !["present", "absent", "p", "a"].includes(String(item.statusLabel).trim().toLowerCase()))
             ? "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
@@ -356,7 +371,7 @@ function renderTodayAttendanceDetails() {
             + "</div>"
             + statusNote
             + "<span class=\"today-attendance-status " + item.statusClass + "\">"
-            + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : "·")
+            + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : (item.statusLabel === "Upcoming" ? "⏳" : "·"))
             + " " + escapeTodayAttendanceText(item.statusLabel)
             + "</span></div></div>";
     }).join("");

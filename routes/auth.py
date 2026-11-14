@@ -174,10 +174,13 @@ def sync_attendance():
     # Ensure details token remains intact on first record
     if new_subjects and isinstance(new_subjects, list):
         new_subjects[0]["_bunkmaster_subject_details_token"] = token
-        old_subjects = (session.get("attendance_data") or {}).get("subjects") or []
-        if old_subjects and isinstance(old_subjects[0], dict) and "_bunkmaster_remaining_today" in old_subjects[0]:
-            new_subjects[0]["_bunkmaster_today_logged"] = old_subjects[0].get("_bunkmaster_today_logged", 0)
-            new_subjects[0]["_bunkmaster_remaining_today"] = old_subjects[0].get("_bunkmaster_remaining_today", 0)
+
+    # Reset planner_loaded and invalidate journey cache so fresh live timetable is checked next time
+    session["planner_loaded"] = False
+    from portal.cache import _TODAY_ATTENDANCE_CACHE
+    for k in list(_TODAY_ATTENDANCE_CACHE):
+        if isinstance(k, tuple) and k and k[0] == token:
+            _TODAY_ATTENDANCE_CACHE.pop(k, None)
 
     # Build fresh attendance state using standard calculation rules
     state = build_attendance_state({"subjects": new_subjects})
