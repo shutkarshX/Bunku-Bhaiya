@@ -81,13 +81,19 @@ document.addEventListener("click", function(event) {
    ========================================= */
 
 const TeinLibrary = {
-    TTL_MS: 15 * 60 * 1000, // 15 minutes TTL
-
     getKey: function() {
         const user = (document.body && document.body.dataset && document.body.dataset.studentUsername)
             ? document.body.dataset.studentUsername.trim().toLowerCase()
             : "";
         return user ? ("tein_library_" + user) : "tein_library_default";
+    },
+
+    getTodayIso: function() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
     },
 
     getStore: function() {
@@ -113,16 +119,11 @@ const TeinLibrary = {
         }
     },
 
-    isFresh: function(entry, customTtl) {
-        if (!entry || !entry.updated_at) return false;
-        const maxAge = (typeof customTtl === "number") ? customTtl : this.TTL_MS;
-        return (Date.now() - entry.updated_at) < maxAge;
-    },
-
-    getSubject: function(indexOrId, customTtl) {
+    // Subject logs: Sync-driven (permanent until student taps Sync Live)
+    getSubject: function(indexOrId) {
         const store = this.getStore();
         const entry = store.subjects[String(indexOrId)];
-        if (entry && this.isFresh(entry, customTtl)) {
+        if (entry && entry.data) {
             return entry.data;
         }
         return null;
@@ -137,19 +138,27 @@ const TeinLibrary = {
         this.saveStore(store);
     },
 
-    getJourney: function(key, customTtl) {
+    // Daily Journey: Valid for the calendar date. Across midnight, auto-invalidates for the new day.
+    getJourney: function(key) {
         const store = this.getStore();
         const entry = store.journey[String(key)];
-        if (entry && this.isFresh(entry, customTtl)) {
-            return entry.data;
+        if (!entry || !entry.data) return null;
+
+        if (key === "today") {
+            const todayIso = this.getTodayIso();
+            // If the cached journey date doesn't match today's date, midnight passed!
+            if (entry.date_iso && entry.date_iso !== todayIso) {
+                return null;
+            }
         }
-        return null;
+        return entry.data;
     },
 
     setJourney: function(key, data) {
         const store = this.getStore();
         store.journey[String(key)] = {
             data: data,
+            date_iso: data.date || this.getTodayIso(),
             updated_at: Date.now()
         };
         this.saveStore(store);
@@ -161,6 +170,12 @@ const TeinLibrary = {
         this.saveStore(store);
     },
 
+    clearSubjects: function() {
+        const store = this.getStore();
+        store.subjects = {};
+        this.saveStore(store);
+    },
+
     clearAll: function() {
         try {
             localStorage.removeItem(this.getKey());
@@ -169,6 +184,18 @@ const TeinLibrary = {
 };
 
 window.TeinLibrary = TeinLibrary;
+
+// Multi-tab synchronization: reset in-memory UI panels if another tab syncs
+window.addEventListener("storage", function(event) {
+    if (event.key && event.key.startsWith("tein_library_")) {
+        const container = document.getElementById("subject-attendance-details");
+        if (container) {
+            container.querySelectorAll("[data-subject-detail]").forEach(function(panel) {
+                panel.remove();
+            });
+        }
+    }
+});
 
 // In-flight request deduplication map
 const activeSubjectFetches = new Map();
@@ -1771,9 +1798,10 @@ async function refreshLiveAttendance() {
 
         showSyncToast("✨ Live attendance synced with NIET ERP!", "success");
 
-        // Invalidate stale daily journey in client-side Library so fresh live timetable/classes are fetched
+        // Invalidate stale daily journey and subjects in client-side Library so fresh live data is fetched
         if (typeof TeinLibrary !== "undefined") {
             TeinLibrary.clearJourney();
+            TeinLibrary.clearSubjects();
         }
 
         // Reload daily journey card with freshly synced timetable & marked classes

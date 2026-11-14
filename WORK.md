@@ -30,9 +30,9 @@ Instead of monolithic full-semester dumps or keeping heavy user data in server R
 ### Core Invariants
 1. **Lightweight Login:** Login retrieves only the summary table. Never fetch heavy subject lecture logs on initial login.
 2. **Client-Owned Library (`localStorage`):** The student's device holds their granular Library in `localStorage`. The server remains a lean, stateless gateway and does not store per-user lecture history in Python memory.
-3. **Instant 0.0ms Reads:** If a subject or journey date is already present in `localStorage` and fresh (< 15 mins TTL), the UI reads and renders it instantly with **0 server requests**.
-4. **Granular On-Demand Deposits:** When a subject or date is missing (cache miss) or stale, the client requests only that specific item from the server. The server fetches it from NIET ERP, returns JSON, and the client deposits it into `localStorage`.
-5. **Sync Live Updates:** On clicking Sync Live, fresh data from ERP replaces the old records in `localStorage` one-by-one.
+3. **Instant 0.0ms Reads:** If a subject or journey date is already present in `localStorage`, the UI reads and renders it instantly with **0 server requests**.
+4. **Granular On-Demand Deposits:** When a subject or date is missing (cache miss), the client requests only that specific item from the server. The server fetches it from NIET ERP, returns JSON, and the client deposits it into `localStorage`.
+5. **Sync Live Updates:** On clicking Sync Live, fresh data from ERP replaces the old records in `localStorage` one-by-one. No hidden timers or background polling.
 6. **Never Calculate in Today's Journey:** Today's Journey is a real-time status viewer only. It never calculates What-If projections or bunk math.
 7. **Never Invent Data:** Timetable slots and subject periods are never fabricated. Missing attendance records are never classified as Absent.
 8. **Historical Isolation:** Historical lookups (Previous Day, Date Search) are strictly display-only and must never alter today's planning state.
@@ -116,13 +116,13 @@ Student clicks the `[Today]` tab on the Daily Journey card to see their classes 
 
 #### Frontend Working (`static/js/dashboard.js:loadTodayAttendance`)
 1. **Client-Side Library Check (`localStorage`):**
-   - Checks `localStorage` for `tein_library_{user}.journey[today_iso]`.
-   - **Hit (< 15 min TTL):** Renders the timeline and stats **instantly in 0.0ms with 0 server requests**!
-2. **On Cache Miss or Stale:**
+   - Checks `localStorage` for `tein_library_{user}.journey["today"]`.
+   - **Hit (Same Calendar Day):** If today's journey was already cached for today's calendar date (`YYYY-MM-DD`), renders the timeline and stats **instantly in 0.0ms with 0 server requests**!
+2. **On Cache Miss or New Day (Across Midnight):**
    - Switches tab highlight to `[Today]`.
    - Sets date badge to *Loading...*.
    - Sends `GET /today-attendance` with `signal: journeyAbortController.signal`.
-   - On response: deposits result into `localStorage` (`journey[today_iso]`) with timestamp and renders.
+   - On response: deposits result into `localStorage` (`journey["today"]`) and renders.
 
 #### Backend Working (`routes/dashboard.py:today_attendance` $\rightarrow$ `portal/schedule.py:get_today_attendance_details`)
 1. **Cache Check:**
@@ -166,11 +166,11 @@ Student clicks the `[Previous Day]` tab to see what happened on the previous tea
 #### Frontend Working (`static/js/dashboard.js:loadPreviousTeachingDay`)
 1. **Client-Side Library Check (`localStorage`):**
    - Checks `localStorage` for `tein_library_{user}.journey["previous"]`.
-   - **Hit (< 15 min TTL):** Renders the timeline and stats **instantly in 0.0ms with 0 server requests**!
-2. **On Cache Miss or Stale:**
+   - **Hit:** If already present in `localStorage`, renders the timeline and stats **instantly in 0.0ms with 0 server requests**!
+2. **On Cache Miss:**
    - Switches tab highlight to `[Previous Day]`.
    - Sends `GET /today-attendance?date=previous`.
-   - On response: deposits result into `localStorage` (`journey["previous"]`) with timestamp and renders.
+   - On response: deposits result into `localStorage` (`journey["previous"]`) and renders.
 
 #### Backend Working (`routes/dashboard.py:today_attendance` $\rightarrow$ `portal/schedule.py:get_previous_teaching_day`)
 1. **Cache Check:**
@@ -226,7 +226,7 @@ Student was on another page (e.g. Subjects, What-If, Clubs) and clicks **Home** 
 | **Summary Table ($P, A, U, \%$)** | `session["attendance_data"]` (Flask cookie) & `localStorage` | On Login (`POST /get-attendance`) | On Logout (`/logout`) or updated on Sync Live | Home cards, Subjects table, What-If baseline |
 | **Profile Photo Bytes** | `_PROFILE_PHOTO_CACHE[token]` (Server RAM) / browser cache | On Login | On Logout or Session Expire | Home avatar, Top nav menu |
 | **Subject Library** | Browser `localStorage` (`tein_library_{user}.subjects`) | Granularly when a subject is viewed (Today, Previous, or Drawer) | Replaced on Sync Live or cleared on Logout | Shared by Today, Previous Day, Subject Drawers, Date Search, What-If |
-| **Today Journey Cache** | Browser `localStorage` (`tein_library_{user}.journey`) | First time `[Today]` or `[Previous Day]` is clicked | Replaced on Sync Live or cleared on Logout | Instant 0ms re-render on repeated clicks (< 15m TTL) |
+| **Today Journey Cache** | Browser `localStorage` (`tein_library_{user}.journey`) | First time `[Today]` or `[Previous Day]` is clicked | Replaced on Sync Live or cleared on Logout | Instant 0ms re-render (Today valid for calendar day) |
 
 ---
 
@@ -491,7 +491,7 @@ Appears if the college ERP session expired and the student did not use "Remember
 |---|---|---|---|---|
 | **Login** | Summary Table ($P, A, U, \%$) + Photo URL | N/A (creates session) | Fetches summary only (~300ms) | Initializes fresh state |
 | **Home: Overview** | None (uses session) | 0ms instant render | N/A | No |
-| **Home: Today** | Today's timetable + today's 2–4 subjects | 0ms from `localStorage` (< 15m TTL) | Fetches today's timetable (~40ms) + missing subjects (~100ms) | No (viewer only) |
+| **Home: Today** | Today's timetable + today's 2–4 subjects | 0ms from `localStorage` (valid for day) | Fetches today's timetable (~40ms) + missing subjects (~100ms) | No (viewer only) |
 | **Home: Previous** | Past timetable + all subjects | 0ms from `localStorage` | Fetches missing subjects (fills Library to 100%) + past timetable | **Strictly No** |
 | **Subjects: Overview** | None (uses session summary) | 0ms instant render | N/A | No |
 | **Subjects: Drawer** | That 1 subject's lecture history | 0ms instant drawer from `localStorage` | Fetches **only that 1 subject** (~80ms) | No |
