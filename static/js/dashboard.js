@@ -269,8 +269,8 @@ async function loadAttendanceJourney(url, isPrevious) {
 
     const requestedTab = isPrevious ? "previous" : "today";
 
-    // If user clicks the tab that is already loaded and visible, ensure it's comfortably in view without re-fetching
-    if (currentLoadedJourneyTab === requestedTab && todayAttendanceData && (!result.hidden || !error.hidden)) {
+    // If user clicks the tab that is already successfully loaded and visible, ensure it's comfortably in view without re-fetching
+    if (currentLoadedJourneyTab === requestedTab && todayAttendanceData && (!result.hidden && error.hidden)) {
         scrollElementIntoComfortableView(card || result);
         return;
     }
