@@ -428,12 +428,15 @@ def refresh_portal_attendance(details_token):
     except Exception as e:
         raise PortalUnavailableError(f"Could not connect to NIET portal: {e}")
 
-    if resp.status_code != 200 or "login.htm" in resp.url.lower():
+    if resp.status_code != 200 or "login" in resp.url.lower() or "auth" in resp.url.lower():
         raise PortalLoginError("College portal session has expired. Please sign in again.")
 
     try:
         data = resp.json()
     except Exception as e:
+        first_chunk = (resp.text or "")[:300].lower()
+        if "<html" in first_chunk or "<!doctype" in first_chunk:
+            raise PortalLoginError("College portal session has expired. Please sign in again.")
         raise PortalUnavailableError(f"Invalid response from NIET attendance API: {e}")
 
     if not isinstance(data, list) or not data:

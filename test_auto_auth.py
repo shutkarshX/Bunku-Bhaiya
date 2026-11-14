@@ -32,7 +32,8 @@ class TestAutoAuthAndFrictionlessCalculation(unittest.TestCase):
             resp = self.client.post("/get-attendance", data={
                 "username": "student01",
                 "password": "secretpassword",
-                "next": "home"
+                "next": "home",
+                "remember_me": "true"
             })
             self.assertEqual(resp.status_code, 302)
 
@@ -43,6 +44,29 @@ class TestAutoAuthAndFrictionlessCalculation(unittest.TestCase):
                 self.assertIsNotNone(enc_pw)
                 with self.app.app_context():
                     self.assertEqual(decrypt_credential(enc_pw), "secretpassword")
+
+    def test_login_without_remember_me_does_not_save_credential(self):
+        with patch("routes.auth.get_attendance") as mock_get_att:
+            mock_get_att.return_value = [
+                {
+                    "name": "Data Structures",
+                    "attended": 18,
+                    "total": 20,
+                    "percentage": 90.0,
+                    "_bunkmaster_subject_details_token": "token_abc_123"
+                }
+            ]
+            resp = self.client.post("/get-attendance", data={
+                "username": "student01",
+                "password": "secretpassword",
+                "next": "home"
+            })
+            self.assertEqual(resp.status_code, 302)
+
+            with self.client.session_transaction() as sess:
+                self.assertEqual(sess.get("portal_username"), "student01")
+                self.assertFalse(sess.permanent)
+                self.assertIsNone(sess.get("portal_auth_enc"))
 
     def test_ensure_active_portal_token_silent_reauth(self):
         with self.app.test_request_context():

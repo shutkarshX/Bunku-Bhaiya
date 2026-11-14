@@ -827,6 +827,7 @@ async function handleInlineRelogin(event, index) {
         const data = await resp.json().catch(function() { return null; });
         if (resp.ok && data && data.success) {
             btn.innerHTML = `✅ Unlocked! Loading...`;
+            updateSessionBadge(true);
             setTimeout(function() {
                 showSubjectAttendance(index);
             }, 300);
@@ -928,6 +929,7 @@ async function showSubjectAttendance(index) {
 
         if (!resp.ok || !data || !data.success) {
             if (isSessionExpired) {
+                updateSessionBadge(false);
                 let loadingEl = document.getElementById("subject-attendance-lazy-loader");
                 if (!loadingEl) {
                     loadingEl = document.createElement("div");
@@ -1722,6 +1724,41 @@ function showSyncToast(message, type) {
     }, 3800);
 }
 
+function applySyncedStats(data) {
+    if (!data) return;
+    const sitePct = document.getElementById("stat-site-pct");
+    const siteCount = document.getElementById("stat-site-count");
+    const unmarkedCount = document.getElementById("stat-unmarked-count");
+    const effPct = document.getElementById("stat-effective-pct");
+    const effCount = document.getElementById("stat-effective-count");
+    const effIndicator = document.getElementById("stat-effective-indicator");
+    const effMargin = document.getElementById("stat-effective-margin-pill");
+
+    if (sitePct && data.site_percentage != null) sitePct.textContent = data.site_percentage + "%";
+    if (siteCount && data.site_present != null) siteCount.textContent = data.site_present + " / " + data.site_total;
+    if (unmarkedCount && data.unmarked != null) unmarkedCount.textContent = data.unmarked;
+    if (effPct && data.effective_percentage != null) effPct.textContent = data.effective_percentage + "%";
+    if (effCount && data.effective_present != null) effCount.textContent = data.effective_present + " / " + data.effective_total + " classes";
+
+    if (effIndicator && data.is_safe != null) {
+        effIndicator.className = "safe-indicator " + (data.is_safe ? "safe" : "warning");
+        effIndicator.innerHTML = data.is_safe ? "✓ Safe &ge; 75%" : "⚠ Need Recovery";
+    }
+
+    if (effMargin && data.margin_text) {
+        effMargin.className = "stat-margin-pill " + data.margin_type;
+        effMargin.textContent = data.margin_text;
+        effMargin.style.display = "";
+    }
+
+    // Flash pulse highlight on stat cards
+    document.querySelectorAll(".stat-card").forEach(function(card) {
+        card.classList.remove("stat-card-synced");
+        void card.offsetWidth;
+        card.classList.add("stat-card-synced");
+    });
+}
+
 async function refreshLiveAttendance() {
     if (!navigator.onLine) {
         showSyncToast("📶 You are offline. Connect to the internet to sync live with NIET.", "error");
@@ -1794,37 +1831,7 @@ async function refreshLiveAttendance() {
         }
 
         // Update home dashboard stat cards in-place
-        const sitePct = document.getElementById("stat-site-pct");
-        const siteCount = document.getElementById("stat-site-count");
-        const unmarkedCount = document.getElementById("stat-unmarked-count");
-        const effPct = document.getElementById("stat-effective-pct");
-        const effCount = document.getElementById("stat-effective-count");
-        const effIndicator = document.getElementById("stat-effective-indicator");
-        const effMargin = document.getElementById("stat-effective-margin-pill");
-
-        if (sitePct) sitePct.textContent = data.site_percentage + "%";
-        if (siteCount) siteCount.textContent = data.site_present + " / " + data.site_total;
-        if (unmarkedCount) unmarkedCount.textContent = data.unmarked;
-        if (effPct) effPct.textContent = data.effective_percentage + "%";
-        if (effCount) effCount.textContent = data.effective_present + " / " + data.effective_total + " classes";
-
-        if (effIndicator) {
-            effIndicator.className = "safe-indicator " + (data.is_safe ? "safe" : "warning");
-            effIndicator.innerHTML = data.is_safe ? "✓ Safe &ge; 75%" : "⚠ Need Recovery";
-        }
-
-        if (effMargin) {
-            effMargin.className = "stat-margin-pill " + data.margin_type;
-            effMargin.textContent = data.margin_text;
-            effMargin.style.display = "";
-        }
-
-        // Flash pulse highlight on stat cards
-        document.querySelectorAll(".stat-card").forEach(function(card) {
-            card.classList.remove("stat-card-synced");
-            void card.offsetWidth;
-            card.classList.add("stat-card-synced");
-        });
+        applySyncedStats(data);
 
         showSyncToast("✨ Live attendance synced with NIET ERP!", "success");
 
@@ -2071,7 +2078,17 @@ async function handleQuickReconnect(event) {
                     window.location.reload();
                 }, 400);
             } else {
-                await refreshLiveAttendance();
+                applySyncedStats(data);
+                showSyncToast("✨ Portal reconnected! Live attendance synced.", "success");
+                if (typeof TeinLibrary !== "undefined") {
+                    TeinLibrary.clearJourney();
+                    TeinLibrary.clearSubjects();
+                }
+                if (currentLoadedJourneyTab === "previous" && typeof loadPreviousTeachingDay === "function") {
+                    loadPreviousTeachingDay().catch(function() {});
+                } else if (typeof loadTodayAttendance === "function") {
+                    loadTodayAttendance().catch(function() {});
+                }
             }
         } else {
             const msg = (data && data.error) ? data.error : "Could not re-authenticate. Check your password.";

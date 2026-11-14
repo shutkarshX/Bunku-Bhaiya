@@ -40,6 +40,7 @@ def quick_relogin():
     data = request.get_json(silent=True) or request.form or {}
     username = (data.get("username") or session.get("portal_username") or "").strip()
     password = (data.get("password") or "").strip()
+    remember_me = data.get("remember_me") in ("true", "on", "1", True)
 
     if not username or not password:
         return jsonify({"success": False, "error": "Username and password are required."}), 400
@@ -67,11 +68,49 @@ def quick_relogin():
 
     session["attendance_data"] = attendance_data
     session["portal_username"] = username
-    session["portal_auth_enc"] = encrypt_credential(password)
-    session.permanent = True
+    if remember_me:
+        session["portal_auth_enc"] = encrypt_credential(password)
+        session.permanent = True
+    else:
+        session.pop("portal_auth_enc", None)
+        session.permanent = False
     session.modified = True
 
-    return jsonify({"success": True, "message": "Re-authenticated successfully."})
+    # Compute margin / recovery pill details
+    eff_present = state["effective"]["present"]
+    eff_total = state["effective"]["total"]
+    eff_pct = state["effective"]["percentage"]
+    if eff_total > 0:
+        if eff_pct >= 75:
+            eff_margin = int((eff_present - 0.75 * eff_total) / 0.75)
+            margin_text = f"{eff_margin} can skip"
+            margin_type = "safe"
+        else:
+            eff_needed = int(math.ceil((0.75 * eff_total - eff_present) / 0.25))
+            margin_text = f"Need +{eff_needed}"
+            margin_type = "danger"
+    else:
+        margin_text = "0 can skip"
+        margin_type = "safe"
+
+    return jsonify({
+        "success": True,
+        "message": "Re-authenticated successfully.",
+        "portal_present": state["portal"]["present"],
+        "portal_absent": state["portal"]["absent"],
+        "portal_total": state["portal"]["total"],
+        "portal_percentage": state["portal"]["percentage"],
+        "site_present": state["site"]["present"],
+        "site_total": state["site"]["total"],
+        "site_percentage": state["site"]["percentage"],
+        "effective_present": state["effective"]["present"],
+        "effective_total": state["effective"]["total"],
+        "effective_percentage": state["effective"]["percentage"],
+        "unmarked": state.get("unmarked", 0),
+        "is_safe": eff_pct >= 75,
+        "margin_text": margin_text,
+        "margin_type": margin_type,
+    })
 
 
 @auth_bp.route("/get-attendance", methods=["POST"], endpoint="get_attendance_page")
@@ -79,6 +118,7 @@ def get_attendance_page():
     username = request.form.get("username")
     password = request.form.get("password")
     next_page = request.form.get("next", "").strip() or "home"
+    remember_me = request.form.get("remember_me") in ("true", "on", "1", True)
 
     print("\n[LOGIN] POST /get-attendance received", flush=True)
     print(f"[LOGIN] Username: {username or '<missing>'}", flush=True)
@@ -117,8 +157,12 @@ def get_attendance_page():
 
     session["attendance_data"] = attendance_data
     session["portal_username"] = username
-    session["portal_auth_enc"] = encrypt_credential(password)
-    session.permanent = True
+    if remember_me:
+        session["portal_auth_enc"] = encrypt_credential(password)
+        session.permanent = True
+    else:
+        session.pop("portal_auth_enc", None)
+        session.permanent = False
     save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
     session["planner_loaded"] = False
     session["planner_choice_made"] = False
@@ -159,7 +203,9 @@ def sync_attendance():
     try:
         new_subjects = refresh_portal_attendance(token)
     except PortalLoginError:
-        # If token was invalidated by ERP, re-auth on their behalf once
+        # Invalidate dead portal session from memory
+        clear_portal_session(token)
+        # If student enabled Remember Me, attempt silent background re-auth
         token = ensure_active_portal_token(None)
         if not token:
             return jsonify({"success": False, "error": "expired", "message": "College portal session expired. Please sign in again."}), 401
