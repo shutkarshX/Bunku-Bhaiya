@@ -107,6 +107,21 @@ def attendance_by_date():
         return jsonify({"error": "Unable to load attendance for selected date."}), 500
 
 
+def _sync_today_into_session(today_details):
+    """Sync today's class count into session so what-if scenarios share it with 0 extra requests."""
+    attendance_data = session.get("attendance_data")
+    if attendance_data and attendance_data.get("subjects"):
+        subjects = attendance_data["subjects"]
+        if subjects and isinstance(subjects[0], dict):
+            subjects[0]["_bunkmaster_today_logged"] = today_details.get("logged", 0)
+            subjects[0]["_bunkmaster_remaining_today"] = today_details.get("remaining", 0)
+            session["attendance_data"] = attendance_data
+            session["planner_loaded"] = True
+            if today_details.get("remaining", 0) <= 0:
+                session["planner_event_checked"] = True
+            session.modified = True
+
+
 @dashboard_bp.route("/today-attendance")
 def today_attendance():
     """Return today's journey or the previous teaching day's history."""
@@ -117,14 +132,18 @@ def today_attendance():
     try:
         if request.args.get("date") == "previous":
             return jsonify(get_previous_teaching_day(token))
-        return jsonify(get_today_attendance_details(token))
+        today_details = get_today_attendance_details(token)
+        _sync_today_into_session(today_details)
+        return jsonify(today_details)
     except PortalLoginError as e:
         token = ensure_active_portal_token(None)
         if token:
             try:
                 if request.args.get("date") == "previous":
                     return jsonify(get_previous_teaching_day(token))
-                return jsonify(get_today_attendance_details(token))
+                today_details = get_today_attendance_details(token)
+                _sync_today_into_session(today_details)
+                return jsonify(today_details)
             except Exception:
                 pass
         return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401

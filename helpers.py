@@ -156,23 +156,56 @@ def ensure_active_portal_token(attendance_data=None):
 
 
 def ensure_planner_initialized():
-    """Ensure the planner is initialized so calculations can run immediately without manual load attendance step."""
+    """Ensure the planner has today's class context loaded so effective attendance
+    and today's event check are shared seamlessly across all what-if scenarios.
+    """
     if session.get("planner_loaded", False):
         return
     attendance_data = get_user_attendance()
-    if not attendance_data.get("subjects"):
+    subjects = attendance_data.get("subjects") or []
+    if not subjects:
         return
 
-    subjects = attendance_data.get("subjects") or []
-    if subjects:
-        if "_bunkmaster_today_logged" not in subjects[0]:
-            subjects[0]["_bunkmaster_today_logged"] = 0
-            subjects[0]["_bunkmaster_remaining_today"] = 0
-        attendance_data["subjects"] = subjects
-        session["attendance_data"] = attendance_data
+    # 1. If subjects already have today's remaining count (e.g. from /today-attendance or /load-planner)
+    if "_bunkmaster_remaining_today" in subjects[0]:
         session["planner_loaded"] = True
-        session["planner_event_checked"] = True
+        if subjects[0].get("_bunkmaster_remaining_today", 0) <= 0:
+            session["planner_event_checked"] = True
         session.modified = True
+        return
+
+    token = get_planner_token(attendance_data)
+    today_iso = date.today().isoformat()
+
+    # 2. Check if today's attendance is already cached in memory
+    from portal.cache import _TODAY_ATTENDANCE_CACHE
+    cache_key = (token, today_iso)
+    if token and cache_key in _TODAY_ATTENDANCE_CACHE:
+        cached = _TODAY_ATTENDANCE_CACHE[cache_key]
+        today_logged = cached.get("logged", 0)
+        remaining_today = cached.get("remaining", 0)
+    else:
+        # 3. Otherwise, fetch today's attendance once from the portal
+        active_token = ensure_active_portal_token(attendance_data)
+        today_logged = 0
+        remaining_today = 0
+        if active_token:
+            try:
+                from portal import get_today_attendance
+                today_logged, remaining_today = get_today_attendance(active_token)
+            except Exception as e:
+                print(f"[PLANNER] Note: Portal unavailable, continuing with 0 remaining: {e}", flush=True)
+                today_logged = 0
+                remaining_today = 0
+
+    subjects[0]["_bunkmaster_today_logged"] = today_logged
+    subjects[0]["_bunkmaster_remaining_today"] = remaining_today
+    attendance_data["subjects"] = subjects
+    session["attendance_data"] = attendance_data
+    session["planner_loaded"] = True
+    if remaining_today <= 0:
+        session["planner_event_checked"] = True
+    session.modified = True
 
 
 def get_dashboard_step(phase_1_result):
