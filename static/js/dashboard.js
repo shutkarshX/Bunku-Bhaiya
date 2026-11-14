@@ -316,8 +316,15 @@ async function loadAttendanceJourney(url, isPrevious) {
             signal: journeyAbortController.signal
         });
         const data = await response.json().catch(function() { return null; });
+        const errMsg = (data && data.error) ? data.error : "";
+        const isSessionExpired = response.status === 401 || (data && data.session_expired) ||
+            errMsg.toLowerCase().includes("expired") ||
+            errMsg.toLowerCase().includes("no longer available") ||
+            errMsg.toLowerCase().includes("log in") ||
+            errMsg.toLowerCase().includes("session");
+
         if (!response.ok || !data) {
-            if (response.status === 401 || (data && data.session_expired)) {
+            if (isSessionExpired) {
                 updateSessionBadge(false);
                 error.innerHTML = `
                     <div class="journey-expired-card">
@@ -344,7 +351,7 @@ async function loadAttendanceJourney(url, isPrevious) {
                 scrollElementIntoComfortableView(card || error);
                 return;
             }
-            throw new Error((data && data.error) ? data.error : "Attendance journey could not be loaded.");
+            throw new Error(errMsg || "Attendance journey could not be loaded.");
         }
 
         // Save into client-side Library!
@@ -356,17 +363,52 @@ async function loadAttendanceJourney(url, isPrevious) {
             return;
         }
 
-        // Fallback to offline stored journey in Library if available even if stale
-        const offlineJourney = TeinLibrary.getJourney(requestedTab, Infinity);
+        // Always restore the date badge so it NEVER stays stuck on "Loading..."!
+        if (dateBadge) {
+            dateBadge.textContent = isPrevious ? "Previous Day" : "Today";
+        }
+
+        // Fallback to offline stored journey in Library if available
+        const offlineJourney = TeinLibrary.getJourney(requestedTab);
         if (offlineJourney) {
             applyJourneyData(offlineJourney, requestedTab);
             return;
         }
 
+        const errText = (loadError && loadError.message) ? loadError.message.toLowerCase() : "";
+        if (errText.includes("expired") || errText.includes("log in") || errText.includes("session")) {
+            updateSessionBadge(false);
+            error.innerHTML = `
+                <div class="journey-expired-card">
+                    <div class="journey-expired-left">
+                        <span class="journey-expired-icon">🔒</span>
+                        <div class="journey-expired-text">
+                            <strong>College Portal Session Expired</strong>
+                            <p>Reconnect your session to view timetable &amp; marked classes.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openQuickReloginModal()" class="journey-reconnect-btn" title="Tap to sign in with college portal">
+                        <span class="sync-icon">⚡</span>
+                        <span>Reconnect Portal</span>
+                    </button>
+                </div>`;
+            result.hidden = true;
+            error.hidden = false;
+            error.style.transition = "opacity 0.22s ease";
+            error.style.opacity = "1";
+            currentLoadedJourneyTab = requestedTab;
+            scrollElementIntoComfortableView(card || error);
+            return;
+        }
+
+        const retryFn = isPrevious ? "loadPreviousTeachingDay()" : "loadTodayAttendance()";
         error.innerHTML = `
             <div class="today-attendance-error-box">
-                <span class="error-box-icon">⚠️</span>
-                <span>${escapeTodayAttendanceText(loadError.message || "Attendance journey could not be loaded.")}</span>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="error-box-icon">⚠️</span>
+                    <span>${escapeTodayAttendanceText(loadError.message || "Attendance journey could not be loaded.")}</span>
+                </div>
+                <button type="button" class="attendance-button" style="margin-top: 10px; padding: 6px 16px; font-size: 13px;" onclick="${retryFn}">Retry</button>
             </div>`;
         result.hidden = true;
         error.hidden = false;

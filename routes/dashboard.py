@@ -153,7 +153,13 @@ def today_attendance():
         return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
     except PortalUnavailableError as e:
         print("\nAttendance journey load failed\n", e)
+        err_str = str(e).lower()
+        if "login" in err_str or "session" in err_str or "expired" in err_str or "unavailable" in err_str:
+            return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
         return jsonify({"error": str(e)}), 503
     except Exception as e:
         print("\nAttendance journey load failed\n", e)
+        err_str = str(e).lower()
+        if "login" in err_str or "session" in err_str or "expired" in err_str or "credential" in err_str:
+            return jsonify({"error": "Portal session expired. Please reconnect.", "session_expired": True}), 401
         return jsonify({"error": "Unable to load attendance journey. Please try again."}), 500
