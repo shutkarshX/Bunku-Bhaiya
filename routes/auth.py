@@ -360,3 +360,49 @@ def logout():
 def reset_session():
     session.clear()
     return render_dashboard(empty_attendance(), page="home")
+
+
+@auth_bp.route("/auth/callback", methods=["GET", "POST"], endpoint="auth_callback")
+def auth_callback():
+    """
+    OAuth Redirect Callback endpoint.
+    Handles redirects from Meta / Instagram Login for Business.
+    """
+    error = request.args.get("error")
+    error_reason = request.args.get("error_reason")
+    error_description = request.args.get("error_description")
+
+    if error or error_description:
+        err_msg = error_description or error_reason or error or "Unknown authentication error."
+        return f"""<!DOCTYPE html>
+<html>
+<head><title>TEIN · Authentication Error</title><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="font-family:system-ui,-apple-system,sans-serif;background:#fff8f6;color:#991b1b;padding:30px;text-align:center;">
+    <h2>Authentication Failed</h2>
+    <p>{err_msg}</p>
+    <p><a href="/" style="color:#f97316;font-weight:600;">Return to TEIN</a></p>
+</body>
+</html>""", 400
+
+    return """<!DOCTYPE html>
+<html>
+<head>
+    <title>TEIN · Authentication Connected</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #fffcf8; color: #1c1917; padding: 40px 20px; text-align: center; }
+        .card { max-width: 440px; margin: 0 auto; background: #ffffff; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 30px 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+        h2 { color: #ea580c; margin-top: 0; }
+        p { color: #78716c; font-size: 14.5px; line-height: 1.5; }
+        a.btn { display: inline-block; margin-top: 14px; background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 9999px; font-weight: 700; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Authentication Successful</h2>
+        <p>Your Meta / Instagram account is connected to <strong>TEIN</strong>.</p>
+        <p>You can close this tab and return to the application.</p>
+        <a href="/" class="btn">Go to Dashboard</a>
+    </div>
+</body>
+</html>""", 200
