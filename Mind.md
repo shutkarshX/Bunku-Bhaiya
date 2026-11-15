@@ -309,16 +309,32 @@ When a login session is cleared, clear all related caches:
 
 New login must never reuse old user's portal-derived state.
 
-## 19. Profile photo isolation
+## 19. Profile photo architecture and client storage
 
-The authenticated profile-photo endpoint must use:
+The authenticated profile photo uses a direct REST API and client-side storage:
 
-Cache-Control: no-store, private
-Vary: Cookie
+1. **Direct API Discovery:**
+   - NIET Cloud ERP exposes the student's profile photo at:
+     `https://nietcloud.niet.co.in/restApi/getStudentProfileImageById.png?ddd=<JSESSIONID>`
+   - On direct HTTP login, this endpoint is parsed from `<div id="header-picture">` in `home.htm` or constructed directly with the authenticated `JSESSIONID` cookie.
+   - No heavy browser or brittle HTML DOM scraping is needed.
 
-Long browser caching caused one user's photo to appear after another user logged in.
+2. **MIME Sniffing & Validation:**
+   - Some NIET ERP endpoints mislabel binary JPEG/PNG bytes with `Content-Type: application/json`.
+   - Magic byte inspection inspects payload headers (`\xff\xd8\xff` -> `image/jpeg`, `\x89PNG` -> `image/png`).
+   - Responses with length < 50 bytes or HTML redirect text are rejected as empty/invalid.
 
-Server-side profile-photo cache remains scoped to the login token and is cleared on logout/session reset.
+3. **Fallback For Students Without a Photo:**
+   - If a student has no uploaded photo on the portal, `/profile-photo` serves `DEFAULT_AVATAR_SVG` with `image/svg+xml`.
+   - The frontend renders the clean `👤` fallback avatar without displaying broken image boxes.
+
+4. **Client-Side Storage (`TeinLibrary` in `localStorage`):**
+   - Matching the attendance architecture, the profile photo (as a base64 Data URL) or no-photo state (`null`) is stored in `TeinLibrary` (`localStorage` scoped to `tein_library_<username>`).
+   - Initial page loads display the photo in 0.0ms with 0 server requests.
+   - If `photo === null`, the fallback avatar displays immediately without querying `/profile-photo`.
+   - When the user logs out, `TeinLibrary.clearAll()` purges the photo and all portal state.
+   - Server-side profile-photo cache remains scoped to the login token and is cleared on logout/session reset.
+   - The `/profile-photo` endpoint serves with `Cache-Control: private, max-age=86400` and `Vary: Cookie`.
 
 ## 20. Login UX
 

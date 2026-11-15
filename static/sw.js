@@ -1,4 +1,4 @@
-const CACHE_NAME = "tein-pwa-v13";
+const CACHE_NAME = "tein-pwa-v14";
 const PAGES_CACHE = "tein-pages-v4";
 
 const STATIC_ASSETS = [

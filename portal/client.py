@@ -92,23 +92,55 @@ def _http_get_json(url, params=None, cookies=None, timeout=15, session=None):
     return None
 
 
-def _http_get_raw(url, cookies=None, timeout=10):
-    """Execute a fast direct HTTP GET request and return (bytes, content_type)."""
+def _http_get_raw(url, cookies=None, timeout=10, session=None):
+    """Execute a fast direct HTTP GET request and return (bytes, content_type) with MIME sniffing."""
     headers = dict(DEFAULT_HTTP_HEADERS)
     headers["Accept"] = "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
-    if requests is not None:
+    content = None
+    content_type = None
+
+    if session is not None:
+        resp = session.get(url, headers=headers, timeout=timeout)
+        if resp.status_code == 200:
+            content = resp.content
+            content_type = resp.headers.get("Content-Type", "")
+        else:
+            raise RuntimeError(f"HTTP {resp.status_code}")
+    elif requests is not None:
         resp = requests.get(url, cookies=cookies or {}, headers=headers, timeout=timeout)
         if resp.status_code == 200:
-            return resp.content, resp.headers.get("Content-Type", "image/png")
-        raise RuntimeError(f"HTTP {resp.status_code}")
+            content = resp.content
+            content_type = resp.headers.get("Content-Type", "")
+        else:
+            raise RuntimeError(f"HTTP {resp.status_code}")
     else:
         req = urllib.request.Request(url, headers=headers)
         if cookies:
             cookie_str = "; ".join(f"{k}={v}" for k, v in cookies.items())
             req.add_header("Cookie", cookie_str)
         with urllib.request.urlopen(req, timeout=timeout) as response:
-            content_type = response.headers.get("Content-Type", "image/png")
-            return response.read(), content_type
+            content = response.read()
+            content_type = response.headers.get("Content-Type", "")
+
+    if not content or len(content) < 50:
+        raise RuntimeError("Empty or invalid image payload")
+
+    # Reject HTML error pages or redirects disguised as 200
+    first_bytes = content[:100].lower()
+    if b"<html" in first_bytes or b"<!doctype html" in first_bytes:
+        raise RuntimeError("Server returned HTML text instead of image bytes")
+
+    # Magic byte MIME sniffing to fix NIET ERP mislabeling JPEG/PNG as application/json
+    if content.startswith(b"\xff\xd8\xff"):
+        content_type = "image/jpeg"
+    elif content.startswith(b"\x89PNG"):
+        content_type = "image/png"
+    elif content.startswith(b"GIF8"):
+        content_type = "image/gif"
+    elif not content_type or "json" in content_type or "text" in content_type:
+        content_type = "image/png"
+
+    return content, content_type
 
 
 def _parse_term_option(j_array):
@@ -193,11 +225,20 @@ def _login_direct_http(username, password):
 
         print(f"[FAST API] Direct HTTP login SUCCESSFUL in {time.perf_counter() - t_start:.2f}s! Landed on {final_url}", flush=True)
 
-        # 3. Extract profile photo from home.htm HTML or use standard photo endpoint
-        photo_match = re.search(r'id=["\']studentProfilePhoto["\'][^>]*src=["\']([^"\']+)["\']', resp_auth.text, re.IGNORECASE)
+        # 3. Direct Profile Photo API endpoint
+        jsessionid = session.cookies.get("JSESSIONID")
+        photo_match = re.search(r'src=["\']([^"\']*getStudentProfileImageById[^"\']*)["\']', resp_auth.text, re.IGNORECASE)
         if not photo_match:
-            photo_match = re.search(r'src=["\']([^"\']+)["\'][^>]*id=["\']studentProfilePhoto["\']', resp_auth.text, re.IGNORECASE)
-        profile_photo_url = urljoin(NIET_BASE_URL, photo_match.group(1)) if photo_match else f"{NIET_BASE_URL}/getStudentProfileImage.json"
+            photo_match = re.search(r'<div[^>]*id=["\']header-picture["\'][^>]*>\s*<img[^>]*src=["\']([^"\']+)["\']', resp_auth.text, re.IGNORECASE)
+        if not photo_match:
+            photo_match = re.search(r'id=["\']studentProfilePhoto["\'][^>]*src=["\']([^"\']+)["\']', resp_auth.text, re.IGNORECASE)
+
+        if photo_match:
+            profile_photo_url = urljoin(NIET_BASE_URL, photo_match.group(1))
+        elif jsessionid:
+            profile_photo_url = f"{NIET_BASE_URL}/restApi/getStudentProfileImageById.png?ddd={jsessionid}"
+        else:
+            profile_photo_url = f"{NIET_BASE_URL}/getStudentProfileImage.json"
         print("[FAST API] Profile photo endpoint:", profile_photo_url, flush=True)
 
         # 4. Visit studentCourses.htm to initialize course module session
@@ -384,18 +425,22 @@ def get_profile_photo_response(details_token):
         )
 
     cookies = portal_session.get("cookies")
+    http_session = portal_session.get("http_session")
     if not cookies and portal_session.get("storage_state"):
         cookies = _extract_cookies_dict(portal_session["storage_state"])
 
     # Fast path: Direct HTTP request (takes ~30ms, zero browser overhead)
-    if cookies:
+    if http_session or cookies:
         try:
-            result = _http_get_raw(photo_url, cookies=cookies, timeout=10)
+            result = _http_get_raw(photo_url, cookies=cookies, timeout=10, session=http_session)
             _PROFILE_PHOTO_CACHE[details_token] = result
-            print(f"[FAST API] Profile photo retrieved via direct HTTP in ~30ms.", flush=True)
+            print(f"[FAST API] Profile photo retrieved via direct HTTP in ~30ms ({result[1]}, {len(result[0])} bytes).", flush=True)
             return result
         except Exception as e:
-            print("Direct HTTP photo fetch warning (falling back to browser):", e, flush=True)
+            print("Direct HTTP photo fetch warning:", e, flush=True)
+            # If the payload was empty or rejected HTML error, student has no photo on portal
+            if "Empty or invalid" in str(e) or "HTML" in str(e):
+                raise PortalUnavailableError("No student profile photo is available.")
 
     from .browser import _fetch_profile_photo_browser
     return _fetch_profile_photo_browser(portal_session, photo_url, details_token)

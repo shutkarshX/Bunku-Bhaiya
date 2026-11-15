@@ -18,6 +18,7 @@ from portal import (
     clear_portal_session,
     get_attendance,
     get_profile_photo_response,
+    is_portal_session_active,
     refresh_portal_attendance,
 )
 
@@ -299,6 +300,7 @@ def profile_photo():
     if not token or not is_portal_session_active(token):
         resp = Response(DEFAULT_AVATAR_SVG, mimetype="image/svg+xml")
         resp.headers["Cache-Control"] = "private, max-age=1800"
+        resp.headers["X-Avatar-Type"] = "default"
         return resp
 
     try:
@@ -306,11 +308,13 @@ def profile_photo():
     except Exception:
         resp = Response(DEFAULT_AVATAR_SVG, mimetype="image/svg+xml")
         resp.headers["Cache-Control"] = "private, max-age=1800"
+        resp.headers["X-Avatar-Type"] = "default"
         return resp
 
     response = Response(body, mimetype=content_type.split(";")[0])
     response.headers["Cache-Control"] = "private, max-age=86400"
     response.headers["Vary"] = "Cookie"
+    response.headers["X-Avatar-Type"] = "photo"
     return response
 
 

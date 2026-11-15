@@ -176,6 +176,24 @@ const TeinLibrary = {
         this.saveStore(store);
     },
 
+    // Profile Photo: base64 Data URL or null (when student has no uploaded photo)
+    getPhoto: function() {
+        const store = this.getStore();
+        return store.photo; // returns string (data URL), null (no photo), or undefined (not fetched yet)
+    },
+
+    setPhoto: function(photoDataUrlOrNull) {
+        const store = this.getStore();
+        store.photo = photoDataUrlOrNull;
+        this.saveStore(store);
+    },
+
+    clearPhoto: function() {
+        const store = this.getStore();
+        delete store.photo;
+        this.saveStore(store);
+    },
+
     clearAll: function() {
         try {
             localStorage.removeItem(this.getKey());
@@ -196,6 +214,96 @@ window.addEventListener("storage", function(event) {
         }
     }
 });
+
+/* =========================================
+   PROFILE PHOTO STORAGE & DISPLAY (0.0ms load)
+   ========================================= */
+
+function initProfilePhotoStorage() {
+    const avatarImgs = document.querySelectorAll(".profile-avatar, .profile-menu-photo");
+    const fallbackSpans = document.querySelectorAll(".profile-avatar-fallback");
+    if (!avatarImgs.length && !fallbackSpans.length) return;
+
+    function showPhoto(src) {
+        avatarImgs.forEach(function(img) {
+            if (img.tagName === "IMG") {
+                img.src = src;
+                img.style.display = "";
+            }
+        });
+        fallbackSpans.forEach(function(span) {
+            span.style.display = "none";
+        });
+    }
+
+    function showFallback() {
+        avatarImgs.forEach(function(img) {
+            if (img.tagName === "IMG") {
+                img.style.display = "none";
+            }
+        });
+        fallbackSpans.forEach(function(span) {
+            span.style.display = "inline-flex";
+        });
+    }
+
+    // 1. Check client-side Library (localStorage) first! (0.0ms instant load, 0 network requests)
+    const cachedPhoto = TeinLibrary.getPhoto();
+
+    if (typeof cachedPhoto === "string" && cachedPhoto.length > 20) {
+        showPhoto(cachedPhoto);
+        return;
+    }
+
+    if (cachedPhoto === null) {
+        showFallback();
+        return;
+    }
+
+    // 2. Not cached in localStorage yet (first load). Fetch /profile-photo in background:
+    fetch("/profile-photo")
+        .then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const avatarType = res.headers.get("X-Avatar-Type");
+            const contentType = (res.headers.get("Content-Type") || "").toLowerCase();
+
+            if (avatarType === "default" || contentType.includes("svg")) {
+                TeinLibrary.setPhoto(null);
+                showFallback();
+                return;
+            }
+
+            return res.blob().then(function(blob) {
+                if (blob.size < 50) {
+                    TeinLibrary.setPhoto(null);
+                    showFallback();
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onloadend = function() {
+                    const base64Data = reader.result;
+                    if (typeof base64Data === "string" && base64Data.startsWith("data:image")) {
+                        TeinLibrary.setPhoto(base64Data);
+                        showPhoto(base64Data);
+                    } else {
+                        TeinLibrary.setPhoto(null);
+                        showFallback();
+                    }
+                };
+                reader.readAsDataURL(blob);
+            });
+        })
+        .catch(function(err) {
+            console.warn("Could not cache profile photo in TeinLibrary:", err);
+        });
+}
+
+// Run immediately if DOM is ready, or on DOMContentLoaded
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initProfilePhotoStorage);
+} else {
+    initProfilePhotoStorage();
+}
 
 // In-flight request deduplication map
 const activeSubjectFetches = new Map();

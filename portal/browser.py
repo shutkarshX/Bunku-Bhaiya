@@ -14,14 +14,25 @@ from .exceptions import PortalUnavailableError, PortalLoginError
 def _extract_profile_photo_url(page):
     """Return the authenticated student's profile photo endpoint without blocking login."""
     try:
-        photo = page.locator("#studentProfilePhoto")
-        if photo.count() == 0:
-            print("No #studentProfilePhoto element on NIET home page.", flush=True)
-            return None
+        # Check header-picture first (official Juno ERP navbar)
+        header_img = page.locator("#header-picture img")
+        if header_img.count() > 0:
+            src = header_img.get_attribute("src", timeout=1500)
+            if src:
+                return urljoin(page.url, src)
 
-        src = photo.get_attribute("src", timeout=1500)
-        if src:
-            return urljoin(page.url, src)
+        # Fallback to widget studentProfilePhoto
+        photo = page.locator("#studentProfilePhoto")
+        if photo.count() > 0:
+            src = photo.get_attribute("src", timeout=1500)
+            if src:
+                return urljoin(page.url, src)
+
+        # Fallback to direct REST API with session cookie
+        cookies = {c["name"]: c["value"] for c in page.context.cookies() if "name" in c and "value" in c}
+        jsessionid = cookies.get("JSESSIONID")
+        if jsessionid:
+            return f"https://nietcloud.niet.co.in/restApi/getStudentProfileImageById.png?ddd={jsessionid}"
     except Exception as e:
         print("Could not read student profile photo (non-fatal):", e, flush=True)
 

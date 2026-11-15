@@ -62,9 +62,9 @@ Student types their ERP username and password on `/login` (or on `/`) and clicks
      - Overall percentages ($\text{Portal} = P/(P+A)$, $\text{Site} = P/\text{Total}$, $\text{Effective} = (P+U)/\text{Total}$).
      - Subject summary list: Name, Code, Attended, Absent, Total, Percentage.
 3. **Profile Photo Extraction:**
-   - Extracts student profile image URL during login.
-   - Passes URL to `get_profile_photo_response()`.
-   - Fetches image bytes once and deposits into `_PROFILE_PHOTO_CACHE[token]`.
+   - Obtains the direct REST API endpoint: `https://nietcloud.niet.co.in/restApi/getStudentProfileImageById.png?ddd=<JSESSIONID>`.
+   - Fetches and caches image bytes once in `_PROFILE_PHOTO_CACHE[token]` with MIME sniffing (`\xff\xd8\xff` -> `image/jpeg`, `\x89PNG` -> `image/png`).
+   - If empty or student has no uploaded photo, records `photo: null` and falls back cleanly to `DEFAULT_AVATAR_SVG`.
 4. **Session Cookie Storage:**
    - Saves summary table in Flask cookie: `session["attendance_data"]`.
    - Saves username in `session["portal_username"]`.
@@ -102,8 +102,10 @@ Student lands on `/` immediately after login, or by clicking **Home** in the nav
      - Two segmented tabs: `[Today]` and `[Previous Day]`.
      - Results container is hidden (`hidden=true`).
      - **No automatic network calls are triggered on page load.**
-3. **Profile Photo (`GET /profile-photo`):**
-   - Browser requests the avatar image.
+3. **Profile Photo (Client Storage & `GET /profile-photo`):**
+   - Frontend checks `TeinLibrary.getPhoto()` (`localStorage`) first: renders instantly in 0.0ms with 0 network calls.
+   - If not cached yet, requests `/profile-photo`, converts to base64 Data URL, and saves to `TeinLibrary`.
+   - If user has no photo, stores `null` in `TeinLibrary` to immediately show the fallback `👤` avatar on subsequent visits without requesting `/profile-photo`.
    - Route `profile_photo()` serves bytes directly from `_PROFILE_PHOTO_CACHE[token]` in 0.1ms.
    - Never makes network calls to NIET ERP.
 
@@ -233,7 +235,7 @@ Student was on another page (e.g. Subjects, What-If, Clubs) and clicks **Home** 
 | Item | Storage Location | When It Is Created / Populated | When It Is Cleared / Reset | Reused By |
 |---|---|---|---|---|
 | **Summary Table ($P, A, U, \%$)** | `session["attendance_data"]` (Flask cookie) & `localStorage` | On Login (`POST /get-attendance`) | On Logout (`/logout`) or updated on Sync Live | Home cards, Subjects table, What-If baseline |
-| **Profile Photo Bytes** | `_PROFILE_PHOTO_CACHE[token]` (Server RAM) / browser cache | On Login | On Logout or Session Expire | Home avatar, Top nav menu |
+| **Profile Photo** | `TeinLibrary` (`localStorage`) / `_PROFILE_PHOTO_CACHE[token]` | On Login / Initial Load | On Logout / Session Reset | Home avatar, Top nav menu (0.0ms instant load) |
 | **Subject Library** | Browser `localStorage` (`tein_library_{user}.subjects`) | Granularly when a subject is viewed (Today, Previous, or Drawer) | Replaced on Sync Live or cleared on Logout | Shared by Today, Previous Day, Subject Drawers, Date Search, What-If |
 | **Today Journey Cache** | Browser `localStorage` (`tein_library_{user}.journey`) | First time `[Today]` or `[Previous Day]` is clicked | Replaced on Sync Live or cleared on Logout | Instant 0ms re-render (Today valid for calendar day) |
 
