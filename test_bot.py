@@ -203,6 +203,37 @@ class TestBotModule(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data.decode("utf-8"), "EVENT_RECEIVED")
 
+    def test_webhook_post_instagram_changes_event(self):
+        """Verify POST /webhook handles incoming Instagram Changes payload."""
+        payload = {
+            "object": "instagram",
+            "entry": [
+                {
+                    "id": "0",
+                    "time": 1794757556,
+                    "changes": [
+                        {
+                            "field": "messages",
+                            "value": {
+                                "sender": {"id": "12334"},
+                                "recipient": {"id": "23245"},
+                                "timestamp": "1527459824",
+                                "message": {"mid": "random_mid", "text": "random_text"}
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+
+        response = self.client.post(
+            "/webhook",
+            data=json.dumps(payload),
+            content_type="application/json"
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data.decode("utf-8"), "EVENT_RECEIVED")
+
 
 if __name__ == "__main__":
     unittest.main()

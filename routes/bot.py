@@ -66,7 +66,7 @@ def receive_webhook():
     try:
         entries = data.get("entry", [])
         for entry in entries:
-            # 1. Instagram Messaging format:
+            # 1. Instagram Messaging format (entry.messaging):
             # { "entry": [ { "id": "...", "messaging": [ { "sender": {"id": "..."}, "message": {"text": "..."} } ] } ] }
             messaging_events = entry.get("messaging", [])
             for event in messaging_events:
@@ -77,33 +77,50 @@ def receive_webhook():
                 if sender and text:
                     logger.info("Inbound Instagram DM from %s: '%s'", sender, text)
                     print(f"[BOT INBOUND] Instagram DM from {sender}: {text}", flush=True)
-                    handle_incoming_message(sender_id=sender, text=text, message_id=msg_id)
+                    handle_incoming_message(sender_id=str(sender), text=text, message_id=msg_id)
 
-            # 2. WhatsApp Cloud API format:
-            # { "entry": [ { "changes": [ { "value": { "messages": [ { "from": "...", "text": {"body": "..."} } ] } } ] } ] }
+            # 2. Instagram Webhook Changes format & WhatsApp format (entry.changes):
+            # Instagram: { "changes": [ { "field": "messages", "value": { "sender": {"id": "..."}, "message": {"text": "..."} } } ] }
+            # WhatsApp:  { "changes": [ { "value": { "messages": [ { "from": "...", "text": {"body": "..."} } ] } } ] }
             changes = entry.get("changes", [])
             for change in changes:
                 value = change.get("value", {})
-                messages = value.get("messages", [])
+                field = change.get("field", "")
 
-                for msg in messages:
-                    sender = msg.get("from")
-                    msg_id = msg.get("id")
-                    msg_type = msg.get("type")
-
-                    text = ""
-                    if msg_type == "text":
-                        text = msg.get("text", {}).get("body", "")
-                    elif msg_type == "interactive":
-                        interactive = msg.get("interactive", {})
-                        btn_reply = interactive.get("button_reply", {})
-                        text = btn_reply.get("id") or btn_reply.get("title", "")
-                    elif msg_type == "button":
-                        text = msg.get("button", {}).get("text", "")
-
+                # 2A. Instagram format inside changes
+                if field == "messages" and "sender" in value and "message" in value:
+                    sender = value.get("sender", {}).get("id")
+                    msg = value.get("message", {})
+                    text = msg.get("text", "")
+                    msg_id = msg.get("mid")
                     if sender and text:
-                        logger.info("Inbound WhatsApp message from %s: '%s'", sender, text)
-                        handle_incoming_message(sender_id=sender, text=text, message_id=msg_id)
+                        logger.info("Inbound Instagram DM via changes from %s: '%s'", sender, text)
+                        print(f"[BOT INBOUND] Instagram DM via changes from {sender}: {text}", flush=True)
+                        handle_incoming_message(sender_id=str(sender), text=text, message_id=msg_id)
+                    continue
+
+                # 2B. WhatsApp format inside changes
+                messages = value.get("messages", [])
+                if isinstance(messages, list):
+                    for msg in messages:
+                        sender = msg.get("from")
+                        msg_id = msg.get("id")
+                        msg_type = msg.get("type")
+
+                        text = ""
+                        if msg_type == "text":
+                            text = msg.get("text", {}).get("body", "")
+                        elif msg_type == "interactive":
+                            interactive = msg.get("interactive", {})
+                            btn_reply = interactive.get("button_reply", {})
+                            text = btn_reply.get("id") or btn_reply.get("title", "")
+                        elif msg_type == "button":
+                            text = msg.get("button", {}).get("text", "")
+
+                        if sender and text:
+                            logger.info("Inbound WhatsApp message from %s: '%s'", sender, text)
+                            print(f"[BOT INBOUND] WhatsApp message from {sender}: {text}", flush=True)
+                            handle_incoming_message(sender_id=str(sender), text=text, message_id=msg_id)
 
     except Exception as e:
         logger.error("Exception processing Meta webhook payload: %s", e, exc_info=True)
