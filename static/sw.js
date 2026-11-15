@@ -1,8 +1,9 @@
-const CACHE_NAME = "tein-pwa-v11";
+const CACHE_NAME = "tein-pwa-v12";
 const PAGES_CACHE = "tein-pages-v4";
 
 const STATIC_ASSETS = [
   "/static/style.css?v=5.6",
+  "/static/mobile.css?v=1.0",
   "/static/js/dashboard.js?v=5.6",
   "/static/favicon.svg",
   "/static/icon-192.png",
@@ -49,6 +50,11 @@ self.addEventListener("activate", (event) => {
 // - APIs: Network-first
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
+
+  // Only handle HTTP/HTTPS requests
+  if (!url.protocol.startsWith("http")) {
+    return;
+  }
 
   // Only handle GET requests
   if (event.request.method !== "GET") {

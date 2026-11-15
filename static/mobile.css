@@ -1,0 +1,493 @@
+/* ==========================================================================
+   TEIN — Mobile & Phone Stylesheet (`mobile.css`)
+   Dedicated, high-performance styling for Android & iOS phones.
+   Single source of truth for all phone viewports (<= 768px).
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* ----------------------------------------------------------------------
+       1. SYSTEM, VIEWPORT & TOUCH RESILIENCE (iOS Safari & Android Chrome)
+       ---------------------------------------------------------------------- */
+
+    /* Stop iOS Safari automatic viewport zoom-in by enforcing minimum 16px font size */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    input[type="search"],
+    select,
+    textarea,
+    .email-field-shell input,
+    .password-field-shell input,
+    .tein-modal-input,
+    .tein-modal-input-readonly {
+        font-size: 16px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Hardware accelerated momentum scrolling and clean touch behavior */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+        touch-action: manipulation;
+    }
+
+    /* Body padding ensuring bottom navigation bar never cuts off page content */
+    body {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* Container fluid padding on phones */
+    .container {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       2. MOBILE BOTTOM NAVIGATION & iPHONE HOME-BAR SAFE AREA
+       ---------------------------------------------------------------------- */
+    .mobile-bottom-nav {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-top: 6px !important;
+        padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        background: rgba(255, 255, 255, 0.94) !important;
+        backdrop-filter: blur(20px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+        border-top: 1px solid rgba(226, 220, 210, 0.85) !important;
+        box-shadow: 0 -4px 20px rgba(60, 50, 40, 0.06) !important;
+        z-index: 9999 !important;
+        display: flex !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+    }
+
+    .mobile-nav-link {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        color: #78716c !important;
+        text-decoration: none !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        padding: 6px 12px !important;
+        border-radius: 12px !important;
+        transition: color 0.15s ease, background 0.15s ease !important;
+        min-height: 44px !important; /* Apple Human Interface Guideline minimum tap target */
+        flex: 1 !important;
+    }
+
+    .mobile-nav-link.active {
+        color: #b45309 !important;
+        background: rgba(254, 243, 199, 0.6) !important;
+    }
+
+    .mobile-nav-link svg {
+        stroke: currentColor !important;
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       3. TOP HEADER & SYNC BAR
+       ---------------------------------------------------------------------- */
+    .summary-header-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .summary-header-row h2 {
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        color: #1c1917 !important;
+    }
+
+    .summary-header-actions {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .attendance-sync-btn {
+        min-height: 38px !important;
+        padding: 6px 13px !important;
+        font-size: 12.5px !important;
+        border-radius: 20px !important;
+        font-weight: 600 !important;
+    }
+
+    .attendance-status-badge {
+        min-height: 38px !important;
+        padding: 6px 12px !important;
+        font-size: 12px !important;
+        border-radius: 20px !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       4. HOME STAT CARDS REDESIGN
+       ---------------------------------------------------------------------- */
+    .stats {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* The Effective Card (Hero) spans both columns */
+    .stats .stat-card.effective,
+    .stats .stat-card:nth-child(3),
+    .stats .stat-card.overall:last-child {
+        grid-column: 1 / -1 !important;
+        background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%) !important;
+        border: 1.5px solid #fde68a !important;
+        padding: 16px !important;
+    }
+
+    .stat-card {
+        padding: 14px 12px !important;
+        border-radius: 16px !important;
+        background: #ffffff !important;
+        border: 1px solid #f0eae1 !important;
+        box-shadow: 0 2px 10px rgba(120, 113, 108, 0.04) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        min-height: 100px !important;
+        box-sizing: border-box !important;
+    }
+
+    .stat-card span {
+        font-size: 11.5px !important;
+        font-weight: 600 !important;
+        color: #78716c !important;
+        line-height: 1.3 !important;
+        margin-bottom: 4px !important;
+    }
+
+    .stat-card strong {
+        font-size: 26px !important;
+        font-weight: 800 !important;
+        color: #1c1917 !important;
+        line-height: 1.15 !important;
+    }
+
+    .stat-card small {
+        font-size: 12px !important;
+        color: #a8a29e !important;
+        margin-top: 4px !important;
+    }
+
+    .stats .stat-card.effective strong {
+        font-size: 32px !important;
+        color: #b45309 !important;
+    }
+
+    .stat-effective-footer {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin-top: 10px !important;
+        padding-top: 10px !important;
+        border-top: 1px dashed rgba(251, 191, 36, 0.4) !important;
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .stat-margin-pill {
+        padding: 4px 10px !important;
+        border-radius: 20px !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       5. DAILY JOURNEY CARD & TIMELINE
+       ---------------------------------------------------------------------- */
+    #today-attendance-card {
+        border-radius: 20px !important;
+        padding: 16px !important;
+        margin-bottom: 18px !important;
+        box-shadow: 0 4px 16px rgba(120, 113, 108, 0.05) !important;
+        border: 1px solid #ede8de !important;
+    }
+
+    .journey-tabs {
+        display: flex !important;
+        gap: 6px !important;
+        background: #f5f2eb !important;
+        padding: 4px !important;
+        border-radius: 14px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .journey-tab-btn {
+        flex: 1 !important;
+        min-height: 42px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .journey-stats-row {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        margin: 12px 0 !important;
+    }
+
+    .journey-stat-pill {
+        padding: 8px 6px !important;
+        font-size: 11.5px !important;
+        text-align: center !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+    }
+
+    .journey-period-card {
+        padding: 12px !important;
+        border-radius: 14px !important;
+        margin-bottom: 8px !important;
+        gap: 10px !important;
+    }
+
+    .journey-expired-card {
+        padding: 18px 14px !important;
+        border-radius: 16px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        text-align: center !important;
+        gap: 12px !important;
+    }
+
+    .journey-reconnect-btn {
+        min-height: 44px !important;
+        font-size: 14px !important;
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       6. SUBJECTS OVERVIEW ON MOBILE (Clean Responsive Cards)
+       ---------------------------------------------------------------------- */
+    .subject-health-summary {
+        display: flex !important;
+        gap: 6px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+        scrollbar-width: none !important;
+    }
+
+    .subject-health-summary::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .subject-health-pill {
+        flex-shrink: 0 !important;
+        min-height: 36px !important;
+        padding: 6px 12px !important;
+        font-size: 12px !important;
+    }
+
+    .subject-search-bar {
+        margin-bottom: 14px !important;
+    }
+
+    .subject-attendance-table {
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 10px !important;
+    }
+
+    .subject-attendance-row {
+        border-radius: 14px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .subject-attendance-row td {
+        padding: 12px 10px !important;
+        font-size: 13px !important;
+    }
+
+    /* Lecture Drawer on Phone */
+    .subject-detail-panel {
+        padding: 14px 12px !important;
+        border-radius: 16px !important;
+        margin: 8px 0 16px 0 !important;
+    }
+
+    .lecture-history-table th,
+    .lecture-history-table td {
+        padding: 8px 6px !important;
+        font-size: 11.5px !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       7. WHAT-IF PLANNER MOBILE ERGONOMICS
+       ---------------------------------------------------------------------- */
+    .unified-choice-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .unified-choice {
+        min-height: 110px !important;
+        padding: 12px 10px !important;
+        border-radius: 16px !important;
+    }
+
+    .choice-visual-row {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 6px !important;
+    }
+
+    .choice-mascot-sticker {
+        width: 42px !important;
+        height: 42px !important;
+    }
+
+    .choice-label-col strong {
+        font-size: 14px !important;
+    }
+
+    .choice-label-col small {
+        font-size: 11px !important;
+        display: block !important;
+    }
+
+    /* Horizontal scrollable scenario switcher pills */
+    .scenario-switcher-bar {
+        display: flex !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        gap: 6px !important;
+        padding: 4px 2px 10px 2px !important;
+    }
+
+    .scenario-switcher-bar::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .scenario-switch-pill {
+        flex-shrink: 0 !important;
+        min-height: 38px !important;
+        padding: 6px 14px !important;
+        font-size: 12.5px !important;
+        border-radius: 20px !important;
+    }
+
+    /* Thumb-friendly steppers (+ and -) */
+    .stepper-btn {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 20px !important;
+        border-radius: 12px !important;
+    }
+
+    .scenario-calculate-btn,
+    .attendance-button {
+        min-height: 46px !important;
+        font-size: 15px !important;
+        border-radius: 14px !important;
+        font-weight: 700 !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       8. QUICK RECONNECT MODAL (Mobile Bottom-Sheet)
+       ---------------------------------------------------------------------- */
+    .tein-modal-backdrop {
+        align-items: flex-end !important; /* Slide up as a bottom-sheet on phones */
+        padding: 0 !important;
+    }
+
+    .tein-modal-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 24px 24px 0 0 !important;
+        padding: 20px 18px calc(24px + env(safe-area-inset-bottom, 0px)) 18px !important;
+        box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.16) !important;
+        animation: slideUpSheet 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    @keyframes slideUpSheet {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+    }
+
+    .tein-modal-header {
+        margin-bottom: 16px !important;
+    }
+
+    .tein-modal-title {
+        font-size: 17px !important;
+    }
+
+    .tein-modal-sub {
+        font-size: 12.5px !important;
+    }
+
+    .tein-modal-field {
+        margin-bottom: 14px !important;
+    }
+
+    .tein-modal-field label {
+        font-size: 12.5px !important;
+        margin-bottom: 5px !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       9. EXTRA SMALL PHONES (iPhone SE, Galaxy A-series <= 380px)
+       ---------------------------------------------------------------------- */
+    @media screen and (max-width: 380px) {
+        .stat-card strong {
+            font-size: 22px !important;
+        }
+
+        .stats .stat-card.effective strong {
+            font-size: 26px !important;
+        }
+
+        .journey-tab-btn {
+            font-size: 12px !important;
+        }
+
+        .unified-choice {
+            padding: 10px 6px !important;
+        }
+    }
+}
