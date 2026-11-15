@@ -34,7 +34,6 @@ def verify_webhook():
         verify_token,
         "tein_bot_secret_2026",
         "tein_whatsapp_webhook_secret_2026",
-        "17841456957235523",
     }
 
     print(f"[WEBHOOK GET] mode={mode}, token={token}, challenge={challenge}", flush=True)
