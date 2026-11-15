@@ -22,6 +22,37 @@ def format_welcome(student_name: str = "") -> str:
     )
 
 
+def format_home_attendance(state: Dict[str, Any], is_expired: bool = False) -> str:
+    """
+    Formats strictly the 3 core numbers from our site's home page:
+    1. Portal Attendance
+    2. Freeze / Unmarked Classes
+    3. Effective Attendance
+    """
+    portal_pct = state.get("portal_percentage") if "portal_percentage" in state else state.get("portal", {}).get("percentage", 0.0)
+    portal_present = state.get("portal_present") if "portal_present" in state else state.get("portal", {}).get("present", 0)
+    portal_total = state.get("portal_total") if "portal_total" in state else state.get("portal", {}).get("total", 0)
+
+    freeze_classes = state.get("freeze_classes") if "freeze_classes" in state else state.get("unmarked", 0)
+
+    effective_pct = state.get("effective_percentage") if "effective_percentage" in state else state.get("effective", {}).get("percentage", 0.0)
+    effective_present = state.get("effective_present") if "effective_present" in state else state.get("effective", {}).get("present", 0)
+    effective_total = state.get("effective_total") if "effective_total" in state else state.get("effective", {}).get("total", 0)
+
+    header = ""
+    if is_expired:
+        header = "⚠️ _Note: Your live session has expired (Remember Me is OFF)._\n_Showing your last recorded attendance:_\n\n"
+
+    return (
+        f"{header}"
+        "📊 *TEIN Attendance*\n"
+        "━━━━━━━━━━━━━━━━━━━━\n"
+        f"🏛️ *Portal:* {portal_pct:.1f}% ({portal_present}/{portal_total})\n"
+        f"⏳ *Freeze Classes:* {freeze_classes}\n"
+        f"⚡ *Effective:* {effective_pct:.1f}% ({effective_present}/{effective_total})"
+    )
+
+
 def format_attendance_summary(attendance: Dict[str, Any]) -> str:
     total = attendance.get("total_classes", 0)
     attended = attendance.get("attended_classes", 0)

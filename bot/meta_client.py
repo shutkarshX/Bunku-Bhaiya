@@ -41,6 +41,91 @@ def _get_headers() -> Dict[str, str]:
     }
 
 
+def get_user_profile(user_id: str) -> Dict[str, str]:
+    """Fetch user's first name / username from Meta Graph API."""
+    token = os.environ.get("INSTAGRAM_TOKEN", INSTAGRAM_TOKEN)
+    if not token or not user_id:
+        return {}
+    version = os.environ.get("META_GRAPH_VERSION", META_GRAPH_VERSION)
+    url = f"https://graph.facebook.com/{version}/{user_id}"
+    try:
+        res = requests.get(url, params={"access_token": token, "fields": "first_name,name,username"}, timeout=5)
+        if res.status_code == 200:
+            return res.json()
+    except Exception as e:
+        logger.debug("Could not fetch user profile for %s: %s", user_id, e)
+    return {}
+
+
+def send_button_template(to: str, text: str, buttons: List[Dict[str, str]]) -> bool:
+    """
+    Send an interactive button template or quick replies to a recipient.
+    Supports Instagram URL buttons and Quick Reply buttons.
+    """
+    ig_token = os.environ.get("INSTAGRAM_TOKEN", INSTAGRAM_TOKEN)
+    if not ig_token:
+        return send_interactive_buttons(to, text, buttons)
+
+    url_buttons = [b for b in buttons if b.get("url")]
+    if url_buttons:
+        formatted_btns = []
+        for b in buttons[:3]:
+            if b.get("url"):
+                formatted_btns.append({
+                    "type": "web_url",
+                    "url": b["url"],
+                    "title": b["title"][:20],
+                })
+            else:
+                formatted_btns.append({
+                    "type": "postback",
+                    "title": b["title"][:20],
+                    "payload": b.get("id") or b.get("payload") or b["title"],
+                })
+        payload = {
+            "recipient": {"id": to},
+            "message": {
+                "attachment": {
+                    "type": "template",
+                    "payload": {
+                        "template_type": "button",
+                        "text": text,
+                        "buttons": formatted_btns,
+                    }
+                }
+            }
+        }
+    else:
+        quick_replies = []
+        for b in buttons[:10]:
+            quick_replies.append({
+                "content_type": "text",
+                "title": b["title"][:20],
+                "payload": b.get("id") or b.get("payload") or b["title"],
+            })
+        payload = {
+            "recipient": {"id": to},
+            "message": {
+                "text": text,
+                "quick_replies": quick_replies,
+            }
+        }
+
+    try:
+        url = _get_api_url()
+        res = requests.post(url, headers=_get_headers(), json=payload, timeout=10)
+        print(f"[BOT BUTTON OUTBOUND] Sent to {to}: status={res.status_code}, response={res.text}", flush=True)
+        if res.status_code in (200, 201):
+            return True
+        else:
+            logger.warning("Button template returned %s; falling back to text: %s", res.status_code, res.text)
+            link_extra = "\n\n" + "\n".join(f"{b['title']}: {b['url']}" for b in buttons if b.get("url")) if url_buttons else ""
+            return send_text_message(to, text + link_extra)
+    except Exception as e:
+        logger.error("Exception sending button template to %s: %s", to, e)
+        return send_text_message(to, text)
+
+
 def send_text_message(to: str, text: str) -> bool:
     """Send a plain text message to a recipient (WhatsApp phone number or Instagram user ID)."""
     ig_token = os.environ.get("INSTAGRAM_TOKEN", INSTAGRAM_TOKEN)

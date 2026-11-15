@@ -57,26 +57,57 @@ def get_linked_student(user_id: str) -> Optional[Dict[str, Any]]:
     return sessions.get(user_id)
 
 
-def link_student(user_id: str, username: str, password: str, name: str = "") -> bool:
-    """Link a WhatsApp phone number to an NIET student account."""
+def link_student(
+    user_id: str,
+    username: str,
+    portal_auth_enc: str = "",
+    remember_me: bool = True,
+    name: str = "",
+    last_attendance: Optional[Dict[str, Any]] = None,
+    details_token: str = "",
+) -> bool:
+    """Link an Instagram / WhatsApp user to an NIET student account."""
     sessions = _load_sessions()
     sessions[user_id] = {
         "username": username.strip(),
-        "password": password.strip(),
+        "portal_auth_enc": portal_auth_enc.strip(),
+        "remember_me": bool(remember_me),
         "name": name.strip() or username.strip(),
+        "last_attendance": last_attendance or {},
+        "details_token": details_token.strip(),
     }
     _save_sessions(sessions)
-    logger.info("Linked WhatsApp user %s to student %s", user_id, username)
+    logger.info("Linked user %s to student %s (remember_me=%s)", user_id, username, remember_me)
     return True
 
 
+def update_student_token(user_id: str, details_token: str) -> bool:
+    """Updates the active session token for a linked student."""
+    sessions = _load_sessions()
+    if user_id in sessions:
+        sessions[user_id]["details_token"] = details_token.strip()
+        _save_sessions(sessions)
+        return True
+    return False
+
+
+def update_student_attendance(user_id: str, attendance_snapshot: Dict[str, Any]) -> bool:
+    """Updates the cached last-known attendance snapshot for a student."""
+    sessions = _load_sessions()
+    if user_id in sessions:
+        sessions[user_id]["last_attendance"] = attendance_snapshot
+        _save_sessions(sessions)
+        return True
+    return False
+
+
 def unlink_student(user_id: str) -> bool:
-    """Unlink a WhatsApp phone number."""
+    """Unlink a user account."""
     sessions = _load_sessions()
     if user_id in sessions:
         del sessions[user_id]
         _save_sessions(sessions)
-        logger.info("Unlinked WhatsApp user %s", user_id)
+        logger.info("Unlinked user %s", user_id)
         return True
     return False
 

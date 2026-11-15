@@ -7,7 +7,14 @@ from flask import current_app
 
 
 def _get_fernet():
-    secret = current_app.secret_key
+    try:
+        secret = current_app.secret_key
+    except Exception:
+        secret = None
+    if not secret or secret == "bunkmaster-local-dev-secret-key-replace-in-production":
+        secret = os.environ.get("SECRET_KEY")
+    if not secret or secret == "bunkmaster-local-dev-secret-key-replace-in-production":
+        secret = "tein-production-secure-session-key-v2-niet-portal-auth-2026"
     if isinstance(secret, str):
         secret_bytes = secret.encode("utf-8")
     else:

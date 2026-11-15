@@ -171,16 +171,42 @@ def get_attendance_page():
 
     # Auto-link Instagram account if student came from Instagram bot login link
     pending_ig_id = session.pop("pending_ig_id", None)
+    was_bot_login = False
     if pending_ig_id:
+        was_bot_login = True
         try:
             from bot.context import link_student
-            from bot.meta_client import send_text_message
-            link_student(pending_ig_id, username, password if remember_me else "", name=username)
-            send_text_message(
-                pending_ig_id,
-                f"🎉 *Account Connected!*\n\n"
-                f"Welcome, *{username}*! Your NIET college portal is now linked to TEIN.\n\n"
-                f"📊 Send *att* anytime to check your live attendance and safe bunks."
+            from bot.meta_client import send_button_template
+            details_token = subjects[0].get("_bunkmaster_subject_details_token", "") if subjects and isinstance(subjects[0], dict) else ""
+            last_att = {
+                "portal_percentage": state["portal"]["percentage"],
+                "portal_present": state["portal"]["present"],
+                "portal_total": state["portal"]["total"],
+                "freeze_classes": state.get("unmarked", 0),
+                "effective_percentage": state["effective"]["percentage"],
+                "effective_present": state["effective"]["present"],
+                "effective_total": state["effective"]["total"],
+            }
+            link_student(
+                user_id=pending_ig_id,
+                username=username,
+                portal_auth_enc=session.get("portal_auth_enc", "") if remember_me else "",
+                remember_me=bool(remember_me),
+                name=username,
+                last_attendance=last_att,
+                details_token=details_token,
+            )
+            send_button_template(
+                to=pending_ig_id,
+                text=(
+                    f"🎉 *Account Connected!*\n\n"
+                    f"Welcome, *{username}*! Your NIET college portal is now linked.\n\n"
+                    f"Tap below to check your attendance:"
+                ),
+                buttons=[
+                    {"type": "postback", "title": "📊 Get Attendance", "id": "att"},
+                    {"type": "web_url", "title": "🌐 Open Website", "url": "https://tein.onrender.com"},
+                ]
             )
         except Exception as link_err:
             print(f"[AUTH BOT LINK ERROR] {link_err}", flush=True)
@@ -203,6 +229,38 @@ def get_attendance_page():
     print(f"Site: {state['site']['percentage']}%", flush=True)
     print(f"Effective: {state['effective']['percentage']}%", flush=True)
     print("Planner data is deferred until the user opens the planner.", flush=True)
+
+    if was_bot_login:
+        return """<!DOCTYPE html>
+<html>
+<head>
+    <title>TEIN · Connected</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px 20px; text-align: center; }
+        .card { max-width: 420px; margin: 40px auto; background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 32px 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .icon { font-size: 48px; margin-bottom: 16px; }
+        h2 { margin: 0 0 10px; font-size: 22px; color: #38bdf8; }
+        p { color: #94a3b8; font-size: 15px; line-height: 1.5; margin: 0 0 24px; }
+        .btn { display: block; width: 100%; box-sizing: border-box; background: #2563eb; color: #fff; padding: 12px 0; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 15px; border: none; cursor: pointer; }
+        .btn-sub { display: inline-block; margin-top: 14px; color: #94a3b8; font-size: 13px; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">✅</div>
+        <h2>Connected Successfully!</h2>
+        <p>Your college portal is linked to <strong>@teinbot</strong>.<br>You can now close this window and return to Instagram chat.</p>
+        <button class="btn" onclick="window.close();">Done (Close Window)</button>
+        <a href="/" class="btn-sub">Or continue to Web Dashboard &rarr;</a>
+    </div>
+    <script>
+        setTimeout(function() {
+            try { window.close(); } catch(e) {}
+        }, 1800);
+    </script>
+</body>
+</html>"""
 
     if next_page in ("what_if", "what-if", "/what-if"):
         return redirect("/what-if")
