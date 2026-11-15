@@ -18,6 +18,7 @@ META_GRAPH_VERSION = os.environ.get("META_GRAPH_VERSION", "v21.0")
 WHATSAPP_TOKEN = os.environ.get("WHATSAPP_TOKEN", "")
 WHATSAPP_PHONE_ID = os.environ.get("WHATSAPP_PHONE_ID", "")
 INSTAGRAM_TOKEN = os.environ.get("INSTAGRAM_TOKEN", "")
+INSTAGRAM_ACCOUNT_ID = os.environ.get("INSTAGRAM_ACCOUNT_ID", "")
 WHATSAPP_VERIFY_TOKEN = os.environ.get("WHATSAPP_VERIFY_TOKEN", os.environ.get("META_VERIFY_TOKEN", "tein_whatsapp_webhook_secret_2026"))
 
 
@@ -25,8 +26,9 @@ def _get_api_url() -> str:
     instagram_token = os.environ.get("INSTAGRAM_TOKEN", INSTAGRAM_TOKEN)
     version = os.environ.get("META_GRAPH_VERSION", META_GRAPH_VERSION)
     if instagram_token:
-        # Instagram Graph API sends via /me/messages
-        return f"https://graph.facebook.com/{version}/me/messages"
+        # Instagram Graph API sends via /{account_id}/messages
+        account_id = os.environ.get("INSTAGRAM_ACCOUNT_ID", INSTAGRAM_ACCOUNT_ID).strip() or "me"
+        return f"https://graph.facebook.com/{version}/{account_id}/messages"
     phone_id = os.environ.get("WHATSAPP_PHONE_ID", WHATSAPP_PHONE_ID)
     return f"https://graph.facebook.com/{version}/{phone_id}/messages"
 

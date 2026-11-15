@@ -67,6 +67,11 @@ def receive_webhook():
     try:
         entries = data.get("entry", [])
         for entry in entries:
+            # Capture bot account ID from webhook entry to auto-route replies if not set
+            bot_id = entry.get("id")
+            if bot_id and not os.environ.get("INSTAGRAM_ACCOUNT_ID"):
+                os.environ["INSTAGRAM_ACCOUNT_ID"] = str(bot_id)
+
             # 1. Instagram Messaging format (entry.messaging):
             # { "entry": [ { "id": "...", "messaging": [ { "sender": {"id": "..."}, "message": {"text": "..."} } ] } ] }
             messaging_events = entry.get("messaging", [])
@@ -142,6 +147,7 @@ def subscribe_instagram():
     if not token:
         return jsonify({"success": False, "error": "INSTAGRAM_TOKEN environment variable not set on Render"}), 400
 
+    account_id = os.environ.get("INSTAGRAM_ACCOUNT_ID", "").strip() or "me"
     version = os.environ.get("META_GRAPH_VERSION", "v21.0")
     
     try:
@@ -150,8 +156,8 @@ def subscribe_instagram():
         me_res = requests.get(me_url, params={"access_token": token}, timeout=10)
         me_data = me_res.json() if "application/json" in me_res.headers.get("content-type", "") else me_res.text
 
-        # 2. Subscribe to messages webhooks
-        sub_url = f"https://graph.facebook.com/{version}/me/subscribed_apps"
+        # 2. Subscribe to messages webhooks via /{account_id}/subscribed_apps
+        sub_url = f"https://graph.facebook.com/{version}/{account_id}/subscribed_apps"
         post_res = requests.post(
             sub_url,
             params={"access_token": token},
@@ -161,6 +167,7 @@ def subscribe_instagram():
         get_res = requests.get(sub_url, params={"access_token": token}, timeout=10)
 
         return jsonify({
+            "account_id_used": account_id,
             "token_debug": {
                 "length": len(token),
                 "prefix": token[:6] + "..." if len(token) > 6 else token,
