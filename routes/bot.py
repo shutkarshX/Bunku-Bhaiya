@@ -8,6 +8,7 @@ chat messages/events (POST).
 import os
 import json
 import logging
+import requests
 from flask import Blueprint, request, jsonify, Response
 
 from bot.engine import handle_incoming_message
@@ -127,3 +128,31 @@ def receive_webhook():
 
     # Always return HTTP 200 to acknowledge receipt to Meta within 3s
     return Response("EVENT_RECEIVED", status=200, mimetype="text/plain")
+
+
+@bot_bp.route("/bot/subscribe", methods=["GET"])
+def subscribe_instagram():
+    """
+    Subscribes the Instagram Account to the app's webhooks via Meta Graph API.
+    GET /me/subscribed_apps and POST /me/subscribed_apps
+    """
+    token = os.environ.get("INSTAGRAM_TOKEN", "")
+    if not token:
+        return jsonify({"success": False, "error": "INSTAGRAM_TOKEN environment variable not set on Render"}), 400
+
+    version = os.environ.get("META_GRAPH_VERSION", "v21.0")
+    url = f"https://graph.facebook.com/{version}/me/subscribed_apps"
+    params = {
+        "subscribed_fields": "messages,messaging_postbacks,standby",
+        "access_token": token
+    }
+    try:
+        post_res = requests.post(url, data=params, timeout=10)
+        get_res = requests.get(url, params={"access_token": token}, timeout=10)
+        return jsonify({
+            "subscribe_response": post_res.json() if "application/json" in post_res.headers.get("content-type", "") else post_res.text,
+            "current_subscriptions": get_res.json() if "application/json" in get_res.headers.get("content-type", "") else get_res.text,
+            "status": "ok" if post_res.status_code == 200 else "error"
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
