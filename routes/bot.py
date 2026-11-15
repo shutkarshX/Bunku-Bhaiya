@@ -136,20 +136,37 @@ def subscribe_instagram():
     Subscribes the Instagram Account to the app's webhooks via Meta Graph API.
     GET /me/subscribed_apps and POST /me/subscribed_apps
     """
-    token = os.environ.get("INSTAGRAM_TOKEN", "")
+    raw_token = os.environ.get("INSTAGRAM_TOKEN", "")
+    token = raw_token.strip().strip('"').strip("'")
+
     if not token:
         return jsonify({"success": False, "error": "INSTAGRAM_TOKEN environment variable not set on Render"}), 400
 
     version = os.environ.get("META_GRAPH_VERSION", "v21.0")
-    url = f"https://graph.facebook.com/{version}/me/subscribed_apps"
-    params = {
-        "subscribed_fields": "messages,messaging_postbacks,standby",
-        "access_token": token
-    }
+    
     try:
-        post_res = requests.post(url, data=params, timeout=10)
-        get_res = requests.get(url, params={"access_token": token}, timeout=10)
+        # 1. Diagnostic: check token identity via /me
+        me_url = f"https://graph.facebook.com/{version}/me"
+        me_res = requests.get(me_url, params={"access_token": token}, timeout=10)
+        me_data = me_res.json() if "application/json" in me_res.headers.get("content-type", "") else me_res.text
+
+        # 2. Subscribe to messages webhooks
+        sub_url = f"https://graph.facebook.com/{version}/me/subscribed_apps"
+        post_res = requests.post(
+            sub_url,
+            params={"access_token": token},
+            data={"subscribed_fields": "messages,messaging_postbacks,standby"},
+            timeout=10,
+        )
+        get_res = requests.get(sub_url, params={"access_token": token}, timeout=10)
+
         return jsonify({
+            "token_debug": {
+                "length": len(token),
+                "prefix": token[:6] + "..." if len(token) > 6 else token,
+                "had_spaces_or_quotes": (raw_token != token),
+            },
+            "me_info": me_data,
             "subscribe_response": post_res.json() if "application/json" in post_res.headers.get("content-type", "") else post_res.text,
             "current_subscriptions": get_res.json() if "application/json" in get_res.headers.get("content-type", "") else get_res.text,
             "status": "ok" if post_res.status_code == 200 else "error"
