@@ -205,7 +205,6 @@ def get_attendance_page():
                 ),
                 buttons=[
                     {"type": "postback", "title": "📊 Get Attendance", "id": "att"},
-                    {"type": "web_url", "title": "🌐 Open Website", "url": "https://tein.onrender.com"},
                 ]
             )
         except Exception as link_err:

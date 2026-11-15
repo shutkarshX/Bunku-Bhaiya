@@ -135,12 +135,12 @@ flowchart TD
 #### Sub-Case 3A: Live Session Active (~150ms Instant Refresh)
 - **Condition:** `details_token` is present and `portal.is_portal_session_active(token)` is `True`.
 - **Action:** `portal.refresh_portal_attendance(token)` queries ERP via existing HTTP cookies.
-- **Output:** Live attendance card with `[ 🌐 Open Website ]` button.
+- **Output:** Live 3-value attendance card sent as a clean message.
 
 #### Sub-Case 3B: Session Expired + Remember Me ON
 - **Condition:** Inactive in memory, but `remember_me == True` and `portal_auth_enc` exists.
 - **Action:** Decrypt password with `crypto_utils.decrypt_credential()` and call `portal.get_attendance()`.
-- **Output:** New token generated, session saved, fresh attendance card dispatched.
+- **Output:** New token generated, session saved, fresh live 3-value attendance card dispatched.
 
 #### Sub-Case 3C: Session Expired + Remember Me OFF
 - **Condition:** Inactive in memory, and `remember_me == False`.
@@ -156,7 +156,7 @@ flowchart TD
   ⏳ *Freeze Classes:* 3
   ⚡ *Effective:* 82.1% (45/53)
 
-  [ 🔄 Re-connect TEIN ] [ 🌐 Open Website ]
+  [ 🔄 Re-connect TEIN ]
   ```
   *(Tapping `[ 🔄 Re-connect TEIN ]` directly reopens the webview with `ig_id` pre-filled).*
 
