@@ -30,6 +30,10 @@ def login_page():
     """Show the login view preserving the destination page."""
     next_page = request.args.get("next", "").strip() or "home"
     reason = request.args.get("reason", "").strip().lower()
+    ig_id = request.args.get("ig_id", "").strip()
+    if ig_id:
+        session["pending_ig_id"] = ig_id
+        session.modified = True
     portal_error = "expired" if reason in ("expired", "timeout") else None
     return render_dashboard(empty_attendance(), portal_error=portal_error, page=next_page)
 
@@ -164,6 +168,23 @@ def get_attendance_page():
     else:
         session.pop("portal_auth_enc", None)
         session.permanent = False
+
+    # Auto-link Instagram account if student came from Instagram bot login link
+    pending_ig_id = session.pop("pending_ig_id", None)
+    if pending_ig_id:
+        try:
+            from bot.context import link_student
+            from bot.meta_client import send_text_message
+            link_student(pending_ig_id, username, password if remember_me else "", name=username)
+            send_text_message(
+                pending_ig_id,
+                f"🎉 *Account Connected!*\n\n"
+                f"Welcome, *{username}*! Your NIET college portal is now linked to TEIN.\n\n"
+                f"📊 Send *att* anytime to check your live attendance and safe bunks."
+            )
+        except Exception as link_err:
+            print(f"[AUTH BOT LINK ERROR] {link_err}", flush=True)
+
     save_user_leaves(dict(DEFAULT_SELECTED_LEAVES))
     session["planner_loaded"] = False
     session["planner_choice_made"] = False

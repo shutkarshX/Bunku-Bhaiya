@@ -8,6 +8,8 @@ chat messages/events (POST).
 import os
 import json
 import logging
+import threading
+import time
 import requests
 from flask import Blueprint, request, jsonify, Response
 
@@ -17,6 +19,95 @@ from bot.meta_client import WHATSAPP_VERIFY_TOKEN
 logger = logging.getLogger("tein.routes.bot")
 
 bot_bp = Blueprint("bot_bp", __name__)
+
+_PROCESSED_MIDS = set()
+_SYNC_INITIALIZED = False
+_SYNC_THREAD_STARTED = False
+
+
+def sync_instagram_conversations(force_latest_sender=None):
+    """
+    Checks Meta Conversations API for incoming Instagram messages from students.
+    Used in Development Mode to auto-reply to DMs when Meta holds back push webhooks.
+    """
+    global _PROCESSED_MIDS, _SYNC_INITIALIZED
+    token = os.environ.get("INSTAGRAM_TOKEN", "").strip().strip('"').strip("'")
+    account_id = os.environ.get("INSTAGRAM_ACCOUNT_ID", "").strip()
+    if not token or not account_id:
+        return 0
+
+    version = os.environ.get("META_GRAPH_VERSION", "v21.0")
+    url = f"https://graph.facebook.com/{version}/{account_id}/conversations"
+    params = {
+        "access_token": token,
+        "fields": "id,updated_time,messages{id,message,from,created_time}",
+    }
+    processed_count = 0
+    try:
+        res = requests.get(url, params=params, timeout=10)
+        if res.status_code != 200:
+            return 0
+        data = res.json().get("data", [])
+
+        # On initial boot without force: seed existing message IDs so we don't spam old messages
+        if not _SYNC_INITIALIZED and not force_latest_sender:
+            for conv in data:
+                for msg in conv.get("messages", {}).get("data", []):
+                    mid = msg.get("id")
+                    if mid:
+                        _PROCESSED_MIDS.add(mid)
+            _SYNC_INITIALIZED = True
+            print(f"[BOT SYNC INIT] Seeded {len(_PROCESSED_MIDS)} existing messages.", flush=True)
+            return 0
+
+        _SYNC_INITIALIZED = True
+
+        for conv in data:
+            messages = conv.get("messages", {}).get("data", [])
+            for msg in messages:
+                mid = msg.get("id")
+                if not mid:
+                    continue
+                if mid in _PROCESSED_MIDS and not force_latest_sender:
+                    continue
+
+                sender_info = msg.get("from", {})
+                sender_id = str(sender_info.get("id", ""))
+                # Skip messages sent by the bot itself
+                if not sender_id or sender_id == str(account_id):
+                    continue
+
+                if force_latest_sender and sender_id != str(force_latest_sender):
+                    continue
+
+                _PROCESSED_MIDS.add(mid)
+                text = msg.get("message", "").strip()
+                if text:
+                    print(f"[BOT SYNC INBOUND] Student {sender_id} ({sender_info.get('username')}): {text}", flush=True)
+                    handle_incoming_message(sender_id=sender_id, text=text, message_id=mid)
+                    processed_count += 1
+                    if force_latest_sender:
+                        break
+    except Exception as e:
+        logger.error("Error during Instagram conversations sync: %s", e)
+    return processed_count
+
+
+def _sync_worker():
+    time.sleep(3)
+    while True:
+        try:
+            sync_instagram_conversations()
+        except Exception:
+            pass
+        time.sleep(8)
+
+
+# Launch dev-sync worker if credentials are present
+if not _SYNC_THREAD_STARTED and os.environ.get("INSTAGRAM_TOKEN"):
+    _SYNC_THREAD_STARTED = True
+    threading.Thread(target=_sync_worker, daemon=True, name="InstagramDevSync").start()
+
 
 
 @bot_bp.route("/webhook", methods=["GET"])
@@ -190,3 +281,15 @@ def subscribe_instagram():
         })
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+
+@bot_bp.route("/bot/sync", methods=["GET", "POST"])
+def manual_sync():
+    """Manually triggers an inbox check and auto-replies to any new or specified student messages."""
+    replay = request.args.get("replay")
+    count = sync_instagram_conversations(force_latest_sender=replay)
+    return jsonify({
+        "status": "ok",
+        "processed_count": count,
+        "replay_target": replay or None,
+    })

@@ -60,27 +60,18 @@ def handle_incoming_message(sender_id: str, text: str, message_id: Optional[str]
 
     # 3. If not linked, check if user is trying to log in or greeting
     if not student:
-        if clean_text in ("hi", "hello", "hey", "start", "menu"):
-            send_text_message(
-                sender_id,
-                "👋 *Welcome to TEIN Assistant!*\n\n"
-                "To get started, please link your NIET student account.\n\n"
-                "Send your credentials in this format:\n"
-                "*LOGIN <username> <password>*\n\n"
-                "_Example: LOGIN 2101330100123 MyPassword123_"
-            )
-            return
-
-        if clean_text.startswith("login"):
+        # Developer fallback: allow inline LOGIN command if sent explicitly
+        if clean_text.startswith("login "):
             _process_login_command(sender_id, raw_text)
             return
 
+        # Secure portal login link (zero passwords in Instagram chat)
         send_text_message(
             sender_id,
-            "🔒 *Account Not Linked*\n\n"
-            "Please link your NIET ERP account to check attendance:\n"
-            "*LOGIN <username> <password>*\n\n"
-            "_Example: LOGIN 2101330100123 MySecretPass_"
+            "👋 *Welcome to TEIN Assistant!*\n\n"
+            "To view your live college attendance & safe bunks safely, please connect your account:\n"
+            f"🔗 https://tein.onrender.com/login?ig_id={sender_id}\n\n"
+            "🔐 _Your college password is never shared in chat and stays private._"
         )
         return
 
