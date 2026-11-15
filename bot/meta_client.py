@@ -70,7 +70,9 @@ def send_text_message(to: str, text: str) -> bool:
         }
 
     try:
-        response = requests.post(_get_api_url(), headers=_get_headers(), json=payload, timeout=10)
+        url = _get_api_url()
+        response = requests.post(url, headers=_get_headers(), json=payload, timeout=10)
+        print(f"[BOT OUTBOUND] Sent to {to} via {url}: status={response.status_code}, response={response.text}", flush=True)
         if response.status_code in (200, 201):
             logger.info("Successfully sent message to %s", to)
             return True
@@ -78,6 +80,7 @@ def send_text_message(to: str, text: str) -> bool:
             logger.error("Failed to send Meta message: %s - %s", response.status_code, response.text)
             return False
     except Exception as e:
+        print(f"[BOT OUTBOUND EXCEPTION] {e}", flush=True)
         logger.error("Exception sending Meta message to %s: %s", to, e)
         return False
 

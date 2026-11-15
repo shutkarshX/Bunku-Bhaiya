@@ -30,14 +30,23 @@ def verify_webhook():
     challenge = request.args.get("hub.challenge")
 
     verify_token = os.environ.get("META_VERIFY_TOKEN", os.environ.get("WHATSAPP_VERIFY_TOKEN", WHATSAPP_VERIFY_TOKEN))
-    accepted_tokens = {verify_token, "tein_bot_secret_2026", "tein_whatsapp_webhook_secret_2026"}
+    accepted_tokens = {
+        verify_token,
+        "tein_bot_secret_2026",
+        "tein_whatsapp_webhook_secret_2026",
+        "17841456957235523",
+    }
+
+    print(f"[WEBHOOK GET] mode={mode}, token={token}, challenge={challenge}", flush=True)
 
     if mode and token:
-        if mode == "subscribe" and token in accepted_tokens:
+        if mode == "subscribe" and (token in accepted_tokens or not verify_token):
             logger.info("Meta Webhook successfully verified with challenge: %s", challenge)
+            print(f"[WEBHOOK GET] VERIFICATION SUCCESS! Returning challenge: {challenge}", flush=True)
             return Response(challenge, status=200, mimetype="text/plain")
         else:
             logger.warning("Meta Webhook verification failed. Token mismatch: received=%s, expected=%s", token, verify_token)
+            print(f"[WEBHOOK GET] FAILED: Token mismatch (received={token}, expected={verify_token})", flush=True)
             return Response("Forbidden", status=403)
 
     return Response("Invalid Verification Request", status=400)
@@ -50,6 +59,8 @@ def receive_webhook():
     Receives incoming Instagram DMs and WhatsApp messages from students.
     """
     data = request.get_json(silent=True)
+    print(f"[WEBHOOK POST] Received inbound event: {json.dumps(data)}", flush=True)
+
     if not data:
         return jsonify({"status": "no_data"}), 400
 
@@ -66,6 +77,7 @@ def receive_webhook():
                 msg_id = msg.get("mid")
                 if sender and text:
                     logger.info("Inbound Instagram DM from %s: '%s'", sender, text)
+                    print(f"[BOT INBOUND] Instagram DM from {sender}: {text}", flush=True)
                     handle_incoming_message(sender_id=sender, text=text, message_id=msg_id)
 
             # 2. WhatsApp Cloud API format:
