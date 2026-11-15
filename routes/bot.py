@@ -1,0 +1,101 @@
+"""
+routes/bot.py — Meta Platform / WhatsApp Cloud API Webhook Blueprint.
+
+Handles Meta's initial webhook handshake verification (GET) and inbound student
+chat messages/events (POST).
+"""
+
+import os
+import json
+import logging
+from flask import Blueprint, request, jsonify, Response
+
+from bot.engine import handle_incoming_message
+from bot.meta_client import WHATSAPP_VERIFY_TOKEN
+
+logger = logging.getLogger("tein.routes.bot")
+
+bot_bp = Blueprint("bot_bp", __name__)
+
+
+@bot_bp.route("/webhook", methods=["GET"])
+def verify_webhook():
+    """
+    Meta Webhook Verification endpoint.
+    Meta's server sends a GET request to verify our webhook URL during setup in
+    the Facebook Developer dashboard (for both WhatsApp and Instagram).
+    """
+    mode = request.args.get("hub.mode")
+    token = request.args.get("hub.verify_token")
+    challenge = request.args.get("hub.challenge")
+
+    verify_token = os.environ.get("META_VERIFY_TOKEN", os.environ.get("WHATSAPP_VERIFY_TOKEN", WHATSAPP_VERIFY_TOKEN))
+    accepted_tokens = {verify_token, "tein_bot_secret_2026", "tein_whatsapp_webhook_secret_2026"}
+
+    if mode and token:
+        if mode == "subscribe" and token in accepted_tokens:
+            logger.info("Meta Webhook successfully verified with challenge: %s", challenge)
+            return Response(challenge, status=200, mimetype="text/plain")
+        else:
+            logger.warning("Meta Webhook verification failed. Token mismatch: received=%s, expected=%s", token, verify_token)
+            return Response("Forbidden", status=403)
+
+    return Response("Invalid Verification Request", status=400)
+
+
+@bot_bp.route("/webhook", methods=["POST"])
+def receive_webhook():
+    """
+    Meta Inbound Event endpoint.
+    Receives incoming Instagram DMs and WhatsApp messages from students.
+    """
+    data = request.get_json(silent=True)
+    if not data:
+        return jsonify({"status": "no_data"}), 400
+
+    try:
+        entries = data.get("entry", [])
+        for entry in entries:
+            # 1. Instagram Messaging format:
+            # { "entry": [ { "id": "...", "messaging": [ { "sender": {"id": "..."}, "message": {"text": "..."} } ] } ] }
+            messaging_events = entry.get("messaging", [])
+            for event in messaging_events:
+                sender = event.get("sender", {}).get("id")
+                msg = event.get("message", {})
+                text = msg.get("text", "")
+                msg_id = msg.get("mid")
+                if sender and text:
+                    logger.info("Inbound Instagram DM from %s: '%s'", sender, text)
+                    handle_incoming_message(sender_id=sender, text=text, message_id=msg_id)
+
+            # 2. WhatsApp Cloud API format:
+            # { "entry": [ { "changes": [ { "value": { "messages": [ { "from": "...", "text": {"body": "..."} } ] } } ] } ] }
+            changes = entry.get("changes", [])
+            for change in changes:
+                value = change.get("value", {})
+                messages = value.get("messages", [])
+
+                for msg in messages:
+                    sender = msg.get("from")
+                    msg_id = msg.get("id")
+                    msg_type = msg.get("type")
+
+                    text = ""
+                    if msg_type == "text":
+                        text = msg.get("text", {}).get("body", "")
+                    elif msg_type == "interactive":
+                        interactive = msg.get("interactive", {})
+                        btn_reply = interactive.get("button_reply", {})
+                        text = btn_reply.get("id") or btn_reply.get("title", "")
+                    elif msg_type == "button":
+                        text = msg.get("button", {}).get("text", "")
+
+                    if sender and text:
+                        logger.info("Inbound WhatsApp message from %s: '%s'", sender, text)
+                        handle_incoming_message(sender_id=sender, text=text, message_id=msg_id)
+
+    except Exception as e:
+        logger.error("Exception processing Meta webhook payload: %s", e, exc_info=True)
+
+    # Always return HTTP 200 to acknowledge receipt to Meta within 3s
+    return Response("EVENT_RECEIVED", status=200, mimetype="text/plain")

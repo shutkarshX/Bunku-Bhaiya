@@ -8,6 +8,7 @@ from werkzeug.routing.exceptions import BuildError
 from bunk_calculator import classes_to_leave_display
 from routes import (
     auth_bp,
+    bot_bp,
     clubs_events_bp,
     dashboard_bp,
     scenarios_bp,
@@ -40,6 +41,7 @@ def create_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(clubs_events_bp)
     app.register_blueprint(scenarios_bp)
+    app.register_blueprint(bot_bp)
 
     # Allow un-prefixed url_for calls in templates and views for backwards compatibility
     for rule in list(app.url_map.iter_rules()):

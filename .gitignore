@@ -11,6 +11,7 @@ env/
 cookies/
 *.json
 !data/*.json
+data/bot_sessions.json
 !static/manifest.json
 
 
