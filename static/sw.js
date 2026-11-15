@@ -1,10 +1,10 @@
-const CACHE_NAME = "tein-pwa-v14";
+const CACHE_NAME = "tein-pwa-v20";
 const PAGES_CACHE = "tein-pages-v4";
 
 const STATIC_ASSETS = [
-  "/static/style.css?v=5.7",
-  "/static/mobile.css?v=1.1",
-  "/static/js/dashboard.js?v=5.7",
+  "/static/style.css?v=6.3",
+  "/static/mobile.css?v=1.7",
+  "/static/js/dashboard.js?v=6.0",
   "/static/favicon.svg",
   "/static/icon-192.png",
   "/static/icon-512.png",
@@ -61,8 +61,24 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 1. Static assets: Stale-while-revalidate
+  // 1. Static assets: Network-first for CSS/JS to guarantee instant updates, Stale-while-revalidate for media
   if (url.pathname.startsWith("/static/")) {
+    const isCodeAsset = url.pathname.endsWith(".css") || url.pathname.endsWith(".js");
+    if (isCodeAsset) {
+      event.respondWith(
+        fetch(event.request)
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              const responseClone = networkResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+            }
+            return networkResponse;
+          })
+          .catch(() => caches.match(event.request))
+      );
+      return;
+    }
+
     event.respondWith(
       caches.match(event.request).then((cached) => {
         const fetchPromise = fetch(event.request)

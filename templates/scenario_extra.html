@@ -378,7 +378,10 @@
 
                 if (isEditScheduleMode) {
                     const statusSpan = document.createElement("span");
-                    statusSpan.textContent = isTeaching ? (classesFor(current) + " classes") : "Holiday / Off";
+                    const count = classesFor(current);
+                    statusSpan.innerHTML = isTeaching
+                        ? `<span class="cal-count">${count}</span><span class="cal-unit"> cls</span><span class="cal-full">asses</span>`
+                        : `<span class="cal-off">Off</span><span class="cal-full"> / Holiday</span>`;
                     statusSpan.className = isTeaching ? "status-teaching" : "status-holiday";
                     cell.appendChild(statusSpan);
 
@@ -391,7 +394,8 @@
                 } else {
                     if (selectable) {
                         const meta = document.createElement("span");
-                        meta.textContent = classesFor(current) + " classes";
+                        const count = classesFor(current);
+                        meta.innerHTML = `<span class="cal-count">${count}</span><span class="cal-unit"> cls</span><span class="cal-full">asses</span>`;
                         cell.appendChild(meta);
 
                         if (selected) {
@@ -403,7 +407,7 @@
                         }
                     } else if (!isTeaching) {
                         const meta = document.createElement("span");
-                        meta.textContent = "No classes";
+                        meta.innerHTML = `<span class="cal-off">Off</span><span class="cal-full"> (no classes)</span>`;
                         cell.appendChild(meta);
                     }
                 }
