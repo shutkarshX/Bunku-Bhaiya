@@ -284,6 +284,38 @@ class TestGranularLibraryAndWorkflow(unittest.TestCase):
                     # planner_loaded must still be False! Previous day did not mutate it!
                     self.assertFalse(sess.get("planner_loaded", False))
 
+    def test_today_journey_no_classes_returns_clean_200_without_killing_session(self):
+        """Verify on Sunday/weekend or empty timetable, /today-attendance returns HTTP 200 with no_classes=True."""
+        _PORTAL_SESSION_CACHE[self.token] = {
+            "storage_state": None,
+            "cookies": {"JSESSIONID": "mock_session_123"},
+            "course_data": [],
+            "profile_photo_url": None,
+            "attendance_subjects": [],
+        }
+
+        with self.client.session_transaction() as sess:
+            sess["attendance_data"] = {
+                "subjects": [{
+                    "subject_id": "sub_1",
+                    "name": "Math",
+                    "_bunkmaster_subject_details_token": self.token
+                }]
+            }
+
+        # Mock load_today_schedule to return [] (no scheduled classes today)
+        with patch("portal.schedule.load_today_schedule", return_value=[]):
+            with patch("routes.dashboard.ensure_active_portal_token", return_value=self.token):
+                resp = self.client.get("/today-attendance")
+                self.assertEqual(resp.status_code, 200)
+                data = resp.get_json()
+                self.assertTrue(data.get("no_classes"))
+                self.assertEqual(data.get("present"), 0)
+                self.assertEqual(data.get("absent"), 0)
+                self.assertEqual(data.get("remaining"), 0)
+                self.assertEqual(len(data.get("classes", [])), 0)
+                self.assertEqual(len(data.get("schedule", [])), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

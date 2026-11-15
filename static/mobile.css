@@ -470,6 +470,22 @@
         margin-bottom: 5px !important;
     }
 
+    .today-no-classes-card {
+        padding: 14px 14px !important;
+        gap: 12px !important;
+    }
+    .today-no-classes-card .no-classes-icon {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 20px !important;
+    }
+    .today-no-classes-card .no-classes-content strong {
+        font-size: 13.5px !important;
+    }
+    .today-no-classes-card .no-classes-content p {
+        font-size: 12px !important;
+    }
+
     /* ----------------------------------------------------------------------
        9. EXTRA SMALL PHONES (iPhone SE, Galaxy A-series <= 380px)
        ---------------------------------------------------------------------- */

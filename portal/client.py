@@ -39,14 +39,15 @@ def _extract_cookies_dict(page_or_storage):
     return {c["name"]: c["value"] for c in cookies if isinstance(c, dict) and "name" in c and "value" in c}
 
 
-def _http_get_json(url, params=None, cookies=None, timeout=15):
+def _http_get_json(url, params=None, cookies=None, timeout=15, session=None):
     """Execute a fast direct HTTP GET request and return parsed JSON."""
     if requests is not None:
         try:
-            resp = requests.get(
+            client = session if session is not None else requests
+            resp = client.get(
                 url,
                 params=params,
-                cookies=cookies or {},
+                cookies=cookies if session is None else None,
                 headers=DEFAULT_HTTP_HEADERS,
                 timeout=timeout,
                 allow_redirects=False,
@@ -56,7 +57,7 @@ def _http_get_json(url, params=None, cookies=None, timeout=15):
                 loc = resp.headers.get("Location", "")
                 if "login" in loc.lower() or "j_spring" in loc.lower() or "auth" in loc.lower():
                     raise PortalLoginError("College portal session expired.")
-                resp = requests.get(loc, cookies=cookies or {}, headers=DEFAULT_HTTP_HEADERS, timeout=timeout)
+                resp = client.get(loc, cookies=cookies if session is None else None, headers=DEFAULT_HTTP_HEADERS, timeout=timeout)
 
             if resp.status_code in (401, 403):
                 raise PortalLoginError("College portal session expired.")
@@ -270,6 +271,7 @@ def _login_direct_http(username, password):
                     "profile_photo_url": profile_photo_url,
                     "cookies": cookies_dict,
                     "attendance_params": attendance_params,
+                    "http_session": session,
                 }
 
             else:
@@ -287,7 +289,7 @@ def _login_direct_http(username, password):
     return None
 
 
-def _fetch_single_subject_http(encrypted_id, index, course_data, cookies):
+def _fetch_single_subject_http(encrypted_id, index, course_data, cookies, session=None):
     """Fetch attendance records for one subject via direct HTTP."""
     url = f"{NIET_BASE_URL}/stu_getSubjectWiseStudentAttendance.json"
     records = _http_get_json(
@@ -295,6 +297,7 @@ def _fetch_single_subject_http(encrypted_id, index, course_data, cookies):
         params={"encoSubjectwiseStudentId": encrypted_id},
         cookies=cookies,
         timeout=15,
+        session=session,
     )
     if not isinstance(records, list):
         records = []

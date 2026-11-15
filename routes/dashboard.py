@@ -1,4 +1,5 @@
-from flask import Blueprint, jsonify, redirect, request
+from datetime import date
+from flask import Blueprint, jsonify, redirect, request, session
 
 from helpers import (
     ensure_active_portal_token,
@@ -139,17 +140,39 @@ def today_attendance():
         today_details = get_today_attendance_details(token)
         _sync_today_into_session(today_details)
         return jsonify(today_details)
-    except (PortalLoginError, PortalUnavailableError, Exception) as e:
-        print("\nAttendance journey load failed:", e, flush=True)
+    except PortalLoginError as e:
+        print("\nAttendance journey portal login error:", e, flush=True)
+        # Invalidate dead portal session from memory
+        from portal.cache import clear_portal_session
+        clear_portal_session(token)
         # Try silent background auto-auth if credentials are saved
-        token = ensure_active_portal_token(None)
-        if token:
+        reauth_token = ensure_active_portal_token(None)
+        if reauth_token:
             try:
                 if request.args.get("date") == "previous":
-                    return jsonify(get_previous_teaching_day(token))
-                today_details = get_today_attendance_details(token)
+                    return jsonify(get_previous_teaching_day(reauth_token))
+                today_details = get_today_attendance_details(reauth_token)
                 _sync_today_into_session(today_details)
                 return jsonify(today_details)
             except Exception:
                 pass
         return jsonify({"error": "College portal session inactive. Please reconnect.", "session_expired": True}), 401
+    except Exception as e:
+        print("\nAttendance journey non-auth notice (safe fallback):", e, flush=True)
+        # Timetable or network notice — DO NOT declare session expired! Return clean empty schedule with 200
+        target_date = date.today()
+        formatted_date = target_date.strftime("%A, %d %B %Y")
+        return jsonify({
+            "date": target_date.isoformat(),
+            "is_today": True,
+            "date_label": f"Today · {target_date.strftime('%d %B %Y')}",
+            "date_display": formatted_date,
+            "present": 0,
+            "absent": 0,
+            "logged": 0,
+            "remaining": 0,
+            "classes": [],
+            "schedule": [],
+            "no_classes": True,
+            "message": "No classes scheduled for today.",
+        }), 200

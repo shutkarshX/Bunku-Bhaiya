@@ -148,16 +148,19 @@ Student clicks the `[Today]` tab on the Daily Journey card to see their classes 
        - **Unmarked:** Slot end time has **already passed** $\rightarrow$ `status: "unknown"`, label: `Unmarked` (held but attendance not posted yet / free period / frozen).
        - **Upcoming:** Slot start/end time is **in the future** $\rightarrow$ `status: "unknown"`, label: `Upcoming` (`⏳ Upcoming`).
 5. **Step 3.4 — Store and Return:**
-   - Returns JSON: `{ date, is_today: true, date_display, present, absent, logged, remaining, classes, schedule }`.
+   - Returns JSON: `{ date, is_today: true, date_display, present, absent, logged, remaining, classes, schedule, no_classes }`.
+   - **No Classes Scheduled Handling (Sundays/Holidays):** When timetable returns no periods and no classes were logged for today, sets `no_classes: true`, returns HTTP 200, and does not declare the session expired.
    - **Crucial Rule:** No What-If bunk math or scenario projections are forced here. Pure live schedule & status.
 
 #### Frontend Presentation
 - Date badge updates to: `Today · 14 November 2026`.
 - Stats row displays: `X Present · Y Absent · Z Remaining`.
 - Toggle button: `[View journey details]` expands the mascot timeline showing every period, subject name, time, and status badge.
+- When `no_classes: true`: renders the dedicated "No classes scheduled today" card, hides the details toggle, and preserves the active Green session badge.
 
 #### Inactive Session & Error Handling
 - **Never Stuck on Loading:** If the fetch fails, the date badge is immediately restored to `Today` (or `Previous Day`), eliminating any permanent "Loading..." display.
+- **Accurate Expiry Only:** Only genuine authentication rejections (`PortalLoginError`) trigger the expired state (HTTP 401). Routine empty schedules or non-auth network hiccups return HTTP 200 so active sessions never falsely turn Red.
 - **Fast-Fail Direct HTTP (< 50ms):** Direct HTTP immediately detects HTTP 302 login redirects from NIET ERP and fails fast with `PortalLoginError`. It never launches a heavy headless Chromium browser when a session cookie is simply expired, ensuring the Reconnect card appears in under 0.2s.
 - **Prioritizing Reconnect Over Blind Retry:** When the college ERP session is expired or unavailable, the card renders the **`[⚡ Reconnect Portal]`** card with a secondary `[↻ Retry]` option.
 - **Automatic Re-Trigger:** Tapping Reconnect Portal opens the Quick Re-login modal. Once reconnected, it **automatically re-triggers the journey fetch** and populates today's timetable immediately with 0 extra clicks.

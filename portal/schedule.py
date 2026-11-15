@@ -121,7 +121,14 @@ def _fetch_and_cache_single_subject(details_token, course, index, cookies, porta
     if not encrypted_id:
         return None
     course_data = portal_session.get("course_data") or []
-    detail = _fetch_single_subject_http(encrypted_id, index + 1, course_data, cookies)
+    http_session = portal_session.get("http_session")
+    if http_session is not None:
+        try:
+            detail = _fetch_single_subject_http(encrypted_id, index + 1, course_data, cookies, session=http_session)
+        except TypeError:
+            detail = _fetch_single_subject_http(encrypted_id, index + 1, course_data, cookies)
+    else:
+        detail = _fetch_single_subject_http(encrypted_id, index + 1, course_data, cookies)
     if detail:
         subject_id = _normalize_subject_id(course.get("subjectId") or course.get("subjectID") or course.get("subject_id"))
         detail["subject_id"] = subject_id or encrypted_id
@@ -307,13 +314,15 @@ def load_today_schedule(details_token, target_date=None):
     timetable_payload = None
 
     # Fast path: Fetch timetable via direct HTTP (takes ~40ms, zero browser overhead)
-    if cookies:
+    http_session = portal_session.get("http_session")
+    if http_session or cookies:
         try:
             timetable_payload = _http_get_json(
                 f"{NIET_BASE_URL}/stu_getTodaysScheduleForStudentLoggedIn.json",
                 params={"date": target_date.strftime("%b %d,%Y")},
                 cookies=cookies,
                 timeout=12,
+                session=http_session,
             )
             if timetable_payload is not None:
                 print(f"[FAST API] Timetable retrieved via direct HTTP in ~40ms.", flush=True)
@@ -343,9 +352,6 @@ def load_today_schedule(details_token, target_date=None):
                         browser.close()
                     except Exception:
                         pass
-
-    if timetable_payload is None:
-        raise PortalUnavailableError("The portal did not return the timetable for the selected date.")
 
     timetable = []
     if isinstance(timetable_payload, list):
@@ -459,13 +465,8 @@ def get_today_attendance_details(details_token, target_date=None):
                     except Exception as e:
                         print(f"[TODAY] Worker error fetching scheduled subject: {e}", flush=True)
     else:
-        # Fallback: if no timetable slots (e.g. weekend), use any subjects in Library or load subjects
+        # Fallback: if no timetable slots (e.g. weekend/Sunday/holiday), use existing Library records without heavy network calls
         today_subjects = get_all_cached_subjects(details_token)
-        if not today_subjects:
-            try:
-                today_subjects = load_subject_details(details_token)
-            except Exception:
-                today_subjects = []
 
     # Map subject names to normalized IDs
     attendance_subject_ids = {}
@@ -531,6 +532,7 @@ def get_today_attendance_details(details_token, target_date=None):
     else:
         remaining = 0
 
+    no_classes = len(day_classes) == 0 and len(schedule) == 0
     formatted_date = target_date.strftime("%A, %d %B %Y")
     result = {
         "date": target_date.isoformat(),
@@ -543,6 +545,8 @@ def get_today_attendance_details(details_token, target_date=None):
         "remaining": remaining,
         "classes": day_classes,
         "schedule": schedule,
+        "no_classes": no_classes,
+        "message": "No classes scheduled for today." if no_classes else "",
     }
     _TODAY_ATTENDANCE_CACHE[cache_key] = result
     return result

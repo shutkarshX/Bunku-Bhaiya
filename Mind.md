@@ -229,7 +229,8 @@ Data rules:
 - A class can be Present, Absent, Unknown, or Upcoming depending on portal records and schedule time/state.
 - Show the timetable's real scheduled classes and remaining count; never fabricate a subject or time to fill a visual gap.
 - A previous teaching-day view is available via `GET /today-attendance?date=previous`. It is a historical display only and must not alter today's planner state.
-- If timetable retrieval fails, attendance history may still be shown. If neither source provides classes, explain that no classes were returned.
+- If timetable retrieval fails, attendance history may still be shown. If neither source provides classes (e.g. Sundays, weekends, holidays, semester break, or empty schedule), do not raise an error or declare the session expired: return a clean `{no_classes: True, schedule: [], classes: []}` payload with HTTP 200, display the dedicated "No classes scheduled today" card, and keep the session badge active (Green).
+- Only genuine ERP login rejections (`PortalLoginError`) indicate an expired session. Direct HTTP reuses the authenticated session to maintain connection persistence.
 
 The route response is derived/cached in `portal.py`; browser UI code renders it and must not calculate a second version of attendance.
 

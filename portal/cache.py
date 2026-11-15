@@ -157,7 +157,12 @@ def clear_portal_session(details_token):
 
     _SESSION_TIMESTAMPS.pop(details_token, None)
     _SUBJECT_DETAILS_CACHE.pop(details_token, None)
-    _PORTAL_SESSION_CACHE.pop(details_token, None)
+    cached_session = _PORTAL_SESSION_CACHE.pop(details_token, None)
+    if isinstance(cached_session, dict) and cached_session.get("http_session"):
+        try:
+            cached_session["http_session"].close()
+        except Exception:
+            pass
     _PROFILE_PHOTO_CACHE.pop(details_token, None)
     _TODAY_ATTENDANCE_CACHE.pop(details_token, None)
     _SCHEDULE_CACHE.pop(details_token, None)

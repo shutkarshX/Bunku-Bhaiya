@@ -239,21 +239,38 @@ function applyJourneyData(data, requestedTab) {
         dateBadge.textContent = data.date_label || data.date_display || (data.is_today ? "Today" : "Previous Day");
     }
 
-    renderTodayAttendanceDetails();
+    const hasClasses = (data.schedule || []).length || (data.classes || []).length;
+    const detailsToggle = document.getElementById("today-attendance-details-toggle");
+    const detailsEl = document.getElementById("today-attendance-details");
+
+    if (!hasClasses || data.no_classes) {
+        if (detailsToggle) detailsToggle.hidden = true;
+        if (detailsEl) {
+            detailsEl.hidden = false;
+            const dateStr = data.date_display || data.date_label || (data.is_today ? "today" : "this day");
+            detailsEl.innerHTML = `
+                <div class="today-no-classes-card">
+                    <span class="no-classes-icon">🏖️</span>
+                    <div class="no-classes-content">
+                        <strong>No classes scheduled for ${escapeTodayAttendanceText(dateStr)}</strong>
+                        <p>No timetable records found on the college ERP. Enjoy your day off!</p>
+                    </div>
+                </div>`;
+        }
+    } else {
+        if (detailsToggle) {
+            detailsToggle.hidden = false;
+            const isDetailsOpen = detailsEl && !detailsEl.hidden;
+            detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
+        }
+        renderTodayAttendanceDetails();
+    }
+
     error.hidden = true;
     result.hidden = false;
     result.style.transition = "opacity 0.22s ease";
     result.style.opacity = "1";
     currentLoadedJourneyTab = requestedTab;
-
-    const detailsToggle = document.getElementById("today-attendance-details-toggle");
-    if (detailsToggle) {
-        const hasClasses = (data.schedule || []).length || (data.classes || []).length;
-        detailsToggle.hidden = !hasClasses;
-        const detailsEl = document.getElementById("today-attendance-details");
-        const isDetailsOpen = detailsEl && !detailsEl.hidden;
-        detailsToggle.textContent = isDetailsOpen ? "Hide journey details" : "View journey details";
-    }
 
     scrollElementIntoComfortableView(card || result);
 }
@@ -326,6 +343,9 @@ async function loadAttendanceJourney(url, isPrevious) {
         if (!response.ok || !data) {
             if (isSessionExpired) {
                 updateSessionBadge(false);
+                if (typeof showSyncToast === "function") {
+                    showSyncToast("🔒 College session timed out. Tap to reconnect.", "error");
+                }
                 error.innerHTML = `
                     <div class="journey-expired-card">
                         <div class="journey-expired-left">
@@ -353,6 +373,9 @@ async function loadAttendanceJourney(url, isPrevious) {
             }
             throw new Error(errMsg || "Attendance journey could not be loaded.");
         }
+
+        // Live valid response: ensure session badge stays active/green!
+        updateSessionBadge(true);
 
         // Save into client-side Library!
         TeinLibrary.setJourney(requestedTab, data);

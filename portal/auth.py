@@ -25,6 +25,7 @@ def get_attendance(username, password):
                     "profile_photo_url": direct_result["profile_photo_url"],
                     "attendance_subjects": attendance_data,
                     "attendance_params": direct_result.get("attendance_params", {}),
+                    "http_session": direct_result.get("http_session"),
                 }
                 attendance_data[0]["_bunkmaster_subject_details_token"] = details_token
                 print(f"[TIME] 100% DIRECT HTTP LOGIN COMPLETED IN {time.perf_counter() - total_start:.2f}s! (ZERO BROWSER)", flush=True)
