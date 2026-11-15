@@ -166,6 +166,15 @@ def subscribe_instagram():
         )
         get_res = requests.get(sub_url, params={"access_token": token}, timeout=10)
 
+        # 3. Diagnostic: query live conversations from Meta Graph API
+        conv_url = f"https://graph.facebook.com/{version}/{account_id}/conversations"
+        conv_res = requests.get(
+            conv_url,
+            params={"access_token": token, "fields": "id,updated_time,messages{message,from,created_time}"},
+            timeout=10,
+        )
+        conv_data = conv_res.json() if "application/json" in conv_res.headers.get("content-type", "") else conv_res.text
+
         return jsonify({
             "account_id_used": account_id,
             "token_debug": {
@@ -174,6 +183,7 @@ def subscribe_instagram():
                 "had_spaces_or_quotes": (raw_token != token),
             },
             "me_info": me_data,
+            "conversations": conv_data,
             "subscribe_response": post_res.json() if "application/json" in post_res.headers.get("content-type", "") else post_res.text,
             "current_subscriptions": get_res.json() if "application/json" in get_res.headers.get("content-type", "") else get_res.text,
             "status": "ok" if post_res.status_code == 200 else "error"
