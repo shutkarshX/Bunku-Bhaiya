@@ -50,8 +50,8 @@
         </div>
 
         <div class="date-plan-summary" id="date-plan-summary">
-            <div><span>Attend</span><strong id="summary-attend"><span class="summary-val-days">0 days</span><span class="summary-val-sep"> · </span><span class="summary-val-classes">0 classes</span></strong></div>
-            <div><span>Skip</span><strong id="summary-bunk"><span class="summary-val-days">0 days</span><span class="summary-val-sep"> · </span><span class="summary-val-classes">0 classes</span></strong></div>
+            <div><span>Attend</span><strong id="summary-attend">0 days · 0 classes</strong></div>
+            <div><span>Skip</span><strong id="summary-bunk">0 days · 0 classes</strong></div>
             <div><span>Projected</span><strong id="summary-projected">—</strong></div>
         </div>
 
@@ -535,32 +535,12 @@
             const row = document.createElement("div");
             row.className = "selected-plan-row " + dayAction(item);
 
-            const header = document.createElement("div");
-            header.className = "selected-plan-header-row";
-
             const label = document.createElement("span");
             const d = new Date(key + "T00:00:00");
             label.textContent = d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 
-            const remove = document.createElement("button");
-            remove.type = "button";
-            remove.className = "selected-plan-remove";
-            remove.textContent = "×";
-            remove.setAttribute("aria-label", "Remove " + label.textContent);
-            remove.addEventListener("click", function () {
-                delete plan[key];
-                renderCalendar();
-                renderPlan();
-            });
-
-            header.appendChild(label);
-            header.appendChild(remove);
-
             const split = document.createElement("div");
             split.className = "plan-split-controls";
-
-            const attendGroup = document.createElement("div");
-            attendGroup.className = "plan-stepper-group";
 
             const attendLabel = document.createElement("label");
             attendLabel.textContent = "Attend";
@@ -570,9 +550,6 @@
             attendInput.max = String(item.total);
             attendInput.value = String(item.attend);
             attendInput.setAttribute("aria-label", "Classes to attend on " + label.textContent);
-
-            const skipGroup = document.createElement("div");
-            skipGroup.className = "plan-stepper-group";
 
             const skipLabel = document.createElement("label");
             skipLabel.textContent = "Skip";
@@ -658,28 +635,32 @@
             skipPlus.addEventListener("click", function(e) { e.stopPropagation(); stepSkip(1); });
             skipStepper.append(skipMinus, skipInput, skipPlus);
 
-            attendGroup.append(attendLabel, attendStepper);
-            skipGroup.append(skipLabel, skipStepper);
-
             const total = document.createElement("small");
             total.className = "plan-split-total";
             total.textContent = "of " + item.total + " classes";
-            split.append(attendGroup, skipGroup, total);
+            split.append(attendLabel, attendStepper, skipLabel, skipStepper, total);
 
-            row.appendChild(header);
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "selected-plan-remove";
+            remove.textContent = "×";
+            remove.setAttribute("aria-label", "Remove " + label.textContent);
+            remove.addEventListener("click", function () {
+                delete plan[key];
+                renderCalendar();
+                renderPlan();
+            });
+
+            row.appendChild(label);
             row.appendChild(split);
+            row.appendChild(remove);
             list.appendChild(row);
         });
 
-        const attendDayStr = attendDays + (attendDays === 1 ? " day" : " days");
-        const attendClsStr = attendClasses + (attendClasses === 1 ? " class" : " classes");
-        document.getElementById("summary-attend").innerHTML =
-            `<span class="summary-val-days">${attendDayStr}</span><span class="summary-val-sep"> · </span><span class="summary-val-classes">${attendClsStr}</span>`;
-
-        const bunkDayStr = bunkDays + (bunkDays === 1 ? " day" : " days");
-        const bunkClsStr = bunkClasses + (bunkClasses === 1 ? " class" : " classes");
-        document.getElementById("summary-bunk").innerHTML =
-            `<span class="summary-val-days">${bunkDayStr}</span><span class="summary-val-sep"> · </span><span class="summary-val-classes">${bunkClsStr}</span>`;
+        document.getElementById("summary-attend").textContent =
+            attendDays + (attendDays === 1 ? " day" : " days") + " · " + attendClasses + " classes";
+        document.getElementById("summary-bunk").textContent =
+            bunkDays + (bunkDays === 1 ? " day" : " days") + " · " + bunkClasses + " classes";
 
         const starting = {{ (until_date_scenario.starting if until_date_scenario else today_scenario_start) | tojson }};
         const projectedAttended = starting.attended + attendClasses;
