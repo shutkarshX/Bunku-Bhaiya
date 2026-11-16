@@ -394,6 +394,7 @@
                 } else {
                     if (selectable) {
                         const meta = document.createElement("span");
+                        meta.className = "status-meta";
                         const count = classesFor(current);
                         meta.innerHTML = `<span class="cal-count">${count}</span><span class="cal-unit"> cls</span><span class="cal-full">asses</span>`;
                         cell.appendChild(meta);
@@ -407,6 +408,7 @@
                         }
                     } else if (!isTeaching) {
                         const meta = document.createElement("span");
+                        meta.className = "status-off";
                         meta.innerHTML = `<span class="cal-off">Off</span><span class="cal-full"> (no classes)</span>`;
                         cell.appendChild(meta);
                     }
