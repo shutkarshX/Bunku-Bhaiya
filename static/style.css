@@ -9463,137 +9463,234 @@ textarea:focus,
     box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25) !important;
 }
 
-/* Timeline Rows: Distinct Present vs Absent Cards */
+/* Train Journey Timeline Layout: Sleek Continuous Rail Line & Stops */
+.today-attendance-details {
+    position: relative;
+    padding: 8px 2px 4px;
+    margin-top: 14px;
+}
+
 .today-attendance-timeline-item {
-    display: grid !important;
-    grid-template-columns: minmax(110px, 140px) 10px minmax(0, 1fr) !important;
-    gap: 14px !important;
-    padding: 14px 18px !important;
-    border-radius: 14px !important;
-    margin-bottom: 9px !important;
-    align-items: center !important;
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    position: relative !important;
+    padding: 0 0 14px 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
     transition: all 0.16s ease !important;
 }
 
-.today-attendance-tube {
-    width: 10px !important;
-    min-height: 48px !important;
-    border-radius: 9999px !important;
-    overflow: hidden !important;
+.today-attendance-timeline-item:last-child {
+    padding-bottom: 0 !important;
+}
+
+/* Track column with station node & vertical connector */
+.journey-station-col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 26px !important;
+    flex-shrink: 0 !important;
     position: relative !important;
 }
 
-.today-attendance-tube-fill {
-    position: absolute !important;
-    inset: 0 !important;
-    border-radius: inherit !important;
+.journey-station-node {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    z-index: 2 !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.15s ease !important;
 }
 
-/* PRESENT: Distinct Vibrant Emerald Green */
-.today-attendance-timeline-item.present {
-    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%) !important;
-    border: 1.5px solid #86efac !important;
-    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.10) !important;
+.journey-station-node.present {
+    background: #16a34a !important;
+    color: #ffffff !important;
+    border: 2px solid #bbf7d0 !important;
 }
 
-.today-attendance-timeline-item.present .today-attendance-tube {
-    background: #bbf7d0 !important;
+.journey-station-node.absent {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border: 2px solid #fecaca !important;
 }
 
-.today-attendance-timeline-item.present .today-attendance-tube-fill {
-    background: #10b981 !important;
+.journey-station-node.unknown {
+    background: #f59e0b !important;
+    color: #ffffff !important;
+    border: 2px solid #fde68a !important;
 }
 
-.today-attendance-timeline-item.present .today-attendance-time {
-    color: #047857 !important;
+.today-attendance-timeline-item.is-upcoming .journey-station-node {
+    background: #ffffff !important;
+    color: #94a3b8 !important;
+    border: 2px solid #cbd5e1 !important;
+}
+
+.journey-track-line {
+    width: 2.5px !important;
+    flex: 1 !important;
+    min-height: 22px !important;
+    background: #e2e8f0 !important;
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+    border-radius: 999px !important;
+}
+
+.today-attendance-timeline-item:last-child .journey-track-line {
+    display: none !important;
+}
+
+.journey-track-line.present {
+    background: #86efac !important;
+}
+
+.journey-track-line.absent {
+    background: #fca5a5 !important;
+}
+
+.journey-track-line.unknown {
+    background: #fed7aa !important;
+}
+
+/* Class Station Card */
+.today-attendance-class {
+    flex: 1 !important;
+    min-width: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(231, 226, 217, 0.9) !important;
+    border-radius: 14px !important;
+    padding: 10px 14px !important;
+    box-shadow: 0 1px 6px rgba(120, 113, 108, 0.04) !important;
+    transition: all 0.15s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+}
+
+.today-attendance-timeline-item.present .today-attendance-class {
+    border-left: 3.5px solid #16a34a !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%) !important;
+    border-color: #bbf7d0 !important;
+}
+
+.today-attendance-timeline-item.absent .today-attendance-class {
+    border-left: 3.5px solid #dc2626 !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%) !important;
+    border-color: #fecaca !important;
+}
+
+.today-attendance-timeline-item.unknown .today-attendance-class {
+    border-left: 3.5px solid #f59e0b !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fffdfa 100%) !important;
+    border-color: #fed7aa !important;
+}
+
+.today-attendance-timeline-item.is-upcoming .today-attendance-class {
+    border-left: 3.5px solid #94a3b8 !important;
+    background: #fafaf9 !important;
+    border-color: #e2e8f0 !important;
+}
+
+.journey-card-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+.today-attendance-time {
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    color: #78716c !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+}
+
+.journey-card-status-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.today-attendance-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
+    padding: 3px 9px !important;
+    border-radius: 9999px !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
 }
 
-.today-attendance-timeline-item.present strong {
-    color: #064e3b !important;
-    font-weight: 750 !important;
-}
-
-.today-attendance-timeline-item.present small {
-    color: #059669 !important;
-    font-weight: 600 !important;
-}
-
-.today-attendance-timeline-item.present .today-attendance-status,
 .today-attendance-status.present {
     background: #dcfce7 !important;
     color: #15803d !important;
-    border: 1.5px solid #4ade80 !important;
-    font-weight: 800 !important;
-    font-size: 11.5px !important;
-    padding: 5px 14px !important;
-    border-radius: 9999px !important;
-    box-shadow: 0 1px 4px rgba(16, 185, 129, 0.25) !important;
+    border: 1px solid #86efac !important;
 }
 
-/* ABSENT: Distinct Vivid Crimson Red */
-.today-attendance-timeline-item.absent {
-    background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%) !important;
-    border: 1.5px solid #fca5a5 !important;
-    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.10) !important;
-}
-
-.today-attendance-timeline-item.absent .today-attendance-tube {
-    background: #fecaca !important;
-}
-
-.today-attendance-timeline-item.absent .today-attendance-tube-fill {
-    background: #dc2626 !important;
-}
-
-.today-attendance-timeline-item.absent .today-attendance-time {
-    color: #b91c1c !important;
-    font-weight: 750 !important;
-}
-
-.today-attendance-timeline-item.absent strong {
-    color: #7f1d1d !important;
-    font-weight: 750 !important;
-}
-
-.today-attendance-timeline-item.absent small {
-    color: #dc2626 !important;
-    font-weight: 600 !important;
-}
-
-.today-attendance-timeline-item.absent .today-attendance-status,
 .today-attendance-status.absent {
     background: #fee2e2 !important;
     color: #b91c1c !important;
-    border: 1.5px solid #f87171 !important;
-    font-weight: 800 !important;
-    font-size: 11.5px !important;
-    padding: 5px 14px !important;
-    border-radius: 9999px !important;
-    box-shadow: 0 1px 4px rgba(220, 38, 38, 0.25) !important;
+    border: 1px solid #fca5a5 !important;
 }
 
-/* UNKNOWN / UPCOMING: Warm Sunset Amber */
-.today-attendance-timeline-item.unknown {
-    background: #fffdfa !important;
-    border: 1.5px solid #fed7aa !important;
-}
-
-.today-attendance-timeline-item.unknown .today-attendance-tube {
-    background: #ffedd5 !important;
-}
-
-.today-attendance-timeline-item.unknown .today-attendance-tube-fill {
-    background: #f97316 !important;
-}
-
-.today-attendance-timeline-item.unknown .today-attendance-status,
 .today-attendance-status.unknown {
-    background: #fff7ed !important;
-    color: #ea580c !important;
-    border: 1.5px solid #fed7aa !important;
-    padding: 5px 14px !important;
-    border-radius: 9999px !important;
+    background: #fef3c7 !important;
+    color: #b45309 !important;
+    border: 1px solid #fde68a !important;
+}
+
+.today-attendance-timeline-item.is-upcoming .today-attendance-status {
+    background: #f1f5f9 !important;
+    color: #64748b !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.timeline-mascot-sticker {
+    width: 24px !important;
+    height: 24px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+}
+
+.today-class-title-row {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.today-class-title-row strong {
+    font-size: 13.5px !important;
+    font-weight: 750 !important;
+    color: #1c1917 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.01em !important;
+    word-break: break-word !important;
+}
+
+.journey-card-note {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+}
+
+.today-attendance-timeline-item.unknown .journey-card-note {
+    color: #d97706 !important;
+}
+
+.today-attendance-timeline-item.is-upcoming .journey-card-note {
+    color: #64748b !important;
 }
 
 /* ==========================================================================

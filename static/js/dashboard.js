@@ -665,32 +665,55 @@ function renderTodayAttendanceDetails() {
 
     rows.sort(function(a, b) { return a.sortKey - b.sortKey; });
 
-    details.innerHTML = rows.map(function(item) {
-        const mascotImg = item.statusClass === "present"
-            ? "<img src=\"/static/characters/mascot_present.webp\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
-            : item.statusClass === "absent"
-            ? "<img src=\"/static/characters/mascot_absent.webp\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
-            : (item.statusLabel === "Upcoming"
-                ? "<span class=\"timeline-upcoming-dot\">⏳</span>"
-                : "<span class=\"timeline-unmarked-dot\">·</span>");
+    details.innerHTML = rows.map(function(item, index) {
+        const isUpcoming = item.statusLabel === "Upcoming";
+        const isUnmarked = item.statusLabel === "Unmarked" || item.statusLabel === "Not marked";
+        const isPresent = item.statusClass === "present";
+        const isAbsent = item.statusClass === "absent";
 
-        const statusNote = (item.statusLabel && !["present", "absent", "p", "a"].includes(String(item.statusLabel).trim().toLowerCase()))
-            ? "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
+        const nodeIcon = isPresent ? "✓" : isAbsent ? "✕" : (isUpcoming ? "○" : "·");
+
+        const mascotImg = isPresent
+            ? "<img src=\"/static/characters/mascot_present.webp\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
+            : isAbsent
+            ? "<img src=\"/static/characters/mascot_absent.webp\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
             : "";
 
-        return "<div class=\"today-attendance-timeline-item " + item.statusClass + "\">"
-            + "<div class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</div>"
-            + "<div class=\"today-attendance-tube\"><div class=\"today-attendance-tube-fill\"></div></div>"
-            + "<div class=\"today-attendance-class\">"
-            + "<div class=\"today-class-title-row\">"
+        let noteText = "";
+        if (isUpcoming) {
+            noteText = "Upcoming class today";
+        } else if (isUnmarked) {
+            noteText = isToday ? "Class completed · Attendance pending from faculty" : "No attendance record posted";
+        }
+
+        const noteHtml = noteText
+            ? "<div class=\"journey-card-note\"><small>" + escapeTodayAttendanceText(noteText) + "</small></div>"
+            : "";
+
+        const statusBadgeLabel = isPresent ? "Present" : isAbsent ? "Absent" : escapeTodayAttendanceText(item.statusLabel);
+        const isLast = index === rows.length - 1;
+
+        return "<div class=\"today-attendance-timeline-item " + item.statusClass + (isUpcoming ? " is-upcoming" : "") + "\">"
+            + "<div class=\"journey-station-col\">"
+            + "<div class=\"journey-station-node " + item.statusClass + "\"><span>" + nodeIcon + "</span></div>"
+            + (!isLast ? "<div class=\"journey-track-line " + item.statusClass + "\"></div>" : "")
+            + "</div>"
+            + "<div class=\"today-attendance-class " + item.statusClass + "\">"
+            + "<div class=\"journey-card-top\">"
+            + "<span class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</span>"
+            + "<div class=\"journey-card-status-wrap\">"
+            + "<span class=\"today-attendance-status " + item.statusClass + "\">"
+            + (isPresent ? "✓ " : isAbsent ? "✕ " : (isUpcoming ? "⏳ " : "· "))
+            + statusBadgeLabel
+            + "</span>"
             + mascotImg
+            + "</div>"
+            + "</div>"
+            + "<div class=\"today-class-title-row\">"
             + "<strong>" + escapeTodayAttendanceText(item.subject) + "</strong>"
             + "</div>"
-            + statusNote
-            + "<span class=\"today-attendance-status " + item.statusClass + "\">"
-            + (item.statusClass === "present" ? "✓" : item.statusClass === "absent" ? "✕" : (item.statusLabel === "Upcoming" ? "⏳" : "·"))
-            + " " + escapeTodayAttendanceText(item.statusLabel)
-            + "</span></div></div>";
+            + noteHtml
+            + "</div></div>";
     }).join("");
 }
 
