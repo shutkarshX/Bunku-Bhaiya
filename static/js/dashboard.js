@@ -617,8 +617,8 @@ function renderTodayAttendanceDetails() {
             };
         });
 
-        // Only for TODAY do we show un-held classes that are scheduled for later today
-        if (isToday && schedule.length) {
+        // Include un-marked timetable slots for both today and previous teaching days
+        if (schedule.length) {
             const now = new Date();
             const currentMinutes = now.getHours() * 60 + now.getMinutes();
             schedule.forEach(function(slot, index) {
@@ -626,12 +626,15 @@ function renderTodayAttendanceDetails() {
                     const time = slot.start_time && slot.end_time
                         ? slot.start_time + " - " + slot.end_time
                         : slot.start_time || slot.end_time || "Time not available";
-                    const slotEndMinutes = timeMinutes(slot.end_time || slot.start_time);
-                    const hasPassed = slotEndMinutes !== Number.MAX_SAFE_INTEGER && slotEndMinutes <= currentMinutes;
-                    const statusLabel = hasPassed ? "Unmarked" : "Upcoming";
+                    let statusLabel = "Not marked";
+                    if (isToday) {
+                        const slotEndMinutes = timeMinutes(slot.end_time || slot.start_time);
+                        const hasPassed = slotEndMinutes !== Number.MAX_SAFE_INTEGER && slotEndMinutes <= currentMinutes;
+                        statusLabel = hasPassed ? "Unmarked" : "Upcoming";
+                    }
                     rows.push({
                         time: time,
-                        subject: slot.subject || slot.code || (hasPassed ? "Unmarked class" : "Upcoming class"),
+                        subject: slot.subject || slot.code || (isToday ? (statusLabel === "Upcoming" ? "Upcoming class" : "Unmarked class") : "Unmarked class"),
                         statusClass: "unknown",
                         statusLabel: statusLabel,
                         sortKey: timeMinutes(slot.start_time)
@@ -640,7 +643,7 @@ function renderTodayAttendanceDetails() {
             });
         }
     } else if (schedule.length) {
-        // No attendance records marked yet (e.g. earlier today before attendance is posted)
+        // No attendance records marked yet (e.g. earlier today before attendance is posted, or unmarked day)
         const now = new Date();
         const currentMinutes = now.getHours() * 60 + now.getMinutes();
         rows = schedule.map(function(item) {
