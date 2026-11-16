@@ -2128,6 +2128,18 @@ body {
     background: #ffffff;
 }
 
+.selected-plan-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 130px;
+}
+
+.selected-plan-date {
+    font-weight: 700;
+    color: #1c1917;
+}
+
 .selected-plan-row > span:first-child {
     font-weight: 700;
     color: #1c1917;
@@ -6232,12 +6244,26 @@ tbody tr {
     flex-wrap: wrap;
 }
 
+.plan-split-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .plan-split-controls label {
     color: #78716c;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+}
+
+.plan-split-attend label {
+    color: #15803d;
+}
+
+.plan-split-skip label {
+    color: #b91c1c;
 }
 
 .plan-stepper {
@@ -6283,20 +6309,31 @@ tbody tr {
 
 @media (max-width: 600px) {
     .selected-plan-row {
+        position: relative;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
+        align-items: stretch;
+        gap: 10px;
     }
 
     .plan-split-controls {
         width: 100%;
         margin-left: 0;
-        justify-content: flex-start;
-        gap: 8px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .plan-split-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
     }
 
     .selected-plan-remove {
-        align-self: flex-end;
+        position: absolute;
+        top: 10px;
+        right: 10px;
     }
 }
 
@@ -10663,15 +10700,143 @@ textarea:focus,
     }
 
     .selected-plan-row {
-        padding: 10px 12px !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 12px 14px !important;
         font-size: 13px !important;
-        border-radius: 10px !important;
-        gap: 8px !important;
+        border-radius: 12px !important;
+        gap: 10px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
     }
 
-    .selected-plan-row > span:first-child {
-        min-width: 85px !important;
-        font-size: 12.5px !important;
+    .selected-plan-info {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        padding-right: 36px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .selected-plan-date {
+        font-size: 13.5px !important;
+        font-weight: 750 !important;
+        color: #1c1917 !important;
+    }
+
+    .plan-split-total {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        color: #78716c !important;
+        background: rgba(120, 113, 108, 0.08) !important;
+        padding: 2px 7px !important;
+        border-radius: 6px !important;
+        white-space: nowrap !important;
+    }
+
+    .selected-plan-remove {
+        position: absolute !important;
+        top: 10px !important;
+        right: 10px !important;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: 1px solid rgba(231, 226, 217, 0.9) !important;
+        border-radius: 8px !important;
+        background: #ffffff !important;
+        color: #78716c !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        touch-action: manipulation !important;
+    }
+
+    .plan-split-controls {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .plan-split-item {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+        border: 1px solid rgba(231, 226, 217, 0.85) !important;
+        border-radius: 10px !important;
+        padding: 6px 10px !important;
+    }
+
+    .plan-split-item label {
+        font-size: 12px !important;
+        font-weight: 750 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+        margin: 0 !important;
+    }
+
+    .plan-split-attend label {
+        color: #15803d !important;
+    }
+
+    .plan-split-skip label {
+        color: #b91c1c !important;
+    }
+
+    .stepper-input-wrap.plan-stepper {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: 108px !important;
+        max-width: 124px !important;
+        padding: 1px 3px !important;
+        background: #faf8f5 !important;
+        border: 1px solid rgba(231, 226, 217, 0.9) !important;
+        border-radius: 8px !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        gap: 2px !important;
+    }
+
+    .stepper-input-wrap.plan-stepper .stepper-btn {
+        width: 30px !important;
+        height: 28px !important;
+        min-width: 30px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 15px !important;
+        font-weight: 750 !important;
+        border-radius: 6px !important;
+        touch-action: manipulation !important;
+        flex-shrink: 0 !important;
+    }
+
+    .stepper-input-wrap.plan-stepper input[type="number"] {
+        width: 34px !important;
+        min-width: 28px !important;
+        text-align: center !important;
+        font-size: 14px !important;
+        font-weight: 750 !important;
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -moz-appearance: textfield !important;
     }
 
     /* Date plan summary cards on mobile: 2-column top + 1 full-width bottom projected */
@@ -10686,7 +10851,7 @@ textarea:focus,
     }
 
     .date-plan-summary > div {
-        padding: 10px 12px !important;
+        padding: 10px 10px !important;
         border-radius: 12px !important;
         box-sizing: border-box !important;
         text-align: center !important;
@@ -10694,7 +10859,7 @@ textarea:focus,
     }
 
     .date-plan-summary > div span {
-        font-size: 10px !important;
+        font-size: 10.5px !important;
         font-weight: 700 !important;
         letter-spacing: 0.04em !important;
         margin-bottom: 2px !important;
@@ -10702,13 +10867,15 @@ textarea:focus,
     }
 
     .date-plan-summary > div strong {
-        font-size: 13px !important;
+        font-size: 12px !important;
         font-weight: 750 !important;
-        line-height: 1.2 !important;
+        line-height: 1.25 !important;
         display: block !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
     }
 
     .date-plan-summary > div:last-child {

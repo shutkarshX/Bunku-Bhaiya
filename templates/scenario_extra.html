@@ -535,9 +535,19 @@
             const row = document.createElement("div");
             row.className = "selected-plan-row " + dayAction(item);
 
+            const info = document.createElement("div");
+            info.className = "selected-plan-info";
+
             const label = document.createElement("span");
+            label.className = "selected-plan-date";
             const d = new Date(key + "T00:00:00");
             label.textContent = d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+
+            const total = document.createElement("small");
+            total.className = "plan-split-total";
+            total.textContent = item.total + " classes";
+
+            info.append(label, total);
 
             const split = document.createElement("div");
             split.className = "plan-split-controls";
@@ -635,10 +645,15 @@
             skipPlus.addEventListener("click", function(e) { e.stopPropagation(); stepSkip(1); });
             skipStepper.append(skipMinus, skipInput, skipPlus);
 
-            const total = document.createElement("small");
-            total.className = "plan-split-total";
-            total.textContent = "of " + item.total + " classes";
-            split.append(attendLabel, attendStepper, skipLabel, skipStepper, total);
+            const attendGroup = document.createElement("div");
+            attendGroup.className = "plan-split-item plan-split-attend";
+            attendGroup.append(attendLabel, attendStepper);
+
+            const skipGroup = document.createElement("div");
+            skipGroup.className = "plan-split-item plan-split-skip";
+            skipGroup.append(skipLabel, skipStepper);
+
+            split.append(attendGroup, skipGroup);
 
             const remove = document.createElement("button");
             remove.type = "button";
@@ -651,7 +666,7 @@
                 renderPlan();
             });
 
-            row.appendChild(label);
+            row.appendChild(info);
             row.appendChild(split);
             row.appendChild(remove);
             list.appendChild(row);
