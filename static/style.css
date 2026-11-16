@@ -6224,12 +6224,38 @@ tbody tr {
     background: var(--bm-surface-soft);
 }
 
+.selected-plan-header-row {
+    display: contents;
+}
+
+.selected-plan-header-row > span {
+    order: 1;
+    font-weight: 700;
+    color: #1c1917;
+    min-width: 110px;
+}
+
+.selected-plan-row > .plan-split-controls {
+    order: 2;
+}
+
+.selected-plan-header-row > .selected-plan-remove {
+    order: 3;
+    margin-left: auto;
+}
+
 .plan-split-controls {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-left: auto;
     flex-wrap: wrap;
+}
+
+.plan-stepper-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .plan-split-controls label {
@@ -10663,15 +10689,122 @@ textarea:focus,
     }
 
     .selected-plan-row {
-        padding: 10px 12px !important;
-        font-size: 13px !important;
-        border-radius: 10px !important;
-        gap: 8px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding: 12px 14px !important;
+        border-radius: 14px !important;
     }
 
-    .selected-plan-row > span:first-child {
-        min-width: 85px !important;
-        font-size: 12.5px !important;
+    .selected-plan-header-row {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        order: 1 !important;
+    }
+
+    .selected-plan-header-row > span {
+        font-size: 14px !important;
+        font-weight: 750 !important;
+        color: #1c1917 !important;
+    }
+
+    .selected-plan-remove {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 15px !important;
+        border-radius: 7px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #ffffff !important;
+        border: 1px solid rgba(231, 226, 217, 0.9) !important;
+        color: #78716c !important;
+        padding: 0 !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        order: 2 !important;
+    }
+
+    .selected-plan-remove:hover {
+        background: #fef2f2 !important;
+        color: #dc2626 !important;
+        border-color: #fca5a5 !important;
+    }
+
+    .plan-split-controls {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        width: 100% !important;
+        align-items: center !important;
+        margin: 0 !important;
+        order: 2 !important;
+    }
+
+    .plan-stepper-group {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        width: 100% !important;
+    }
+
+    .plan-stepper-group label {
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        color: #78716c !important;
+        letter-spacing: 0.04em !important;
+    }
+
+    .plan-stepper {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 2px 4px !important;
+        border-radius: 9px !important;
+        background: #ffffff !important;
+        border: 1px solid rgba(231, 226, 217, 0.95) !important;
+    }
+
+    .plan-stepper .stepper-btn {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        border-radius: 6px !important;
+        flex-shrink: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #faf8f5 !important;
+        border: 1px solid rgba(231, 226, 217, 0.8) !important;
+        color: #57534e !important;
+    }
+
+    .plan-stepper input[type="number"] {
+        flex: 1 !important;
+        width: 32px !important;
+        min-width: 0 !important;
+        font-size: 15px !important;
+        font-weight: 750 !important;
+        text-align: center !important;
+        border: none !important;
+        background: transparent !important;
+        padding: 2px 0 !important;
+    }
+
+    .plan-split-total {
+        grid-column: 1 / -1 !important;
+        font-size: 11px !important;
+        color: #a8a29e !important;
+        text-align: right !important;
+        margin-top: 2px !important;
     }
 
     /* Date plan summary cards on mobile: 2-column top + 1 full-width bottom projected */
@@ -10702,13 +10835,28 @@ textarea:focus,
     }
 
     .date-plan-summary > div strong {
-        font-size: 13px !important;
+        font-size: 13.5px !important;
         font-weight: 750 !important;
-        line-height: 1.2 !important;
-        display: block !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
+        line-height: 1.15 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+
+    .date-plan-summary .summary-val-sep {
+        display: none !important;
+    }
+
+    .date-plan-summary .summary-val-classes {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        opacity: 0.85 !important;
+        color: inherit !important;
     }
 
     .date-plan-summary > div:last-child {
@@ -10730,6 +10878,7 @@ textarea:focus,
         font-size: 19px !important;
         font-weight: 800 !important;
         line-height: 1 !important;
+        display: block !important;
     }
 
     .what-if-form {
