@@ -12,6 +12,7 @@ const STATIC_ASSETS = [
   "/static/characters/campus_sunset.webp",
   "/static/characters/mascot_present.webp",
   "/static/characters/mascot_absent.webp",
+  "/static/characters/mascot_unmarked.webp",
   "/static/characters/mascot_safe.webp",
   "/static/characters/mascot_target.webp",
   "/static/manifest.json"

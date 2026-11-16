@@ -9850,6 +9850,11 @@ textarea:focus,
     animation: stickerTilt 4s ease-in-out infinite;
 }
 
+.timeline-mascot-sticker.unmarked-mascot {
+    border-color: #fde047 !important;
+    animation: stickerPulse 3.5s ease-in-out infinite;
+}
+
 .today-attendance-timeline-item:hover .timeline-mascot-sticker {
     transform: scale(1.15) rotate(-3deg);
 }
@@ -9862,6 +9867,11 @@ textarea:focus,
 @keyframes stickerTilt {
     0%, 100% { transform: rotate(0deg); }
     50% { transform: rotate(-4deg); }
+}
+
+@keyframes stickerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
 }
 
 /* What-If Choice Mascot Stickers */

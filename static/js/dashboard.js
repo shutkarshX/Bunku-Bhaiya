@@ -673,9 +673,7 @@ function renderTodayAttendanceDetails() {
             ? "<img src=\"/static/characters/mascot_present.webp\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
             : item.statusClass === "absent"
             ? "<img src=\"/static/characters/mascot_absent.webp\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
-            : (item.statusLabel === "Upcoming"
-                ? "<span class=\"timeline-upcoming-dot\">⏳</span>"
-                : "<span class=\"timeline-unmarked-dot\">·</span>");
+            : "<img src=\"/static/characters/mascot_unmarked.webp\" alt=\"Waiting to mark\" class=\"timeline-mascot-sticker unmarked-mascot\">";
 
         const statusNote = (item.statusLabel && !["present", "absent", "p", "a"].includes(String(item.statusLabel).trim().toLowerCase()))
             ? "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
