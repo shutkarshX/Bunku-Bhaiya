@@ -670,22 +670,16 @@ function renderTodayAttendanceDetails() {
             ? "<img src=\"/static/characters/mascot_present.webp\" alt=\"Present\" class=\"timeline-mascot-sticker present-mascot\">"
             : item.statusClass === "absent"
             ? "<img src=\"/static/characters/mascot_absent.webp\" alt=\"Absent\" class=\"timeline-mascot-sticker absent-mascot\">"
-            : "";
+            : (item.statusLabel === "Upcoming"
+                ? "<span class=\"timeline-upcoming-dot\">⏳</span>"
+                : "<span class=\"timeline-unmarked-dot\">·</span>");
 
-        const statusNote = (item.statusLabel && !["present", "absent", "p", "a", "unmarked", "upcoming", "not marked"].includes(String(item.statusLabel).trim().toLowerCase()))
+        const statusNote = (item.statusLabel && !["present", "absent", "p", "a"].includes(String(item.statusLabel).trim().toLowerCase()))
             ? "<small>" + escapeTodayAttendanceText(item.statusLabel) + "</small>"
             : "";
 
-        let formattedTime = escapeTodayAttendanceText(item.time);
-        const timeParts = String(item.time || "").split(/\s*-\s*|\s*–\s*/);
-        if (timeParts.length === 2) {
-            formattedTime = "<span class=\"time-start\">" + escapeTodayAttendanceText(timeParts[0]) + "</span>"
-                + "<span class=\"time-sep\"> – </span>"
-                + "<span class=\"time-end\">" + escapeTodayAttendanceText(timeParts[1]) + "</span>";
-        }
-
         return "<div class=\"today-attendance-timeline-item " + item.statusClass + "\">"
-            + "<div class=\"today-attendance-time\">" + formattedTime + "</div>"
+            + "<div class=\"today-attendance-time\">" + escapeTodayAttendanceText(item.time) + "</div>"
             + "<div class=\"today-attendance-tube\"><div class=\"today-attendance-tube-fill\"></div></div>"
             + "<div class=\"today-attendance-class\">"
             + "<div class=\"today-class-title-row\">"

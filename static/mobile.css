@@ -328,83 +328,56 @@
         border: 1px solid #fde68a !important;
     }
 
-    /* Daily Journey on Phone: Clean 3-part layout without awkward stretch */
+    /* Real Today Journey Timeline Nodes */
     .today-attendance-timeline-item {
-        display: grid !important;
-        grid-template-columns: 72px 8px minmax(0, 1fr) !important;
+        display: flex !important;
+        align-items: flex-start !important;
         gap: 10px !important;
-        padding: 10px 12px !important;
-        border-radius: 12px !important;
-        margin-bottom: 8px !important;
-        align-items: center !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
+        padding: 10px 0 !important;
     }
 
     .today-attendance-time {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
+        width: 68px !important;
+        flex-shrink: 0 !important;
         font-size: 11px !important;
-        line-height: 1.25 !important;
-        font-weight: 750 !important;
-        white-space: nowrap !important;
-        padding: 0 !important;
-        width: auto !important;
-    }
-
-    .today-attendance-time .time-sep {
-        display: none !important;
-    }
-
-    .today-attendance-tube {
-        width: 8px !important;
-        min-height: 44px !important;
-        border-radius: 9999px !important;
-        justify-self: center !important;
+        font-weight: 600 !important;
+        color: #78716c !important;
+        line-height: 1.3 !important;
+        padding-top: 2px !important;
     }
 
     .today-attendance-class {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 4px !important;
+        flex: 1 !important;
         min-width: 0 !important;
-        padding: 0 !important;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
+        background: #fafaf9 !important;
+        border: 1px solid #e7e5e4 !important;
+        border-radius: 12px !important;
+        padding: 10px 12px !important;
     }
 
     .today-class-title-row {
         display: flex !important;
         align-items: center !important;
-        gap: 6px !important;
+        gap: 8px !important;
     }
 
     .today-class-title-row strong {
         font-size: 13px !important;
         line-height: 1.3 !important;
-        font-weight: 750 !important;
-        word-break: break-word !important;
     }
 
     .timeline-mascot-sticker {
-        width: 24px !important;
-        height: 24px !important;
-        object-fit: contain !important;
+        width: 28px !important;
+        height: 28px !important;
         flex-shrink: 0 !important;
     }
 
     .today-attendance-status {
         display: inline-flex !important;
-        align-self: flex-start !important;
-        margin-top: 2px !important;
-        font-size: 10.5px !important;
-        font-weight: 750 !important;
-        padding: 3px 9px !important;
-        border-radius: 9999px !important;
+        margin-top: 6px !important;
+        font-size: 11px !important;
+        padding: 3px 8px !important;
+        border-radius: 6px !important;
     }
 
     .journey-expired-card {
