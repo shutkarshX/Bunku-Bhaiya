@@ -2,8 +2,6 @@ from core.calc.attendance import calculate_percentage
 from core.calc.bunk import (
     DEFAULT_THRESHOLD,
     can_bunk,
-    determine_status,
-    lecture_margin,
     must_attend,
     percentage_diff,
 )
@@ -46,18 +44,3 @@ def test_must_attend_below_and_above_threshold():
     assert must_attend(60, 80) == 0
     assert must_attend(0, 0) == 0
     assert must_attend(9, 10, threshold=100.0) == -1
-
-
-def test_lecture_margin():
-    assert lecture_margin(78, 100) == 4
-    assert lecture_margin(49, 66) == -2
-    assert lecture_margin(60, 80) == 0
-    assert lecture_margin(0, 0) == 0
-
-
-def test_determine_status():
-    assert determine_status(75.0) == "safe"
-    assert determine_status(74.24) == "warning"
-    assert determine_status(65.0) == "warning"
-    assert determine_status(64.99) == "critical"
-    assert determine_status(78.0, threshold=80.0) == "warning"

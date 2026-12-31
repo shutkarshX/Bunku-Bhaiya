@@ -1,7 +1,5 @@
 import math
-from typing import Literal
 
-HealthStatus = Literal["safe", "warning", "critical"]
 DEFAULT_THRESHOLD = 75.0
 
 
@@ -36,26 +34,3 @@ def must_attend(attended: int, held: int, threshold: float = DEFAULT_THRESHOLD) 
 
     needed = math.ceil(((threshold * held) - (attended * 100.0)) / (100.0 - threshold))
     return max(0, needed)
-
-
-def lecture_margin(
-    attended: int, held: int, threshold: float = DEFAULT_THRESHOLD
-) -> int:
-    """Return signed lecture margin: +bunks available if safe, -lectures needed if short."""
-    if held <= 0 or threshold <= 0.0:
-        return 0
-    if attended * 100.0 >= threshold * held:
-        return can_bunk(attended, held, threshold)
-    needed = must_attend(attended, held, threshold)
-    return -needed if needed > 0 else 0
-
-
-def determine_status(
-    percentage: float, threshold: float = DEFAULT_THRESHOLD
-) -> HealthStatus:
-    """Categorize health status against threshold."""
-    if percentage >= threshold:
-        return "safe"
-    if percentage >= (threshold - 10.0):
-        return "warning"
-    return "critical"
