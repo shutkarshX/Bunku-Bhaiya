@@ -1,0 +1,6 @@
+pydantic>=2.14.0
+cryptography>=50.0.0
+pytest>=9.0.0
+ruff>=0.17.0
+pyright>=1.1.0
+requests>=2.32.0

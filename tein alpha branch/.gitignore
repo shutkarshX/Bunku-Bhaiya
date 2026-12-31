@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Sensitive & Portal Session Dumps
+*.har
+*.zip
+.env
+.env.*
+scratch/
