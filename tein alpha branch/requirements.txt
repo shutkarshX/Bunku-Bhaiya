@@ -1,5 +1,8 @@
 pydantic>=2.14.0
 cryptography>=50.0.0
+fastapi>=0.115.0
+uvicorn>=0.32.0
+httpx>=0.28.0
 pytest>=9.0.0
 ruff>=0.17.0
 pyright>=1.1.0
