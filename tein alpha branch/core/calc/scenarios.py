@@ -11,13 +11,13 @@ def effective_counts(
     *,
     approved_leaves: int = 0,
     unfreezed: int = 0,
-    include_leaves: bool = False,
+    include_leaves: bool = True,
     unfreezed_mode: UnfreezedMode = "ignore",
 ) -> tuple[int, int]:
     """Adjust (attended, held) counts according to user toggle choices.
 
-    Both toggles default to OFF (normal verified counts). Callers can pass
-    per-subject counts or AttendanceTotals counts interchangeably.
+    Approved leaves default to ON (actual counts) and unfreezed defaults to OFF.
+    Callers can pass per-subject counts or AttendanceTotals counts interchangeably.
     """
     adj_attended = attended
     adj_held = held

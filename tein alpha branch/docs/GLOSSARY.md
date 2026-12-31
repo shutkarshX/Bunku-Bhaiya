@@ -90,7 +90,7 @@ Before using or proposing any variable or field name in code, consult this gloss
 ## 4. Math & Calculation Results
 | Official Code Name | Definition | Formula / Logic |
 | :--- | :--- | :--- |
-| `effective_percentage` | OD/ML leave-adjusted percentage (`UNKNOWN` capping rules when `show_att_capping=True`) | `(attended + approved_leaves) / held * 100` |
+| `actual_percentage` | OD/ML leave-adjusted percentage (`UNKNOWN` capping rules when `show_att_capping=True`) | `(attended + approved_leaves) / held * 100` |
 | `can_bunk` | Max lectures that can be missed while staying $\ge threshold$ | $\lfloor \frac{\text{attended} - (\text{threshold} \times \text{held})}{threshold} \rfloor$ (if $\% \ge threshold$, else `0`) |
 | `must_attend` | Consecutive lectures student must attend to reach $threshold$ | $\lceil \frac{(\text{threshold} \times \text{held}) - \text{attended}}{1 - threshold} \rceil$ (if $\% < threshold$, else `0`) |
 | `status` | Categorical health status | `"safe"` ($\ge 75\%$), `"warning"` ($65-74\%$), `"critical"` ($< 65\%$) |

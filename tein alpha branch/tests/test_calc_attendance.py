@@ -4,7 +4,7 @@ from typing import Any
 
 from core.calc.attendance import (
     AttendanceTotals,
-    calculate_effective_percentage,
+    calculate_actual_percentage,
     calculate_percentage,
     calculate_totals,
 )
@@ -26,10 +26,10 @@ def test_calculate_percentage_normal():
     assert calculate_percentage(0, 0) == 0.0
 
 
-def test_calculate_effective_percentage():
-    assert calculate_effective_percentage(49, 66, approved_leaves=2) == 77.27
-    assert calculate_effective_percentage(49, 66) == 74.24
-    assert calculate_effective_percentage(0, 0, approved_leaves=2) == 0.0
+def test_calculate_actual_percentage():
+    assert calculate_actual_percentage(49, 66, approved_leaves=2) == 77.27
+    assert calculate_actual_percentage(49, 66) == 74.24
+    assert calculate_actual_percentage(0, 0, approved_leaves=2) == 0.0
 
 
 def test_calculate_totals_empty():

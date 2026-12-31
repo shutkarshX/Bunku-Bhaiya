@@ -26,7 +26,7 @@ def calculate_percentage(attended: int, held: int) -> float:
     return round((attended / held) * 100.0, 2)
 
 
-def calculate_effective_percentage(
+def calculate_actual_percentage(
     attended: int,
     held: int,
     approved_leaves: int = 0,

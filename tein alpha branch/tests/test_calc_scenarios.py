@@ -3,8 +3,9 @@ from core.calc.bunk import can_bunk, must_attend
 from core.calc.scenarios import effective_counts, project_attendance
 
 
-def test_effective_counts_defaults_to_normal():
-    assert effective_counts(49, 66, approved_leaves=2, unfreezed=3) == (49, 66)
+def test_effective_counts_defaults_to_actual():
+    assert effective_counts(49, 66, approved_leaves=2, unfreezed=3) == (51, 66)
+    assert effective_counts(49, 66, approved_leaves=2, unfreezed=3, include_leaves=False) == (49, 66)
 
 
 def test_effective_counts_include_leaves_only():
